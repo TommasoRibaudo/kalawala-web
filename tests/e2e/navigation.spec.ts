@@ -71,8 +71,8 @@ test.describe('Navigation', () => {
     // Requirement 4.5 — Clicking "Blog" navigates to the blog index page.
     await nav.blogLink(appPage).click();
 
-    await appPage.waitForURL('**/en/blog');
-    expect(new URL(appPage.url()).pathname).toBe('/en/blog');
+    await appPage.waitForURL('**/en/blog/');
+    expect(new URL(appPage.url()).pathname).toBe('/en/blog/');
   });
 });
 

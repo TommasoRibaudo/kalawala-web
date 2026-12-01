@@ -150,8 +150,8 @@ describe('Delfin Routing Integration Tests', () => {
     });
 
     test('should resolve Delfin to the correct locale-prefixed path', () => {
-      expect(pathForKey('delfin', 'en')).toBe('/en/delfin');
-      expect(pathForKey('delfin', 'es')).toBe('/es/delfin');
+      expect(pathForKey('delfin', 'en')).toBe('/en/delfin/');
+      expect(pathForKey('delfin', 'es')).toBe('/es/delfin/');
     });
 
     test('should verify Delfin has a loader entry in routes.config.ts, and that lazy() is gone entirely', () => {

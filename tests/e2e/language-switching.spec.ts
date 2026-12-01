@@ -13,7 +13,7 @@ import { RELEASED_LOCALES } from '../../src/i18n/locales';
  *
  * Path mapping (Phase 4 — path-prefix scheme, English home keeps bare `/`):
  *   `/`          ↔ `/es/`
- *   `/en/geco`   ↔ `/es/geco`
+ *   `/en/geco/`  ↔ `/es/geco/`
  *
  * Validates: Requirements 5.1, 5.2, 5.3
  */
@@ -48,8 +48,8 @@ test.describe('Language Switching', () => {
 
     await nav.languageSwitcherDesktop(appPage).selectOption('es');
 
-    await appPage.waitForURL('**/es/geco');
-    expect(appPage.url()).toContain('/es/geco');
+    await appPage.waitForURL('**/es/geco/');
+    expect(appPage.url()).toContain('/es/geco/');
   });
 
   test('the select shows the current locale and every released option', async ({ appPage }) => {

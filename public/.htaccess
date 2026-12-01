@@ -170,7 +170,11 @@ ErrorDocument 404 /404.html
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-l
-    RewriteRule ^(en|es)/(book(/return|/confirmed)?|portal(/[^/]+)?|success)/?$ /index.html [L]
+    #
+    # Every released locale (src/i18n/locales.ts), not just en|es: the nav on
+    # /de/, /fr/... links to /de/book etc., and a direct hit or reload there
+    # used to get the 404 below (Search Console listed /de/portal, /it/book).
+    RewriteRule ^(en|es|de|fr|it|pt|he|hi|nl)/(book(/return|/confirmed)?|portal(/[^/]+)?|success)/?$ /index.html [L]
 
     # Everything else that isn't a real file, directory, or one of the routes
     # above is genuinely unknown. This used to fall through to index.html

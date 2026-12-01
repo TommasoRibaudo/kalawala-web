@@ -96,6 +96,30 @@ function main() {
     }
     rules.push({ from: legacyId, to: `${enPath}/` });
     rules.push({ from: `${legacyId}ES`, to: `${esPath}/` });
+    // Two more legacy shapes Search Console still reported as 404 (2026-11-30):
+    // blog posts under /blog/<id>, and Spanish pages with a stray /HomeES
+    // segment (/TucanoES/HomeES) that old relative links produced.
+    if (slug !== 'blog') {
+      rules.push({ from: `blog/${legacyId}`, to: `${enPath}/` });
+      rules.push({ from: `blog/${legacyId}ES`, to: `${esPath}/` });
+    }
+    rules.push({ from: `${legacyId}ES/HomeES`, to: `${esPath}/` });
+  }
+
+  // Old aliases of the best-time article and the old booking URLs. The booking
+  // page is client-side only and served unslashed, so its target has no slash.
+  const EXTRA = [
+    { from: 'bestTimePuertoViejo', to: '/en/besttimetovisitpuerto/' },
+    { from: 'mejorEpocaPuertoViejo', to: '/es/besttimetovisitpuerto/' },
+    { from: 'book', to: '/en/book' },
+    { from: 'bookES', to: '/es/book' },
+  ];
+  for (const r of EXTRA) {
+    if (r.to.endsWith('/') && !included.has(r.to.replace(/\/$/, ''))) {
+      console.error(`[redirects] extra target "${r.to}" is missing from reactSnap.include.`);
+      process.exit(1);
+    }
+    rules.push(r);
   }
 
   const generated = rules

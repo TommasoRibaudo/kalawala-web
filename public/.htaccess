@@ -106,6 +106,14 @@ ErrorDocument 404 /404.html
     RewriteEngine On
     RewriteBase /
 
+    # The bare domain answered 200 with a copy of every page (its canonical
+    # tag pointed at www, but that is only a hint). Send it to www with a 301,
+    # path included. The condition only matches the bare host, so the target
+    # (www) can never match it again: no loop, whatever scheme Cloudflare
+    # uses to reach the origin.
+    RewriteCond %{HTTP_HOST} ^reservaskalawala\.com$ [NC]
+    RewriteRule ^(.*)$ https://www.reservaskalawala.com/$1 [R=301,L]
+
     # Serve .md files directly if they exist (AI agent markdown routes)
     RewriteCond %{REQUEST_URI} \.md$
     RewriteCond %{REQUEST_FILENAME} -f

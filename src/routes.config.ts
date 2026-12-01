@@ -173,7 +173,14 @@ export function pathForKey(key: RouteKey, locale: Locale): string {
   const def = ROUTES[key];
   if (key === 'home' && locale === DEFAULT_LOCALE) return '/';
   const slug = def.slugs[locale] ?? def.slugs[DEFAULT_LOCALE] ?? '';
-  return slug ? `/${locale}/${slug}` : `/${locale}/`;
+  if (!slug) return `/${locale}/`;
+  // Prerendered pages are served from a directory (/en/delfin/index.html), so
+  // the server answers /en/delfin with a 301 to /en/delfin/. Linking to the
+  // slashed form avoids that redirect on every internal click, and Search
+  // Console stops counting hundreds of "page with redirect" URLs. Pages that
+  // aren't prerendered (book, portal, success) are served unslashed, and
+  // React Router matches either form.
+  return def.prerender === false ? `/${locale}/${slug}` : `/${locale}/${slug}/`;
 }
 
 // `home`'s slug is '' (falsy but defined) and must still be indexable — a

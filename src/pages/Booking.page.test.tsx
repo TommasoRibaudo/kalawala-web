@@ -220,7 +220,7 @@ test('submits availability search and renders available properties', async () =>
   expect(screen.getByText('1 home is available')).toBeInTheDocument();
   expect(screen.getByText('$510.00')).toBeInTheDocument();
   expect(screen.getByText(/sleeps 5/i)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'View listing' })).toHaveAttribute('href', '/en/geco');
+  expect(screen.getByRole('link', { name: 'View listing' })).toHaveAttribute('href', '/en/geco/');
   expect(screen.getByRole('link', { name: 'View listing' })).toHaveAttribute('target', '_blank');
   expect(screen.getByRole('link', { name: 'View listing' })).toHaveAttribute('rel', 'noopener noreferrer');
 });
@@ -494,12 +494,12 @@ test('builds Spanish listing links from the property slug and opens them in a ne
   // The result card's photo gallery renders one link per photo, all sharing
   // the same accessible name.
   const imageListingLinks = screen.getAllByRole('link', { name: 'Ver alojamiento: Casa Geco' });
-  expect(viewListingLink).toHaveAttribute('href', '/es/geco');
+  expect(viewListingLink).toHaveAttribute('href', '/es/geco/');
   expect(viewListingLink).toHaveAttribute('target', '_blank');
   expect(viewListingLink).toHaveAttribute('rel', 'noopener noreferrer');
   expect(imageListingLinks.length).toBeGreaterThan(0);
   imageListingLinks.forEach((link) => {
-    expect(link).toHaveAttribute('href', '/es/geco');
+    expect(link).toHaveAttribute('href', '/es/geco/');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });

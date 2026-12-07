@@ -1237,6 +1237,37 @@ test('deposit checkout requires a phone with a country code before calling the A
 
   await screen.findByText('Enter your phone with the country code, e.g. +506 8888 8888.');
   expect(bookingApiCalls()).toHaveLength(1);
+  // The Reserve button sits far below the guest fields: the failing field is
+  // brought into view and focused, so the error is never off-screen.
+  await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText('Phone')));
+});
+
+// A field the browser accepted but the API rejected must land on that field,
+// not in a generic "could not create the hold" alert at the top of the panel.
+test('deposit checkout shows an API field rejection on the field itself', async () => {
+  mockJsonResponses([
+    { body: SEARCH_RESULT_FIXTURE },
+    {
+      status: 422,
+      body: {
+        error: {
+          code: 'validation_failed',
+          message: 'Please check the highlighted fields.',
+          retryable: false,
+          fieldErrors: { 'guest.phone': ['phone_invalid'] },
+        },
+      },
+    },
+  ]);
+
+  await reachDepositCheckout();
+  fillGuestDetails();
+  fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
+
+  await screen.findByText('Enter your phone with the country code, e.g. +506 8888 8888.');
+  expect(screen.getByLabelText('Phone')).toHaveClass('is-invalid');
+  expect(screen.queryByText('We could not create the booking hold right now. Please try again.')).not.toBeInTheDocument();
+  await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText('Phone')));
 });
 
 test('deposit receipt upload goes to S3 and then confirms with the API', async () => {

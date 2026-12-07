@@ -380,6 +380,21 @@ const BookingPage = () => {
   const [checkoutProperty, setCheckoutProperty] = React.useState<BookingAvailableProperty | null>(null);
   const [holdForm, setHoldForm] = React.useState<PayPalHoldFormState>(initialPayPalHoldForm);
   const [holdFieldErrors, setHoldFieldErrors] = React.useState<Record<string, string>>({});
+  // Bumped whenever a submit leaves field errors behind (from the browser's own
+  // checks or the API's), so the effect below can bring the first one into view:
+  // the Reserve button sits far below the top fields, so an error the guest
+  // cannot see reads as a button that does nothing.
+  const [fieldErrorFocusRequest, setFieldErrorFocusRequest] = React.useState(0);
+  React.useEffect(() => {
+    if (fieldErrorFocusRequest === 0) return;
+    const frame = window.requestAnimationFrame(() => {
+      const firstInvalid = document.querySelector<HTMLElement>('.booking-checkout-panel .is-invalid');
+      if (!firstInvalid) return;
+      firstInvalid.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+      firstInvalid.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [fieldErrorFocusRequest]);
   const [holdError, setHoldError] = React.useState<string | null>(null);
   const [holdResponse, setHoldResponse] = React.useState<PayPalHoldResponse | null>(null);
   const [isCreatingHold, setIsCreatingHold] = React.useState(false);
@@ -714,7 +729,7 @@ const BookingPage = () => {
 
     const validation = validatePayPalHoldForm(holdForm, strings);
     setHoldFieldErrors(validation); setDepositError(null);
-    if (Object.keys(validation).length > 0) return;
+    if (Object.keys(validation).length > 0) { setFieldErrorFocusRequest((n) => n + 1); return; }
 
     persistPortalAutoLogin(holdForm.portalPassword);
     setIsCreatingDepositHold(true);
@@ -731,7 +746,9 @@ const BookingPage = () => {
       // their bank — the deposit path's equivalent of the PayPal redirect.
       trackPaymentStarted({ payment_type: 'manual_deposit', reservation_id: response.booking.reservationPublicId, booking_session_id: response.booking.bookingSessionId, property_id: depositProperty.propertyId, value_cents: depositProperty.price?.totalAmountCents ?? null, currency: depositProperty.price?.currency ?? null, language });
     } catch (error) {
-      setDepositError(getHoldErrorMessage(error, strings));
+      const serverFieldErrors = getHoldFieldErrors(error, strings);
+      if (serverFieldErrors) { setHoldFieldErrors(serverFieldErrors); setFieldErrorFocusRequest((n) => n + 1); }
+      else setDepositError(getHoldErrorMessage(error, strings));
     } finally {
       setIsCreatingDepositHold(false);
     }
@@ -787,7 +804,7 @@ const BookingPage = () => {
     if (!result || !checkoutProperty) { setHoldError(strings.checkoutUnavailable); return; }
     const validation = validatePayPalHoldForm(holdForm, strings);
     setHoldFieldErrors(validation); setHoldError(null); setHoldCaptchaRequired(false);
-    if (Object.keys(validation).length > 0) return;
+    if (Object.keys(validation).length > 0) { setFieldErrorFocusRequest((n) => n + 1); return; }
     persistPortalAutoLogin(holdForm.portalPassword);
     setIsCreatingHold(true);
     try {
@@ -800,7 +817,12 @@ const BookingPage = () => {
       if (holdCreationError instanceof BookingApiError && holdCreationError.status === 403 && holdCreationError.code === 'captcha_required' && !captchaTokenOverride && executeRecaptcha) {
         setHoldCaptchaRequired(true);
         executeRecaptcha('hold').then((token) => { setHoldCaptchaRequired(false); void handleCreatePayPalHold({ preventDefault: () => {} } as React.FormEvent, token); }).catch(() => setHoldError(strings.captchaError));
-      } else { setHoldResponse(null); setHoldError(getHoldErrorMessage(holdCreationError, strings)); }
+      } else {
+        setHoldResponse(null);
+        const serverFieldErrors = getHoldFieldErrors(holdCreationError, strings);
+        if (serverFieldErrors) { setHoldFieldErrors(serverFieldErrors); setFieldErrorFocusRequest((n) => n + 1); }
+        else setHoldError(getHoldErrorMessage(holdCreationError, strings));
+      }
     } finally { setIsCreatingHold(false); }
   };
 
@@ -1878,6 +1900,31 @@ function getInitialGuestCount(value: string | null): number { const p = Number(v
 function isYmd(value: string): boolean { if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false; const d = new Date(`${value}T00:00:00Z`); return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value; }
 
 function getSearchErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError && (error.status === 503 || error.retryable)) return strings.providerUnavailable; return strings.genericError; }
+const HOLD_FORM_FIELDS = ['firstName', 'lastName', 'email', 'phone', 'country', 'message', 'portalPassword', 'termsAccepted'] as const;
+
+/**
+ * The API's validation errors arrive keyed by request path ("guest.phone",
+ * "portalPassword") with a code ("required", "phone_invalid"). Map the ones that
+ * belong to a checkout field onto that field, in the guest's language, so the
+ * guest sees what to fix next to the field instead of a generic "could not
+ * create the hold" alert. Returns null when nothing maps to a field.
+ */
+function getHoldFieldErrors(error: unknown, strings: BookingStrings): Record<string, string> | null {
+  if (!(error instanceof BookingApiError) || error.code !== 'validation_failed') return null;
+  const mapped: Record<string, string> = {};
+  for (const [path, codes] of Object.entries(error.fieldErrors)) {
+    const field = path.replace(/^guest\./, '');
+    if (!(HOLD_FORM_FIELDS as readonly string[]).includes(field)) continue;
+    const code = codes[0];
+    if (field === 'phone') mapped.phone = strings.validationPhone;
+    else if (field === 'email') mapped.email = code === 'required' ? strings.validationRequired : strings.validationEmail;
+    else if (field === 'portalPassword') mapped.portalPassword = strings.validationPortalPassword;
+    else if (field === 'termsAccepted') mapped.termsAccepted = strings.validationTerms;
+    else mapped[field] = strings.validationRequired;
+  }
+  return Object.keys(mapped).length > 0 ? mapped : null;
+}
+
 function getHoldErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'property_not_pet_friendly') return strings.petNotAllowedError; if (error.code === 'property_no_longer_available' || error.code === 'no_longer_available') return strings.propertyNoLongerAvailable; if (error.status === 503 || error.retryable) return strings.holdProviderHiccup; } return strings.checkoutUnavailable; }
 function getPayPalOrderErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'hold_expired') return strings.bookingExpired; if (error.status === 503 || error.retryable) return strings.providerUnavailable; } return strings.paymentNotReady; }
 function getReceiptErrorMessage(error: unknown, strings: BookingStrings): string {

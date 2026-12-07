@@ -750,6 +750,7 @@ test('shows a clear message when PayPal hold creation loses the availability rac
   fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+  fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
   fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
@@ -1147,6 +1148,7 @@ function fillGuestDetails() {
   fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+  fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
   fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
 }
@@ -1209,12 +1211,31 @@ test('deposit checkout validates the portal password before calling the API', as
   fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+  fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
   fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'short' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
   fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
 
   await screen.findByText('Use at least 8 characters.');
   // Only the search call — the hold was never attempted.
+  expect(bookingApiCalls()).toHaveLength(1);
+});
+
+// Smoobu rejects a reservation without a phone, so the checkout must not let one
+// through — and the country code is required so staff can reach any guest.
+test('deposit checkout requires a phone with a country code before calling the API', async () => {
+  mockJsonResponses([{ body: SEARCH_RESULT_FIXTURE }]);
+
+  await reachDepositCheckout();
+  fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
+  fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+  fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '8888 8888' } });
+  fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
+  fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
+  fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
+
+  await screen.findByText('Enter your phone with the country code, e.g. +506 8888 8888.');
   expect(bookingApiCalls()).toHaveLength(1);
 });
 

@@ -33,6 +33,7 @@ const bookingFlowKeys = [
   'notAvailable',
   'validationRequired',
   'validationEmail',
+  'validationPhone',
   'validationPortalPassword',
   'validationTerms',
   'propertyNoLongerAvailable',

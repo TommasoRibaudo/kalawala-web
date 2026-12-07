@@ -1429,7 +1429,7 @@ const GuestDetailsFields = ({ idPrefix, form, fieldErrors, strings, onChange }: 
     <Col md={6}><Form.Group controlId={`${idPrefix}FirstName`}><Form.Label>{strings.firstName}</Form.Label><Form.Control value={form.firstName} isInvalid={Boolean(fieldErrors.firstName)} onChange={(e) => onChange({ firstName: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.firstName}</Form.Control.Feedback></Form.Group></Col>
     <Col md={6}><Form.Group controlId={`${idPrefix}LastName`}><Form.Label>{strings.lastName}</Form.Label><Form.Control value={form.lastName} isInvalid={Boolean(fieldErrors.lastName)} onChange={(e) => onChange({ lastName: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.lastName}</Form.Control.Feedback></Form.Group></Col>
     <Col md={6}><Form.Group controlId={`${idPrefix}Email`}><Form.Label>{strings.email}</Form.Label><Form.Control type="email" value={form.email} isInvalid={Boolean(fieldErrors.email)} onChange={(e) => onChange({ email: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.email}</Form.Control.Feedback></Form.Group></Col>
-    <Col md={6}><Form.Group controlId={`${idPrefix}Phone`}><Form.Label>{strings.phone}</Form.Label><Form.Control value={form.phone} onChange={(e) => onChange({ phone: e.target.value })} /></Form.Group></Col>
+    <Col md={6}><Form.Group controlId={`${idPrefix}Phone`}><Form.Label>{strings.phone}</Form.Label><Form.Control type="tel" autoComplete="tel" inputMode="tel" placeholder="+506 8888 8888" value={form.phone} isInvalid={Boolean(fieldErrors.phone)} onChange={(e) => onChange({ phone: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.phone}</Form.Control.Feedback></Form.Group></Col>
     <Col md={6}><Form.Group controlId={`${idPrefix}Country`}><Form.Label>{strings.country}</Form.Label><Form.Control value={form.country} onChange={(e) => onChange({ country: e.target.value })} /></Form.Group></Col>
     <Col md={6}><Form.Group controlId={`${idPrefix}PortalPassword`}><Form.Label>{strings.portalPassword}</Form.Label><Form.Control type="password" autoComplete="new-password" value={form.portalPassword} isInvalid={Boolean(fieldErrors.portalPassword)} onChange={(e) => onChange({ portalPassword: e.target.value })} /><Form.Text>{strings.portalPasswordHelp}</Form.Text><Form.Control.Feedback type="invalid">{fieldErrors.portalPassword}</Form.Control.Feedback></Form.Group></Col>
     <Col xs={12}><Form.Group controlId={`${idPrefix}Message`}><Form.Label>{strings.specialRequests}</Form.Label><Form.Control as="textarea" rows={3} value={form.message} onChange={(e) => onChange({ message: e.target.value })} /></Form.Group></Col>
@@ -1850,11 +1850,23 @@ function validateSearch(arrivalDate: string, departureDate: string, guests: numb
   return errors;
 }
 
+/**
+ * Mirrors the booking API's rule (booking-server validation.ts): a leading "+",
+ * then 8-15 digits with optional spaces, dashes, dots or brackets. Smoobu
+ * rejects a reservation without a phone, and staff need the country code.
+ */
+function isInternationalPhone(value: string): boolean {
+  if (!/^\+[0-9 ().-]+$/.test(value)) return false;
+  const digits = value.replace(/[^0-9]/g, '').length;
+  return digits >= 8 && digits <= 15;
+}
+
 function validatePayPalHoldForm(form: PayPalHoldFormState, strings: BookingStrings): Record<string, string> {
   const errors: Record<string, string> = {};
   if (!form.firstName.trim()) errors.firstName = strings.validationRequired;
   if (!form.lastName.trim()) errors.lastName = strings.validationRequired;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = strings.validationEmail;
+  if (!isInternationalPhone(form.phone.trim())) errors.phone = strings.validationPhone;
   if (form.portalPassword.length < 8) errors.portalPassword = strings.validationPortalPassword;
   if (!form.termsAccepted) errors.termsAccepted = strings.validationTerms;
   return errors;

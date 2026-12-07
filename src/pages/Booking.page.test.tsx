@@ -750,6 +750,7 @@ test('shows a clear message when PayPal hold creation loses the availability rac
   fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+  fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
   fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
@@ -1147,6 +1148,7 @@ function fillGuestDetails() {
   fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+  fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
   fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
 }
@@ -1209,6 +1211,7 @@ test('deposit checkout validates the portal password before calling the API', as
   fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+  fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
   fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'short' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
   fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
@@ -1216,6 +1219,55 @@ test('deposit checkout validates the portal password before calling the API', as
   await screen.findByText('Use at least 8 characters.');
   // Only the search call — the hold was never attempted.
   expect(bookingApiCalls()).toHaveLength(1);
+});
+
+// Smoobu rejects a reservation without a phone, so the checkout must not let one
+// through — and the country code is required so staff can reach any guest.
+test('deposit checkout requires a phone with a country code before calling the API', async () => {
+  mockJsonResponses([{ body: SEARCH_RESULT_FIXTURE }]);
+
+  await reachDepositCheckout();
+  fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
+  fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+  fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '8888 8888' } });
+  fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
+  fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
+  fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
+
+  await screen.findByText('Enter your phone with the country code, e.g. +506 8888 8888.');
+  expect(bookingApiCalls()).toHaveLength(1);
+  // The Reserve button sits far below the guest fields: the failing field is
+  // brought into view and focused, so the error is never off-screen.
+  await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText('Phone')));
+});
+
+// A field the browser accepted but the API rejected must land on that field,
+// not in a generic "could not create the hold" alert at the top of the panel.
+test('deposit checkout shows an API field rejection on the field itself', async () => {
+  mockJsonResponses([
+    { body: SEARCH_RESULT_FIXTURE },
+    {
+      status: 422,
+      body: {
+        error: {
+          code: 'validation_failed',
+          message: 'Please check the highlighted fields.',
+          retryable: false,
+          fieldErrors: { 'guest.phone': ['phone_invalid'] },
+        },
+      },
+    },
+  ]);
+
+  await reachDepositCheckout();
+  fillGuestDetails();
+  fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
+
+  await screen.findByText('Enter your phone with the country code, e.g. +506 8888 8888.');
+  expect(screen.getByLabelText('Phone')).toHaveClass('is-invalid');
+  expect(screen.queryByText('We could not create the booking hold right now. Please try again.')).not.toBeInTheDocument();
+  await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText('Phone')));
 });
 
 test('deposit receipt upload goes to S3 and then confirms with the API', async () => {

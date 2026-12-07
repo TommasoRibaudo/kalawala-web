@@ -6,8 +6,10 @@
 #   • Instance placed in private subnets; no public accessibility.
 #   • Encryption at rest via AWS-managed KMS key (aws/rds).
 #   • Encryption in transit enforced via parameter group (ssl = 1).
-#   • Credentials generated at plan time with the random provider,
-#     stored in Secrets Manager, and never committed to source control.
+#   • Credentials generated at first apply with the random provider and
+#     stored in Secrets Manager. Rotation is manual: RDS master password,
+#     the kalawala/<env>/db secret, and rdsConnectionString in the
+#     booking-api secret bundle, then recycle every Lambda.
 #   • Automated backups retained per var.db_backup_retention_days.
 #   • Storage autoscaling capped at var.db_max_allocated_storage_gb.
 #   • Deletion protection enabled in production.
@@ -16,8 +18,8 @@
 ##############################################################################
 # Random master password
 #
-# Generated once at first apply; stored only in Secrets Manager and in
-# Terraform state (state is encrypted at rest in the S3 backend).
+# Generated once at first apply. In prod it no longer matches the live
+# password (rotated 2026-12-06); the instance and secret ignore it.
 ##############################################################################
 
 resource "random_password" "db_master" {
@@ -70,6 +72,13 @@ resource "aws_secretsmanager_secret_version" "db" {
   # Ensure the RDS instance is created before writing the endpoint into the
   # secret, so the host field is always the real address.
   depends_on = [aws_db_instance.main]
+
+  lifecycle {
+    # The password was rotated by hand on 2026-12-06 after a committed plan
+    # file exposed it; random_password.db_master still holds the old value.
+    # Without this, an apply would write the leaked password back here.
+    ignore_changes = [secret_string]
+  }
 }
 
 ##############################################################################
@@ -214,6 +223,10 @@ resource "aws_db_instance" "main" {
     # then delete the instance explicitly. scripts/teardown-all.ps1 already
     # does this.
     prevent_destroy = true
+
+    # Rotated by hand (see aws_secretsmanager_secret_version.db); never push
+    # random_password.db_master back onto the instance.
+    ignore_changes = [password]
   }
 }
 

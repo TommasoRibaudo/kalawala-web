@@ -30,9 +30,28 @@ export function seoUrl(key: RouteKey, locale: Locale): string {
   return ORIGIN + seoPath(key, locale);
 }
 
-/** This page's own canonical URL, in its own locale. Never cross-locale. */
+/**
+ * Pages whose text only exists in some languages; every other locale renders the
+ * English text (see i18n/content/privacy.tsx and chatbotPrivacy.tsx). Those
+ * copies canonicalize to English, otherwise Search Console reports them as
+ * "duplicate, Google chose a different canonical". Add a locale here when its
+ * translation is written.
+ */
+const CONTENT_LOCALES: Partial<Record<RouteKey, readonly Locale[]>> = {
+  privacy: ['en', 'es'],
+  chatbotPrivacy: ['en'],
+};
+
+function contentLocales(key: RouteKey): readonly Locale[] {
+  return CONTENT_LOCALES[key] ?? RELEASED_LOCALES;
+}
+
+/**
+ * This page's own canonical URL, in its own locale. Cross-locale only where the
+ * page is an untranslated copy of the English one.
+ */
 export function canonicalUrl(key: RouteKey, locale: Locale): string {
-  return seoUrl(key, locale);
+  return seoUrl(key, contentLocales(key).includes(locale) ? locale : DEFAULT_LOCALE);
 }
 
 /**
@@ -50,8 +69,11 @@ export function canonicalUrl(key: RouteKey, locale: Locale): string {
  * elements are already real <link> elements by the time Helmet sees them.
  */
 export function hreflangLinks(routeKey: RouteKey): JSX.Element[] {
+  const locales = contentLocales(routeKey);
+  // hreflang needs at least two real languages.
+  if (locales.length < 2) return [];
   return [
-    ...RELEASED_LOCALES.map((locale) => (
+    ...locales.map((locale) => (
       <link key={locale} rel="alternate" hrefLang={locale} href={seoUrl(routeKey, locale)} />
     )),
     <link key="x-default" rel="alternate" hrefLang="x-default" href={seoUrl(routeKey, DEFAULT_LOCALE)} />,

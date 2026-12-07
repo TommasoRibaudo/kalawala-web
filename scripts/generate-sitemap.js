@@ -57,6 +57,19 @@ function withTrailingSlash(route) {
   return route.endsWith('/') ? route : `${route}/`;
 }
 
+/**
+ * A page whose canonical points somewhere else (the untranslated privacy pages,
+ * see src/i18n/seo.tsx) is built but must not be listed. Read from the built
+ * HTML so this cannot drift from what the page actually declares.
+ */
+function isSelfCanonical(route) {
+  const file = path.join(BUILD, route, 'index.html');
+  if (!fs.existsSync(file)) return true;
+  const link = fs.readFileSync(file, 'utf8').match(/<link[^>]*rel="canonical"[^>]*>/);
+  const href = link && link[0].match(/href="([^"]*)"/);
+  return !href || href[1] === ORIGIN + withTrailingSlash(route);
+}
+
 function main() {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const routes = (pkg.reactSnap && pkg.reactSnap.include) || [];
@@ -69,7 +82,7 @@ function main() {
     process.exit(1);
   }
 
-  const included = routes.filter((r) => !EXCLUDE.has(r));
+  const included = routes.filter((r) => !EXCLUDE.has(r) && isSelfCanonical(r));
 
   // Group every route by its locale-independent "page identity" — the path
   // with the locale prefix stripped — so each group is one page's full set

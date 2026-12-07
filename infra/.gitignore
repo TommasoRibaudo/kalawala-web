@@ -5,6 +5,9 @@
 
 # Terraform plan output files
 *.tfplan
+tfplan
+tfplan*.binary
+*.tfplan.binary
 
 # Local backend override files — environment-specific, not shared
 backend.hcl

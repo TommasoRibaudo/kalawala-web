@@ -21,15 +21,25 @@ jobs:
     runs-on: ubuntu-24.04  # pinned: Playwright 1.59 has no Chromium for ubuntu-latest (26.04)
     steps:
       - uses: actions/checkout@v4
+      # The booking server moved to its own (public) repo. Run this site's
+      # flow against the server's main branch, which is what prod deploys.
+      - name: Check out booking-server
+        uses: actions/checkout@v4
+        with:
+          repository: TommasoRibaudo/booking-server
+          ref: main
+          path: booking-server
       - uses: actions/setup-node@v4
         with:
           node-version: '18.x'
           cache: 'npm'
-          cache-dependency-path: package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            booking-server/booking-api/package-lock.json
       - name: Install root deps
         run: npm ci
       - name: Install booking-api deps
-        run: npm ci --prefix booking-api
+        run: npm ci --prefix booking-server/booking-api
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Build frontend
@@ -45,6 +55,8 @@ jobs:
           REACT_APP_CAPTCHA_SITE_KEY: test-site-key
       - name: Run full flow (PayPal + deposit, mock PayPal)
         run: bash scripts/booking-live-e2e.sh
+        env:
+          BOOKING_SERVER_DIR: booking-server
       - name: booking-api log (on failure)
         if: failure()
         run: tail -n 400 /tmp/booking-live-api.log || true
@@ -70,15 +82,25 @@ jobs:
     # markup changes, retune the selectors in tests/e2e/live/helpers/livePaypal.ts.
     steps:
       - uses: actions/checkout@v4
+      # The booking server moved to its own (public) repo. Run this site's
+      # flow against the server's main branch, which is what prod deploys.
+      - name: Check out booking-server
+        uses: actions/checkout@v4
+        with:
+          repository: TommasoRibaudo/booking-server
+          ref: main
+          path: booking-server
       - uses: actions/setup-node@v4
         with:
           node-version: '18.x'
           cache: 'npm'
-          cache-dependency-path: package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            booking-server/booking-api/package-lock.json
       - name: Install root deps
         run: npm ci
       - name: Install booking-api deps
-        run: npm ci --prefix booking-api
+        run: npm ci --prefix booking-server/booking-api
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Build frontend
@@ -92,6 +114,7 @@ jobs:
         # covered by the mock job.
         run: bash scripts/booking-live-e2e.sh --sandbox booking-full-flow.live
         env:
+          BOOKING_SERVER_DIR: booking-server
           PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
           PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
           PAYPAL_SANDBOX_BUYER_EMAIL: ${{ secrets.PAYPAL_SANDBOX_BUYER_EMAIL }}

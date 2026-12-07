@@ -6,8 +6,9 @@ import * as path from 'path';
  *
  * Email is disabled in local/CI runs (EMAIL_DISABLED=true), so instead of
  * scraping a logged email we mint the exact same token the API would, using the
- * API's own signing code (booking-api/dist/signedTokens.js) as the single
- * source of truth. This mirrors the documented manual step in
+ * API's own signing code (booking-api/dist/signedTokens.js in the
+ * booking-server repo) as the single source of truth. This mirrors the
+ * documented manual step in booking-server's
  * docs/own_booking_engine/local-development.md.
  *
  * GET on the returned URL renders the staff review page; a POST (the button on
@@ -16,9 +17,13 @@ import * as path from 'path';
  * any other route.
  */
 
+// scripts/booking-live-e2e.sh exports BOOKING_API_DIR; the fallback is the
+// default sibling checkout, ../booking-server/booking-api.
 const REPO_ROOT = path.resolve(__dirname, '../../../..');
-const SIGNED_TOKENS = path.join(REPO_ROOT, 'booking-api', 'dist', 'signedTokens.js');
-const ENV_LOCAL = path.join(REPO_ROOT, 'booking-api', '.env.local');
+const BOOKING_API_DIR =
+  process.env.BOOKING_API_DIR ?? path.resolve(REPO_ROOT, '..', 'booking-server', 'booking-api');
+const SIGNED_TOKENS = path.join(BOOKING_API_DIR, 'dist', 'signedTokens.js');
+const ENV_LOCAL = path.join(BOOKING_API_DIR, '.env.local');
 
 /** The API derives the staff-link signing key from the portal session secret. */
 function portalSessionSecret(): string {
@@ -45,7 +50,7 @@ export function mintDepositConfirmUrl(input: {
   if (!fs.existsSync(SIGNED_TOKENS)) {
     throw new Error(
       `Cannot mint staff link: ${SIGNED_TOKENS} not found. Build the booking-api first ` +
-        '(the orchestrator does this; run `npm --prefix booking-api run build`).',
+        `(the orchestrator does this; run \`npm --prefix ${BOOKING_API_DIR} run build\`).`,
     );
   }
   // eslint-disable-next-line @typescript-eslint/no-var-requires

@@ -28,7 +28,7 @@ function requiredEnv(name: string): string {
   if (!value) {
     throw new Error(
       `${name} must be set for PAYPAL_APPROVAL_MODE=sandbox. ` +
-        'Populate booking-api/.env.sandbox (or export it) before running the sandbox flow.',
+        'Populate booking-server/booking-api/.env.sandbox (or export it) before running the sandbox flow.',
     );
   }
   return value;

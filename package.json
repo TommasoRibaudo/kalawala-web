@@ -39,10 +39,6 @@
     "build": "cross-env DISABLE_ESLINT_PLUGIN=true GENERATE_SOURCEMAP=false react-scripts build",
     "postbuild": "react-snap && node scripts/strip-select-hydration-artifacts.js && node scripts/generate-404.js && node scripts/generate-redirects.js && node scripts/inject-route-preloads.js && node scripts/generate-sitemap.js && node scripts/generate-md-pages.js && node scripts/generate-llms-full.js",
     "build-local": "cross-env DISABLE_ESLINT_PLUGIN=true react-scripts build",
-    "booking-api:build": "npm --prefix booking-api run build",
-    "booking-api:migrate": "npm --prefix booking-api run migrate",
-    "booking-api:typecheck": "npm --prefix booking-api run typecheck",
-    "booking-api:test": "npm --prefix booking-api run test",
     "lh": "node scripts/lighthouse-run.mjs",
     "lh:desktop": "node scripts/lighthouse-run.mjs --desktop",
     "analyze": "source-map-explorer \"build/static/js/*.js\" --no-border-checks",
@@ -53,11 +49,7 @@
     "test:e2e:report": "playwright show-report",
     "test:e2e:live": "bash scripts/booking-live-e2e.sh",
     "test:e2e:live:sandbox": "bash scripts/booking-live-e2e.sh --sandbox",
-    "eject": "react-scripts eject",
-    "local:up": "docker compose up -d",
-    "local:down": "docker compose down",
-    "local:migrate": "npm --prefix booking-api run migrate:local",
-    "local:api": "npm --prefix booking-api run dev"
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [

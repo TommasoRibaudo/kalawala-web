@@ -2,8 +2,11 @@
 
 This repository's **source code** is licensed under the GNU Affero General
 Public License v3.0 (AGPL-3.0) — see [LICENSE](./LICENSE). That covers the
-software itself: the frontend (`src/`), the booking engine (`booking-api/`),
-build tooling, and configuration.
+software itself: the frontend (`src/`), build tooling, and configuration.
+The booking engine (`booking-api/`) was part of this repository until
+December 2026; those past versions remain AGPL-3.0 here. It now lives in its
+own repository, TommasoRibaudo/booking-server, which is not covered by this
+licence.
 
 It does **not** cover this repository's content, which remains all rights
 reserved and is excluded from the AGPL-3.0 grant:

@@ -22,13 +22,19 @@ safe to run on every PR. PayPal is the only provider that can be made real.
 
 ## Run it
 
+The booking server lives in its own repo,
+[TommasoRibaudo/booking-server](https://github.com/TommasoRibaudo/booking-server).
+Clone it next to this repo (`../booking-server`), or point `BOOKING_SERVER_DIR`
+at your checkout, and run `npm ci --prefix ../booking-server/booking-api` once.
+CI checks out its `main` branch into `./booking-server`.
+
 ```bash
 # Mock PayPal — no credentials, no money, no external calls. Proves the whole
 # flow end to end. This is what CI / pre-deploy runs by default.
 npm run test:e2e:live
 
 # Real PayPal *sandbox* — creates, approves and captures a real sandbox order.
-# Reads booking-api/.env.sandbox and logs in as the sandbox buyer.
+# Reads booking-server/booking-api/.env.sandbox and logs in as the sandbox buyer.
 npm run test:e2e:live:sandbox
 ```
 
@@ -38,7 +44,7 @@ frontend. Docker Desktop must be running.
 
 ## Sandbox credentials
 
-`npm run test:e2e:live:sandbox` needs `booking-api/.env.sandbox` filled in
+`npm run test:e2e:live:sandbox` needs `booking-server/booking-api/.env.sandbox` filled in
 (gitignored). The same values live in GitHub Actions secrets for CI:
 
 | Env var | Where it comes from |

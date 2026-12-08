@@ -97,6 +97,25 @@ const BOOKING_TERMS_URL = 'https://drive.google.com/file/d/13eURKhO8Bazf3UN-K3U-
 // that no longer exists (#332).
 const DEPOSIT_HOLD_POLL_INTERVAL_MS = 20_000;
 
+// Search quotes live ten minutes server-side (QUOTE_TTL_MS in the booking
+// server's search.ts), and guests often take longer than that to fill in the
+// checkout form. A quote this close to expiring is refreshed before the hold
+// call rather than sent off to fail.
+const QUOTE_REFRESH_MARGIN_MS = 30_000;
+
+function isQuoteStale(quote: BookingSearchResponse, nowMs = Date.now()): boolean {
+  const expiresAtMs = Date.parse(quote.quoteExpiresAt);
+  return Number.isFinite(expiresAtMs) && expiresAtMs - nowMs < QUOTE_REFRESH_MARGIN_MS;
+}
+
+function isApiError(error: unknown, status: number, code: string): boolean {
+  return error instanceof BookingApiError && error.status === status && error.code === code;
+}
+
+type HoldAttemptOutcome<T> =
+  | { ok: true; value: T; quote: BookingSearchResponse; property: BookingAvailableProperty }
+  | { ok: false; message: string };
+
 /**
  * Mirrors `isPetFriendly` in the backend catalog: the `pet` amenity is what
  * makes a home pet friendly, so the badge on the card and the pet filter can
@@ -723,6 +742,83 @@ const BookingPage = () => {
     trackBookingFormViewed({ quote_id: result.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, payment_type: 'manual_deposit', value_cents: property.price?.totalAmountCents ?? null, currency: property.price?.currency ?? null, language });
   };
 
+  /**
+   * Runs a hold-create call with the two recoveries a guest can't do on their
+   * own. On 2026-12-08 a Delfines guest lost a booking to exactly these two:
+   *
+   * - quote_expired: the search quote ran out while they filled in the form.
+   *   Re-search the same dates for a fresh quote and resubmit once. A stale
+   *   quote is refreshed up front so it doesn't spend a hold attempt.
+   * - captcha_required: the holdCreate abuse policy escalates after a couple
+   *   of attempts. Mint a reCAPTCHA token and resubmit once.
+   *
+   * If the refreshed quote no longer has this home, or its total moved, the
+   * guest gets a message instead of a hold at a price they never saw. Any
+   * other error is rethrown for the caller's usual handling.
+   */
+  const createHoldWithRecovery = async <T,>(
+    quote: BookingSearchResponse,
+    property: BookingAvailableProperty,
+    create: (quote: BookingSearchResponse, property: BookingAvailableProperty, captchaToken?: string) => Promise<T>,
+    onPropertyRefreshed: (property: BookingAvailableProperty) => void,
+  ): Promise<HoldAttemptOutcome<T>> => {
+    let currentQuote = quote;
+    let currentProperty = property;
+    let quoteRefreshed = false;
+    let captchaTried = false;
+    let captchaToken: string | undefined;
+
+    const refreshQuote = async (): Promise<string | null> => {
+      quoteRefreshed = true;
+      const request = { arrivalDate: currentQuote.arrivalDate, departureDate: currentQuote.departureDate, guests: currentQuote.guests, language };
+      let fresh: BookingSearchResponse;
+      try {
+        fresh = await searchAvailability(request);
+      } catch (searchError) {
+        if (!isApiError(searchError, 403, 'captcha_required') || !executeRecaptcha) throw searchError;
+        fresh = await searchAvailability({ ...request, captchaToken: await executeRecaptcha('search') });
+      }
+      setResult(fresh);
+      currentQuote = fresh;
+      const freshProperty = fresh.properties.find((p) => p.propertyId === currentProperty.propertyId);
+      if (!freshProperty) return strings.propertyNoLongerAvailable;
+      const priceChanged = freshProperty.price?.totalAmountCents !== currentProperty.price?.totalAmountCents;
+      currentProperty = freshProperty;
+      onPropertyRefreshed(freshProperty);
+      return priceChanged ? strings.quotePriceChanged : null;
+    };
+
+    if (isQuoteStale(currentQuote)) {
+      const message = await refreshQuote();
+      if (message) return { ok: false, message };
+    }
+
+    for (;;) {
+      // reCAPTCHA tokens are single-use, so each one goes out exactly once.
+      const token = captchaToken;
+      captchaToken = undefined;
+      try {
+        const value = await create(currentQuote, currentProperty, token);
+        return { ok: true, value, quote: currentQuote, property: currentProperty };
+      } catch (holdError) {
+        if (isApiError(holdError, 403, 'captcha_required') && !captchaTried && executeRecaptcha) {
+          captchaTried = true;
+          setHoldCaptchaRequired(true);
+          try { captchaToken = await executeRecaptcha('hold'); }
+          catch { return { ok: false, message: strings.captchaError }; }
+          finally { setHoldCaptchaRequired(false); }
+          continue;
+        }
+        if (isApiError(holdError, 409, 'quote_expired') && !quoteRefreshed) {
+          const message = await refreshQuote();
+          if (message) return { ok: false, message };
+          continue;
+        }
+        throw holdError;
+      }
+    }
+  };
+
   const handleCreateDepositHold = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!result || !depositProperty) { setDepositError(strings.checkoutUnavailable); return; }
@@ -734,17 +830,24 @@ const BookingPage = () => {
     persistPortalAutoLogin(holdForm.portalPassword);
     setIsCreatingDepositHold(true);
     try {
-      const response = await createDepositHold({ quoteId: result.quoteId, bookingSessionId: result.bookingSessionId, propertyId: depositProperty.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, portalPassword: holdForm.portalPassword, termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}) });
+      const outcome = await createHoldWithRecovery(
+        result,
+        depositProperty,
+        (quote, property, captchaToken) => createDepositHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, portalPassword: holdForm.portalPassword, termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}) }),
+        setDepositProperty,
+      );
+      if (!outcome.ok) { setDepositError(outcome.message); return; }
+      const { value: response, quote, property } = outcome;
       setDepositHoldResponse(response);
       // Stash the whole hold so the SINPE round-trip can rebuild this step (#308).
       persistDepositCheckoutState(response);
       // The booking is not confirmed yet, but the guest will need these to log in
       // once staff verify the transfer.
       if (response.booking?.reservationPublicId) { savePortalCredentials(response.booking.reservationPublicId, holdForm.portalPassword); }
-      if (depositProperty.price) { trackCheckoutStarted({ quote_id: result.quoteId, property_id: depositProperty.propertyId, property_slug: depositProperty.slug, property_name: depositProperty.name, value_cents: depositProperty.price.totalAmountCents, currency: depositProperty.price.currency, arrival_date: result.arrivalDate, departure_date: result.departureDate, guests: result.guests, language }); }
+      if (property.price) { trackCheckoutStarted({ quote_id: quote.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: property.price.totalAmountCents, currency: property.price.currency, arrival_date: quote.arrivalDate, departure_date: quote.departureDate, guests: quote.guests, language }); }
       // The hold response renders the bank details, so the guest is now off to
       // their bank — the deposit path's equivalent of the PayPal redirect.
-      trackPaymentStarted({ payment_type: 'manual_deposit', reservation_id: response.booking.reservationPublicId, booking_session_id: response.booking.bookingSessionId, property_id: depositProperty.propertyId, value_cents: depositProperty.price?.totalAmountCents ?? null, currency: depositProperty.price?.currency ?? null, language });
+      trackPaymentStarted({ payment_type: 'manual_deposit', reservation_id: response.booking.reservationPublicId, booking_session_id: response.booking.bookingSessionId, property_id: property.propertyId, value_cents: property.price?.totalAmountCents ?? null, currency: property.price?.currency ?? null, language });
     } catch (error) {
       const serverFieldErrors = getHoldFieldErrors(error, strings);
       if (serverFieldErrors) { setHoldFieldErrors(serverFieldErrors); setFieldErrorFocusRequest((n) => n + 1); }
@@ -799,7 +902,7 @@ const BookingPage = () => {
   const handleBackToResults = () => { setCheckoutProperty(null); setHoldError(null); setHoldResponse(null); setHoldFieldErrors({}); setPayPalOrderError(null); setHoldCaptchaRequired(false); setDepositError(null); setDepositProperty(null); setDepositHoldResponse(null); setReceiptState({ status: 'idle' }); clearDepositCheckoutState(); };
   const handleBackToSearch = () => { setResult(null); setError(null); handleBackToResults(); };
 
-  const handleCreatePayPalHold = async (event: React.FormEvent, captchaTokenOverride?: string) => {
+  const handleCreatePayPalHold = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!result || !checkoutProperty) { setHoldError(strings.checkoutUnavailable); return; }
     const validation = validatePayPalHoldForm(holdForm, strings);
@@ -808,21 +911,23 @@ const BookingPage = () => {
     persistPortalAutoLogin(holdForm.portalPassword);
     setIsCreatingHold(true);
     try {
-      const response = await createPayPalHold({ quoteId: result.quoteId, bookingSessionId: result.bookingSessionId, propertyId: checkoutProperty.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, portalPassword: holdForm.portalPassword, termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaTokenOverride ? { captchaToken: captchaTokenOverride } : {}) });
+      const outcome = await createHoldWithRecovery(
+        result,
+        checkoutProperty,
+        (quote, property, captchaToken) => createPayPalHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, portalPassword: holdForm.portalPassword, termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}) }),
+        setCheckoutProperty,
+      );
+      if (!outcome.ok) { setHoldResponse(null); setHoldError(outcome.message); return; }
+      const { value: response, quote, property } = outcome;
       setHoldResponse(response); setPayPalOrderError(null);
       // Persist credentials to the durable cache now that we have the reservation ID.
       if (response.booking?.reservationPublicId) { savePortalCredentials(response.booking.reservationPublicId, holdForm.portalPassword); }
-      if (checkoutProperty.price) { trackCheckoutStarted({ quote_id: result.quoteId, property_id: checkoutProperty.propertyId, property_slug: checkoutProperty.slug, property_name: checkoutProperty.name, value_cents: checkoutProperty.price.totalAmountCents, currency: checkoutProperty.price.currency, arrival_date: result.arrivalDate, departure_date: result.departureDate, guests: result.guests, language }); }
+      if (property.price) { trackCheckoutStarted({ quote_id: quote.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: property.price.totalAmountCents, currency: property.price.currency, arrival_date: quote.arrivalDate, departure_date: quote.departureDate, guests: quote.guests, language }); }
     } catch (holdCreationError) {
-      if (holdCreationError instanceof BookingApiError && holdCreationError.status === 403 && holdCreationError.code === 'captcha_required' && !captchaTokenOverride && executeRecaptcha) {
-        setHoldCaptchaRequired(true);
-        executeRecaptcha('hold').then((token) => { setHoldCaptchaRequired(false); void handleCreatePayPalHold({ preventDefault: () => {} } as React.FormEvent, token); }).catch(() => setHoldError(strings.captchaError));
-      } else {
-        setHoldResponse(null);
-        const serverFieldErrors = getHoldFieldErrors(holdCreationError, strings);
-        if (serverFieldErrors) { setHoldFieldErrors(serverFieldErrors); setFieldErrorFocusRequest((n) => n + 1); }
-        else setHoldError(getHoldErrorMessage(holdCreationError, strings));
-      }
+      setHoldResponse(null);
+      const serverFieldErrors = getHoldFieldErrors(holdCreationError, strings);
+      if (serverFieldErrors) { setHoldFieldErrors(serverFieldErrors); setFieldErrorFocusRequest((n) => n + 1); }
+      else setHoldError(getHoldErrorMessage(holdCreationError, strings));
     } finally { setIsCreatingHold(false); }
   };
 
@@ -1925,7 +2030,7 @@ function getHoldFieldErrors(error: unknown, strings: BookingStrings): Record<str
   return Object.keys(mapped).length > 0 ? mapped : null;
 }
 
-function getHoldErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'property_not_pet_friendly') return strings.petNotAllowedError; if (error.code === 'property_no_longer_available' || error.code === 'no_longer_available') return strings.propertyNoLongerAvailable; if (error.status === 503 || error.retryable) return strings.holdProviderHiccup; } return strings.checkoutUnavailable; }
+function getHoldErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'property_not_pet_friendly') return strings.petNotAllowedError; if (error.code === 'captcha_required') return strings.captchaError; if (error.code === 'property_no_longer_available' || error.code === 'no_longer_available') return strings.propertyNoLongerAvailable; if (error.status === 503 || error.retryable) return strings.holdProviderHiccup; } return strings.checkoutUnavailable; }
 function getPayPalOrderErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'hold_expired') return strings.bookingExpired; if (error.status === 503 || error.retryable) return strings.providerUnavailable; } return strings.paymentNotReady; }
 function getReceiptErrorMessage(error: unknown, strings: BookingStrings): string {
   if (error instanceof BookingApiError) {

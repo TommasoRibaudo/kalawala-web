@@ -16,6 +16,7 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey, RouteKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { weatherHubContent } from "../../../i18n/content/blog";
+import LiveForecast from "../Components/LiveForecast";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg/1280px-Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg?20170313071619";
 
@@ -60,6 +61,8 @@ const WeatherPuertoViejo = () => {
                             <h1 className="title blog-title">{content.heading}</h1>
                             <div className="border"></div>
                         </div>
+
+                        <LiveForecast locale={locale} strings={content.forecast} />
 
                         <div className="blog-hero-image" style={{
                             display: 'flex',

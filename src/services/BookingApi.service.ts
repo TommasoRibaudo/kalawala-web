@@ -108,7 +108,9 @@ export interface CreatePayPalHoldRequest {
  * options (`nonRefundable`, `withPet`) travel with the guest whichever way they
  * pay, so a non-refundable rate keeps its discount on the SINPE path too (#307).
  */
-export type CreateDepositHoldRequest = Omit<CreatePayPalHoldRequest, 'captchaToken'>;
+// Same body as the PayPal hold. The captcha token matters here too: the
+// holdCreate abuse policy escalates to captcha_required on both routes.
+export type CreateDepositHoldRequest = CreatePayPalHoldRequest;
 
 export interface DepositBankInfo {
   sinpePhone: string;
@@ -627,14 +629,19 @@ export async function createPayPalHold(request: CreatePayPalHoldRequest): Promis
  * transfer and confirm from their notification email.
  */
 export async function createDepositHold(request: CreateDepositHoldRequest): Promise<DepositHoldResponse> {
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    'Accept-Language': request.language,
+    'Content-Type': 'application/json',
+    'Idempotency-Key': createIdempotencyKey('deposit-hold'),
+  };
+  if (request.captchaToken) {
+    headers['X-Captcha-Token'] = request.captchaToken;
+  }
+
   const response = await fetch(`${apiBaseUrl}/api/deposit-holds`, {
     method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Accept-Language': request.language,
-      'Content-Type': 'application/json',
-      'Idempotency-Key': createIdempotencyKey('deposit-hold'),
-    },
+    headers,
     body: JSON.stringify({
       quoteId: request.quoteId,
       bookingSessionId: request.bookingSessionId,

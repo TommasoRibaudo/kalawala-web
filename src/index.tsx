@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { CookieConsentService } from './services/CookieConsent.service';
-import { initPostHogIfConsented } from './services/PostHog.service';
+import { initPostHog } from './services/PostHog.service';
 import { routeKeyForPath } from './routes.config';
 import { preloadRoute, type LoadableKey } from './routeLoader';
 import { isPrerender } from './utils/isPrerender';
@@ -26,11 +26,9 @@ if (storedConsent) {
   CookieConsentService.syncGoogleConsent(storedConsent.preferences);
 }
 
-// posthog.init() used to run right here, at module scope, on every page load.
-// It now happens inside the analytics chunk, fetched on idle and only for
-// visitors who have already accepted analytics cookies — everyone else never
-// downloads the library. See services/PostHog.service.ts.
-initPostHogIfConsented();
+// PostHog loads on idle for every visitor: cookieless until they accept
+// analytics, normal tracking after. See services/PostHog.service.ts.
+initPostHog();
 
 const rootElement = document.getElementById('root') as HTMLElement;
 

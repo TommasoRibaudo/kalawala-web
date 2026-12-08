@@ -102,7 +102,7 @@ export const fr: Messages = {
   },
 
   blog: {
-    weatherVariabilityNote: 'La météo à Puerto Viejo est réputée changeante — ce sont des moyennes approximatives sur le long terme, et les conditions peuvent varier plusieurs fois dans une même journée. À prendre comme un repère, pas une garantie.',
+    weatherVariabilityNote: 'La météo de Puerto Viejo change vite, parfois plusieurs fois dans la même journée. Utilisez ce guide comme repère pour une année type, pas comme une garantie.',
     bookYourStay: 'Réservez votre séjour',
     indexTitle: 'Guides de voyage à Puerto Viejo | Reservas Kalawala',
     indexDescription:

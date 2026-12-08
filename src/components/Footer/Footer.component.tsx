@@ -105,9 +105,9 @@ const Footer: React.FC<IFooter> = ({ locale }) => {
             {m.footer.privacyPolicy}
           </Link>
           <a
-            href="https://coastalcode.dev"
+            href="https://coastalcode.dev/?utm_source=kalawala&utm_medium=referral&utm_campaign=site_credit"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             className="footer-privacy-link"
           >
             {m.footer.siteBy}

@@ -41,15 +41,18 @@ const ROUTE_ELEMENTS: React.ReactNode[] = (Object.keys(ROUTES) as RouteKey[]).fl
   });
 });
 
-// Component to capture pageviews on route changes and manage PostHog consent
+// Captures a PostHog pageview on every route change and switches PostHog
+// between cookieless and normal tracking when the visitor makes a choice.
+//
+// GA4 route-change page_views are NOT sent from here: the GA4 web stream has
+// enhanced measurement's "page changes based on browser history events" on,
+// so gtag.js already sends one for every pushState. A manual gtag page_view
+// here (added in e04cde3) double-counted every client-side navigation.
 const PostHogPageView = () => {
   const location = useLocation();
-  // gtag's own 'config' call already sends GA4's automatic page_view for the
-  // first URL of the session (see public/index.html); this ref skips that
-  // first render so client-side route changes don't double-count it.
-  const isFirstRender = React.useRef(true);
 
-  // Opt-in/out when consent changes
+  // Opt in only when the visitor actually accepts; this is the one place
+  // PostHog's $opt_in is sent. Declining keeps (or returns to) cookieless.
   React.useEffect(() => {
     const cleanup = CookieConsentService.onConsentChange((state) => {
       if (state.preferences.analytics) {
@@ -61,23 +64,10 @@ const PostHogPageView = () => {
     return cleanup;
   }, []);
 
-  // Capture pageview only if analytics consent is given
+  // Every visitor: PostHog sends it cookieless unless analytics was accepted.
   React.useEffect(() => {
-    if (CookieConsentService.hasConsent('analytics')) {
-      PostHog.capture('$pageview');
-    }
-
-    // GA4 only auto-tracks the initial full page load; without this, every
-    // client-side route change (e.g. a blog post linking into /book) is
-    // invisible to GA4 pageview-based reports and explorations.
-    if (!isFirstRender.current && CookieConsentService.hasConsent('analytics') && typeof window.gtag === 'function') {
-      window.gtag('event', 'page_view', {
-        page_location: window.location.href,
-        page_path: location.pathname + location.search,
-        page_title: document.title,
-      });
-    }
-    isFirstRender.current = false;
+    if (isPrerender()) return;
+    PostHog.capture('$pageview');
   }, [location]);
 
   return null;

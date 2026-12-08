@@ -9,14 +9,14 @@ import { bookingPath } from '../i18n';
 /**
  * posthog-js is loaded lazily behind PostHog.service, so mocking the library
  * itself catches nothing — the wrapper is what the page's analytics calls
- * reach. Keeping loadPostHog/initPostHogIfConsented as no-op mocks stops the
+ * reach. Keeping loadPostHog/initPostHog as no-op mocks stops the
  * real module from being dynamically imported mid-test.
  */
 jest.mock('../services/PostHog.service', () => ({
   __esModule: true,
   capture: jest.fn(),
   loadPostHog: jest.fn(() => Promise.resolve(null)),
-  initPostHogIfConsented: jest.fn(),
+  initPostHog: jest.fn(),
   optIn: jest.fn(),
   optOut: jest.fn(),
 }));

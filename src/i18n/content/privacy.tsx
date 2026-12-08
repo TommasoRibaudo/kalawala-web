@@ -36,7 +36,7 @@ export interface PrivacyContent {
   contactIntro: React.ReactNode;
 }
 
-const EFFECTIVE_DATE = '2026-10-02';
+const EFFECTIVE_DATE = '2026-12-08';
 
 const privacy: Partial<Record<Locale, PrivacyContent>> = {
   en: {
@@ -119,8 +119,8 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               </li>
               <li>
                 <strong>Analytics (opt-in).</strong> Helps us understand which pages are useful and how visitors
-                move through the booking flow, using Google Analytics and PostHog. Only active if you say yes.
-                Accepting analytics also turns on our chat assistant (see below).
+                move through the booking flow, using Google Analytics and PostHog. Their cookies are only set if you
+                say yes. Accepting analytics also turns on our chat assistant (see below).
               </li>
               <li>
                 <strong>Marketing (opt-in).</strong> Lets us and our advertising partners (Google, Meta) measure and
@@ -129,8 +129,9 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
             </ul>
             <p>
               You can change your choice at any time, and we remember your preference for up to 12 months. If you
-              decline analytics and marketing cookies, none of those tools run — we simply won't have that data
-              about your visit.
+              decline analytics and marketing cookies, no analytics or advertising cookies are set and Google
+              Analytics, Google Ads and Meta don't track your visit. The only exception is PostHog's cookieless
+              mode, described under "Anonymous traffic statistics" below.
             </p>
             <p>
               <strong>Chat assistant.</strong> If you accept analytics cookies, a chat button appears in the corner
@@ -155,6 +156,17 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               stored against it. We only ever see totals, never anything tied to an individual visit or visitor, and
               this data is never shared with anyone outside Reservas Kalawala.
             </p>
+            <p>
+              We also count visits with PostHog in its cookieless mode until you accept analytics cookies (and
+              again if you later decline them). In this mode PostHog stores nothing on your device — no cookie, no
+              local storage — and creates no profile of you. The pages you view, the links and buttons you click,
+              the referring site, and basic browser and device type are sent to PostHog. To tell how many different visitors
+              there were in a day, PostHog's servers combine your IP address and browser details with a secret
+              value that changes every day and keep only the resulting one-way hash; the IP address itself is not
+              stored with the event. Because the secret changes daily, visits on different days can't be linked
+              to each other or to you. If you accept analytics cookies, PostHog switches to normal tracking with a
+              cookie, as described above.
+            </p>
           </>
         ),
       },
@@ -171,7 +183,10 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               <li><strong>PayPal</strong>, to process card and PayPal payments.</li>
               <li><strong>Amazon Web Services (AWS)</strong>, which hosts our booking system and website infrastructure.</li>
               <li><strong>Google and Meta</strong>, for analytics and advertising — only if you've given consent.</li>
-              <li><strong>PostHog</strong>, for site analytics — only if you've given consent.</li>
+              <li>
+                <strong>PostHog</strong>, for site analytics — with cookies only if you've given consent, otherwise
+                in the cookieless mode described above.
+              </li>
               <li><strong>coastal-bot</strong>, which runs our chat assistant — only if you've given consent.</li>
             </ul>
             <p>We do not sell your personal information to anyone.</p>
@@ -345,8 +360,8 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               </li>
               <li>
                 <strong>Analíticas (opcionales).</strong> Nos ayudan a entender qué páginas son útiles y cómo se
-                mueven los visitantes por el proceso de reserva, usando Google Analytics y PostHog. Solo se activan
-                si aceptas. Aceptarlas también activa nuestro asistente de chat (ver abajo).
+                mueven los visitantes por el proceso de reserva, usando Google Analytics y PostHog. Sus cookies solo
+                se instalan si aceptas. Aceptarlas también activa nuestro asistente de chat (ver abajo).
               </li>
               <li>
                 <strong>Marketing (opcionales).</strong> Nos permiten a nosotros y a nuestros socios publicitarios
@@ -355,8 +370,9 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
             </ul>
             <p>
               Puedes cambiar tu elección en cualquier momento, y recordamos tu preferencia hasta por 12 meses. Si
-              rechazas las cookies de analítica y marketing, ninguna de esas herramientas se ejecuta — simplemente
-              no tendremos esos datos sobre tu visita.
+              rechazas las cookies de analítica y marketing, no se instala ninguna cookie de analítica ni de
+              publicidad, y Google Analytics, Google Ads y Meta no rastrean tu visita. La única excepción es el modo
+              sin cookies de PostHog, descrito más abajo en "Estadísticas anónimas de tráfico".
             </p>
             <p>
               <strong>Asistente de chat.</strong> Si aceptas las cookies analíticas, aparece un botón de chat en la
@@ -381,6 +397,18 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               y nunca se almacena una dirección IP asociada. Solo vemos totales, nunca algo vinculado a una visita o
               visitante individual, y estos datos nunca se comparten fuera de Reservas Kalawala.
             </p>
+            <p>
+              También contamos las visitas con PostHog en su modo sin cookies hasta que aceptes las cookies
+              analíticas (y de nuevo si más adelante las rechazas). En este modo PostHog no guarda nada en tu
+              dispositivo — ni cookies ni almacenamiento local — y no crea ningún perfil sobre ti. Se envían a
+              PostHog las páginas que ves, los enlaces y botones en los que haces clic, el sitio de procedencia y
+              el tipo básico de navegador y dispositivo. Para saber cuántos visitantes distintos hubo en un día, los servidores de
+              PostHog combinan tu dirección IP y los datos de tu navegador con un valor secreto que cambia cada
+              día, y solo conservan el hash unidireccional resultante; la dirección IP en sí no se guarda con el
+              evento. Como el valor secreto cambia a diario, las visitas de días distintos no se pueden vincular
+              entre sí ni contigo. Si aceptas las cookies analíticas, PostHog pasa al seguimiento normal con una
+              cookie, como se describe arriba.
+            </p>
           </>
         ),
       },
@@ -397,7 +425,10 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               <li><strong>PayPal</strong>, para procesar pagos con tarjeta o PayPal.</li>
               <li><strong>Amazon Web Services (AWS)</strong>, que aloja nuestro sistema de reservas e infraestructura web.</li>
               <li><strong>Google y Meta</strong>, para analítica y publicidad — solo si has dado tu consentimiento.</li>
-              <li><strong>PostHog</strong>, para analítica del sitio — solo si has dado tu consentimiento.</li>
+              <li>
+                <strong>PostHog</strong>, para analítica del sitio — con cookies solo si has dado tu
+                consentimiento; si no, en el modo sin cookies descrito arriba.
+              </li>
               <li><strong>coastal-bot</strong>, que opera nuestro asistente de chat — solo si has dado tu consentimiento.</li>
             </ul>
             <p>No vendemos tu información personal a nadie.</p>

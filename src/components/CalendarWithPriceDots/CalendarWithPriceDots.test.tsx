@@ -11,7 +11,7 @@ jest.mock('../../services/PostHog.service', () => ({
   __esModule: true,
   capture: jest.fn(),
   loadPostHog: jest.fn(() => Promise.resolve(null)),
-  initPostHogIfConsented: jest.fn(),
+  initPostHog: jest.fn(),
   optIn: jest.fn(),
   optOut: jest.fn(),
 }));

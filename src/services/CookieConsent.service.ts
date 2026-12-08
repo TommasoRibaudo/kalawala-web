@@ -221,33 +221,59 @@ export class CookieConsentService {
   }
 
   /**
+   * Tracking cookies we remove when consent is rejected. Entries ending in
+   * '*' are prefixes (GA4 writes `_ga_<container>`, PostHog `ph_<key>_posthog`).
+   */
+  private static readonly TRACKING_COOKIES = [
+    // Meta Pixel
+    '_fbp', '_fbc', 'fr',
+    // Google Analytics / Ads
+    '_ga', '_ga_*', '_gid', '_gat', '_gat_*', '_gcl_*',
+    // PostHog (only written after Accept; cookieless mode writes none)
+    'ph_*',
+  ];
+
+  /**
+   * Every domain a cookie for this page could have been set on. GA4's
+   * `cookie_domain: 'auto'` writes to the registrable domain
+   * (`.reservaskalawala.com`), not the `www.` host the page runs on, so a
+   * delete scoped to `.${location.hostname}` alone never matches it.
+   */
+  private static cookieDomains(hostname: string): string[] {
+    const parts = hostname.split('.');
+    const domains: string[] = [];
+    for (let i = 0; i < parts.length - 1; i++) {
+      domains.push('.' + parts.slice(i).join('.'));
+    }
+    return domains;
+  }
+
+  private static expireCookie(name: string): void {
+    const expired = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+    document.cookie = expired;
+    this.cookieDomains(window.location.hostname).forEach((domain) => {
+      document.cookie = `${expired}; domain=${domain}`;
+    });
+  }
+
+  /**
    * Clear tracking cookies when consent is rejected
    */
   private static clearTrackingCookies(): void {
     try {
-      // Clear Facebook Pixel cookies
-      const fbCookies = ['_fbp', '_fbc', 'fr'];
-      fbCookies.forEach(cookieName => {
-        document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.${window.location.hostname}`;
-        document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-      });
+      const present = document.cookie
+        .split(';')
+        .map((pair) => pair.trim().split('=')[0])
+        .filter(Boolean);
 
-      // Clear Google Analytics cookies
-      const gaCookies = ['_ga', '_ga_*', '_gid', '_gat', '_gat_*'];
-      gaCookies.forEach(cookieName => {
-        if (cookieName.includes('*')) {
-          // Handle wildcard cookies
-          const prefix = cookieName.replace('*', '');
-          Object.keys(document.cookie.split(';')).forEach(cookie => {
-            const name = cookie.trim().split('=')[0];
-            if (name.startsWith(prefix)) {
-              document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.${window.location.hostname}`;
-              document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-            }
-          });
+      this.TRACKING_COOKIES.forEach((pattern) => {
+        if (pattern.endsWith('*')) {
+          const prefix = pattern.slice(0, -1);
+          present
+            .filter((name) => name.startsWith(prefix))
+            .forEach((name) => this.expireCookie(name));
         } else {
-          document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.${window.location.hostname}`;
-          document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+          this.expireCookie(pattern);
         }
       });
     } catch (error) {

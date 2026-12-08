@@ -16,7 +16,7 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { busHoursContent, BusHoursContent } from "../../../i18n/content/blog";
-import { LIMON_PUERTO_VIEJO_SCHEDULE } from "../busSchedules";
+import { LIMON_PUERTO_VIEJO_SCHEDULE, SCHEDULES_CHECKED } from "../busSchedules";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg";
 
@@ -75,7 +75,15 @@ const SplitScheduleTable = ({ content, rows }: { content: BusHoursContent, rows:
 const BusHours = () => {
     const locale = useLocale();
     const m = useMessages();
-    const content = busHoursContent(locale);
+    const raw = busHoursContent(locale);
+    const year = String(SCHEDULES_CHECKED.year);
+    const content: BusHoursContent = {
+        ...raw,
+        seoTitle: raw.seoTitle.replace("{{YEAR}}", year),
+        heading: raw.heading.replace("{{YEAR}}", year),
+    };
+    const checkedMonth = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" })
+        .format(new Date(Date.UTC(SCHEDULES_CHECKED.year, SCHEDULES_CHECKED.month - 1, 1)));
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -87,144 +95,137 @@ const BusHours = () => {
                 <meta charSet="utf-8" />
                 <title>{content.seoTitle}</title>
                 <meta name="description" content={content.seoDescription} />
-                <link rel="canonical" href={canonicalUrl('blogBushours', locale)} />
-                {hreflangLinks('blogBushours')}
+                <link rel="canonical" href={canonicalUrl("blogBushours", locale)} />
+                {hreflangLinks("blogBushours")}
             </Helmet>
             <FixedNavigation isBlog={true} />
-            <Row className="subContainer" style={{ justifyContent: 'center' }}>
+            <Row className="subContainer" style={{ justifyContent: "center" }}>
 
-                <Col className="info col" lg={{ order: 'first', span: 8 }} md={{ order: 'first', span: 10 }} sm={12} xs={12}>
+                <Col className="info col" lg={{ order: "first", span: 8 }} md={{ order: "first", span: 10 }} sm={12} xs={12}>
 
-                    <div className="blog-header" style={{ maxWidth: 1000, marginBottom: '2rem' }}>
+                    <div className="blog-header" style={{ maxWidth: 1000, marginBottom: "2rem" }}>
                         <div className="heading title-container">
                             <h1 className="title blog-title">{content.heading}</h1>
                             <div className="border"></div>
                         </div>
-
-                        <div className="blog-hero-image" style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            marginTop: '1.5rem',
-                            borderRadius: '8px',
-                            overflow: 'hidden',
-                            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)'
-                        }}>
-                            <img
-                                loading="eager"
-                                fetchPriority="high"
-                                decoding="async"
-                                src={HERO_IMAGE}
-                                className="responsive-image"
-                                style={{
-                                    maxWidth: '100%',
-                                    height: 'auto',
-                                    display: 'block'
-                                }}
-                                alt="MEPE Bus in Puerto Viejo"
-                                width="1000"
-                                height="600"
-                            />
-                            <p style={{ fontSize: '0.85rem', margin: '4px 0 0' }}>{content.photoCredit}</p>
-                        </div>
+                        <p style={{ marginTop: "0.75rem", fontSize: "0.95rem" }}>
+                            <strong>{content.checkedLabel}</strong> <time dateTime={`${SCHEDULES_CHECKED.year}-${String(SCHEDULES_CHECKED.month).padStart(2, "0")}`}>{checkedMonth}</time>
+                        </p>
+                        <p>{content.introParagraph}</p>
                     </div>
                     <div className="description" style={{ maxWidth: 1000, }}>
-                        <p>{content.introParagraph}</p>
+                        <h2><strong>{content.schedulesHeading}</strong></h2>
                         <br />
-                        <h3><strong>{content.aboutHeading}</strong></h3>
-                        <p>{content.aboutParagraph1}</p>
+                        <h3><strong>{content.sanJoseHeading}</strong></h3>
+                        <p>{content.sanJoseIntro}</p>
+                        <SimpleScheduleTable content={content} rows={[
+                            ["San José → Puerto Viejo", ["6:00 AM", "8:00 AM", "10:00 AM", `12:00 PM ${content.dayLabelFriSat}`, "2:00 PM", "4:00 PM"]],
+                            ["Puerto Viejo → San José", ["3:00 AM", "5:30 AM", `8:00 AM ${content.dayLabelSatSun}`, "9:00 AM", "12:00 PM", "4:00 PM"]],
+                        ]} />
+                        <p>
+                            <Link to={pathForKey("blogSanjoseOptions", locale)}><strong>{internalLinkLabel("blogSanjoseOptions", locale)}</strong></Link>
+                        </p>
                         <br />
-                        <p>{content.aboutParagraph2}</p>
+                        <h3><strong>{content.limonHeading}</strong></h3>
+                        <p>{content.limonIntro}</p>
+                        <SplitScheduleTable content={content} rows={LIMON_PUERTO_VIEJO_SCHEDULE} />
+                        <p>
+                            <Link to={pathForKey("blogCahuitaLimon", locale)}><strong>{internalLinkLabel("blogCahuitaLimon", locale)}</strong></Link>
+                        </p>
                         <br />
 
-                        {/* Stay Recommendation Component - positioned in middle of article */}
                         <StayRecommendation
                             title={content.stayRecommendationTitle}
                             properties={generalPuertoViejoRecommendations(locale)}
                         />
                         <br />
 
-                        <h3><strong>{content.routesHeading}</strong></h3>
+                        <h3><strong>{content.manzanilloHeading}</strong></h3>
+                        <p>{content.manzanilloIntro}</p>
+                        <SimpleScheduleTable content={content} rows={[
+                            ["Puerto Viejo → Manzanillo", ["7:40 AM", "8:10 AM", "9:40 AM", "11:40 AM", "1:40 PM", "4:40 PM", "6:40 PM"]],
+                            ["Manzanillo → Puerto Viejo", ["5:00 AM", "6:30 AM", "8:00 AM", "10:00 AM", "10:30 AM", "12:30 PM", "1:30 PM", "3:30 PM", "4:00 PM", "5:00 PM"]],
+                        ]} />
+                        <p>
+                            <Link to={pathForKey("blogGandocaRefuge", locale)}><strong>{internalLinkLabel("blogGandocaRefuge", locale)}</strong></Link>
+                        </p>
+                        <br />
+                        <h3><strong>{content.sixaolaHeading}</strong></h3>
+                        <p>{content.sixaolaIntro}</p>
+                        <SplitScheduleTable content={content} rows={[
+                            ["Sixaola → Puerto Viejo",
+                                ["5:30 AM", "6:30 AM", "7:30 AM", "8:30 AM", "9:30 AM", "10:30 AM", "11:30 AM", "12:30 PM", "1:30 PM", "2:30 PM", "3:30 PM", "4:30 PM", "5:30 PM", "7:00 PM"],
+                                ["5:30 AM", "7:30 AM", "9:30 AM", "11:30 AM", "1:30 PM", "3:30 PM", "5:30 PM", "7:00 PM"]],
+                            ["Puerto Viejo → Sixaola",
+                                ["6:30 AM", "7:30 AM", "8:30 AM", "9:30 AM", "10:30 AM", "11:30 AM", "12:30 PM", "1:30 PM", "2:30 PM", "3:30 PM", "4:30 PM", "5:30 PM", "6:30 PM", "7:30 PM", "8:15 PM"],
+                                ["6:30 AM", "8:30 AM", "10:30 AM", "12:30 PM", "2:30 PM", "4:30 PM", "6:30 PM", "8:15 PM"]],
+                        ]} />
+                        <p>
+                            <Link to={pathForKey("blogBocas", locale)}><strong>{internalLinkLabel("blogBocas", locale)}</strong></Link>
+                        </p>
+                        <br />
+                        <h2><strong>{content.routesHeading}</strong></h2>
                         <p>{content.routesIntro}</p>
                         <ul>
-                            {content.destinations.map((d) => <li key={d}><strong>{d.split(' - ')[0]}</strong> - {d.split(' - ')[1]}</li>)}
+                            {content.destinations.map((d) => <li key={d}><strong>{d.split(" - ")[0]}</strong> - {d.split(" - ")[1]}</li>)}
                         </ul>
                         <p>
-                            <Link to={pathForKey('blogCahuitapark', locale)}><strong>{internalLinkLabel('blogCahuitapark', locale)}</strong></Link>
+                            <Link to={pathForKey("blogCahuitapark", locale)}><strong>{internalLinkLabel("blogCahuitapark", locale)}</strong></Link>
                         </p>
                         <br />
-                        <h3><strong>{content.schedulesHeading}</strong></h3>
+                        <h2><strong>{content.ticketsHeading}</strong></h2>
+                        <p>{content.ticketsParagraph}</p>
                         <br />
-                        <h4><strong>{content.sanJoseHeading}</strong></h4>
-                        <p>{content.sanJoseIntro}</p>
-                        <br />
-                        <SimpleScheduleTable content={content} rows={[
-                            ['San José → Puerto Viejo', ['6:00 AM', '8:00 AM', '10:00 AM', `12:00 PM ${content.dayLabelFriSat}`, '2:00 PM', '4:00 PM']],
-                            ['Puerto Viejo → San José', ['3:00 AM', '5:30 AM', `8:00 AM ${content.dayLabelSatSun}`, '9:00 AM', '12:00 PM', '4:00 PM']],
-                        ]} />
-                        <br />
-                        <h4><strong>{content.limonHeading}</strong></h4>
-                        <p>{content.limonIntro}</p>
-                        <br />
-                        <SplitScheduleTable content={content} rows={LIMON_PUERTO_VIEJO_SCHEDULE} />
-                        <p>
-                            <Link to={pathForKey('blogCahuitaLimon', locale)}><strong>{internalLinkLabel('blogCahuitaLimon', locale)}</strong></Link>
-                        </p>
-                        <br />
-                        <h4><strong>{content.manzanilloHeading}</strong></h4>
-                        <p>{content.manzanilloIntro}</p>
-                        <br />
-                        <SimpleScheduleTable content={content} rows={[
-                            ['Puerto Viejo → Manzanillo', ['7:40 AM', '8:10 AM', '9:40 AM', '11:40 AM', '1:40 PM', '4:40 PM', '6:40 PM']],
-                            ['Manzanillo → Puerto Viejo', ['5:00 AM', '6:30 AM', '8:00 AM', '10:00 AM', '10:30 AM', '12:30 PM', '1:30 PM', '3:30 PM', '4:00 PM', '5:00 PM']],
-                        ]} />
-                        <p>
-                            <Link to={pathForKey('blogGandocaRefuge', locale)}><strong>{internalLinkLabel('blogGandocaRefuge', locale)}</strong></Link>
-                        </p>
-                        <br />
-                        <h4><strong>{content.sixaolaHeading}</strong></h4>
-                        <p>{content.sixaolaIntro}</p>
-                        <br />
-                        <SplitScheduleTable content={content} rows={[
-                            ['Sixaola → Puerto Viejo',
-                                ['5:30 AM', '6:30 AM', '7:30 AM', '8:30 AM', '9:30 AM', '10:30 AM', '11:30 AM', '12:30 PM', '1:30 PM', '2:30 PM', '3:30 PM', '4:30 PM', '5:30 PM', '7:00 PM'],
-                                ['5:30 AM', '7:30 AM', '9:30 AM', '11:30 AM', '1:30 PM', '3:30 PM', '5:30 PM', '7:00 PM']],
-                            ['Puerto Viejo → Sixaola',
-                                ['6:30 AM', '7:30 AM', '8:30 AM', '9:30 AM', '10:30 AM', '11:30 AM', '12:30 PM', '1:30 PM', '2:30 PM', '3:30 PM', '4:30 PM', '5:30 PM', '6:30 PM', '7:30 PM', '8:15 PM'],
-                                ['6:30 AM', '8:30 AM', '10:30 AM', '12:30 PM', '2:30 PM', '4:30 PM', '6:30 PM', '8:15 PM']],
-                        ]} />
-                        <p>
-                            <Link to={pathForKey('blogBocas', locale)}><strong>{internalLinkLabel('blogBocas', locale)}</strong></Link>
-                        </p>
-                        <br />
-                    {/* Why Stay With Us Component - after main content, before OtherBlogs */}
-                    <div style={{ maxWidth: 1000 }}>
-                        <WhyStayWithUs
-                            locale={locale}
-                            ctaLink={homePath(locale)}
-                        />
-                    </div>
-                        <h3><strong>{content.tipsHeading}</strong></h3>
+                        <h2><strong>{content.tipsHeading}</strong></h2>
                         <ul>
                             {content.tipsListItems.map((item, i) => {
-                                const [label, ...rest] = item.split(': ');
-                                return <li key={i}><strong>{label}:</strong> {rest.join(': ')}</li>;
+                                const [label, ...rest] = item.split(": ");
+                                return <li key={i}><strong>{label}:</strong> {rest.join(": ")}</li>;
                             })}
                         </ul>
                         <br />
-                        <h3><strong>{content.ticketsHeading}</strong></h3>
-                        <p>{content.ticketsParagraph}</p>
-                        <br />
-                        <h3><strong>{content.contactHeading}</strong></h3>
+                        <h2><strong>{content.contactHeading}</strong></h2>
                         <p>{content.contactIntro}</p>
                         <p><strong>WhatsApp: <a href="https://wa.me/50672852592" target="_blank" rel="noopener noreferrer">+(506) 7285-2592</a></strong></p>
                         <br />
                         <p>{content.closingParagraph}</p>
                     </div>
 
+                    <div style={{ maxWidth: 1000 }}>
+                        <WhyStayWithUs
+                            locale={locale}
+                            ctaLink={homePath(locale)}
+                        />
+                    </div>
 
-                    {/* Smoobu Booking Component */}
-                    <div className="blog-smoobu-container" style={{ maxWidth: 1000, marginTop: '2rem', marginBottom: '2rem' }}>
+                    <div className="blog-hero-image" style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        margin: "2rem 0",
+                        borderRadius: "8px",
+                        overflow: "hidden",
+                        boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+                        maxWidth: 1000
+                    }}>
+                        <img
+                            loading="lazy"
+                            decoding="async"
+                            src={HERO_IMAGE}
+                            className="responsive-image"
+                            style={{
+                                maxWidth: "100%",
+                                height: "auto",
+                                display: "block"
+                            }}
+                            alt="Street in Sixaola, Limón, near the Panama border"
+                            width="1000"
+                            height="600"
+                        />
+                        <p style={{ fontSize: "0.85rem", margin: "4px 0 0" }}>{content.photoCredit}</p>
+                    </div>
+
+                    <div className="blog-smoobu-container" style={{ maxWidth: 1000, marginTop: "2rem", marginBottom: "2rem" }}>
                         <h2 className="smoobu-title">{m.blog.bookYourStay}</h2>
                         <div className="smoobu-wrapper">
                             <BookingSearchWidget locale={locale} variant="hero" />

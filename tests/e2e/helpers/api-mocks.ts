@@ -123,6 +123,11 @@ export async function setupApiMocks(
   // PostHog analytics
   await page.route('**/us.i.posthog.com/**', (route) => route.abort());
 
+  // Open-Meteo (live forecast on the weather hub) — aborted, so the box
+  // shows its "forecast did not load" fallback instead of hitting the API.
+  await page.route('**/api.open-meteo.com/**', (route) => route.abort());
+  await page.route('**/marine-api.open-meteo.com/**', (route) => route.abort());
+
   // Facebook Pixel
   await page.route('**/connect.facebook.net/**', (route) => route.abort());
 

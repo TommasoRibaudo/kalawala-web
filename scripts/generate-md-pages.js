@@ -168,11 +168,11 @@ const blogPosts = [
   { slug: 'puertoviejobyplane', title: 'Puerto Viejo by Plane', description: 'Flight options and airport transfers to reach Puerto Viejo de Talamanca, Costa Rica.' },
   { slug: 'travellingtopuertoviejo', title: 'Travelling to Puerto Viejo', description: 'Complete transport guide covering buses, flights, shuttles, and driving to Puerto Viejo de Talamanca.' },
   { slug: 'TenHoursInPuerto', title: '10 Hours in Puerto Viejo', description: 'Quick visit itinerary for a day trip or layover in Puerto Viejo de Talamanca.' },
-  { slug: 'bushours', title: 'Bus Hours — Puerto Viejo', description: 'Public bus schedules and routes for Puerto Viejo de Talamanca, including connections to Cahuita, Manzanillo, and Sixaola.' },
+  { slug: 'bushours', title: 'MEPE Bus Schedule: Puerto Viejo, San José, Limón', description: 'MEPE bus times between Puerto Viejo de Talamanca, San José and Limón, plus Cahuita, Manzanillo and Sixaola.' },
   { slug: 'cahuitaparkwhattodo', title: 'Cahuita National Park Guide', description: 'What to do in Cahuita National Park, Costa Rica. Trails, wildlife, snorkeling, and practical tips.' },
   { slug: 'indigenousTravelPV', title: 'Indigenous Travel in Puerto Viejo', description: 'Cultural tourism guide for indigenous communities near Puerto Viejo de Talamanca.' },
   { slug: 'bestTimeToVisitPuerto', title: 'Best Time to Visit Puerto Viejo', description: 'Seasonal weather patterns, rainy and dry seasons, and travel tips for planning your visit to Puerto Viejo.' },
-  { slug: 'puertoHiddenGems', title: 'Puerto Viejo Hidden Gems', description: 'Off-the-beaten-path spots and local secrets in Puerto Viejo de Talamanca, Costa Rica.' }
+  { slug: 'puertoHiddenGems', title: 'Quieter Spots Around Puerto Viejo', description: 'Quieter beaches, kayaking and local food around Puerto Viejo de Talamanca, Costa Rica.' }
 ];
 
 function generatePropertyMd(prop) {

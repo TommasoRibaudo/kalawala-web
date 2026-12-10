@@ -28,7 +28,9 @@ import {
   recordDepositHandoffEvent,
   searchAvailability,
   uploadDepositReceipt,
+  isPropertyNotBookableError,
 } from '../services/BookingApi.service';
+import { filterBookable, markNotBookable, usePropertyCatalog } from '../services/PropertyCatalog.service';
 import {
   trackBookingSearch,
   trackAvailabilityResults,
@@ -387,6 +389,10 @@ const BookingPage = () => {
   // Set when the guest arrived from a listing page. It only promotes that home
   // to the top of the results — the search itself stays portfolio-wide.
   const [featuredSlug] = React.useState(() => sanitiseSlug(searchParams.get('property')));
+  // The listing link brought the guest here for a home that has since been
+  // taken off the market (deleted in Smoobu): say so up front.
+  const propertyCatalog = usePropertyCatalog();
+  const featuredNotBookable = featuredSlug !== null && !propertyCatalog.isBookable(featuredSlug);
   const [result, setResult] = React.useState<BookingSearchResponse | null>(() => resumedDeposit ? searchResultFromHold(resumedDeposit) : null);
   const [error, setError] = React.useState<string | null>(null);
   const [depositHandoff, setDepositHandoff] = React.useState<DepositHandoffResponse | null>(null);
@@ -849,6 +855,8 @@ const BookingPage = () => {
       // their bank — the deposit path's equivalent of the PayPal redirect.
       trackPaymentStarted({ payment_type: 'manual_deposit', reservation_id: response.booking.reservationPublicId, booking_session_id: response.booking.bookingSessionId, property_id: property.propertyId, value_cents: property.price?.totalAmountCents ?? null, currency: property.price?.currency ?? null, language });
     } catch (error) {
+      // 409 property_not_bookable: deleted in Smoobu since the search.
+      if (isPropertyNotBookableError(error)) markNotBookable(depositProperty.slug);
       const serverFieldErrors = getHoldFieldErrors(error, strings);
       if (serverFieldErrors) { setHoldFieldErrors(serverFieldErrors); setFieldErrorFocusRequest((n) => n + 1); }
       else setDepositError(getHoldErrorMessage(error, strings));
@@ -925,6 +933,7 @@ const BookingPage = () => {
       if (property.price) { trackCheckoutStarted({ quote_id: quote.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: property.price.totalAmountCents, currency: property.price.currency, arrival_date: quote.arrivalDate, departure_date: quote.departureDate, guests: quote.guests, language }); }
     } catch (holdCreationError) {
       setHoldResponse(null);
+      if (isPropertyNotBookableError(holdCreationError)) markNotBookable(checkoutProperty.slug);
       const serverFieldErrors = getHoldFieldErrors(holdCreationError, strings);
       if (serverFieldErrors) { setHoldFieldErrors(serverFieldErrors); setFieldErrorFocusRequest((n) => n + 1); }
       else setHoldError(getHoldErrorMessage(holdCreationError, strings));
@@ -1009,6 +1018,7 @@ const BookingPage = () => {
                       <p>{strings.subtitle}</p>
                       <p className="booking-search-trust">{strings.trustLine}</p>
                     </section>
+                    {featuredNotBookable && featuredSlug && <FeaturedNotBookableNotice slug={featuredSlug} strings={strings} />}
                     <SearchForm arrivalDate={arrivalDate} departureDate={departureDate} guests={guests} today={today} minDepartureDate={minDepartureDate} fieldErrors={fieldErrors} isSubmitting={isSubmitting} searchCaptchaRequired={searchCaptchaRequired} strings={strings} compact={false} onArrivalChange={handleArrivalChange} onDepartureChange={(v) => { setDepartureDate(v); setSearchCaptchaRequired(false); updateBookingQuery({ departureDate: v }); }} onGuestInputChange={handleGuestInputChange} onGuestStepChange={handleGuestStepChange} onSubmit={handleSubmit} />
                     {/* Both this slide and the results slide below are always
                         mounted (the wizard is a CSS-toggled carousel, not a
@@ -1259,7 +1269,7 @@ interface BookingSearchResultsProps {
   selectedPropertyId: string | null; featuredSlug: string | null;
 }
 
-const BookingSearchResults = ({ result, strings, language, nonRefundable, onNonRefundableChange, withPet, onWithPetChange, poolOnly, fencedParkingOnly, locationFilter, sortOption, onPoolChange, onFencedParkingChange, onLocationChange, onSortChange, onClearFilters, onManualDepositHandoff, onStartPayPalHold, selectedPropertyId, featuredSlug }: BookingSearchResultsProps) => {
+const BookingSearchResults = ({ result: searchResult, strings, language, nonRefundable, onNonRefundableChange, withPet, onWithPetChange, poolOnly, fencedParkingOnly, locationFilter, sortOption, onPoolChange, onFencedParkingChange, onLocationChange, onSortChange, onClearFilters, onManualDepositHandoff, onStartPayPalHold, selectedPropertyId, featuredSlug }: BookingSearchResultsProps) => {
   // Filtering here rather than in the search request keeps every control instant
   // on this step: flipping one re-renders the same quote instead of spending
   // another search. The hold route re-checks the home server-side before
@@ -1270,6 +1280,16 @@ const BookingSearchResults = ({ result, strings, language, nonRefundable, onNonR
   // home too. The amenity/location filters and the sort only refine the
   // *alternatives* — the home a guest clicked in from a listing page stays
   // pinned on top regardless.
+  //
+  // Search already leaves out homes deleted in Smoobu. A home the engine
+  // refused at hold time (409 property_not_bookable) is dropped here too, so
+  // the guest is not offered the same dead end again.
+  const propertyCatalog = usePropertyCatalog();
+  const result = React.useMemo(() => {
+    const properties = filterBookable(searchResult.properties, (p) => p.slug, propertyCatalog);
+    return properties === searchResult.properties ? searchResult : { ...searchResult, properties };
+  }, [searchResult, propertyCatalog]);
+  const featuredNotBookable = featuredSlug !== null && !propertyCatalog.isBookable(featuredSlug);
   const petFiltered = withPet ? result.properties.filter(isPetFriendly) : result.properties;
   const hiddenByPetFilter = result.properties.length - petFiltered.length;
   const hasAvailability = result.properties.length > 0;
@@ -1313,7 +1333,7 @@ const BookingSearchResults = ({ result, strings, language, nonRefundable, onNonR
   // No home is available for these dates at all — filtering is moot, so skip the
   // bar and send the guest back to their dates.
   if (!hasAvailability) {
-    return (<section className="booking-results-empty" aria-live="polite"><h2>{strings.noResultsTitle}</h2><p>{strings.noResultsBody}</p><WarningList warnings={warnings} strings={strings} /></section>);
+    return (<>{featuredNotBookable && featuredSlug && <FeaturedNotBookableNotice slug={featuredSlug} strings={strings} />}<section className="booking-results-empty" aria-live="polite"><h2>{strings.noResultsTitle}</h2><p>{strings.noResultsBody}</p><WarningList warnings={warnings} strings={strings} /></section></>);
   }
 
   const filterBar = (
@@ -1362,12 +1382,14 @@ const BookingSearchResults = ({ result, strings, language, nonRefundable, onNonR
             </div>
           )}
 
-          {featuredMissing && (
+          {featuredMissing && (featuredNotBookable && featuredSlug ? (
+            <FeaturedNotBookableNotice slug={featuredSlug} strings={strings} />
+          ) : (
             <div className="booking-results-featured-missing" role="status">
               <p className="booking-results-featured-missing__title">{featuredHiddenByPetFilter ? strings.featuredNotPetFriendly(featuredName) : strings.featuredUnavailable(featuredName)}</p>
               <p className="booking-results-featured-missing__body">{featuredHiddenByPetFilter ? strings.featuredNotPetFriendlyBody : strings.featuredUnavailableBody}</p>
             </div>
-          )}
+          ))}
 
           {others.length > 0 && (
             <>
@@ -1412,6 +1434,18 @@ function sanitiseSlug(value: string | null): string | null {
   const trimmed = value?.trim() ?? '';
   return /^[A-Za-z]{2,24}$/.test(trimmed) ? trimmed : null;
 }
+
+/**
+ * The home the guest came from has been taken off the market (deleted in
+ * Smoobu). Same look as the "not free for these dates" note, different words:
+ * other dates would not help.
+ */
+const FeaturedNotBookableNotice = ({ slug, strings }: { slug: string; strings: BookingStrings }) => (
+  <div className="booking-results-featured-missing booking-results-featured-missing--not-bookable" role="status">
+    <p className="booking-results-featured-missing__title">{strings.featuredNotBookable(displayNameForSlug(slug, []))}</p>
+    <p className="booking-results-featured-missing__body">{strings.featuredNotBookableBody}</p>
+  </div>
+);
 
 /**
  * Prefers the name the server sent. A home that is taken never appears in the
@@ -2030,7 +2064,7 @@ function getHoldFieldErrors(error: unknown, strings: BookingStrings): Record<str
   return Object.keys(mapped).length > 0 ? mapped : null;
 }
 
-function getHoldErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'property_not_pet_friendly') return strings.petNotAllowedError; if (error.code === 'captcha_required') return strings.captchaError; if (error.code === 'property_no_longer_available' || error.code === 'no_longer_available') return strings.propertyNoLongerAvailable; if (error.status === 503 || error.retryable) return strings.holdProviderHiccup; } return strings.checkoutUnavailable; }
+function getHoldErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'property_not_pet_friendly') return strings.petNotAllowedError; if (error.code === 'captcha_required') return strings.captchaError; if (error.code === 'property_no_longer_available' || error.code === 'no_longer_available') return strings.propertyNoLongerAvailable; if (error.code === 'property_not_bookable') return strings.propertyNotBookable; if (error.status === 503 || error.retryable) return strings.holdProviderHiccup; } return strings.checkoutUnavailable; }
 function getPayPalOrderErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'hold_expired') return strings.bookingExpired; if (error.status === 503 || error.retryable) return strings.providerUnavailable; } return strings.paymentNotReady; }
 function getReceiptErrorMessage(error: unknown, strings: BookingStrings): string {
   if (error instanceof BookingApiError) {

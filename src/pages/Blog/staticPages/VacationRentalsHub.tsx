@@ -9,6 +9,7 @@ import { Helmet } from "react-helmet";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import HomeCard from "../../../components/OurHomes/Components/HomeCard.component";
 import { houseDataByLangCode } from "../../../utils/constants";
+import { filterBookable, usePropertyCatalog } from "../../../services/PropertyCatalog.service";
 import { useLocale } from "../../../i18n";
 import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
@@ -44,9 +45,10 @@ const VacationRentalsHub = () => {
         window.scrollTo(0, 0);
     }, []);
 
-    const allHouses = ALL_PROPERTIES
+    const catalog = usePropertyCatalog();
+    const allHouses = filterBookable(ALL_PROPERTIES
         .map((code) => houseDataByLangCode(locale === 'es' ? `${code}ES` : code))
-        .filter((house): house is NonNullable<typeof house> => house !== undefined);
+        .filter((house): house is NonNullable<typeof house> => house !== undefined), (house) => house.houseLangCode, catalog);
 
     return (
         <div className={`listingContainer`}>

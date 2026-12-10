@@ -2994,3 +2994,33 @@ Prompted by the weekly website health check (2026-11-16: ~38 React
   no longer used by any listing), unrelated to this change.
 - `scripts/hydration-diff.mjs` now resolves the repo root from its own
   location instead of a hard-coded old checkout path.
+
+### 2026-12-10 — Site follows the booking engine's catalog (not i18n, logged here per CLAUDE.md)
+
+Branch `feat/catalog-bookable`. The booking engine (`booking-server`) now
+reads its homes from Postgres and follows Smoobu: a home deleted there stays
+in `GET /api/properties` with `bookable: false`, is dropped from search, and
+is refused at `POST /api/holds` / `/api/deposit-holds` (409) and
+`GET /api/calendar/:slug` (404), all with `property_not_bookable`.
+
+- `src/services/PropertyCatalog.service.ts`: fetches `/api/properties` once
+  per page load, in memory, `usePropertyCatalog()` / `useIsBookable()`.
+  **Fails open**: before it loads, on any error, and for unknown slugs,
+  every home is bookable (the old behaviour). Skipped under react-snap, and
+  hydration always uses the all-bookable snapshot, so prerender output is
+  unchanged. Site ids map to engine slugs by dropping the `ES` suffix and
+  spaces, case-insensitively (`GecoES`, `Villa Mar`, `villamar`).
+  A 409/404 `property_not_bookable` seen on the page marks the home too.
+- Grids hide non-bookable homes (home grid, help-me-choose, villa/retreat
+  cards, related homes, blog category grids and stay recommendations,
+  footer). Hard-coded copy, photos and order are unchanged.
+- Listing pages keep their URL and copy; when not bookable the price line,
+  date picker and sticky CTA are replaced by a notice (9 locales,
+  `property.notBookable*`) linking to the bookable homes and `/book`.
+- Booking page: a `?property=` home that is not bookable gets its own notice
+  (search step and results); a 409 on either hold shows
+  `propertyNotBookable` and the home drops out of the results.
+- Under Jest the catalog does not fetch on its own (existing suites mock
+  `fetch` call by call); tests seed it with `primePropertyCatalog`.
+- Playwright: `/api/properties` mocked in `api-mocks.ts` (all bookable);
+  new `catalog-not-bookable.spec.ts`.

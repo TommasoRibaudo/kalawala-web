@@ -165,6 +165,11 @@ export const en = {
     // four separate hardcoded `locale === 'es' ? 'Ver casa →' : 'View home →'`
     // ternaries that silently fell back to English for every other locale.
     viewHomeCta: 'View home →',
+    // Shown on a listing page whose home the booking engine reports as
+    // not bookable (deleted in Smoobu). The page itself stays up for SEO.
+    notBookableTitle: 'Not available for booking right now',
+    notBookableBody: (name: string) => `${name} is not taking bookings at the moment. These homes are:`,
+    notBookableSearchAll: 'Check availability across all our homes',
   },
 
   // Site-owned chat button shown before the visitor has consented to the

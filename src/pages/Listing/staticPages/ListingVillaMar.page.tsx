@@ -27,6 +27,8 @@ import { listingContent } from "../../../i18n/content/listings";
 import { vacationRentalJsonLd } from "../../../i18n/structuredData";
 import { houseDataByLangCode } from "../../../utils/constants";
 import { isPrerender } from "../../../utils/isPrerender";
+import { useIsBookable } from "../../../services/PropertyCatalog.service";
+import PropertyNotBookableNotice from "../../../components/PropertyNotBookableNotice/PropertyNotBookableNotice.component";
 
 
 const ListingVillaMar = () => {
@@ -52,6 +54,9 @@ const ListingVillaMar = () => {
     // Lets the sticky mobile CTA below ask the widget whether dates are
     // already picked, so it can search directly instead of just scrolling.
     const widgetRef = useRef<BookingSearchWidgetHandle>(null);
+    // False once the booking engine reports this home deleted in Smoobu: the
+    // page stays (it may come back) but offers no dates, price or Book button.
+    const bookable = useIsBookable('VillaMar');
     const [show, setShow] = useState(false);
 
     const handleClose = () => setShow(false);
@@ -92,7 +97,7 @@ const ListingVillaMar = () => {
                 <script type="application/ld+json">{JSON.stringify(vacationRentalJsonLd('VillaMar', locale))}</script>
             </Helmet>
             <FixedNavigation isBlog={false} />
-            {isScreenSmall && (
+            {isScreenSmall && bookable && (
                 <div className="button-hold fixed-bottom sticky-cta-mobile" style={{ paddingBottom: "env(safe-area-inset-bottom);" }}><Button className='btn-darker sticky-cta-button' href="#smoobuComp" onClick={(e) => { if (widgetRef.current?.hasSelectedDates()) { e.preventDefault(); widgetRef.current.submit(); } }}>{m.property.stickyCta}</Button></div>)}
 
             <Row className="subContainer">
@@ -141,8 +146,14 @@ const ListingVillaMar = () => {
 
                 </Col>
                 <Col id="smoobuComp" className="book col" lg={2} md={{ span: 12 }} sm={{ span: 12 }} xs={{ span: 12 }}>
-                    <PriceConfirmationSection propertyKey="VillaMar" locale={locale} />
-                    <BookingSearchWidget ref={widgetRef} locale={locale} defaultGuests={houseData!.guestNumber} variant="sidebar" apartmentSlug="VillaMar" />
+                    {bookable ? (
+                        <>
+                            <PriceConfirmationSection propertyKey="VillaMar" locale={locale} />
+                            <BookingSearchWidget ref={widgetRef} locale={locale} defaultGuests={houseData!.guestNumber} variant="sidebar" apartmentSlug="VillaMar" />
+                        </>
+                    ) : (
+                        <PropertyNotBookableNotice propertyKey="VillaMar" locale={locale} />
+                    )}
                 </Col>
             </Row>
 

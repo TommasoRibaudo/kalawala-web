@@ -34,6 +34,7 @@ import { filterBookable, markNotBookable, usePropertyCatalog } from '../services
 import {
   trackBookingSearch,
   trackAvailabilityResults,
+  trackNearbyDateSelected,
   trackCheckoutStarted,
   trackBookingConfirmed,
   trackManualDepositHandoffClicked,
@@ -68,6 +69,10 @@ import {
   delfinImageDescriptions, delfinImageDescriptionsES,
 } from '../utils/constants';
 import { bookingStrings, BookingStrings } from './Booking.i18n';
+import NearbyStays from '../components/NearbyStays/NearbyStays.component';
+import type { NearbyStay } from '../utils/nearbyStays';
+import { isAvailabilityShortcut, parseShortcut, resolveFixedShortcut, type ParsedShortcut, type ResolvedStay } from '../utils/dateShortcuts';
+import { resolveAvailabilityShortcut } from '../services/availabilityShortcuts';
 import './Booking.style.scss';
 import { pathForKey, routeKeyForSlug } from '../routes.config';
 import { canonicalUrl } from '../i18n/seo';
@@ -383,8 +388,20 @@ const BookingPage = () => {
   }
   const [isResumingHold, setIsResumingHold] = React.useState(() => resumeFromUrlRef.current !== null);
 
-  const [arrivalDate, setArrivalDate] = React.useState(() => getInitialArrivalDate(searchParams.get('arrivalDate'), today));
-  const [departureDate, setDepartureDate] = React.useState(() => getInitialDepartureDate(searchParams.get('departureDate'), searchParams.get('arrivalDate'), today));
+  // `?when=next-weekend` and friends (see utils/dateShortcuts.ts): links that
+  // cannot know a guest's dates, mainly ads, name a stay instead. Explicit
+  // dates in the link win. Fixed shortcuts become the initial dates here;
+  // "first available" ones are resolved from the calendars after mount.
+  const linkShortcutRef = React.useRef<{ parsed: ParsedShortcut; fixed: ResolvedStay | null } | null>();
+  if (linkShortcutRef.current === undefined) {
+    const parsed = searchParams.get('arrivalDate') ? null : parseShortcut(searchParams.get('when'));
+    linkShortcutRef.current = parsed
+      ? { parsed, fixed: isAvailabilityShortcut(parsed.shortcut) ? null : resolveFixedShortcut(parsed, today, searchParams.get('nights')) }
+      : null;
+  }
+  const linkStay = linkShortcutRef.current?.fixed ?? null;
+  const [arrivalDate, setArrivalDate] = React.useState(() => linkStay?.arrivalDate ?? getInitialArrivalDate(searchParams.get('arrivalDate'), today));
+  const [departureDate, setDepartureDate] = React.useState(() => linkStay?.departureDate ?? getInitialDepartureDate(searchParams.get('departureDate'), searchParams.get('arrivalDate'), today));
   const [guests, setGuests] = React.useState(() => getInitialGuestCount(searchParams.get('guests')));
   // Set when the guest arrived from a listing page. It only promotes that home
   // to the top of the results — the search itself stays portfolio-wide.
@@ -599,6 +616,17 @@ const BookingPage = () => {
   const handleFencedParkingChange = (value: boolean) => { setFencedParkingOnly(value); setFilterParam('parking', value ? '1' : null); };
   const handleLocationChange = (value: LocationFilter) => { setLocationFilter(value); setFilterParam('location', value === 'all' ? null : value); };
   const handleSortChange = (value: SortOption | null) => { setSortOption(value); setFilterParam('sort', value); };
+  // A nearby stay offered under an empty result: take its dates and search
+  // again. The search runs from an effect so it reads the new dates, not the
+  // ones doSearch closed over when the button was rendered.
+  const [pendingSearchSource, setPendingSearchSource] = React.useState<string | null>(null);
+  const handleSelectNearbyStay = (stay: NearbyStay) => {
+    trackNearbyDateSelected({ arrival_date: stay.arrivalDate, departure_date: stay.departureDate, offset_days: stay.offsetDays, free_homes: stay.freeSlugs.length, language });
+    setArrivalDate(stay.arrivalDate); setDepartureDate(stay.departureDate); setSearchCaptchaRequired(false);
+    updateBookingQuery({ arrivalDate: stay.arrivalDate, departureDate: stay.departureDate });
+    setPendingSearchSource('nearby_dates');
+  };
+
   const handleClearFilters = () => {
     setNonRefundable(false); setWithPet(false); setPoolOnly(false); setFencedParkingOnly(false); setLocationFilter('all'); setSortOption(null);
     const nextParams = new URLSearchParams(searchParams.toString());
@@ -659,12 +687,12 @@ const BookingPage = () => {
     if (value && departureDate <= value) { const nd = addDays(value, 1); setDepartureDate(nd); updates.departureDate = nd; }
     updateBookingQuery(updates);
   };
-  const doSearch = React.useCallback(async (captchaToken?: string, sourceOverride?: string, overrides?: { guests?: number }) => {
+  const doSearch = React.useCallback(async (captchaToken?: string, sourceOverride?: string, overrides?: { guests?: number; automatic?: boolean }) => {
     const effectiveGuests = overrides?.guests ?? guests;
     setError(null); setDepositError(null); setCheckoutProperty(null); setHoldError(null); setHoldResponse(null); setHoldFieldErrors({}); setPayPalOrderError(null); setSearchCaptchaRequired(false); setIsSubmitting(true);
     const source = sourceOverride ?? 'booking_page';
     try {
-      trackBookingSearch({ arrival_date: arrivalDate, departure_date: departureDate, guests: effectiveGuests, language, source });
+      trackBookingSearch({ arrival_date: arrivalDate, departure_date: departureDate, guests: effectiveGuests, language, source, ...(overrides?.automatic ? { automatic: true } : {}) });
       const response = await searchAvailability({ arrivalDate, departureDate, guests: effectiveGuests, language, source, ...(captchaToken ? { captchaToken } : {}) });
       setResult(response);
       const minPriceCents = response.properties.length > 0 ? Math.min(...response.properties.map((p) => p.price?.totalAmountCents).filter((v): v is number => v != null)) : null;
@@ -678,6 +706,12 @@ const BookingPage = () => {
     } finally { setIsSubmitting(false); }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [arrivalDate, departureDate, guests, language, strings, executeRecaptcha]);
+
+  React.useEffect(() => {
+    if (!pendingSearchSource) return;
+    setPendingSearchSource(null);
+    doSearch(undefined, pendingSearchSource, { automatic: pendingSearchSource.startsWith('link_') }).finally(() => setIsAutoSearching(false));
+  }, [pendingSearchSource, doSearch]);
 
   // Changing the guest count updates state/URL instantly, but that alone never
   // re-ran the search — guests would tap +/- on the results step and see no
@@ -705,24 +739,51 @@ const BookingPage = () => {
     if (resumedDeposit) return;
     const cameFromWidget = searchParams.get('autoSearch') === 'true';
     const hasSharedDates = Boolean(searchParams.get('arrivalDate') && searchParams.get('departureDate'));
-    if (!cameFromWidget && !hasSharedDates) return;
+    const shortcut = linkShortcutRef.current?.parsed ?? null;
+    if (shortcut && isAvailabilityShortcut(shortcut.shortcut)) {
+      if (isPayPalReturnRoute || isConfirmationRoute) return;
+      autoSearchFiredRef.current = true;
+      setIsAutoSearching(true);
+      resolveAvailabilityShortcut({
+        shortcut: shortcut.shortcut, guests, language, today,
+        nightsParam: searchParams.get('nights'), monthParam: searchParams.get('month'),
+        isBookable: propertyCatalog.isBookable,
+      }).then((stay) => {
+        const nextParams = new URLSearchParams(searchParams.toString());
+        ['when', 'nights', 'month', 'autoSearch', 'src'].forEach((key) => nextParams.delete(key));
+        if (!stay) { setSearchParams(nextParams, { replace: true }); setIsAutoSearching(false); return; }
+        nextParams.set('arrivalDate', stay.arrivalDate); nextParams.set('departureDate', stay.departureDate);
+        setSearchParams(nextParams, { replace: true });
+        setArrivalDate(stay.arrivalDate); setDepartureDate(stay.departureDate);
+        setPendingSearchSource(`link_${shortcut.shortcut}`);
+      }).catch(() => setIsAutoSearching(false));
+      return;
+    }
+    if (!cameFromWidget && !hasSharedDates && !linkStay) return;
     if (!arrivalDate || !departureDate) return;
     if (isPayPalReturnRoute || isConfirmationRoute) return;
     autoSearchFiredRef.current = true;
     // Remove autoSearch param so refreshing doesn't re-trigger. `src` goes too:
     // it describes how this one search was launched, and leaving it in the URL
     // would misattribute every later search on this page to the widget.
-    const widgetSource = sanitiseSearchSource(searchParams.get('src'));
+    const widgetSource = sanitiseSearchSource(searchParams.get('src')) ?? (shortcut ? `link_${shortcut.shortcut}` : undefined);
     const nextParams = new URLSearchParams(searchParams.toString());
     nextParams.delete('autoSearch');
     nextParams.delete('src');
+    // A shortcut becomes the dates it stood for, so a copied link keeps them.
+    if (linkStay) {
+      ['when', 'nights', 'month'].forEach((key) => nextParams.delete(key));
+      nextParams.set('arrivalDate', linkStay.arrivalDate); nextParams.set('departureDate', linkStay.departureDate);
+    }
     setSearchParams(nextParams, { replace: true });
     // Only the widget hop (dates picked a moment ago on another page, then
     // redirected here) gets the loading swap-out — that's the flash guests
     // were seeing. A shared link lands here fresh; showing its dates in the
     // form while the first search runs is a normal, expected loading state.
     if (cameFromWidget) setIsAutoSearching(true);
-    doSearch(undefined, widgetSource).finally(() => setIsAutoSearching(false));
+    // The widget hop is a search the guest asked for on another page; a link
+    // that carries dates searches on its own, before the guest does anything.
+    doSearch(undefined, widgetSource, { automatic: !cameFromWidget }).finally(() => setIsAutoSearching(false));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -1038,7 +1099,7 @@ const BookingPage = () => {
                 {wizardStep === 'results' && <WizardAlert message={error} strings={strings} className="booking-search-alert" />}
                 {wizardStep === 'results' && <WizardAlert message={depositError} strings={strings} className="booking-search-alert" />}
                 <div ref={resultsAnchorRef} className="booking-results-anchor" />
-                {result && <BookingSearchResults result={result} strings={strings} language={language} nonRefundable={nonRefundable} onNonRefundableChange={handleNonRefundableChange} withPet={withPet} onWithPetChange={handleWithPetChange} poolOnly={poolOnly} fencedParkingOnly={fencedParkingOnly} locationFilter={locationFilter} sortOption={sortOption} onPoolChange={handlePoolChange} onFencedParkingChange={handleFencedParkingChange} onLocationChange={handleLocationChange} onSortChange={handleSortChange} onClearFilters={handleClearFilters} onManualDepositHandoff={handleStartDepositCheckout} onStartPayPalHold={handleStartPayPalHold} selectedPropertyId={checkoutProperty?.propertyId ?? null} featuredSlug={featuredSlug} />}
+                {result && <BookingSearchResults result={result} strings={strings} language={language} nonRefundable={nonRefundable} onNonRefundableChange={handleNonRefundableChange} withPet={withPet} onWithPetChange={handleWithPetChange} poolOnly={poolOnly} fencedParkingOnly={fencedParkingOnly} locationFilter={locationFilter} sortOption={sortOption} onPoolChange={handlePoolChange} onFencedParkingChange={handleFencedParkingChange} onLocationChange={handleLocationChange} onSortChange={handleSortChange} onClearFilters={handleClearFilters} onManualDepositHandoff={handleStartDepositCheckout} onStartPayPalHold={handleStartPayPalHold} selectedPropertyId={checkoutProperty?.propertyId ?? null} featuredSlug={featuredSlug} onSelectNearbyStay={handleSelectNearbyStay} />}
               </Col></Row>
             </div>
             {/* Step 3: Checkout / Deposit */}
@@ -1267,9 +1328,10 @@ interface BookingSearchResultsProps {
   onLocationChange: (v: LocationFilter) => void; onSortChange: (v: SortOption | null) => void; onClearFilters: () => void;
   onManualDepositHandoff: (p: BookingAvailableProperty) => void; onStartPayPalHold: (p: BookingAvailableProperty) => void;
   selectedPropertyId: string | null; featuredSlug: string | null;
+  onSelectNearbyStay: (stay: NearbyStay) => void;
 }
 
-const BookingSearchResults = ({ result: searchResult, strings, language, nonRefundable, onNonRefundableChange, withPet, onWithPetChange, poolOnly, fencedParkingOnly, locationFilter, sortOption, onPoolChange, onFencedParkingChange, onLocationChange, onSortChange, onClearFilters, onManualDepositHandoff, onStartPayPalHold, selectedPropertyId, featuredSlug }: BookingSearchResultsProps) => {
+const BookingSearchResults = ({ result: searchResult, strings, language, nonRefundable, onNonRefundableChange, withPet, onWithPetChange, poolOnly, fencedParkingOnly, locationFilter, sortOption, onPoolChange, onFencedParkingChange, onLocationChange, onSortChange, onClearFilters, onManualDepositHandoff, onStartPayPalHold, selectedPropertyId, featuredSlug, onSelectNearbyStay }: BookingSearchResultsProps) => {
   // Filtering here rather than in the search request keeps every control instant
   // on this step: flipping one re-renders the same quote instead of spending
   // another search. The hold route re-checks the home server-side before
@@ -1333,7 +1395,7 @@ const BookingSearchResults = ({ result: searchResult, strings, language, nonRefu
   // No home is available for these dates at all — filtering is moot, so skip the
   // bar and send the guest back to their dates.
   if (!hasAvailability) {
-    return (<>{featuredNotBookable && featuredSlug && <FeaturedNotBookableNotice slug={featuredSlug} strings={strings} />}<section className="booking-results-empty" aria-live="polite"><h2>{strings.noResultsTitle}</h2><p>{strings.noResultsBody}</p><WarningList warnings={warnings} strings={strings} /></section></>);
+    return (<>{featuredNotBookable && featuredSlug && <FeaturedNotBookableNotice slug={featuredSlug} strings={strings} />}<section className="booking-results-empty" aria-live="polite"><h2>{strings.noResultsTitle}</h2><p>{strings.noResultsBody}</p><NearbyStays arrivalDate={result.arrivalDate} departureDate={result.departureDate} guests={result.guests} language={language} strings={strings} onSelect={onSelectNearbyStay} /><WarningList warnings={warnings} strings={strings} /></section></>);
   }
 
   const filterBar = (
@@ -1422,7 +1484,7 @@ const BookingSearchResults = ({ result: searchResult, strings, language, nonRefu
  * so it is an allowlist rather than a format check — anything else would let a
  * crafted link mint unlimited distinct values and wreck the funnel breakdown.
  */
-const WIDGET_SEARCH_SOURCES = ['widget_hero', 'widget_sidebar'] as const;
+const WIDGET_SEARCH_SOURCES = ['widget_hero', 'widget_sidebar', 'widget_blog'] as const;
 
 function sanitiseSearchSource(value: string | null): string | undefined {
   const trimmed = value?.trim() ?? '';

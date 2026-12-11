@@ -153,6 +153,14 @@ describe('trackBookingSearch', () => {
       undefined,
     );
   });
+
+  it('keeps a search the page ran on load out of Meta, but still sends it to PostHog', () => {
+    grantConsent();
+    trackBookingSearch({ arrival_date: '2026-06-01', departure_date: '2026-06-05', guests: 2, language: 'en', automatic: true });
+
+    expect(mockPosthog.capture).toHaveBeenCalledWith('booking_search', expect.objectContaining({ automatic: true }));
+    expect(mockFbq).not.toHaveBeenCalled();
+  });
 });
 
 // ---------------------------------------------------------------------------

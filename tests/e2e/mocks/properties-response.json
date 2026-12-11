@@ -1,0 +1,191 @@
+{
+  "properties": [
+    {
+      "propertyId": "b8a1f2e7-86d3-4c30-8f6a-8046a5f9a111",
+      "slug": "Geco",
+      "name": "Casa Geco",
+      "guestCapacity": 5,
+      "thumbnailUrl": "https://example.com/Geco.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": true,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    },
+    {
+      "propertyId": "d06f7d50-cbbe-4ec6-954c-3e0f9ac2f2e7",
+      "slug": "Rana",
+      "name": "Casa Rana",
+      "guestCapacity": 5,
+      "thumbnailUrl": "https://example.com/Rana.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": true,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    },
+    {
+      "propertyId": "64dff2f1-f1cc-4b68-883e-ea3f43efc5a1",
+      "slug": "Tucano",
+      "name": "Casa Tucano",
+      "guestCapacity": 5,
+      "thumbnailUrl": "https://example.com/Tucano.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": true,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    },
+    {
+      "propertyId": "a75f112f-5aa4-46a7-9f64-1a3b5f30b54c",
+      "slug": "Pappagallo",
+      "name": "Casa Pappagallo",
+      "guestCapacity": 5,
+      "thumbnailUrl": "https://example.com/Pappagallo.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": true,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    },
+    {
+      "propertyId": "8d7d5ed0-67a6-44fd-9d57-cb65b104e907",
+      "slug": "VillaMar",
+      "name": "Villa Mar",
+      "guestCapacity": 2,
+      "thumbnailUrl": "https://example.com/VillaMar.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": false,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    },
+    {
+      "propertyId": "ec4b9d58-2cf8-4669-88b5-23b9d15c32f6",
+      "slug": "VillaCoral",
+      "name": "Villa Coral",
+      "guestCapacity": 2,
+      "thumbnailUrl": "https://example.com/VillaCoral.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": false,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    },
+    {
+      "propertyId": "3548c2c7-f7b2-4d5f-8e6f-e01f717f4557",
+      "slug": "Areka",
+      "name": "Casa Areka",
+      "guestCapacity": 2,
+      "thumbnailUrl": "https://example.com/Areka.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": false,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    },
+    {
+      "propertyId": "cba02c24-e7e4-4898-a7d8-c7ae2277a8b1",
+      "slug": "Plumeria",
+      "name": "Casa Plumeria",
+      "guestCapacity": 2,
+      "thumbnailUrl": "https://example.com/Plumeria.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": false,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    },
+    {
+      "propertyId": "c4ff5d9f-ef6d-43f8-8edc-41b0037215de",
+      "slug": "Giulia",
+      "name": "Casa Giulia",
+      "guestCapacity": 4,
+      "thumbnailUrl": "https://example.com/Giulia.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": false,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    },
+    {
+      "propertyId": "00000000-0000-4000-8000-00000000de1f",
+      "slug": "Delfin",
+      "name": "Casa Delfines",
+      "guestCapacity": 6,
+      "thumbnailUrl": "https://example.com/Delfin.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": false,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    },
+    {
+      "propertyId": "00000000-0000-4000-8000-0000000011e0",
+      "slug": "Lirio",
+      "name": "Casa Lirio",
+      "guestCapacity": 2,
+      "thumbnailUrl": "https://example.com/Lirio.jpg",
+      "amenities": [
+        {
+          "code": "wifi",
+          "label": "WiFi"
+        }
+      ],
+      "petFriendly": false,
+      "bookable": true,
+      "parentSlug": null,
+      "unitSlugs": []
+    }
+  ]
+}

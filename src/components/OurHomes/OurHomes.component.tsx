@@ -3,15 +3,19 @@ import HomeCard from './Components/HomeCard.component';
 import './OurHomes.style.scss'
 import { HouseDataType } from '../../utils/types';
 import { useMessages, useLocale } from '../../i18n';
+import { filterBookable, usePropertyCatalog } from '../../services/PropertyCatalog.service';
 
 interface IOurHomes{
     style?: any;
     houseDataList:HouseDataType[];
 }
 
-const OurHomes: React.FC<IOurHomes> = ({ style, houseDataList }) => {
+const OurHomes: React.FC<IOurHomes> = ({ style, houseDataList: allHouses }) => {
     const m = useMessages();
     const locale = useLocale();
+    // Homes deleted in Smoobu drop out of the grid; their pages stay up.
+    const catalog = usePropertyCatalog();
+    const houseDataList = filterBookable(allHouses, (house) => house.houseLangCode, catalog);
     // Homes data is passed as props
     return (
         <section id="house-list" className="bg-one about section" style={style}>

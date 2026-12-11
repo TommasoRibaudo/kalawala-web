@@ -22,8 +22,8 @@ resume without re-investigating the codebase.
 | | |
 |---|---|
 | **Current phase** | **Nine languages, one (Dutch/`nl`) not yet shipped.** Eight languages (EN/ES/DE/FR/IT/PT/HE/HI) have been live and independently verified in production since 2026-08-10 (PRs #52, #54, #60, #61). A ninth, Dutch, was found built out in full but uncommitted, verified, and opened as PR #62 (branch `feat/i18n-phase-12-dutch`) — see [Phase 12](#phase-12--dutch-nl-ninth-language). Phase 11's P0 and P1/P2 items are all now done. P1/P2 minus hydration cause #3 opened as PR #63 (branch `fix/i18n-phase-11-p1-p2`, stacked on PR #62). Hydration cause #3 itself fixed and committed (not yet PR'd) on `fix/hydration-cause-3-manual-loader`, stacked on #63 — see the 2026-08-11 "Hydration cause #3 fixed" session log entry. **Phase 10 (GSC submission and monitoring) is done** — sitemap resubmitted and re-read (176 pages), indexing requested on all 8 home pages + 2 listings, Indexing/Enhancements/Crawl-stats reports checked directly against the live property, and 2/6/12-week monitoring reminders scheduled (2026-08-23/09-20/11-01); only the time-gated traffic comparisons themselves remain. Next: merge/deploy #62 → #63 → the hydration branch (open its PR first). |
-| **Last updated** | 2026-08-11 |
-| **Branch(es) in flight** | PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
+| **Last updated** | 2026-12-10 |
+| **Branch(es) in flight** | PR #174 (`feat/catalog-bookable`, into `dev`, not i18n: the site follows the booking engine's catalog, see the 2026-12-10 session log). PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
 | **Blocked on** | Nothing blocking. PostHog export (organic sessions, EN vs ES, 12 months) is still the one open Phase 0 owner action. A residual set of ~15-18 harmless-but-unexplained hydration console warnings is filed as a follow-up in the 2026-08-11 session log — needs a temporary non-minified dev build to pin down further, not blocking. `PROPERTY_MARKETING_CONFIG`/`locale === 'es'` fallback pattern from the Phase 8 session log still renders English for six locales in ~15 files — graceful, not broken, owner decision on a fast-follow still open. `VacationRental` structured data (flagged 2026-08-09 checking GSC Enhancements) — **fixed**, see PR #78. |
 
 Phase progress:
@@ -2994,3 +2994,40 @@ Prompted by the weekly website health check (2026-11-16: ~38 React
   no longer used by any listing), unrelated to this change.
 - `scripts/hydration-diff.mjs` now resolves the repo root from its own
   location instead of a hard-coded old checkout path.
+
+### 2026-12-10 — Site follows the booking engine's catalog (not i18n, logged here per CLAUDE.md)
+
+Branch `feat/catalog-bookable`, PR #174 into `dev`. The booking engine (`booking-server`) now
+reads its homes from Postgres and follows Smoobu: a home deleted there stays
+in `GET /api/properties` with `bookable: false`, is dropped from search, and
+is refused at `POST /api/holds` / `/api/deposit-holds` (409) and
+`GET /api/calendar/:slug` (404), all with `property_not_bookable`.
+
+- `src/services/PropertyCatalog.service.ts`: fetches `/api/properties` once
+  per page load, in memory, `usePropertyCatalog()` / `useIsBookable()`.
+  **Fails open**: before it loads, on any error, and for unknown slugs,
+  every home is bookable (the old behaviour). Skipped under react-snap, and
+  hydration always uses the all-bookable snapshot, so prerender output is
+  unchanged. Site ids map to engine slugs by dropping the `ES` suffix and
+  spaces, case-insensitively (`GecoES`, `Villa Mar`, `villamar`).
+  A 409/404 `property_not_bookable` seen on the page marks the home too.
+- Grids hide non-bookable homes (home grid, help-me-choose, villa/retreat
+  cards, related homes, blog category grids and stay recommendations,
+  footer). Hard-coded copy, photos and order are unchanged.
+- Listing pages keep their URL and copy; when not bookable the price line,
+  date picker and sticky CTA are replaced by a notice (9 locales,
+  `property.notBookable*`) linking to the bookable homes and `/book`.
+- Booking page: a `?property=` home that is not bookable gets its own notice
+  (search step and results); a 409 on either hold shows
+  `propertyNotBookable` and the home drops out of the results.
+- Under Jest the catalog does not fetch on its own (existing suites mock
+  `fetch` call by call); tests seed it with `primePropertyCatalog`.
+- Playwright: `/api/properties` mocked in `api-mocks.ts` (all bookable);
+  new `catalog-not-bookable.spec.ts`.
+- Validation: Jest 1023/1024 (the one failure is the pre-existing
+  `amenityLabels.test.ts`); Playwright chromium 162/166, the 4 failures are
+  visual snapshots that fail identically on `dev`; build 469/469 crawled,
+  no notice in any prerendered page, `hydration-diff` structure IDENTICAL on
+  `/en/geco`, `/es/geco`, `/`.
+- Next: owner reviews and merges #174. `reactSnap.include` in `package.json`
+  is stale on `dev` (prebuild regenerates it); worth a separate commit.

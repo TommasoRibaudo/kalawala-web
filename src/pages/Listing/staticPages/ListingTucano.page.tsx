@@ -27,6 +27,8 @@ import { listingContent } from "../../../i18n/content/listings";
 import { vacationRentalJsonLd } from "../../../i18n/structuredData";
 import { houseDataByLangCode } from "../../../utils/constants";
 import { isPrerender } from "../../../utils/isPrerender";
+import { useIsBookable } from "../../../services/PropertyCatalog.service";
+import PropertyNotBookableNotice from "../../../components/PropertyNotBookableNotice/PropertyNotBookableNotice.component";
 
 
 const ListingTucano = () => {
@@ -52,6 +54,9 @@ const ListingTucano = () => {
     // Lets the sticky mobile CTA below ask the widget whether dates are
     // already picked, so it can search directly instead of just scrolling.
     const widgetRef = useRef<BookingSearchWidgetHandle>(null);
+    // False once the booking engine reports this home deleted in Smoobu: the
+    // page stays (it may come back) but offers no dates, price or Book button.
+    const bookable = useIsBookable('Tucano');
 
     const [show, setShow] = useState(false);
 
@@ -85,7 +90,7 @@ const ListingTucano = () => {
                 <script type="application/ld+json">{JSON.stringify(vacationRentalJsonLd('Tucano', locale))}</script>
             </Helmet>
             <FixedNavigation isBlog={false}/>
-            {isScreenSmall && (
+            {isScreenSmall && bookable && (
                 <div className="button-hold fixed-bottom sticky-cta-mobile" style={{ paddingBottom: "env(safe-area-inset-bottom);" }}><Button className='btn-darker sticky-cta-button' href="#smoobuComp" onClick={(e) => { if (widgetRef.current?.hasSelectedDates()) { e.preventDefault(); widgetRef.current.submit(); } }}>{m.property.stickyCta}</Button></div>)}
 
             <Row className="subContainer">
@@ -134,8 +139,14 @@ const ListingTucano = () => {
 
                 </Col>
                 <Col id="smoobuComp" className="book col" lg={2} md={{ span: 12 }} sm={{ span: 12 }} xs={{ span: 12 }}>
-                    <PriceConfirmationSection propertyKey="Tucano" locale={locale} />
-                    <BookingSearchWidget ref={widgetRef} locale={locale} defaultGuests={houseData!.guestNumber} variant="sidebar" apartmentSlug="Tucano" />
+                    {bookable ? (
+                        <>
+                            <PriceConfirmationSection propertyKey="Tucano" locale={locale} />
+                            <BookingSearchWidget ref={widgetRef} locale={locale} defaultGuests={houseData!.guestNumber} variant="sidebar" apartmentSlug="Tucano" />
+                        </>
+                    ) : (
+                        <PropertyNotBookableNotice propertyKey="Tucano" locale={locale} />
+                    )}
                 </Col>
             </Row>
             <div className="other-listings-bottom">

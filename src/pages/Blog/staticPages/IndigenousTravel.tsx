@@ -201,7 +201,7 @@ const IndigenousTravel = () => {
                     >
                         <h2 className="smoobu-title">{m.blog.bookYourStay}</h2>
                         <div className="smoobu-wrapper">
-                            <BookingSearchWidget locale={locale} variant="hero" />
+                            <BookingSearchWidget locale={locale} variant="hero" source="blog" />
                         </div>
                     </div>
 

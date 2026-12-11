@@ -113,6 +113,14 @@ export const es: Messages = {
     // ("Reserva Tu Estadía"); the other eight didn't. Unified on the majority
     // form.
     bookYourStay: 'Reserva tu Estadía',
+    bookingPrompt: {
+      weatherTitle: '¿Ya tienes fechas?',
+      weatherMonthTitle: '¿Vienes en {month}?',
+      busTitle: '¿Llegas en bus a Puerto Viejo?',
+      bestTimeTitle: '¿Ya elegiste temporada?',
+      subtitle: 'Elige tus fechas y mira qué casas tenemos libres y cuánto cuestan. Reservando directo tienes el mejor precio.',
+      busSubtitle: 'Resuelve también dónde dormir: elige tus fechas y mira qué casas tenemos libres.',
+    },
     indexTitle: 'Guías de Viaje de Puerto Viejo | Reservas Kalawala',
     indexDescription:
       'Diez guías locales de Puerto Viejo de Talamanca: cómo llegar, cómo moverte y qué hacer una vez que estés aquí.',

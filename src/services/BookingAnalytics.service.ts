@@ -67,6 +67,11 @@ export interface BookingSearchProps {
   guests: number;
   language: BookingAnalyticsLanguage;
   source?: string;
+  /**
+   * True when the page ran the search by itself on load (a shared link with
+   * dates, or a `when=` shortcut) rather than the guest asking for it.
+   */
+  automatic?: boolean;
 }
 
 export interface AvailabilityResultsProps {
@@ -318,6 +323,11 @@ export function trackBookingSearch(props: BookingSearchProps): void {
   if (!canTrack()) return;
 
   PostHog.capture('booking_search', props);
+
+  // Ads optimise for Meta's Search event, so it must mean a guest chose to
+  // look for dates. A search the page ran on landing fires for every click on
+  // an ad that links to dates, which would turn Search into a landing-page view.
+  if (props.automatic) return;
 
   fbq('Search', {
     content_category: 'booking',
@@ -614,4 +624,38 @@ export function trackContactWhatsappClicked(props: ContactWhatsappClickedProps):
     location: props.location,
     ...(props.property_id ? { content_ids: [props.property_id] } : {}),
   });
+}
+
+// ---------------------------------------------------------------------------
+// Nearby dates (empty search recovery)
+// ---------------------------------------------------------------------------
+
+export interface NearbyDatesOfferedProps {
+  arrival_date: string;
+  departure_date: string;
+  guests: number;
+  /** How many alternative stays were shown; 0 means none were found either. */
+  options_count: number;
+  language: string;
+}
+
+/** An empty search showed (or failed to find) stays on nearby dates. PostHog only. */
+export function trackNearbyDatesOffered(props: NearbyDatesOfferedProps): void {
+  if (!canTrack()) return;
+  PostHog.capture('nearby_dates_offered', props);
+}
+
+export interface NearbyDateSelectedProps {
+  arrival_date: string;
+  departure_date: string;
+  /** Days from the original arrival; negative is earlier. */
+  offset_days: number;
+  free_homes: number;
+  language: string;
+}
+
+/** The guest took one of the nearby stays, which re-runs the search. PostHog only. */
+export function trackNearbyDateSelected(props: NearbyDateSelectedProps): void {
+  if (!canTrack()) return;
+  PostHog.capture('nearby_date_selected', props);
 }

@@ -437,6 +437,25 @@ test('auto-searches when a shared link already carries arrival and departure dat
   expect(JSON.parse(request.body)).toMatchObject({ arrivalDate: '2099-07-10', departureDate: '2099-07-14' });
 });
 
+test('a link that searches on load does not count as a Meta Search, but the widget hop does', async () => {
+  CookieConsentService.acceptAll();
+  (window as any).fbq = jest.fn();
+  mockJsonResponse({ ...spanishSearchResult, language: 'en' });
+
+  const { unmount } = renderBookingPage('/en/book?arrivalDate=2099-07-10&departureDate=2099-07-14');
+  await screen.findByText('Casa Geco');
+
+  expect(posthog.capture).toHaveBeenCalledWith('booking_search', expect.objectContaining({ automatic: true }));
+  expect(window.fbq).not.toHaveBeenCalledWith('track', 'Search', expect.anything(), undefined);
+
+  unmount();
+  mockJsonResponse({ ...spanishSearchResult, language: 'en' });
+  renderBookingPage('/en/book?arrivalDate=2099-07-10&departureDate=2099-07-14&autoSearch=true&src=widget_hero');
+  await screen.findByText('Casa Geco');
+
+  expect(window.fbq).toHaveBeenCalledWith('track', 'Search', expect.objectContaining({ checkin_date: '2099-07-10' }), undefined);
+});
+
 test('does not auto-search when a shared link is missing one of the dates', () => {
   global.fetch = jest.fn() as typeof fetch;
 

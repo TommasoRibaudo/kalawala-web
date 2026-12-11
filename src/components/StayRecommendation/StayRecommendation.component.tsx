@@ -1,5 +1,7 @@
 import React from 'react';
 import './StayRecommendation.style.scss';
+import { routeKeyForPath } from '../../routes.config';
+import { usePropertyCatalog } from '../../services/PropertyCatalog.service';
 
 interface PropertyRecommendation {
   name: string;
@@ -12,7 +14,16 @@ interface StayRecommendationProps {
   properties: PropertyRecommendation[];
 }
 
-const StayRecommendation: React.FC<StayRecommendationProps> = ({ title, properties }) => {
+const StayRecommendation: React.FC<StayRecommendationProps> = ({ title, properties: allProperties }) => {
+  // Recommendations link to listing pages; a home deleted in Smoobu is not
+  // recommended. The route key ("villacoral") is the home's slug, lowercased.
+  const catalog = usePropertyCatalog();
+  const properties = allProperties.filter((property) => {
+    const routeKey = routeKeyForPath(property.link)?.key;
+    return !routeKey || catalog.isBookable(routeKey);
+  });
+  if (properties.length === 0) return null;
+
   return (
     <div className="stay-recommendation">
       <div className="stay-recommendation__container">

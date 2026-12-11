@@ -134,6 +134,9 @@ export const hi: Messages = {
     bathrooms: (count: number) => `${count} बाथरूम`,
     upToGuests: (count: number) => `${count} तक मेहमान`,
     viewHomeCta: 'घर देखें →',
+    notBookableTitle: 'अभी बुकिंग के लिए उपलब्ध नहीं',
+    notBookableBody: (name: string) => `${name} अभी बुकिंग नहीं ले रहा है। ये घर ले रहे हैं:`,
+    notBookableSearchAll: 'हमारे सभी घरों में उपलब्धता देखें',
   },
   // Site-owned chat button shown before the visitor has consented to the
   // coastal-bot widget (src/components/ChatLauncher).

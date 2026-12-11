@@ -5,6 +5,7 @@ import paypalOrderResponse from '../mocks/paypal-order-response.json';
 import paypalCaptureResponse from '../mocks/paypal-capture-response.json';
 import depositHandoffResponse from '../mocks/deposit-handoff-response.json';
 import portalLoginResponse from '../mocks/portal-login-response.json';
+import propertiesResponse from '../mocks/properties-response.json';
 
 /**
  * Per-test overrides for API mock responses.
@@ -23,6 +24,8 @@ export interface MockOverrides {
   paypalCapture?: object | ((route: Route) => Promise<void>);
   depositHandoff?: object | ((route: Route) => Promise<void>);
   portalLogin?: object | ((route: Route) => Promise<void>);
+  /** GET /api/properties. Defaults to every home bookable (today's catalog). */
+  properties?: object | ((route: Route) => Promise<void>);
 }
 
 /**
@@ -106,6 +109,19 @@ export async function setupApiMocks(
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify(overrides.portalLogin ?? portalLoginResponse),
+    });
+  });
+
+  // The catalog the site reads `bookable` from. Every home is bookable by
+  // default, so specs written before the catalog existed see the same site.
+  await page.route('**/api/properties', async (route) => {
+    if (typeof overrides.properties === 'function') {
+      return overrides.properties(route);
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(overrides.properties ?? propertiesResponse),
     });
   });
 

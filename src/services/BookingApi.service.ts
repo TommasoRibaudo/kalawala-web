@@ -1078,6 +1078,49 @@ export async function getExchangeRate(): Promise<ExchangeRateResponse> {
   return body as ExchangeRateResponse;
 }
 
+/**
+ * One home in the booking engine's catalog (`GET /api/properties`). The catalog
+ * follows Smoobu: a home the owner deletes there stays listed with
+ * `bookable: false`, so its page can say so instead of offering a Book button.
+ * `parentSlug` / `unitSlugs` describe multi-unit complexes; Kalawala has none.
+ */
+export interface CatalogProperty {
+  propertyId: string;
+  slug: string;
+  name: string;
+  guestCapacity: number;
+  thumbnailUrl: string;
+  amenities: BookingAmenity[];
+  petFriendly: boolean;
+  bookable: boolean;
+  parentSlug: string | null;
+  unitSlugs: string[];
+}
+
+export interface PropertyCatalogResponse {
+  properties: CatalogProperty[];
+}
+
+export async function getPropertyCatalog(): Promise<PropertyCatalogResponse> {
+  const response = await fetch(`${apiBaseUrl}/api/properties`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+  });
+
+  const body = await parseJson(response);
+
+  if (!response.ok) {
+    throw new BookingApiError(response.status, body as BookingErrorResponse);
+  }
+
+  return body as PropertyCatalogResponse;
+}
+
+/** The booking engine's answer when a home has been taken off the market. */
+export function isPropertyNotBookableError(error: unknown): boolean {
+  return error instanceof BookingApiError && error.code === 'property_not_bookable';
+}
+
 export async function getCalendarMonth(
   apartmentSlug: string,
   month: string,

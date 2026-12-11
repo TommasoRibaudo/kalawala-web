@@ -9,7 +9,8 @@
  * so the components stay independent while the network sees a single call.
  */
 
-import { BookingLanguage, CalendarMonthResponse, getCalendarMonth } from './BookingApi.service';
+import { BookingLanguage, CalendarMonthResponse, getCalendarMonth, isPropertyNotBookableError } from './BookingApi.service';
+import { markNotBookable } from './PropertyCatalog.service';
 
 const resolvedMonths = new Map<string, CalendarMonthResponse>();
 const inFlightMonths = new Map<string, Promise<CalendarMonthResponse>>();
@@ -47,6 +48,13 @@ export function loadCalendarMonth(
       // corrected/clamped month lands under the key the caller will look up.
       resolvedMonths.set(calendarMonthKey(apartmentSlug, language, response.month || month), response);
       return response;
+    })
+    .catch((error) => {
+      // 404 property_not_bookable: the home was deleted in Smoobu. Tell the
+      // catalog, so the page swaps its booking sidebar for the notice even if
+      // the catalog request itself failed and left everything "bookable".
+      if (isPropertyNotBookableError(error)) markNotBookable(apartmentSlug);
+      throw error;
     })
     .finally(() => {
       inFlightMonths.delete(key);

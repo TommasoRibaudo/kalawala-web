@@ -137,6 +137,9 @@ export const it: Messages = {
     bathrooms: (count: number) => `${count} ${count === 1 ? 'bagno' : 'bagni'}`,
     upToGuests: (count: number) => `Fino a ${count} ${count === 1 ? 'ospite' : 'ospiti'}`,
     viewHomeCta: 'Vedi la casa →',
+    notBookableTitle: 'Al momento non prenotabile',
+    notBookableBody: (name: string) => `${name} al momento non accetta prenotazioni. Queste case sì:`,
+    notBookableSearchAll: 'Verifica la disponibilità di tutte le nostre case',
   },
   // Site-owned chat button shown before the visitor has consented to the
   // coastal-bot widget (src/components/ChatLauncher).

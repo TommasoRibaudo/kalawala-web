@@ -140,6 +140,9 @@ export const he: Messages = {
     bathrooms: (count: number) => `${count} ${count === 1 ? 'חדר רחצה' : 'חדרי רחצה'}`,
     upToGuests: (count: number) => `עד ${count} ${count === 1 ? 'אורח' : 'אורחים'}`,
     viewHomeCta: 'צפייה בבית →',
+    notBookableTitle: 'לא זמין להזמנה כרגע',
+    notBookableBody: (name: string) => `${name} לא מקבל הזמנות כרגע. הבתים האלה כן:`,
+    notBookableSearchAll: 'בדיקת זמינות בכל הבתים שלנו',
   },
   // Site-owned chat button shown before the visitor has consented to the
   // coastal-bot widget (src/components/ChatLauncher).

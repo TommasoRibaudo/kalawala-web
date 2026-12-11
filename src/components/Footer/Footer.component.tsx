@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PROPERTY_DISPLAY_NAMES, BLOG_ARTICLES } from '../../utils/constants';
+import { usePropertyCatalog } from '../../services/PropertyCatalog.service';
 import './Footer.style.scss';
 import { bookingPath, bookingLanguage, getMessages, type Locale } from '../../i18n';
 import { blogArticleHeading } from '../../i18n/blogArticleHeadings';
@@ -26,6 +27,7 @@ const FOOTER_GUIDE_ROUTE_KEYS = [
 const Footer: React.FC<IFooter> = ({ locale }) => {
   const m = getMessages(locale);
   const bookPath = bookingPath(locale);
+  const catalog = usePropertyCatalog();
 
   const footerGuides = FOOTER_GUIDE_ROUTE_KEYS.map((routeKey) =>
     BLOG_ARTICLES.find((article) => article.routeKey === routeKey),
@@ -38,7 +40,7 @@ const Footer: React.FC<IFooter> = ({ locale }) => {
           <div className="footer-col">
             <h4>{m.footer.ourHomes}</h4>
             <ul>
-              {Object.entries(PROPERTY_DISPLAY_NAMES).map(([code, name]) => {
+              {Object.entries(PROPERTY_DISPLAY_NAMES).filter(([code]) => catalog.isBookable(code)).map(([code, name]) => {
                 const key = routeKeyForSlug(code);
                 return key ? (
                   <li key={code}>

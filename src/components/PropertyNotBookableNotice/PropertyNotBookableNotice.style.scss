@@ -1,0 +1,30 @@
+.property-not-bookable {
+  background: #ffffff;
+  border: 1px solid rgba(41, 79, 68, 0.15);
+  border-radius: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+  padding: 18px;
+
+  &__title {
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+  }
+
+  &__body {
+    margin: 0 0 10px;
+  }
+
+  &__list {
+    margin: 0 0 14px;
+    padding-left: 1.1rem;
+
+    li {
+      margin-bottom: 4px;
+    }
+  }
+
+  &__search {
+    font-weight: 600;
+  }
+}

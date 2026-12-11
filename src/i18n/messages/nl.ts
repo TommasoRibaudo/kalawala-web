@@ -136,6 +136,9 @@ export const nl: Messages = {
     bathrooms: (count: number) => `${count} ${count === 1 ? 'badkamer' : 'badkamers'}`,
     upToGuests: (count: number) => `Tot ${count} ${count === 1 ? 'gast' : 'gasten'}`,
     viewHomeCta: 'Huis bekijken →',
+    notBookableTitle: 'Op dit moment niet te boeken',
+    notBookableBody: (name: string) => `${name} neemt op dit moment geen boekingen aan. Deze huizen wel:`,
+    notBookableSearchAll: 'Bekijk de beschikbaarheid van al onze huizen',
   },
 
   // Site-owned chat button shown before the visitor has consented to the

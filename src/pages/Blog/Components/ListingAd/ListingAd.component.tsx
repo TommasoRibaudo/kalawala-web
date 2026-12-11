@@ -7,13 +7,16 @@ import { SampleNextArrow, SamplePrevArrow } from "../../../../components/CustomS
 import { useMessages } from '../../../../i18n';
 import { pathForLegacyId } from '../../../../routes.config';
 import { isPrerender } from '../../../../utils/isPrerender';
+import { filterBookable, usePropertyCatalog } from '../../../../services/PropertyCatalog.service';
 
 interface IOtherListing {
     listings: ListingType[]
 }
 
-const ListingAd: FC<IOtherListing> = ({ listings }) => {
+const ListingAd: FC<IOtherListing> = ({ listings: allListings }) => {
     const m = useMessages();
+    const catalog = usePropertyCatalog();
+    const listings = filterBookable(allListings, (listing) => listing.name, catalog);
 
     // Seeded null, not window.innerWidth — react-snap's puppeteer viewport at
     // prerender time and a real visitor's viewport at hydration time are

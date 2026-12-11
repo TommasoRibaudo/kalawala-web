@@ -145,6 +145,9 @@ export const es: Messages = {
     bathrooms: (count: number) => `${count} ${count === 1 ? 'baño' : 'baños'}`,
     upToGuests: (count: number) => `Hasta ${count} ${count === 1 ? 'huésped' : 'huéspedes'}`,
     viewHomeCta: 'Ver casa →',
+    notBookableTitle: 'No disponible para reservar en este momento',
+    notBookableBody: (name: string) => `${name} no acepta reservas por ahora. Estas casas sí:`,
+    notBookableSearchAll: 'Ver disponibilidad en todas nuestras casas',
   },
 
   // Site-owned chat button shown before the visitor has consented to the

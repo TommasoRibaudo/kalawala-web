@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import './HelpMeChoose.style.scss';
 import { getMessages, type Locale } from '../../i18n';
 import { pathForKey, routeKeyForSlug } from '../../routes.config';
+import { filterBookable, usePropertyCatalog } from '../../services/PropertyCatalog.service';
 
 interface HelpMeChooseOption {
     emoji: string;
@@ -20,8 +21,10 @@ interface IHelpMeChoose {
     locale: Locale;
 }
 
-const HelpMeChoose: React.FC<IHelpMeChoose> = ({ title, titleHighlight, options, locale }) => {
+const HelpMeChoose: React.FC<IHelpMeChoose> = ({ title, titleHighlight, options: allOptions, locale }) => {
     const navigate = useNavigate();
+    const catalog = usePropertyCatalog();
+    const options = filterBookable(allOptions, (option) => option.houseLangCode, catalog);
 
     const handleClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
         // A real href already handles ctrl/cmd-click, middle-click and "open in

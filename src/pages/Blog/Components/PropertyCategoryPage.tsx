@@ -13,6 +13,7 @@ import { useLocale } from "../../../i18n";
 import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey, RouteKey } from "../../../routes.config";
 import { CATEGORY_PROPERTIES, propertyCategoryContent } from "../../../i18n/content/propertyCategories";
+import { filterBookable, usePropertyCatalog } from "../../../services/PropertyCatalog.service";
 
 type CategoryKey = keyof typeof CATEGORY_PROPERTIES;
 
@@ -31,9 +32,10 @@ const PropertyCategoryPage: React.FC<IPropertyCategoryPage> = ({ routeKey, categ
     const locale = useLocale();
     const content = propertyCategoryContent(categoryKey, locale);
     const houseCodes = CATEGORY_PROPERTIES[categoryKey];
-    const houses = houseCodes
+    const catalog = usePropertyCatalog();
+    const houses = filterBookable(houseCodes
         .map((code) => houseDataByLangCode(locale === 'es' ? `${code}ES` : code))
-        .filter((house): house is NonNullable<typeof house> => house !== undefined);
+        .filter((house): house is NonNullable<typeof house> => house !== undefined), (house) => house.houseLangCode, catalog);
 
     useEffect(() => {
         window.scrollTo(0, 0);

@@ -4,6 +4,7 @@ import { ListingType } from "../../../../utils/types";
 import { useLocale, useMessages } from "../../../../i18n";
 import { houseDataByLangCode } from "../../../../utils/constants";
 import HomeCard from "../../../../components/OurHomes/Components/HomeCard.component";
+import { filterBookable, usePropertyCatalog } from "../../../../services/PropertyCatalog.service";
 
 interface IOtherListings {
     currentListing: string
@@ -34,9 +35,12 @@ const langCodeForName = (name: string) => baseName(name).replace(/\s/g, "")
 const OtherListings: FC<IOtherListings> = ({ currentListing, listings }) => {
     const locale = useLocale()
     const m = useMessages()
+    // Homes deleted in Smoobu are not suggested; their pages stay up.
+    const catalog = usePropertyCatalog()
+    const bookableListings = filterBookable(listings, (listing) => listing.name, catalog)
 
     const cards = useMemo(
-        () => listings
+        () => bookableListings
             .filter(listing => baseName(listing.name) !== baseName(currentListing))
             .map(({ name, mainImage }) => {
                 const houseLangCode = langCodeForName(name)
@@ -44,7 +48,7 @@ const OtherListings: FC<IOtherListings> = ({ currentListing, listings }) => {
                 return houseData ? { name: baseName(name), mainImage, houseLangCode, houseData } : null
             })
             .filter((card): card is NonNullable<typeof card> => card !== null),
-        [listings, currentListing]
+        [bookableListings, currentListing]
     )
 
     if (cards.length === 0) {

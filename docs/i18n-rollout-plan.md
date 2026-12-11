@@ -22,8 +22,8 @@ resume without re-investigating the codebase.
 | | |
 |---|---|
 | **Current phase** | **Nine languages, one (Dutch/`nl`) not yet shipped.** Eight languages (EN/ES/DE/FR/IT/PT/HE/HI) have been live and independently verified in production since 2026-08-10 (PRs #52, #54, #60, #61). A ninth, Dutch, was found built out in full but uncommitted, verified, and opened as PR #62 (branch `feat/i18n-phase-12-dutch`) — see [Phase 12](#phase-12--dutch-nl-ninth-language). Phase 11's P0 and P1/P2 items are all now done. P1/P2 minus hydration cause #3 opened as PR #63 (branch `fix/i18n-phase-11-p1-p2`, stacked on PR #62). Hydration cause #3 itself fixed and committed (not yet PR'd) on `fix/hydration-cause-3-manual-loader`, stacked on #63 — see the 2026-08-11 "Hydration cause #3 fixed" session log entry. **Phase 10 (GSC submission and monitoring) is done** — sitemap resubmitted and re-read (176 pages), indexing requested on all 8 home pages + 2 listings, Indexing/Enhancements/Crawl-stats reports checked directly against the live property, and 2/6/12-week monitoring reminders scheduled (2026-08-23/09-20/11-01); only the time-gated traffic comparisons themselves remain. Next: merge/deploy #62 → #63 → the hydration branch (open its PR first). |
-| **Last updated** | 2026-12-10 |
-| **Branch(es) in flight** | PR #174 (`feat/catalog-bookable`, into `dev`, not i18n: the site follows the booking engine's catalog, see the 2026-12-10 session log). PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
+| **Last updated** | 2026-12-11 |
+| **Branch(es) in flight** | `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
 | **Blocked on** | Nothing blocking. PostHog export (organic sessions, EN vs ES, 12 months) is still the one open Phase 0 owner action. A residual set of ~15-18 harmless-but-unexplained hydration console warnings is filed as a follow-up in the 2026-08-11 session log — needs a temporary non-minified dev build to pin down further, not blocking. `PROPERTY_MARKETING_CONFIG`/`locale === 'es'` fallback pattern from the Phase 8 session log still renders English for six locales in ~15 files — graceful, not broken, owner decision on a fast-follow still open. `VacationRental` structured data (flagged 2026-08-09 checking GSC Enhancements) — **fixed**, see PR #78. |
 
 Phase progress:
@@ -3031,3 +3031,60 @@ is refused at `POST /api/holds` / `/api/deposit-holds` (409) and
   `/en/geco`, `/es/geco`, `/`.
 - Next: owner reviews and merges #174. `reactSnap.include` in `package.json`
   is stale on `dev` (prebuild regenerates it); worth a separate commit.
+
+### 2026-12-11 — Blog booking prompts, nearby dates on empty searches
+
+Not i18n work. Prompted by Search Console (3 months: 1.21K clicks, 90.5K
+impressions, ~95% of impressions on blog guides) and PostHog (visitors who
+landed on blog pages from Google ran zero booking searches; 99 of 658
+searches in 30 days returned no home).
+
+- `src/components/BlogBookingPrompt/`: a headline + date search placed right
+  after the part of the article a reader came for: weather hub (after the
+  month table), every monthly weather page (after the snapshot, "Coming in
+  December?"), MEPE bus hours (after the San José timetable) and best time to
+  visit (after the intro). Copy in all 9 locales under
+  `blog.bookingPrompt`.
+- `BookingSearchWidget` takes `source="blog"` → `src=widget_blog`; every
+  blog search box now sends it, and `/book` accepts it, so `booking_search`
+  can be broken down by blog vs homepage hero.
+- Empty search results now show up to 3 stays of the same length within a
+  week either side (then +10/+14 days), from the homes' public calendars
+  (`src/utils/nearbyStays.ts`, `src/components/NearbyStays/`), not extra
+  searches, which are rate-limited. Picking one re-runs the search with
+  source `nearby_dates`. New PostHog events `nearby_dates_offered` and
+  `nearby_date_selected`. Strings in `Booking.i18n.ts` (9 languages).
+- Titles/meta of the weather and bus pages were **not** changed: they were
+  rewritten on 2026-12-08 (`a8471c3`) and need ~4 weeks of GSC data first.
+  Re-check CTR for `/es/weather-puerto-viejo/` and `/es/bushours/` around
+  2027-01-10.
+- Separate repo: booking-server branch `feat/server-booking-confirmed`
+  (commit `c819bbe`, worktree `../booking-server-confirmed-capture`, not
+  pushed) sends `booking_confirmed_server` to PostHog on every confirmation
+  path. Needs `posthog_project_api_key` in the prod tfvars to turn on. It also
+  found that server-side GA4/Meta conversions appear never to be enabled
+  (secrets read but not copied into the reporter config): worth checking.
+- `/book?when=…` date shortcuts for ad links (`src/utils/dateShortcuts.ts`,
+  `src/services/availabilityShortcuts.ts`): `this-weekend`, `next-weekend`,
+  `next-week`, `in-N-days`, `christmas` (23→26 Dec), `year-end` (30 Dec→2 Jan),
+  `easter` (Holy Wednesday→Easter Sunday), plus `first-available` and
+  `first-available-weekend` read from the homes' calendars (optional
+  `month=YYYY-MM`). Spanish aliases (`proximo-fin-de-semana`, `navidad`,
+  `fin-de-ano`, `semana-santa`, `primer-fin-de-semana-disponible`…).
+  `nights=N` overrides the length. Explicit dates win. The URL is rewritten to
+  the concrete dates; searches carry source `link_<shortcut>`.
+- Meta Ads (read-only review): Traffic campaign `Kalawala_Traffic_CRESP_MID_NOV2025`
+  spent $889.91 in 30 days, optimised for landing-page views, linking to
+  `/HomeES`. Pixel had 508 `Search` and 1 `Purchase` in 28 days, browser only.
+  Recommended: a Sales campaign optimised for `Search`, links to `/es/book`
+  with `when=` shortcuts. Opening the ad editor left an unpublished draft that
+  the owner should discard.
+- Meta `Search` now means a guest asked for dates: a search the page runs on
+  load (a link with dates, or a `when=` shortcut) still goes to PostHog as
+  `booking_search` with `automatic: true`, but skips the pixel. Otherwise an
+  ad optimised for Search would count every click on a dated link. The widget
+  hop (`autoSearch=true`) and nearby-date picks still fire it.
+- Validation: Jest 1053/1054 (only the pre-existing `amenityLabels` failure),
+  `tsc` clean, ESLint no new warnings. No production build or Playwright run
+  this session.
+

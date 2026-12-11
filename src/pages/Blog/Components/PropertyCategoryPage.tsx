@@ -92,7 +92,7 @@ const PropertyCategoryPage: React.FC<IPropertyCategoryPage> = ({ routeKey, categ
                         <h2 className="smoobu-title">{content.ctaHeading}</h2>
                         <p>{content.ctaText}</p>
                         <div className="smoobu-wrapper">
-                            <BookingSearchWidget locale={locale} variant="hero" />
+                            <BookingSearchWidget locale={locale} variant="hero" source="blog" />
                         </div>
                     </div>
                 </Col>

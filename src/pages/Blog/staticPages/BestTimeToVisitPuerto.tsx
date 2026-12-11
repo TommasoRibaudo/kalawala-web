@@ -8,6 +8,7 @@ import { Helmet } from "react-helmet";
 import OtherBlogs from "../Components/OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
+import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
@@ -90,6 +91,8 @@ const BestTimeToVisitPuerto = () => {
                         <p>{content.introParagraphs[0]}</p>
                         <p>{content.introParagraphs[1]}</p>
 
+                        <BlogBookingPrompt locale={locale} topic="bestTime" />
+
                         {/* Stay Recommendation Component - positioned in middle of article */}
                         <StayRecommendation
                             title={content.stayRecommendationTitle}
@@ -165,7 +168,7 @@ const BestTimeToVisitPuerto = () => {
                     >
                         <h2 className="smoobu-title">{m.blog.bookYourStay}</h2>
                         <div className="smoobu-wrapper">
-                            <BookingSearchWidget locale={locale} variant="hero" />
+                            <BookingSearchWidget locale={locale} variant="hero" source="blog" />
                         </div>
                     </div>
 

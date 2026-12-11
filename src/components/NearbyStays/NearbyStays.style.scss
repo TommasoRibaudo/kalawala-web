@@ -1,0 +1,60 @@
+@import '../../styles/variables';
+
+.nearby-stays {
+  margin-top: 8px;
+
+  &__title {
+    color: $kalawala-darker-green;
+    font-size: 20px;
+    margin: 0 0 4px;
+  }
+
+  &__intro {
+    font-size: 15px !important;
+    margin: 0 0 12px !important;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+
+  &__option {
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid rgba(41, 79, 68, 0.35);
+    border-radius: 8px;
+    color: $kalawala-darker-green;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 14px;
+    text-align: start;
+    transition: border-color 0.2s ease, background 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(41, 79, 68, 0.06);
+      border-color: $kalawala-darker-green;
+    }
+  }
+
+  &__dates {
+    font-weight: 600;
+  }
+
+  &__homes {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  &__loading {
+    font-size: 15px !important;
+    font-style: italic;
+  }
+}

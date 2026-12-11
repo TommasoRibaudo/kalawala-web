@@ -25,6 +25,12 @@ interface BookingSearchWidgetProps {
    * the whole portfolio and there is no single home to price.
    */
   apartmentSlug?: string;
+  /**
+   * Where this widget sits, for funnel attribution. Defaults to the variant
+   * ('widget_hero' / 'widget_sidebar'); blog articles pass 'blog' so their
+   * searches are told apart from the homepage hero they look identical to.
+   */
+  source?: 'blog';
 }
 
 /**
@@ -222,6 +228,7 @@ const BookingSearchWidget = forwardRef<BookingSearchWidgetHandle, BookingSearchW
   defaultGuests = 2,
   variant = 'sidebar',
   apartmentSlug,
+  source,
 }, ref) => {
   const navigate = useNavigate();
   const lang = bookingLanguage(locale);
@@ -375,7 +382,7 @@ const BookingSearchWidget = forwardRef<BookingSearchWidgetHandle, BookingSearchW
       // The search itself runs on /book, so without this every search looks
       // like it started there and the funnel cannot tell which entry point —
       // homepage hero or listing sidebar — actually drives bookings.
-      src: variant === 'hero' ? 'widget_hero' : 'widget_sidebar',
+      src: source === 'blog' ? 'widget_blog' : variant === 'hero' ? 'widget_hero' : 'widget_sidebar',
     });
     // Promotes this home to the top of the results. The search still returns the
     // whole portfolio — see the results page for how the two are laid out.

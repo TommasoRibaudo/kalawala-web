@@ -8,6 +8,7 @@ import { Helmet } from "react-helmet";
 import OtherBlogs from "../Components/OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
+import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
@@ -126,6 +127,8 @@ const BusHours = () => {
                             <Link to={pathForKey("blogSanjoseOptions", locale)}><strong>{internalLinkLabel("blogSanjoseOptions", locale)}</strong></Link>
                         </p>
                         <br />
+                        <BlogBookingPrompt locale={locale} topic="bus" />
+
                         <h3><strong>{content.limonHeading}</strong></h3>
                         <p>{content.limonIntro}</p>
                         <SplitScheduleTable content={content} rows={LIMON_PUERTO_VIEJO_SCHEDULE} />
@@ -228,7 +231,7 @@ const BusHours = () => {
                     <div className="blog-smoobu-container" style={{ maxWidth: 1000, marginTop: "2rem", marginBottom: "2rem" }}>
                         <h2 className="smoobu-title">{m.blog.bookYourStay}</h2>
                         <div className="smoobu-wrapper">
-                            <BookingSearchWidget locale={locale} variant="hero" />
+                            <BookingSearchWidget locale={locale} variant="hero" source="blog" />
                         </div>
                     </div>
 

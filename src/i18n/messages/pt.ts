@@ -103,6 +103,14 @@ export const pt: Messages = {
   blog: {
     weatherVariabilityNote: 'O tempo em Puerto Viejo muda depressa, às vezes várias vezes no mesmo dia. Use isto como guia de um ano típico, não como garantia.',
     bookYourStay: 'Reserve a sua estadia',
+    bookingPrompt: {
+      weatherTitle: 'Já tem datas?',
+      weatherMonthTitle: 'Vem em {month}?',
+      busTitle: 'Vai de autocarro para Puerto Viejo?',
+      bestTimeTitle: 'Já escolheu a época?',
+      subtitle: 'Escolha as suas datas e veja quais das nossas casas estão livres e quanto custam. Reservando direto tem o nosso melhor preço.',
+      busSubtitle: 'Resolva também onde ficar: escolha as suas datas e veja quais das nossas casas estão livres.',
+    },
     indexTitle: 'Guias de viagem de Puerto Viejo | Reservas Kalawala',
     indexDescription:
       'Dez guias locais sobre Puerto Viejo de Talamanca: como chegar, como circular e o que fazer depois de lá estar.',

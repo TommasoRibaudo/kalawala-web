@@ -125,6 +125,14 @@ export const en = {
 
   blog: {
     bookYourStay: 'Book Your Stay',
+    bookingPrompt: {
+      weatherTitle: 'Already know your dates?',
+      weatherMonthTitle: 'Coming in {month}?',
+      busTitle: 'Taking the bus to Puerto Viejo?',
+      bestTimeTitle: 'Picked your season?',
+      subtitle: 'Pick your dates to see which of our homes are free and what they cost. Booking direct gets you our best price.',
+      busSubtitle: 'Sort out where you\'ll stay too: pick your dates to see which of our homes are free.',
+    },
     weatherVariabilityNote: 'Puerto Viejo weather changes quickly, sometimes several times in one day. Use this as a guide to a typical year, not a guarantee.',
     indexTitle: 'Puerto Viejo Travel Guides | Reservas Kalawala',
     indexDescription:

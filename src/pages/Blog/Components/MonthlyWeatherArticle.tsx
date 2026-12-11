@@ -8,6 +8,7 @@ import { Helmet } from "react-helmet";
 import OtherBlogs from "./OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
+import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
@@ -116,6 +117,8 @@ const MonthlyWeatherArticle: FC<IMonthlyWeatherArticle> = ({ month, routeKey, sl
                         </div>
                         <br />
 
+                        <BlogBookingPrompt locale={locale} topic="weather" month={month} />
+
                         <h2>{content.whatItsLikeHeading}</h2>
                         {content.whatItsLikeParagraphs.map((p, i) => <p key={i}>{p}</p>)}
                         <br />
@@ -165,7 +168,7 @@ const MonthlyWeatherArticle: FC<IMonthlyWeatherArticle> = ({ month, routeKey, sl
                     <div className="blog-smoobu-container" style={{ maxWidth: 1000, marginTop: '2rem', marginBottom: '2rem' }}>
                         <h2 className="smoobu-title">{m.blog.bookYourStay}</h2>
                         <div className="smoobu-wrapper">
-                            <BookingSearchWidget locale={locale} variant="hero" />
+                            <BookingSearchWidget locale={locale} variant="hero" source="blog" />
                         </div>
                     </div>
 

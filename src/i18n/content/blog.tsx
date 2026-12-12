@@ -10601,21 +10601,21 @@ const beaches: Partial<Record<Locale, BeachesContent>> = {
     beaches: [
       { name: 'Playa Negra', description: 'Just north of town, an easy black-sand beach that is great for a stroll and a sunset, with calmer water than the surf beaches.' },
       { name: 'Playa Cocles', description: 'The big surf beach a couple of kilometres south of town. Popular and lively, with seasonal lifeguards, but the currents are strong, so it suits surfing and sunbathing more than an easy swim.' },
-      { name: 'Playa Chiquita', description: 'Not one beach but a string of small, calm, reef-sheltered coves tucked behind the jungle. Quiet and good for swimming and snorkelling, and where several of our villas sit.' },
+      { name: 'Playa Chiquita', description: 'Not one beach but a string of small reef coves tucked behind the jungle. Quiet, with sheltered pools for a swim or a snorkel at high tide. At low tide the coral is exposed and sharp, so stay out of the water. Several of our villas are here.' },
       { name: 'Punta Uva', description: 'The postcard beach: turquoise water, a jungle-covered point and some of the calmest, clearest swimming and snorkelling on the coast. A local favourite.' },
       { name: 'Manzanillo', description: 'At the end of the road, the gateway to the Gandoca-Manzanillo refuge. Calm, clear water, a living reef offshore, and a laid-back village with a couple of great sodas.' },
     ],
     bestForHeading: 'Which beach for what',
     bestForIntro: 'A quick way to choose:',
     bestForItems: [
-      'Calm swimming and families → Punta Uva, the Playa Chiquita coves, Manzanillo',
+      'Calm swimming and families → Punta Uva, the Playa Chiquita coves at high tide, Manzanillo',
       'Snorkelling → Punta Uva and Manzanillo, on calm, clear days',
       'Surfing → Playa Cocles, and the famous Salsa Brava reef break for experts only',
       'A sunset stroll near town → Playa Negra',
     ],
     safetyHeading: 'Staying safe in the water',
     safetyParagraph:
-      'Rip currents are real on the more exposed beaches, especially Playa Cocles. Swim where the water is calm and other people are in, keep an eye on children, and when in doubt choose the sheltered coves at Punta Uva or Playa Chiquita. The sea here changes from day to day, so check conditions before you dive in.',
+      'Rip currents are real on the more exposed beaches, especially Playa Cocles, which has lifeguards from 9:00 to 17:00. For an easy swim, Punta Uva is usually the calmest, as long as you keep away from the channel at its east end. Playa Chiquita\'s reef pools are fine at high tide, but at low tide the coral is exposed and sharp, so stay out of the water. The sea here changes from day to day, so check conditions before you go in.',
     takeawaysHeading: 'Key takeaways',
     takeawaysParagraph:
       'Puerto Viejo’s beaches run from the surf of Playa Cocles to the calm, clear water of Punta Uva and Manzanillo, with the sheltered Playa Chiquita coves in between. Pick the beach that matches what you want, whether that is a swim, a surf or a snorkel, respect the currents, and you have one of the best stretches of coast in Costa Rica on your doorstep.',
@@ -10636,21 +10636,21 @@ const beaches: Partial<Record<Locale, BeachesContent>> = {
     beaches: [
       { name: 'Playa Negra', description: 'Justo al norte del pueblo, una playa de arena negra fácil de disfrutar, ideal para caminar y ver el atardecer, con agua más tranquila que las playas de surf.' },
       { name: 'Playa Cocles', description: 'La gran playa de surf, a un par de kilómetros al sur del pueblo. Popular y animada, con salvavidas por temporadas, pero de corrientes fuertes, así que es más para surfear y tomar el sol que para nadar tranquilo.' },
-      { name: 'Playa Chiquita', description: 'No es una sola playa, sino una serie de pequeñas calas tranquilas y protegidas por el arrecife, escondidas tras la selva. Tranquilas y buenas para nadar y hacer snorkel, y donde se ubican varias de nuestras villas.' },
+      { name: 'Playa Chiquita', description: 'No es una sola playa, sino una serie de pequeñas calas de arrecife escondidas tras la selva. Tranquilas, con pozas protegidas para nadar o hacer snorkel con marea alta. Con marea baja el coral queda expuesto y corta, así que no entres al agua. Aquí están varias de nuestras villas.' },
       { name: 'Punta Uva', description: 'La playa de postal: agua turquesa, una punta cubierta de selva y de los baños y snorkel más tranquilos y claros de la costa. Una favorita local.' },
       { name: 'Manzanillo', description: 'Al final de la carretera, la entrada al refugio Gandoca-Manzanillo. Agua tranquila y clara, un arrecife vivo mar adentro y un pueblo relajado con un par de sodas estupendas.' },
     ],
     bestForHeading: 'Qué playa para qué',
     bestForIntro: 'Una forma rápida de elegir:',
     bestForItems: [
-      'Baño tranquilo y familias → Punta Uva, las calas de Playa Chiquita, Manzanillo',
+      'Baño tranquilo y familias → Punta Uva, las calas de Playa Chiquita con marea alta, Manzanillo',
       'Snorkel → Punta Uva y Manzanillo, en días tranquilos y claros',
       'Surf → Playa Cocles, y el famoso arrecife de Salsa Brava solo para expertos',
       'Un paseo al atardecer cerca del pueblo → Playa Negra',
     ],
     safetyHeading: 'Cuidarte en el agua',
     safetyParagraph:
-      'Las corrientes de resaca son reales en las playas más expuestas, sobre todo en Playa Cocles. Nada donde el agua esté tranquila y haya más gente, vigila a los niños y, ante la duda, elige las calas protegidas de Punta Uva o Playa Chiquita. El mar aquí cambia de un día a otro, así que revisa las condiciones antes de entrar.',
+      'Las corrientes de resaca son reales en las playas más expuestas, sobre todo en Playa Cocles, que tiene guardavidas de 9:00 a 17:00. Para nadar tranquilo, Punta Uva suele ser la más calma, siempre que te alejes del canal de su extremo este. Las pozas de arrecife de Playa Chiquita están bien con marea alta, pero con marea baja el coral queda expuesto y corta, así que no entres al agua. El mar aquí cambia de un día a otro, así que revisa las condiciones antes de entrar.',
     takeawaysHeading: 'Puntos clave',
     takeawaysParagraph:
       'Las playas de Puerto Viejo van del surf de Playa Cocles al agua tranquila y clara de Punta Uva y Manzanillo, con las calas protegidas de Playa Chiquita en medio. Elige la playa según lo que busques, ya sea nadar, surfear o hacer snorkel, respeta las corrientes y tendrás uno de los mejores tramos de costa de Costa Rica a un paso.',
@@ -10671,21 +10671,21 @@ const beaches: Partial<Record<Locale, BeachesContent>> = {
     beaches: [
       { name: 'Playa Negra', description: 'Direkt nördlich des Ortes, ein unkomplizierter Strand mit schwarzem Sand, ideal für einen Spaziergang und den Sonnenuntergang, mit ruhigerem Wasser als die Surfstrände.' },
       { name: 'Playa Cocles', description: 'Der große Surfstrand ein paar Kilometer südlich des Ortes. Beliebt und lebhaft, mit saisonalen Rettungsschwimmern, aber starken Strömungen, also eher zum Surfen und Sonnen als zum entspannten Schwimmen.' },
-      { name: 'Playa Chiquita', description: 'Nicht ein Strand, sondern eine Reihe kleiner, ruhiger, vom Riff geschützter Buchten, versteckt hinter dem Dschungel. Ruhig und gut zum Schwimmen und Schnorcheln, und hier liegen mehrere unserer Villen.' },
+      { name: 'Playa Chiquita', description: 'Nicht ein Strand, sondern eine Reihe kleiner Riffbuchten, versteckt hinter dem Dschungel. Ruhig, mit geschützten Becken zum Schwimmen oder Schnorcheln bei Flut. Bei Ebbe liegt die Koralle frei und ist scharfkantig, dann also nicht ins Wasser gehen. Hier liegen mehrere unserer Villen.' },
       { name: 'Punta Uva', description: 'Der Postkartenstrand: türkisfarbenes Wasser, eine dschungelbewachsene Landspitze und das ruhigste, klarste Schwimmen und Schnorcheln der Küste. Ein Favorit der Einheimischen.' },
       { name: 'Manzanillo', description: 'Am Ende der Straße, das Tor zum Schutzgebiet Gandoca-Manzanillo. Ruhiges, klares Wasser, ein lebendes Riff vor der Küste und ein entspanntes Dorf mit ein paar tollen Sodas.' },
     ],
     bestForHeading: 'Welcher Strand wofür',
     bestForIntro: 'Eine schnelle Entscheidungshilfe:',
     bestForItems: [
-      'Ruhiges Schwimmen und Familien → Punta Uva, die Buchten von Playa Chiquita, Manzanillo',
+      'Ruhiges Schwimmen und Familien → Punta Uva, die Buchten von Playa Chiquita bei Flut, Manzanillo',
       'Schnorcheln → Punta Uva und Manzanillo, an ruhigen, klaren Tagen',
       'Surfen → Playa Cocles und der berühmte Riffbreak Salsa Brava, nur für Profis',
       'Ein Sonnenuntergangsspaziergang nahe dem Ort → Playa Negra',
     ],
     safetyHeading: 'Sicherheit im Wasser',
     safetyParagraph:
-      'Brandungsrückströmungen sind an den offeneren Stränden real, besonders an Playa Cocles. Schwimmen Sie dort, wo das Wasser ruhig ist und andere im Wasser sind, behalten Sie Kinder im Auge, und wählen Sie im Zweifel die geschützten Buchten von Punta Uva oder Playa Chiquita. Das Meer wechselt hier von Tag zu Tag, prüfen Sie also die Bedingungen, bevor Sie hineingehen.',
+      'Brandungsrückströmungen sind an den offeneren Stränden real, besonders an Playa Cocles, wo von 9:00 bis 17:00 Rettungsschwimmer im Dienst sind. Zum entspannten Schwimmen ist Punta Uva meist am ruhigsten, solange Sie sich vom Kanal am Ostende fernhalten. Die Riffbecken von Playa Chiquita sind bei Flut in Ordnung, bei Ebbe liegt die Koralle aber frei und ist scharfkantig, dann also nicht ins Wasser gehen. Das Meer wechselt hier von Tag zu Tag, prüfen Sie also die Bedingungen, bevor Sie hineingehen.',
     takeawaysHeading: 'Das Wichtigste in Kürze',
     takeawaysParagraph:
       'Puerto Viejos Strände reichen vom Surf von Playa Cocles bis zum ruhigen, klaren Wasser von Punta Uva und Manzanillo, mit den geschützten Buchten von Playa Chiquita dazwischen. Passen Sie den Strand an das an, was Sie wollen, ob Schwimmen, Surfen oder Schnorcheln, respektieren Sie die Strömungen, und Sie haben einen der schönsten Küstenabschnitte Costa Ricas vor der Tür.',
@@ -10706,21 +10706,21 @@ const beaches: Partial<Record<Locale, BeachesContent>> = {
     beaches: [
       { name: 'Playa Negra', description: 'Juste au nord du village, une plage de sable noir facile d’accès, idéale pour une promenade et un coucher de soleil, avec une eau plus calme que les plages de surf.' },
       { name: 'Playa Cocles', description: 'La grande plage de surf, à quelques kilomètres au sud du village. Populaire et animée, avec des sauveteurs en saison, mais des courants forts, donc plutôt pour surfer et bronzer que pour nager tranquillement.' },
-      { name: 'Playa Chiquita', description: 'Pas une plage, mais une série de petites criques calmes abritées par le récif, cachées derrière la jungle. Tranquilles et bonnes pour la baignade et le snorkeling, et c’est là que se trouvent plusieurs de nos villas.' },
+      { name: 'Playa Chiquita', description: 'Pas une plage, mais une série de petites criques de récif cachées derrière la jungle. Tranquilles, avec des piscines abritées pour nager ou faire du snorkeling à marée haute. À marée basse, le corail est à nu et coupant : n’entrez pas dans l’eau. Plusieurs de nos villas se trouvent ici.' },
       { name: 'Punta Uva', description: 'La plage de carte postale : eau turquoise, une pointe couverte de jungle et parmi les baignades et le snorkeling les plus calmes et clairs de la côte. Une préférée des locaux.' },
       { name: 'Manzanillo', description: 'Au bout de la route, la porte d’entrée du refuge Gandoca-Manzanillo. Eau calme et claire, un récif vivant au large et un village décontracté avec quelques excellentes sodas.' },
     ],
     bestForHeading: 'Quelle plage pour quoi',
     bestForIntro: 'Pour choisir rapidement :',
     bestForItems: [
-      'Baignade calme et familles → Punta Uva, les criques de Playa Chiquita, Manzanillo',
+      'Baignade calme et familles → Punta Uva, les criques de Playa Chiquita à marée haute, Manzanillo',
       'Snorkeling → Punta Uva et Manzanillo, par temps calme et clair',
       'Surf → Playa Cocles, et le célèbre récif de Salsa Brava réservé aux experts',
       'Une balade au coucher du soleil près du village → Playa Negra',
     ],
     safetyHeading: 'Rester en sécurité dans l’eau',
     safetyParagraph:
-      'Les courants d’arrachement sont bien réels sur les plages les plus exposées, surtout Playa Cocles. Nagez là où l’eau est calme et où d’autres se baignent, gardez un œil sur les enfants et, en cas de doute, choisissez les criques abritées de Punta Uva ou Playa Chiquita. La mer change ici d’un jour à l’autre, vérifiez donc les conditions avant de vous baigner.',
+      'Les courants d’arrachement sont bien réels sur les plages les plus exposées, surtout Playa Cocles, surveillée par des sauveteurs de 9 h à 17 h. Pour une baignade tranquille, Punta Uva est en général la plus calme, à condition de rester loin du chenal à son extrémité est. Les piscines de récif de Playa Chiquita conviennent à marée haute, mais à marée basse le corail est à nu et coupant : n’entrez pas dans l’eau. La mer change ici d’un jour à l’autre, vérifiez donc les conditions avant de vous baigner.',
     takeawaysHeading: 'À retenir',
     takeawaysParagraph:
       'Les plages de Puerto Viejo vont du surf de Playa Cocles à l’eau calme et claire de Punta Uva et Manzanillo, avec les criques abritées de Playa Chiquita entre les deux. Choisissez la plage selon vos envies, que ce soit nager, surfer ou faire du snorkeling, respectez les courants, et vous aurez l’un des plus beaux tronçons de côte du Costa Rica à votre porte.',
@@ -10741,21 +10741,21 @@ const beaches: Partial<Record<Locale, BeachesContent>> = {
     beaches: [
       { name: 'Playa Negra', description: 'Appena a nord del paese, una comoda spiaggia di sabbia nera, ottima per una passeggiata e per il tramonto, con acqua più calma rispetto alle spiagge da surf.' },
       { name: 'Playa Cocles', description: 'La grande spiaggia da surf, un paio di chilometri a sud del paese. Popolare e vivace, con bagnini stagionali, ma correnti forti, quindi più per surfare e prendere il sole che per nuotare tranquilli.' },
-      { name: 'Playa Chiquita', description: 'Non una spiaggia sola, ma una serie di piccole cale tranquille protette dalla barriera, nascoste dietro la giungla. Tranquille e adatte a nuotare e fare snorkeling, e dove si trovano diverse delle nostre ville.' },
+      { name: 'Playa Chiquita', description: 'Non una spiaggia sola, ma una serie di piccole cale di barriera nascoste dietro la giungla. Tranquille, con piscine riparate per nuotare o fare snorkeling con l’alta marea. Con la bassa marea il corallo affiora ed è tagliente, quindi non entrare in acqua. Qui si trovano diverse delle nostre ville.' },
       { name: 'Punta Uva', description: 'La spiaggia da cartolina: acqua turchese, una punta coperta di giungla e alcuni dei bagni e degli snorkeling più calmi e limpidi della costa. Una preferita dai local.' },
       { name: 'Manzanillo', description: 'Alla fine della strada, la porta d’accesso al rifugio Gandoca-Manzanillo. Acqua calma e limpida, una barriera viva al largo e un paese rilassato con un paio di ottime sodas.' },
     ],
     bestForHeading: 'Quale spiaggia per cosa',
     bestForIntro: 'Un modo rapido per scegliere:',
     bestForItems: [
-      'Nuoto tranquillo e famiglie → Punta Uva, le cale di Playa Chiquita, Manzanillo',
+      'Nuoto tranquillo e famiglie → Punta Uva, le cale di Playa Chiquita con l’alta marea, Manzanillo',
       'Snorkeling → Punta Uva e Manzanillo, nelle giornate calme e limpide',
       'Surf → Playa Cocles e il famoso reef break di Salsa Brava, solo per esperti',
       'Una passeggiata al tramonto vicino al paese → Playa Negra',
     ],
     safetyHeading: 'Sicurezza in acqua',
     safetyParagraph:
-      'Le correnti di risacca sono reali sulle spiagge più esposte, soprattutto a Playa Cocles. Nuota dove l’acqua è calma e ci sono altre persone in acqua, tieni d’occhio i bambini e, nel dubbio, scegli le cale riparate di Punta Uva o Playa Chiquita. Qui il mare cambia di giorno in giorno, quindi controlla le condizioni prima di tuffarti.',
+      'Le correnti di risacca sono reali sulle spiagge più esposte, soprattutto a Playa Cocles, dove ci sono bagnini dalle 9:00 alle 17:00. Per una nuotata tranquilla, Punta Uva è di solito la più calma, purché tu stia lontano dal canale all’estremità est. Le piscine di barriera di Playa Chiquita vanno bene con l’alta marea, ma con la bassa marea il corallo affiora ed è tagliente, quindi non entrare in acqua. Qui il mare cambia di giorno in giorno, quindi controlla le condizioni prima di tuffarti.',
     takeawaysHeading: 'Punti chiave',
     takeawaysParagraph:
       'Le spiagge di Puerto Viejo vanno dal surf di Playa Cocles all’acqua calma e limpida di Punta Uva e Manzanillo, con le cale riparate di Playa Chiquita nel mezzo. Scegli la spiaggia in base a ciò che cerchi, che sia nuoto, surf o snorkeling, rispetta le correnti, e avrai uno dei tratti di costa più belli della Costa Rica a due passi.',
@@ -10776,21 +10776,21 @@ const beaches: Partial<Record<Locale, BeachesContent>> = {
     beaches: [
       { name: 'Playa Negra', description: 'Logo ao norte da vila, uma praia de areia preta fácil de curtir, ótima para um passeio e para o pôr do sol, com água mais calma que as praias de surfe.' },
       { name: 'Playa Cocles', description: 'A grande praia de surfe, a alguns quilômetros ao sul da vila. Popular e animada, com salva-vidas por temporada, mas correntes fortes, então mais para surfar e tomar sol do que para nadar tranquilo.' },
-      { name: 'Playa Chiquita', description: 'Não é uma praia só, mas uma sequência de pequenas enseadas calmas protegidas pelo recife, escondidas atrás da selva. Tranquilas e boas para nadar e fazer snorkel, e onde ficam várias das nossas villas.' },
+      { name: 'Playa Chiquita', description: 'Não é uma praia só, mas uma sequência de pequenas enseadas de recife escondidas atrás da selva. Tranquilas, com piscinas protegidas para nadar ou fazer snorkel na maré alta. Na maré baixa o coral fica exposto e cortante, então não entre na água. Várias das nossas villas ficam aqui.' },
       { name: 'Punta Uva', description: 'A praia de cartão-postal: água turquesa, uma ponta coberta de selva e alguns dos banhos e snorkel mais calmos e claros da costa. Uma favorita dos locais.' },
       { name: 'Manzanillo', description: 'No fim da estrada, a porta de entrada do refúgio Gandoca-Manzanillo. Água calma e clara, um recife vivo mar adentro e uma vila tranquila com um par de ótimas sodas.' },
     ],
     bestForHeading: 'Qual praia para quê',
     bestForIntro: 'Uma forma rápida de escolher:',
     bestForItems: [
-      'Banho tranquilo e famílias → Punta Uva, as enseadas de Playa Chiquita, Manzanillo',
+      'Banho tranquilo e famílias → Punta Uva, as enseadas de Playa Chiquita na maré alta, Manzanillo',
       'Snorkel → Punta Uva e Manzanillo, em dias calmos e claros',
       'Surfe → Playa Cocles e o famoso recife de Salsa Brava, só para experientes',
       'Um passeio ao pôr do sol perto da vila → Playa Negra',
     ],
     safetyHeading: 'Segurança na água',
     safetyParagraph:
-      'As correntes de retorno são reais nas praias mais expostas, especialmente Playa Cocles. Nade onde a água está calma e há outras pessoas, fique de olho nas crianças e, na dúvida, escolha as enseadas protegidas de Punta Uva ou Playa Chiquita. O mar aqui muda de um dia para o outro, então confira as condições antes de entrar.',
+      'As correntes de retorno são reais nas praias mais expostas, especialmente Playa Cocles, que tem salva-vidas das 9h às 17h. Para nadar com calma, Punta Uva costuma ser a mais tranquila, desde que você fique longe do canal na ponta leste. As piscinas de recife de Playa Chiquita são boas na maré alta, mas na maré baixa o coral fica exposto e cortante, então não entre na água. O mar aqui muda de um dia para o outro, então confira as condições antes de entrar.',
     takeawaysHeading: 'Pontos principais',
     takeawaysParagraph:
       'As praias de Puerto Viejo vão do surfe de Playa Cocles à água calma e clara de Punta Uva e Manzanillo, com as enseadas protegidas de Playa Chiquita no meio. Escolha a praia conforme o que você quer, seja nadar, surfar ou fazer snorkel, respeite as correntes, e terá um dos melhores trechos de costa da Costa Rica à sua porta.',
@@ -10811,21 +10811,21 @@ const beaches: Partial<Record<Locale, BeachesContent>> = {
     beaches: [
       { name: 'Playa Negra', description: 'ממש מצפון לעיירה, חוף חול שחור נוח, מצוין לטיול ולשקיעה, עם מים רגועים יותר מחופי הגלישה.' },
       { name: 'Playa Cocles', description: 'חוף הגלישה הגדול, כמה קילומטרים מדרום לעיירה. פופולרי ותוסס, עם מצילים בעונה, אך זרמים חזקים, ולכן יותר לגלישה ולשיזוף מאשר לשחייה נינוחה.' },
-      { name: 'Playa Chiquita', description: 'לא חוף אחד אלא שרשרת של מפרצונים קטנים ורגועים מוגני שונית, חבויים מאחורי הג\'ונגל. שקטים וטובים לשחייה ולשנורקלינג, וכאן ממוקמות כמה מהווילות שלנו.' },
+      { name: 'Playa Chiquita', description: 'לא חוף אחד אלא שרשרת של מפרצוני שונית קטנים, חבויים מאחורי הג\'ונגל. שקטים, עם בריכות מוגנות לשחייה או לשנורקלינג בגאות. בשפל האלמוגים חשופים וחדים, אז אל תיכנסו למים. כאן ממוקמות כמה מהווילות שלנו.' },
       { name: 'Punta Uva', description: 'חוף הגלויה: מים טורקיז, לשון יבשה מכוסת ג\'ונגל וכמה מהשחייה והשנורקלינג הרגועים והצלולים ביותר בחוף. אהוב על המקומיים.' },
       { name: 'Manzanillo', description: 'בקצה הכביש, השער לשמורת גנדוקה-מנזנייו. מים רגועים וצלולים, שונית חיה מול החוף וכפר נינוח עם כמה sodas מצוינות.' },
     ],
     bestForHeading: 'איזה חוף למה',
     bestForIntro: 'דרך מהירה לבחור:',
     bestForItems: [
-      'שחייה רגועה ומשפחות → פונטה אובה, מפרצוני פלאיה צ\'יקיטה, מנזנייו',
+      'שחייה רגועה ומשפחות → פונטה אובה, מפרצוני פלאיה צ\'יקיטה בגאות, מנזנייו',
       'שנורקלינג → פונטה אובה ומנזנייו, בימים רגועים וצלולים',
       'גלישה → פלאיה קוקלס, ושובר השונית המפורסם סלסה בראבה למנוסים בלבד',
       'טיול שקיעה ליד העיירה → פלאיה נגרה',
     ],
     safetyHeading: 'בטיחות במים',
     safetyParagraph:
-      'זרמי חתירה הם דבר אמיתי בחופים החשופים יותר, במיוחד בפלאיה קוקלס. שחו במקום שבו המים רגועים ויש עוד אנשים במים, השגיחו על הילדים, ובמקרה של ספק בחרו את המפרצונים המוגנים של פונטה אובה או פלאיה צ\'יקיטה. הים כאן משתנה מיום ליום, אז בדקו את התנאים לפני שאתם נכנסים.',
+      'זרמי חתירה הם דבר אמיתי בחופים החשופים יותר, במיוחד בפלאיה קוקלס, שבה יש מצילים בין 9:00 ל-17:00. לשחייה נינוחה, פונטה אובה היא בדרך כלל הרגועה ביותר, כל עוד מתרחקים מהתעלה בקצה המזרחי שלה. בריכות השונית של פלאיה צ\'יקיטה מתאימות בגאות, אבל בשפל האלמוגים חשופים וחדים, אז אל תיכנסו למים. הים כאן משתנה מיום ליום, אז בדקו את התנאים לפני שאתם נכנסים.',
     takeawaysHeading: 'עיקרי הדברים',
     takeawaysParagraph:
       'חופי פוארטו ויאחו נעים מהגלישה של פלאיה קוקלס אל המים הרגועים והצלולים של פונטה אובה ומנזנייו, עם המפרצונים המוגנים של פלאיה צ\'יקיטה באמצע. התאימו את החוף למה שאתם רוצים, בין אם שחייה, גלישה או שנורקלינג, כבדו את הזרמים, ותהיה לכם אחת מרצועות החוף היפות בקוסטה ריקה ממש מעבר לפינה.',
@@ -10846,21 +10846,21 @@ const beaches: Partial<Record<Locale, BeachesContent>> = {
     beaches: [
       { name: 'Playa Negra', description: 'कस्बे के ठीक उत्तर में, काली रेत वाला एक सहज समुद्र तट, टहलने और सूर्यास्त के लिए बढ़िया, सर्फ़ तटों की तुलना में शांत पानी के साथ।' },
       { name: 'Playa Cocles', description: 'कस्बे से कुछ किलोमीटर दक्षिण में बड़ा सर्फ़ तट। लोकप्रिय और जीवंत, मौसमी लाइफ़गार्ड के साथ, पर तेज़ धाराएँ, इसलिए आराम से तैरने के बजाय सर्फ़िंग और धूप सेंकने के लिए अधिक।' },
-      { name: 'Playa Chiquita', description: 'एक तट नहीं, बल्कि जंगल के पीछे छिपी रीफ़-सुरक्षित छोटी, शांत खाड़ियों की एक शृंखला। शांत और तैरने तथा स्नॉर्कलिंग के लिए अच्छी, और यहीं हमारी कई villas स्थित हैं।' },
+      { name: 'Playa Chiquita', description: 'एक तट नहीं, बल्कि जंगल के पीछे छिपी छोटी रीफ़ खाड़ियों की एक शृंखला। शांत, ज्वार के समय तैरने या स्नॉर्कलिंग के लिए सुरक्षित पूल के साथ। भाटे के समय मूंगा बाहर निकल आता है और धारदार होता है, इसलिए तब पानी में न जाएँ। यहीं हमारी कई villas स्थित हैं।' },
       { name: 'Punta Uva', description: 'पोस्टकार्ड वाला तट: फ़िरोज़ी पानी, जंगल से ढकी एक नोक और तट के सबसे शांत, साफ़ तैराकी और स्नॉर्कलिंग में से कुछ। स्थानीय लोगों की पसंदीदा।' },
       { name: 'Manzanillo', description: 'सड़क के अंत में, गंदोका-मंज़ानियो शरण का प्रवेश द्वार। शांत, साफ़ पानी, तट से दूर एक जीवित रीफ़ और कुछ बेहतरीन sodas वाला एक इत्मीनान भरा गाँव।' },
     ],
     bestForHeading: 'किस चीज़ के लिए कौन-सा तट',
     bestForIntro: 'जल्दी चुनने का एक तरीका:',
     bestForItems: [
-      'शांत तैराकी और परिवार → पुंता उवा, प्लाया चिकीता की खाड़ियाँ, मंज़ानियो',
+      'शांत तैराकी और परिवार → पुंता उवा, ज्वार के समय प्लाया चिकीता की खाड़ियाँ, मंज़ानियो',
       'स्नॉर्कलिंग → पुंता उवा और मंज़ानियो, शांत और साफ़ दिनों में',
       'सर्फ़िंग → प्लाया कोकलेस, और केवल विशेषज्ञों के लिए मशहूर साल्सा ब्रावा रीफ़ ब्रेक',
       'कस्बे के पास सूर्यास्त की सैर → प्लाया नेग्रा',
     ],
     safetyHeading: 'पानी में सुरक्षित रहना',
     safetyParagraph:
-      'अधिक खुले तटों पर, खासकर प्लाया कोकलेस में, रिप करंट सचमुच होते हैं। वहाँ तैरें जहाँ पानी शांत हो और अन्य लोग मौजूद हों, बच्चों पर नज़र रखें, और संदेह होने पर पुंता उवा या प्लाया चिकीता की सुरक्षित खाड़ियाँ चुनें। यहाँ समुद्र दिन-प्रतिदिन बदलता है, इसलिए पानी में उतरने से पहले स्थिति जाँच लें।',
+      'अधिक खुले तटों पर, खासकर प्लाया कोकलेस में, रिप करंट सचमुच होते हैं; वहाँ सुबह 9:00 से शाम 5:00 बजे तक लाइफ़गार्ड रहते हैं। आराम से तैरने के लिए पुंता उवा आमतौर पर सबसे शांत है, बशर्ते आप उसके पूर्वी छोर की नहर से दूर रहें। प्लाया चिकीता के रीफ़ पूल ज्वार के समय ठीक हैं, लेकिन भाटे के समय मूंगा बाहर निकल आता है और धारदार होता है, इसलिए तब पानी में न जाएँ। यहाँ समुद्र दिन-प्रतिदिन बदलता है, इसलिए पानी में उतरने से पहले हालात ज़रूर देखें।',
     takeawaysHeading: 'मुख्य बातें',
     takeawaysParagraph:
       'प्वेर्तो विएखो के समुद्र तट प्लाया कोकलेस के सर्फ़ से लेकर पुंता उवा और मंज़ानियो के शांत, साफ़ पानी तक फैले हैं, बीच में प्लाया चिकीता की सुरक्षित खाड़ियों के साथ। जो आप चाहते हैं उसके अनुसार तट चुनें, चाहे तैरना हो, सर्फ़ करना या स्नॉर्कल करना, धाराओं का सम्मान करें, और कोस्टा रिका के सबसे अच्छे तटीय हिस्सों में से एक आपके दरवाज़े पर होगा।',
@@ -10881,21 +10881,21 @@ const beaches: Partial<Record<Locale, BeachesContent>> = {
     beaches: [
       { name: 'Playa Negra', description: 'Net ten noorden van het dorp, een ontspannen zwartzandstrand, ideaal voor een wandeling en de zonsondergang, met rustiger water dan de surfstranden.' },
       { name: 'Playa Cocles', description: 'Het grote surfstrand een paar kilometer ten zuiden van het dorp. Populair en levendig, met seizoensgebonden strandwachten, maar sterke stromingen, dus meer voor surfen en zonnen dan voor rustig zwemmen.' },
-      { name: 'Playa Chiquita', description: 'Niet één strand, maar een reeks kleine, kalme, door het rif beschutte baaien, verscholen achter de jungle. Rustig en goed om te zwemmen en snorkelen, en waar meerdere van onze villa’s liggen.' },
+      { name: 'Playa Chiquita', description: 'Niet één strand, maar een reeks kleine rifbaaien, verscholen achter de jungle. Rustig, met beschutte poelen om te zwemmen of te snorkelen bij hoogwater. Bij laagwater ligt het koraal bloot en is het scherp, dus ga dan niet het water in. Hier liggen meerdere van onze villa’s.' },
       { name: 'Punta Uva', description: 'Het ansichtkaartstrand: turquoise water, een met jungle bedekte landpunt en enkele van de rustigste, helderste zwem- en snorkelplekken van de kust. Een favoriet onder de locals.' },
       { name: 'Manzanillo', description: 'Aan het eind van de weg, de toegangspoort tot het reservaat Gandoca-Manzanillo. Kalm, helder water, een levend rif voor de kust en een relaxed dorp met een paar geweldige sodas.' },
     ],
     bestForHeading: 'Welk strand waarvoor',
     bestForIntro: 'Snel kiezen:',
     bestForItems: [
-      'Rustig zwemmen en gezinnen → Punta Uva, de baaien van Playa Chiquita, Manzanillo',
+      'Rustig zwemmen en gezinnen → Punta Uva, de baaien van Playa Chiquita bij hoogwater, Manzanillo',
       'Snorkelen → Punta Uva en Manzanillo, op kalme, heldere dagen',
       'Surfen → Playa Cocles, en de beroemde rifbreak Salsa Brava alleen voor experts',
       'Een wandeling bij zonsondergang nabij het dorp → Playa Negra',
     ],
     safetyHeading: 'Veilig blijven in het water',
     safetyParagraph:
-      'Muistromen zijn reëel op de meer open stranden, vooral Playa Cocles. Zwem waar het water kalm is en anderen in het water zijn, houd kinderen in de gaten en kies bij twijfel de beschutte baaien van Punta Uva of Playa Chiquita. De zee verandert hier van dag tot dag, dus check de omstandigheden voordat je erin gaat.',
+      'Muistromen zijn reëel op de meer open stranden, vooral Playa Cocles, waar van 9:00 tot 17:00 strandwachten zijn. Voor een rustige zwempartij is Punta Uva meestal het kalmst, zolang je wegblijft van het kanaal aan de oostkant. De rifpoelen van Playa Chiquita zijn prima bij hoogwater, maar bij laagwater ligt het koraal bloot en is het scherp, dus ga dan niet het water in. De zee verandert hier van dag tot dag, dus check de omstandigheden voordat je erin gaat.',
     takeawaysHeading: 'Belangrijkste punten',
     takeawaysParagraph:
       'De stranden van Puerto Viejo lopen van de surf van Playa Cocles tot het kalme, heldere water van Punta Uva en Manzanillo, met de beschutte baaien van Playa Chiquita ertussen. Stem het strand af op wat je wilt, of dat nu zwemmen, surfen of snorkelen is, respecteer de stromingen, en je hebt een van de mooiste stukken kust van Costa Rica voor de deur.',
@@ -13231,4 +13231,185 @@ const cahuitaLimonTransport: Partial<Record<Locale, CahuitaLimonTransportContent
 
 export function cahuitaLimonTransportContent(locale: Locale): CahuitaLimonTransportContent {
   return cahuitaLimonTransport[locale] ?? cahuitaLimonTransport.en!;
+}
+
+/* ------------------------------------------------------------------
+ * Beach safety map: "Is it safe to swim in Puerto Viejo?"
+ *
+ * Built around Caribbean Guard's free coastal safety map at
+ * caribbeanguard.org/mapa. Every beach fact below comes from that map
+ * (checked 2026-12-12: danger level, the instruction line and "About this
+ * beach") or from caribbeanguard.org's own pages (clubs, Sunday patrols,
+ * the 70-person emergency group). The danger levels are the map's
+ * per-beach baselines, not live readings, and the copy says so. Beach
+ * links use the map's own zone ids (?z=...); Playa Grande and Manzanillo
+ * have no zone yet, so they link to the whole map.
+ *
+ * EN/ES only for now; other locales fall back to English until translated.
+ * ------------------------------------------------------------------ */
+
+export const CARIBBEAN_GUARD_MAP_URL = 'https://www.caribbeanguard.org/mapa';
+export const caribbeanGuardBeachUrl = (zone?: string) =>
+  zone ? `${CARIBBEAN_GUARD_MAP_URL}?z=${zone}` : CARIBBEAN_GUARD_MAP_URL;
+
+export interface BeachSafetyRow {
+  name: string;
+  /** Zone id on the Caribbean Guard map; omitted when the map has none. */
+  zone?: string;
+  level: string;
+  note: string;
+}
+
+export interface BeachSafetyMapContent {
+  seoTitle: string;
+  seoDescription: string;
+  heading: string;
+  heroAlt: string;
+  photoCredit: React.ReactNode;
+  introParagraphs: [string, string];
+  mapButtonText: string;
+  readHeading: string;
+  readParagraphs: [string, string, string];
+  beachesHeading: string;
+  beachesIntro: string;
+  colBeach: string;
+  colLevel: string;
+  colNote: string;
+  rows: BeachSafetyRow[];
+  beachesAfter: [string, string];
+  limitsHeading: string;
+  limitsParagraphs: [string, string];
+  ripHeading: string;
+  ripParagraphs: [string, string];
+  phoneHeading: string;
+  phoneParagraphs: [string, string];
+  stayRecommendationTitle: string;
+  guardHeading: string;
+  guardParagraphs: [string, string];
+  donateLinkText: string;
+}
+
+const beachSafetyMap: Partial<Record<Locale, BeachSafetyMapContent>> = {
+  en: {
+    seoTitle: 'Is It Safe to Swim in Puerto Viejo? Beach Safety Map & Rip Currents',
+    seoDescription:
+      "Rip currents, reef and lifeguard hours at Playa Negra, Cocles, Playa Chiquita and Punta Uva, and how to read Caribbean Guard's free beach safety map for Puerto Viejo.",
+    heading: 'Is it safe to swim in Puerto Viejo? How to use the Caribbean Guard beach map',
+    heroAlt: 'Small waves on the sand at Punta Uva beach, lined with palms, near Puerto Viejo, Costa Rica',
+    photoCredit: <>Punta Uva. Photo by <a href="https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Uva,_Costa_Rica.jpg" target="_blank" rel="noopener noreferrer">Jaimedelamata</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></>,
+    introParagraphs: [
+      "Sometimes. It depends on which beach, the tide and the swell that day. Between Puerto Viejo and Manzanillo you can find a sheltered pool, a sharp reef and a rip current within a few kilometres of each other, and the beach that was flat yesterday can pull you out today.",
+      "Caribbean Guard, the water-safety association on this coast, publishes a free beach safety map of the South Caribbean. It covers every beach from Playa Negra to Manzanillo and marks the rip currents, the reef, the lifeguard hours and where the rescue equipment is. We link to it next to every beach in the guide we send our guests, because the answer to 'can I swim here?' changes so much from one beach to the next.",
+    ],
+    mapButtonText: 'Open the Caribbean Guard beach safety map →',
+    readHeading: 'How to read the map',
+    readParagraphs: [
+      "Each beach has a danger level from 1 to 5, with 5 the most dangerous. That number is the beach's usual baseline. It is not a reading of today's sea. Under the number there is a one-line instruction, and that line is the part to follow. Puerto Viejo's town beach is only a 2, for example, but the instruction tells you to stay out of the water, because the reef there sits less than a metre under the surface.",
+      'Coloured bands along the shore show how risky each stretch of water is, and arrows show where rip currents run out to sea. Ring icons mark rescue equipment. There are also pins for medical stations, beach paths, places to stay and places to eat. The panel on the left gives the swell height, wind and gusts, with a 24-hour coastal forecast.',
+      'You can switch the map between Spanish and English, and there is a red 911 button in the top corner.',
+    ],
+    beachesHeading: 'Beach by beach: where to swim and where to stay out',
+    beachesIntro: 'This is what the map said for each beach when we checked it in December 2026. Tap a beach to open it on the map.',
+    colBeach: 'Beach',
+    colLevel: 'Danger level',
+    colNote: 'What the map says',
+    rows: [
+      { name: 'Playa Negra', zone: 'playa-negra', level: '3/5', note: 'Sand bottom, a gentle slope and little current, with no reef near the shore. The map still says to take care.' },
+      { name: 'Puerto Viejo (Salsa Brava)', zone: 'salsa-brava', level: '2/5', note: 'Live coral less than 1 m below the surface. It cuts, even when the sea looks calm. The map says to stay out of the water.' },
+      { name: 'Playa Cocles', zone: 'cocles', level: '4/5', note: 'The beach with the most rescues on this coast. Shifting sandbars make currents that pull straight out with no warning. Lifeguards are on duty from 9:00 to 17:00, and outside those hours the map says not to go in.' },
+      { name: 'Playa Chiquita', zone: 'chiquita', level: '5/5', note: 'Sheltered reef pools at high tide. At low tide the coral is exposed, the bottom is sharp and slippery, and the map says not to go in.' },
+      { name: 'Punta Uva', zone: 'punta-uva', level: '2/5', note: 'The outer reef breaks the swell, so the water is calm with a sand entry. The exception is the channel at the far east end, where a current runs out to sea. Do not swim there.' },
+      { name: 'Playa Grande', level: '4/5', note: 'No locally reviewed guidance on the map yet.' },
+      { name: 'Manzanillo', level: '3/5', note: 'No locally reviewed guidance on the map yet.' },
+    ],
+    beachesAfter: [
+      "If you want calm water for an easy swim, the map points you to Punta Uva (away from the east channel), and to Playa Negra on a quiet day. Cocles is a surf beach. If you swim there, do it while the lifeguards are on duty.",
+      "Our villas are in Playa Chiquita, a short walk from these pools. At high tide the pools are good for a float. At low tide, look at them from the sand.",
+    ],
+    limitsHeading: "What the map can't tell you",
+    limitsParagraphs: [
+      "The map is clear about its own limits: it cannot see today's sea. If there is a lifeguard or a warning flag on the beach, they come first. The danger levels are baselines, the bands are approximate, and the forecast (from Open-Meteo) gives you swell and wind but does not measure rip currents. On a day with big swell, a beach rated 2 can still have a current.",
+      'Use the map to pick a beach before you leave the house. When you get there, watch the water for a few minutes before you go in.',
+    ],
+    ripHeading: 'If a current pulls you out',
+    ripParagraphs: [
+      'Do not swim against it. Float, stay calm, and swim parallel to the beach until you are out of the pull, then swim back in.',
+      "If you see someone in trouble, call 911. The map's 911 button dials it for you.",
+    ],
+    phoneHeading: 'Save the map on your phone',
+    phoneParagraphs: [
+      'You can add the map to your home screen. Once it is saved, it opens without signal, so you still have it on a beach where your phone has no coverage.',
+      'Open caribbeanguard.org/mapa in your phone\'s browser, then choose "Add to Home Screen" from the share or browser menu. It is worth doing on the first day, before you need it.',
+    ],
+    stayRecommendationTitle: 'Stay near the calmer beaches',
+    guardHeading: 'Who Caribbean Guard are',
+    guardParagraphs: [
+      'Caribbean Guard is a water-safety association based on the South Caribbean coast. It runs three clubs, for lifesaving, swimming and freediving, and runs lifeguard, CPR and junior lifeguard courses for people who live here. On Sundays, the day with the most drownings in the country, its lifeguards patrol Playa Grande and Playa Chiquita. When someone gets into trouble in the water, an emergency group of more than 70 locals (lifeguards, surfers, swimmers, fishermen and divers) is alerted, and whoever is closest goes to help.',
+      'The map is free, and so is the Saturday-morning rescue training they hold for the community. If the map helped you, they take donations.',
+    ],
+    donateLinkText: 'Support Caribbean Guard →',
+  },
+  es: {
+    seoTitle: '¿Es seguro nadar en Puerto Viejo? Mapa de playas y corrientes de resaca',
+    seoDescription:
+      'Corrientes de resaca, arrecife y horario de guardavidas en Playa Negra, Cocles, Playa Chiquita y Punta Uva, y cómo leer el mapa de seguridad de playas de Caribbean Guard.',
+    heading: '¿Es seguro nadar en Puerto Viejo? Cómo usar el mapa de playas de Caribbean Guard',
+    heroAlt: 'Olas pequeñas sobre la arena en la playa de Punta Uva, con palmeras, cerca de Puerto Viejo, Costa Rica',
+    photoCredit: <>Punta Uva. Foto de <a href="https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Uva,_Costa_Rica.jpg" target="_blank" rel="noopener noreferrer">Jaimedelamata</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></>,
+    introParagraphs: [
+      'A veces. Depende de la playa, de la marea y del oleaje de ese día. Entre Puerto Viejo y Manzanillo hay pozas protegidas, arrecife que corta y corrientes de resaca a pocos kilómetros unas de otras, y la playa que ayer estaba plana hoy te puede sacar mar adentro.',
+      'Caribbean Guard, la asociación de seguridad acuática de esta costa, publica un mapa gratuito de seguridad de las playas del Caribe Sur. Cubre todas las playas desde Playa Negra hasta Manzanillo y marca las corrientes de resaca, el arrecife, el horario de los guardavidas y dónde está el equipo de rescate. Lo enlazamos junto a cada playa en la guía que mandamos a nuestros huéspedes, porque la respuesta a "¿se puede nadar aquí?" cambia mucho de una playa a otra.',
+    ],
+    mapButtonText: 'Abrir el mapa de seguridad de playas de Caribbean Guard →',
+    readHeading: 'Cómo leer el mapa',
+    readParagraphs: [
+      'Cada playa tiene un nivel de peligro del 1 al 5, donde 5 es el más peligroso. Ese número es el nivel habitual de la playa, no una medición del mar de hoy. Debajo hay una instrucción de una línea, y esa línea es la que hay que seguir. La playa del centro de Puerto Viejo tiene solo un 2, por ejemplo, pero la instrucción dice que no entres al agua, porque el arrecife está a menos de un metro de la superficie.',
+      'Las franjas de color a lo largo de la orilla indican el riesgo de cada tramo, y las flechas muestran dónde las corrientes de resaca salen hacia mar adentro. Los íconos de aro marcan el equipo de rescate. También hay puntos para puestos médicos, senderos de acceso, hospedajes y lugares para comer. El panel de la izquierda da la altura del oleaje, el viento y las ráfagas, con un pronóstico costero de 24 horas.',
+      'El mapa se puede ver en español o en inglés, y tiene un botón rojo de 911 arriba a la derecha.',
+    ],
+    beachesHeading: 'Playa por playa: dónde nadar y dónde no',
+    beachesIntro: 'Esto es lo que decía el mapa de cada playa cuando lo revisamos en diciembre de 2026. Toca una playa para abrirla en el mapa.',
+    colBeach: 'Playa',
+    colLevel: 'Nivel de peligro',
+    colNote: 'Qué dice el mapa',
+    rows: [
+      { name: 'Playa Negra', zone: 'playa-negra', level: '3/5', note: 'Fondo de arena, pendiente suave y poca corriente, sin arrecife cerca de la orilla. Igual, el mapa dice que tengas cuidado.' },
+      { name: 'Puerto Viejo (Salsa Brava)', zone: 'salsa-brava', level: '2/5', note: 'Coral vivo a menos de 1 m de la superficie. Corta y golpea, aunque el mar se vea tranquilo. El mapa dice que no entres al agua.' },
+      { name: 'Playa Cocles', zone: 'cocles', level: '4/5', note: 'La playa con más rescates de esta costa. Los bancos de arena se mueven y forman corrientes que jalan directo hacia afuera, sin aviso. Hay guardavidas de 9:00 a 17:00; fuera de ese horario el mapa dice que no entres.' },
+      { name: 'Playa Chiquita', zone: 'chiquita', level: '5/5', note: 'Pozas protegidas por el arrecife con marea alta. Con marea baja el coral queda expuesto, el fondo corta y resbala, y el mapa dice que no entres.' },
+      { name: 'Punta Uva', zone: 'punta-uva', level: '2/5', note: 'El arrecife de afuera rompe el oleaje, así que el agua está tranquila y se entra por arena. La excepción es el canal del extremo este, donde una corriente sale hacia mar adentro. Ahí no te metas.' },
+      { name: 'Playa Grande', level: '4/5', note: 'El mapa todavía no tiene una guía local revisada.' },
+      { name: 'Manzanillo', level: '3/5', note: 'El mapa todavía no tiene una guía local revisada.' },
+    ],
+    beachesAfter: [
+      'Si buscas agua tranquila para nadar sin complicaciones, el mapa te lleva a Punta Uva (lejos del canal del este) y a Playa Negra en un día calmo. Cocles es playa de surf: si nadas ahí, hazlo cuando estén los guardavidas.',
+      'Nuestras villas están en Playa Chiquita, a pocos pasos de estas pozas. Con marea alta las pozas son buenas para flotar un rato. Con marea baja, mejor mirarlas desde la arena.',
+    ],
+    limitsHeading: 'Lo que el mapa no te puede decir',
+    limitsParagraphs: [
+      'El mapa es claro con sus propios límites: no puede ver el mar de hoy. Si en la playa hay un guardavidas o una bandera, eso manda. Los niveles de peligro son valores habituales, las franjas son aproximadas, y el pronóstico (de Open-Meteo) da oleaje y viento pero no mide corrientes de resaca. Un día de mar grande, una playa con nivel 2 puede tener corriente igual.',
+      'Usa el mapa para elegir playa antes de salir de la casa. Cuando llegues, mira el agua unos minutos antes de entrar.',
+    ],
+    ripHeading: 'Si una corriente te jala',
+    ripParagraphs: [
+      'No nades en contra. Flota, mantén la calma y nada paralelo a la playa hasta salir de la corriente; después vuelve a la orilla.',
+      'Si ves a alguien en problemas, llama al 911. El botón 911 del mapa marca por ti.',
+    ],
+    phoneHeading: 'Guarda el mapa en tu teléfono',
+    phoneParagraphs: [
+      'Puedes agregar el mapa a la pantalla de inicio. Una vez guardado, abre sin señal, así lo tienes también en una playa donde el teléfono no tiene cobertura.',
+      'Abre caribbeanguard.org/mapa en el navegador del teléfono y elige "Agregar a pantalla de inicio" en el menú de compartir o del navegador. Vale la pena hacerlo el primer día, antes de necesitarlo.',
+    ],
+    stayRecommendationTitle: 'Hospédate cerca de las playas más tranquilas',
+    guardHeading: 'Quiénes son Caribbean Guard',
+    guardParagraphs: [
+      'Caribbean Guard es una asociación de seguridad acuática del Caribe Sur. Tiene tres clubes, de salvamento, natación y apnea, y da cursos de guardavidas, RCP y guardavidas junior para la gente de la zona. Los domingos, el día con más ahogamientos en todo el país, sus guardavidas patrullan Playa Grande y Playa Chiquita. Cuando alguien tiene problemas en el agua, se avisa a un grupo de emergencias de más de 70 personas de la comunidad (guardavidas, surfistas, nadadores, pescadores y buzos), y quien está más cerca va a ayudar.',
+      'El mapa es gratis, y también el entrenamiento de rescate de los sábados por la mañana, abierto a la comunidad. Si el mapa te sirvió, reciben donaciones.',
+    ],
+    donateLinkText: 'Apoya a Caribbean Guard →',
+  },
+};
+
+export function beachSafetyMapContent(locale: Locale): BeachSafetyMapContent {
+  return beachSafetyMap[locale] ?? beachSafetyMap.en!;
 }

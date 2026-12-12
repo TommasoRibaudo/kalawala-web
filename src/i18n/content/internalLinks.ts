@@ -178,6 +178,17 @@ const LABELS: Partial<Record<RouteKey, Record<Locale, string>>> = {
     hi: 'बस, टैक्सी या साइकिल से काहुइटा और लिमोन कैसे पहुँचें →',
     nl: 'Zo kom je met de bus, taxi of fiets naar Cahuita en Limón →',
   },
+  blogBeachSafety: {
+    en: 'Is it safe to swim? Check each beach on the safety map →',
+    es: '¿Es seguro nadar? Revisa cada playa en el mapa de seguridad →',
+    de: 'Kann man hier sicher schwimmen? Jeden Strand auf der Sicherheitskarte prüfen →',
+    fr: 'Peut-on se baigner sans danger ? Vérifiez chaque plage sur la carte de sécurité →',
+    it: 'È sicuro fare il bagno? Controlla ogni spiaggia sulla mappa di sicurezza →',
+    pt: 'É seguro nadar? Confira cada praia no mapa de segurança →',
+    he: 'האם בטוח לשחות? בדקו כל חוף במפת הבטיחות ←',
+    hi: 'क्या तैरना सुरक्षित है? सुरक्षा मानचित्र पर हर समुद्र तट देखें →',
+    nl: 'Is zwemmen hier veilig? Bekijk elk strand op de veiligheidskaart →',
+  },
   blogVacationRentals: {
     en: 'Browse all our vacation rentals in Puerto Viejo →',
     es: 'Explora todas nuestras casas vacacionales en Puerto Viejo →',

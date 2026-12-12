@@ -32,6 +32,7 @@ import {
   wildlifeSpottingContent,
   foodContent,
   cahuitaLimonTransportContent,
+  beachSafetyMapContent,
   resolveMonthlyWeatherYear,
 } from './content/blog';
 
@@ -77,6 +78,7 @@ const BLOG_HEADING_BY_ROUTE_KEY: Partial<Record<RouteKey, (locale: Locale) => st
   blogWildlife: (l) => wildlifeSpottingContent(l).heading,
   blogFood: (l) => foodContent(l).heading,
   blogCahuitaLimon: (l) => cahuitaLimonTransportContent(l).heading,
+  blogBeachSafety: (l) => beachSafetyMapContent(l).heading,
 };
 
 export function blogArticleHeading(routeKey: RouteKey, locale: Locale): string {

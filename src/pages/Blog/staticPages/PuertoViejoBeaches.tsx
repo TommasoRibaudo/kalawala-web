@@ -90,6 +90,9 @@ const PuertoViejoBeaches = () => {
 
                         <h2>{content.safetyHeading}</h2>
                         <p>{content.safetyParagraph}</p>
+                        <p>
+                            <Link to={pathForKey('blogBeachSafety', locale)}><strong>{internalLinkLabel('blogBeachSafety', locale)}</strong></Link>
+                        </p>
                         <br />
 
                         <h2>{content.takeawaysHeading}</h2>

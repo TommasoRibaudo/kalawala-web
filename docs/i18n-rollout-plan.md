@@ -22,8 +22,8 @@ resume without re-investigating the codebase.
 | | |
 |---|---|
 | **Current phase** | **Nine languages, one (Dutch/`nl`) not yet shipped.** Eight languages (EN/ES/DE/FR/IT/PT/HE/HI) have been live and independently verified in production since 2026-08-10 (PRs #52, #54, #60, #61). A ninth, Dutch, was found built out in full but uncommitted, verified, and opened as PR #62 (branch `feat/i18n-phase-12-dutch`) — see [Phase 12](#phase-12--dutch-nl-ninth-language). Phase 11's P0 and P1/P2 items are all now done. P1/P2 minus hydration cause #3 opened as PR #63 (branch `fix/i18n-phase-11-p1-p2`, stacked on PR #62). Hydration cause #3 itself fixed and committed (not yet PR'd) on `fix/hydration-cause-3-manual-loader`, stacked on #63 — see the 2026-08-11 "Hydration cause #3 fixed" session log entry. **Phase 10 (GSC submission and monitoring) is done** — sitemap resubmitted and re-read (176 pages), indexing requested on all 8 home pages + 2 listings, Indexing/Enhancements/Crawl-stats reports checked directly against the live property, and 2/6/12-week monitoring reminders scheduled (2026-08-23/09-20/11-01); only the time-gated traffic comparisons themselves remain. Next: merge/deploy #62 → #63 → the hydration branch (open its PR first). |
-| **Last updated** | 2026-12-11 |
-| **Branch(es) in flight** | `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
+| **Last updated** | 2026-12-12 |
+| **Branch(es) in flight** | `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), not yet committed or PR'd. `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
 | **Blocked on** | Nothing blocking. PostHog export (organic sessions, EN vs ES, 12 months) is still the one open Phase 0 owner action. A residual set of ~15-18 harmless-but-unexplained hydration console warnings is filed as a follow-up in the 2026-08-11 session log — needs a temporary non-minified dev build to pin down further, not blocking. `PROPERTY_MARKETING_CONFIG`/`locale === 'es'` fallback pattern from the Phase 8 session log still renders English for six locales in ~15 files — graceful, not broken, owner decision on a fast-follow still open. `VacationRental` structured data (flagged 2026-08-09 checking GSC Enhancements) — **fixed**, see PR #78. |
 
 Phase progress:
@@ -3088,3 +3088,37 @@ searches in 30 days returned no home).
   `tsc` clean, ESLint no new warnings. No production build or Playwright run
   this session.
 
+### 2026-12-12 — beach safety article (Caribbean Guard map)
+
+- New blog article `/en|es/puerto-viejo-beach-safety-map/` (route key
+  `blogBeachSafety`, `src/pages/Blog/staticPages/BeachSafetyMap.tsx`, content
+  `beachSafetyMapContent` in `src/i18n/content/blog.tsx`). EN and ES written;
+  the other seven locales fall back to English until translated.
+- It explains Caribbean Guard's free coastal safety map
+  (`caribbeanguard.org/mapa`) and links each beach to it with the map's own
+  zone ids: `?z=playa-negra`, `salsa-brava` (the Puerto Viejo town beach),
+  `cocles`, `chiquita`, `punta-uva`. Playa Grande and Manzanillo have no zone
+  yet and link to the whole map. `?z=cocles` was checked to open that beach.
+- Beach facts (danger level, instruction line, "About this beach", Cocles
+  lifeguards 9:00-17:00) were read off the map on 2026-12-12, and Caribbean
+  Guard facts off caribbeanguard.org. The danger levels are the map's
+  baselines; the article says so. If the map changes them, update the table.
+- Search Console (16 months) had almost no beach-safety queries reaching the
+  site, only "swimming in the caribbean sea at puerto viejo". The copy targets
+  "is it safe to swim in Puerto Viejo", rip currents, Playa Cocles lifeguards,
+  "corrientes de resaca", "mapa de playas". Check its impressions ~2027-01-15.
+- Copy written and audited against the humanizer skill (no em dashes, no
+  invented facts, sentence-case headings).
+- Hero: Punta Uva photo by Jaimedelamata, CC BY-SA 3.0 (Wikimedia Commons).
+  The beaches guide's hero (shared before) is a town street, not a beach;
+  left as is.
+- Beaches guide brought in line with the map, all nine locales: the safety
+  paragraph no longer sends people to Playa Chiquita "when in doubt" (it now
+  names Cocles' lifeguard hours, Punta Uva's east channel and Chiquita's low
+  tide), the Playa Chiquita description says to stay out at low tide, and
+  the "calm swimming" quick pick says "at high tide". Not touched: monthly
+  weather articles that still suggest swimming at the Playa Chiquita coves.
+- The beaches guide now links to the new article under its safety section.
+- Validation: `tsc` clean, Jest 1053/1054 (only the pre-existing
+  `amenityLabels` failure). EN and ES pages checked in the dev server: title,
+  description, canonical, hreflang, all links. No production build.

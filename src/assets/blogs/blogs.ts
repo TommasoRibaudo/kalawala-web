@@ -222,6 +222,13 @@ export const blogs = [
         text: "How to get from Puerto Viejo to Cahuita and Limón and back: the MEPE bus timetable, fares, taxis, cycling and how long each option takes.",
         thumbnail:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg",
         pictures: ["", ""]
+    },
+    {
+        id: "puerto-viejo-beach-safety-map",
+        title: "Is It Safe to Swim in Puerto Viejo? The Beach Safety Map",
+        text: "Rip currents, reef and lifeguard hours beach by beach, and how to read Caribbean Guard's free safety map of the South Caribbean coast.",
+        thumbnail:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Playa_de_Punta_Uva%2C_Costa_Rica.jpg/960px-Playa_de_Punta_Uva%2C_Costa_Rica.jpg",
+        pictures: ["", ""]
     }
 ]
 export const blogsES = [

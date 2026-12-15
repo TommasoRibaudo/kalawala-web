@@ -129,9 +129,11 @@ const properties = [
     bathrooms: 1,
     location: 'Playa Chiquita, Puerto Viejo de Talamanca, Limón, Costa Rica',
     parking: 'Private unfenced parking',
-    petFriendly: false,
+    petFriendly: true,
+    // Overrides the default 'max 2 pets' line for homes with their own pet rules.
+    petRules: 'Yes, max 1 pet, no extra fee. Pets may not be left alone inside the house',
     description: 'One-bedroom suite in Playa Chiquita made for two: a large bed, air conditioning, a bathroom with a spacious shower, an equipped kitchenette (stovetop, microwave and fridge), a dining table and a small workspace. Sliding doors open onto a patio surrounded by tropical garden. Self check-in with lockbox.',
-    amenities: ['Private Equipped Bathroom', 'Private Equipped Kitchenette', 'A/C', 'Private Unfenced Parking', 'WiFi', 'Flat-screen TV', 'Coffee maker', 'Desk / workspace', 'Private patio with tropical garden', 'Towels & Toiletries', 'Bed Linens', 'Crib on request'],
+    amenities: ['Private Equipped Bathroom', 'Private Equipped Kitchenette', 'A/C', 'Private Unfenced Parking', 'WiFi', 'Pet Friendly (max 1 pet, no extra fee, not to be left alone in the house)', 'Flat-screen TV', 'Coffee maker', 'Desk / workspace', 'Private patio with tropical garden', 'Towels & Toiletries', 'Bed Linens', 'Crib on request'],
     neighborhood: 'Playa Chiquita, in the Musa Villas compound behind hotel Arena Blanca. Minutes from Chiquita and Punta Uva beaches, close to Puerto Viejo.'
   },
   {
@@ -183,7 +185,7 @@ function generatePropertyMd(prop) {
   if (prop.bedrooms) md += `- **Bedrooms**: ${prop.bedrooms}\n`;
   if (prop.bathrooms) md += `- **Bathrooms**: ${prop.bathrooms}\n`;
   if (prop.parking) md += `- **Parking**: ${prop.parking}\n`;
-  if (prop.petFriendly !== null) md += `- **Pet Friendly**: ${prop.petFriendly ? 'Yes, max 2 pets, no extra fee' : 'No'}\n`;
+  if (prop.petFriendly !== null) md += `- **Pet Friendly**: ${prop.petFriendly ? (prop.petRules || 'Yes, max 2 pets, no extra fee') : 'No'}\n`;
   md += `- **Location**: ${prop.location}\n`;
   md += `\n## Description\n\n${prop.description}\n`;
   md += `\n## Amenities\n\n`;

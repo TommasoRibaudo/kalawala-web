@@ -1956,6 +1956,10 @@ export const NamDataList: HouseDataType[] = [
             {
                 name: "Private unfenced Parking",
                 icon: "parking"
+            },
+            {
+                name: "Pet Friendly",
+                icon: "pet"
             }
         ],
     },
@@ -2092,6 +2096,10 @@ export const NamDataListES: HouseDataType[] = [
             {
                 name: "Parqueo Privado Sin Cerca",
                 icon: "parking"
+            },
+            {
+                name: "Pet Friendly",
+                icon: "pet"
             }
         ],
     },

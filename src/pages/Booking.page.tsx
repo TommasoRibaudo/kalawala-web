@@ -126,7 +126,7 @@ type HoldAttemptOutcome<T> =
 /**
  * Mirrors `isPetFriendly` in the backend catalog: the `pet` amenity is what
  * makes a home pet friendly, so the badge on the card and the pet filter can
- * never disagree. Today that is Casa Geco, Rana, Tucano and Pappagallo.
+ * never disagree. Today that is Casa Geco, Rana, Tucano, Pappagallo and Lirio.
  */
 function isPetFriendly(property: BookingAvailableProperty): boolean {
   return property.amenities.some((amenity) => amenity.code === 'pet');

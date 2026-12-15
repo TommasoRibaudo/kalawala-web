@@ -172,7 +172,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
     // Owner describes it as one "large bed" without naming the size; Queen
     // matches Areka/Plumeria in the same compound. Confirm if it is a King.
     bed: [{ numberOfBeds: 1, typeOfBed: 'Queen' }],
-    petsAllowed: false,
+    petsAllowed: true,
     checkinTime: '15:00',
     checkoutTime: '12:00',
   },

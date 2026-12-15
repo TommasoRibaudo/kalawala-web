@@ -22,8 +22,8 @@ resume without re-investigating the codebase.
 | | |
 |---|---|
 | **Current phase** | **Nine languages, one (Dutch/`nl`) not yet shipped.** Eight languages (EN/ES/DE/FR/IT/PT/HE/HI) have been live and independently verified in production since 2026-08-10 (PRs #52, #54, #60, #61). A ninth, Dutch, was found built out in full but uncommitted, verified, and opened as PR #62 (branch `feat/i18n-phase-12-dutch`) — see [Phase 12](#phase-12--dutch-nl-ninth-language). Phase 11's P0 and P1/P2 items are all now done. P1/P2 minus hydration cause #3 opened as PR #63 (branch `fix/i18n-phase-11-p1-p2`, stacked on PR #62). Hydration cause #3 itself fixed and committed (not yet PR'd) on `fix/hydration-cause-3-manual-loader`, stacked on #63 — see the 2026-08-11 "Hydration cause #3 fixed" session log entry. **Phase 10 (GSC submission and monitoring) is done** — sitemap resubmitted and re-read (176 pages), indexing requested on all 8 home pages + 2 listings, Indexing/Enhancements/Crawl-stats reports checked directly against the live property, and 2/6/12-week monitoring reminders scheduled (2026-08-23/09-20/11-01); only the time-gated traffic comparisons themselves remain. Next: merge/deploy #62 → #63 → the hydration branch (open its PR first). |
-| **Last updated** | 2026-12-12 |
-| **Branch(es) in flight** | `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), not yet committed or PR'd. `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
+| **Last updated** | 2026-12-15 |
+| **Branch(es) in flight** | Casa Lirio pet-friendly (not i18n, see the 2026-12-15 session log): uncommitted in this checkout and in `booking-server`, waiting for the owner to review the diff. `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
 | **Blocked on** | Nothing blocking. PostHog export (organic sessions, EN vs ES, 12 months) is still the one open Phase 0 owner action. A residual set of ~15-18 harmless-but-unexplained hydration console warnings is filed as a follow-up in the 2026-08-11 session log — needs a temporary non-minified dev build to pin down further, not blocking. `PROPERTY_MARKETING_CONFIG`/`locale === 'es'` fallback pattern from the Phase 8 session log still renders English for six locales in ~15 files — graceful, not broken, owner decision on a fast-follow still open. `VacationRental` structured data (flagged 2026-08-09 checking GSC Enhancements) — **fixed**, see PR #78. |
 
 Phase progress:
@@ -3122,3 +3122,34 @@ searches in 30 days returned no home).
 - Validation: `tsc` clean, Jest 1053/1054 (only the pre-existing
   `amenityLabels` failure). EN and ES pages checked in the dev server: title,
   description, canonical, hreflang, all links. No production build.
+- Released: PR #178 into `dev`, PR #179 into `main`. Deploy run 49031003109
+  passed (type check, E2E, build). Both live pages return 200 with the new
+  titles, and the live beaches guide shows the new safety link.
+
+### 2026-12-15 — Casa Lirio made pet-friendly (site + booking engine)
+
+Owner request: Lirio accepts pets, max 1, no fee, never left alone inside the
+house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
+
+- Lirio was already live (`/en/lirio/`, in the sitemap and `llms.txt`), but
+  not set as pet-friendly anywhere.
+- Website, all nine locales where the copy exists: `pet` amenity on both Lirio
+  house-data rows, `petsAllowed: true` in structured data, a pet-rules
+  paragraph on the Lirio listing, Lirio added to the pet-friendly category
+  page (4 → 5 homes; it was "4 houses in downtown Puerto Viejo", now Puerto
+  Viejo and Playa Chiquita), the hub card, the home "discover" copy, and the
+  booking page's pet toggle note and empty state (max 2, 1 at Lirio).
+  `llms.txt` and `generate-md-pages.js` too: Lirio gets a `petRules`
+  override; other homes keep the default "max 2 pets" line.
+- The "Pet friendly en todos nuestros espacios" line was already gone
+  (254cce7); nothing in the code or on the live site still says it.
+- Booking engine (`booking-server`, separate repo): `pet` amenity on Lirio in
+  `clients/kalawala/properties.ts` and new migration
+  `0033_lirio_pet_friendly.sql`, because production reads amenities from the
+  `properties` table. Golden snapshot updated (only Lirio changes). The engine
+  only stores whether a pet comes, not how many; the 1-pet limit is shown
+  on the site, not enforced.
+- Validation: web `tsc` clean, Jest 47/48 suites (only the pre-existing
+  `amenityLabels` failure); `booking-api` `tsc` clean, Jest 878 passed.
+  `/es/lirio` checked in the dev server: amenity, rules paragraph and
+  `petsAllowed: true`.

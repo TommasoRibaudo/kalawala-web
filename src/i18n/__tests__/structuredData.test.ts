@@ -91,3 +91,11 @@ describe('vacationRentalJsonLd', () => {
     });
   });
 });
+
+describe('vacationRentalJsonLd alternateName', () => {
+  test('carries the names guests search by (Search Console queries)', () => {
+    expect(vacationRentalJsonLd('Pappagallo', 'en').alternateName).toContain('Casapappagallo');
+    expect(vacationRentalJsonLd('VillaCoral', 'es').alternateName).toContain('Villas Coral');
+    expect(vacationRentalJsonLd('Geco', 'en').alternateName).toContain('Casa Gecko');
+  });
+});

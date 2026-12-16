@@ -8,6 +8,7 @@ import { Helmet } from "react-helmet";
 import OtherBlogs from "../Components/OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
+import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
@@ -89,6 +90,7 @@ const IndigenousTravel = () => {
                         </p>
                         <br />
                         {/* Stay Recommendation Component - positioned in middle of article */}
+                        <BlogBookingPrompt locale={locale} topic="trip" />
                         <StayRecommendation
                             title={content.stayRecommendationTitle}
                             properties={generalPuertoViejoRecommendations(locale)}

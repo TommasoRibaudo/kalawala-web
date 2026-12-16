@@ -1,6 +1,9 @@
 import React from 'react';
 import './WhyStayWithUs.style.scss';
 import { getMessages, type Locale } from '../../i18n';
+import { routeKeyForPath } from '../../routes.config';
+import { trackArticleCtaClicked } from '../../services/BookingAnalytics.service';
+import { currentArticleKey } from '../../utils/currentArticleKey';
 
 interface WhyStayWithUsProps {
   title?: string;
@@ -38,6 +41,13 @@ const WhyStayWithUs: React.FC<WhyStayWithUsProps> = ({
             className="why-stay-with-us__cta-button"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackArticleCtaClicked({
+                article: currentArticleKey(),
+                cta: 'why_stay_with_us',
+                target: routeKeyForPath(ctaLink)?.key ?? ctaLink,
+              })
+            }
           >
             {displayCtaText}
           </a>

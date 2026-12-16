@@ -11,7 +11,8 @@ const MONTH_INDEX: Record<MonthKey, number> = {
   july: 6, august: 7, september: 8, october: 9, november: 10, december: 11,
 };
 
-export type BlogBookingPromptTopic = 'weather' | 'bus' | 'bestTime';
+/** 'trip' is the generic headline for guides that are not about weather, buses or seasons. */
+export type BlogBookingPromptTopic = 'weather' | 'bus' | 'bestTime' | 'trip';
 
 interface BlogBookingPromptProps {
   locale: Locale;
@@ -41,6 +42,7 @@ const BlogBookingPrompt: React.FC<BlogBookingPromptProps> = ({ locale, topic, mo
   let title: string;
   if (topic === 'bus') title = prompt.busTitle;
   else if (topic === 'bestTime') title = prompt.bestTimeTitle;
+  else if (topic === 'trip') title = prompt.tripTitle;
   else if (month) title = prompt.weatherMonthTitle.replace('{month}', localizedMonthName(month, locale));
   else title = prompt.weatherTitle;
 

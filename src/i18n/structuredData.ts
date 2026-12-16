@@ -36,6 +36,11 @@ interface BedDetail {
 interface PropertyStructuredDataMeta {
   routeKey: RouteKey;
   name: string;
+  /**
+   * Other names guests search for this home by (Search Console queries), so
+   * Google ties them to this page instead of an OTA listing.
+   */
+  alternateName?: string[];
   additionalType: 'House' | 'Villa';
   addressLocality: string;
   streetAddress: string;
@@ -62,6 +67,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   Geco: {
     routeKey: 'geco',
     name: 'Casa Geco',
+    alternateName: ['Casa Gecko', 'Casa Geco Puerto Viejo'],
     additionalType: 'House',
     addressLocality: 'Puerto Viejo de Talamanca',
     streetAddress: 'Street behind Bakery Degustibus',
@@ -77,6 +83,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   Rana: {
     routeKey: 'rana',
     name: 'Casa Rana',
+    alternateName: ['Casa Rana Puerto Viejo'],
     additionalType: 'House',
     addressLocality: 'Puerto Viejo de Talamanca',
     streetAddress: 'Street behind Bakery Degustibus',
@@ -92,6 +99,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   Tucano: {
     routeKey: 'tucano',
     name: 'Casa Tucano',
+    alternateName: ['Casa Tucano Puerto Viejo'],
     additionalType: 'House',
     addressLocality: 'Puerto Viejo de Talamanca',
     streetAddress: 'Street behind Bakery Degustibus',
@@ -107,6 +115,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   Pappagallo: {
     routeKey: 'pappagallo',
     name: 'Casa Pappagallo',
+    alternateName: ['Casapappagallo', 'Casa Pappagallo Puerto Viejo'],
     additionalType: 'House',
     addressLocality: 'Puerto Viejo de Talamanca',
     streetAddress: 'Street behind Bakery Degustibus',
@@ -122,6 +131,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   Delfin: {
     routeKey: 'delfin',
     name: 'Casa Delfines',
+    alternateName: ['Casa Delfin', 'Casa Delfines Puerto Viejo'],
     additionalType: 'House',
     addressLocality: 'Puerto Viejo de Talamanca',
     streetAddress: 'Street behind Bakery Degustibus',
@@ -133,6 +143,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   Areka: {
     routeKey: 'areka',
     name: 'Casa Areka',
+    alternateName: ['Casa Areka Playa Chiquita'],
     additionalType: 'House',
     addressLocality: 'Playa Chiquita, Puerto Viejo de Talamanca',
     streetAddress: 'Musa Villas, behind Arena Blanca',
@@ -144,6 +155,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   Giulia: {
     routeKey: 'giulia',
     name: 'Casa Giulia',
+    alternateName: ['Casa Giulia Playa Chiquita'],
     additionalType: 'House',
     addressLocality: 'Playa Chiquita, Puerto Viejo de Talamanca',
     streetAddress: 'Musa Villas, behind Arena Blanca',
@@ -155,6 +167,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   Plumeria: {
     routeKey: 'plumeria',
     name: 'Casa Plumeria',
+    alternateName: ['Casa Plumeria Playa Chiquita'],
     additionalType: 'House',
     addressLocality: 'Playa Chiquita, Puerto Viejo de Talamanca',
     streetAddress: 'Musa Villas, behind Arena Blanca',
@@ -166,6 +179,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   Lirio: {
     routeKey: 'lirio',
     name: 'Casa Lirio',
+    alternateName: ['Casa Lirio Playa Chiquita'],
     additionalType: 'House',
     addressLocality: 'Playa Chiquita, Puerto Viejo de Talamanca',
     streetAddress: 'Musa Villas, behind Arena Blanca',
@@ -179,6 +193,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   VillaMar: {
     routeKey: 'villamar',
     name: 'Villa Mar',
+    alternateName: ['Villas Mar', 'Villa Mar Puerto Viejo', 'Villa Mar Playa Chiquita'],
     additionalType: 'Villa',
     addressLocality: 'Playa Chiquita, Puerto Viejo de Talamanca',
     streetAddress: 'Musa Villas, behind Arena Blanca',
@@ -190,6 +205,7 @@ const PROPERTY_META: Record<ListingKey, PropertyStructuredDataMeta> = {
   VillaCoral: {
     routeKey: 'villacoral',
     name: 'Villa Coral',
+    alternateName: ['Villas Coral', 'Villa Coral Puerto Viejo', 'Villas Coral Puerto Viejo'],
     additionalType: 'Villa',
     addressLocality: 'Playa Chiquita, Puerto Viejo de Talamanca',
     streetAddress: 'Musa Villas, behind Arena Blanca',
@@ -327,6 +343,7 @@ export function vacationRentalJsonLd(key: ListingKey, locale: Locale) {
     '@type': 'VacationRental',
     additionalType: meta.additionalType,
     name: meta.name,
+    ...(meta.alternateName?.length ? { alternateName: meta.alternateName } : {}),
     identifier: meta.routeKey,
     url,
     description: content.seoDescription,

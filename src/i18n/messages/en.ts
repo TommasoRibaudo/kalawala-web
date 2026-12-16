@@ -130,6 +130,7 @@ export const en = {
       weatherMonthTitle: 'Coming in {month}?',
       busTitle: 'Taking the bus to Puerto Viejo?',
       bestTimeTitle: 'Picked your season?',
+      tripTitle: 'Planning a trip to Puerto Viejo?',
       subtitle: 'Pick your dates to see which of our homes are free and what they cost. Booking direct gets you our best price.',
       busSubtitle: 'Sort out where you\'ll stay too: pick your dates to see which of our homes are free.',
     },

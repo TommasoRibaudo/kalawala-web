@@ -659,3 +659,40 @@ export function trackNearbyDateSelected(props: NearbyDateSelectedProps): void {
   if (!canTrack()) return;
   PostHog.capture('nearby_date_selected', props);
 }
+
+// ---------------------------------------------------------------------------
+// Article calls to action
+// ---------------------------------------------------------------------------
+
+export type ArticleCtaKind = 'stay_recommendation' | 'why_stay_with_us';
+
+export interface ArticleCtaClickedProps {
+  /** Route key of the article the reader was on ("blogBushours"), or the raw path if unknown. */
+  article: string;
+  cta: ArticleCtaKind;
+  /** Where the click goes: the home's route key ("villacoral") or the link path. */
+  target: string;
+  /** 0-based slot among the recommendations, for stay_recommendation. */
+  position?: number;
+}
+
+/**
+ * A reader clicks a call to action inside a guide. Search Console sends most
+ * organic traffic to these articles, and property pages convert best, so this
+ * measures how many readers the articles actually hand on to a home.
+ *
+ * PostHog: article_cta_clicked | GA4: custom
+ */
+export function trackArticleCtaClicked(props: ArticleCtaClickedProps): void {
+  if (!canTrack()) return;
+
+  PostHog.capture('article_cta_clicked', props);
+
+  gtag('article_cta_clicked', {
+    event_category: 'content',
+    article: props.article,
+    cta: props.cta,
+    target: props.target,
+    ...(props.position !== undefined ? { position: props.position } : {}),
+  });
+}

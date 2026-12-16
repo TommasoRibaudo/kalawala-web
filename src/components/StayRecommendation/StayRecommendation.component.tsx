@@ -2,6 +2,8 @@ import React from 'react';
 import './StayRecommendation.style.scss';
 import { routeKeyForPath } from '../../routes.config';
 import { usePropertyCatalog } from '../../services/PropertyCatalog.service';
+import { trackArticleCtaClicked } from '../../services/BookingAnalytics.service';
+import { currentArticleKey } from '../../utils/currentArticleKey';
 
 interface PropertyRecommendation {
   name: string;
@@ -36,6 +38,14 @@ const StayRecommendation: React.FC<StayRecommendationProps> = ({ title, properti
                 className="stay-recommendation__property-link"
                 target="_blank" 
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackArticleCtaClicked({
+                    article: currentArticleKey(),
+                    cta: 'stay_recommendation',
+                    target: routeKeyForPath(property.link)?.key ?? property.link,
+                    position: index,
+                  })
+                }
               >
                 <div className="stay-recommendation__property-content">
                   <h3 className="stay-recommendation__property-name">{property.name}</h3>

@@ -65,9 +65,9 @@ export type ListingKey =
 const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
   Areka: {
     en: {
-      seoTitle: "Casa Areka - Couples Retreat with A/C",
+      seoTitle: "Casa Areka Playa Chiquita - Couples Bungalow with A/C",
       seoDescription:
-        "New fully equipped Bungalows with A/C located 200mts from the beautiful Playa Chiquita beach, in one of the safest and calm neighborhoods in the Caribbean. A few minutes from Puerto Viejo and Manzanillo, we are perfectly located to visit Punta Uva beach and Arrecife.",
+        "Casa Areka: private bungalow for two with A/C and a full kitchen, 200 m from Playa Chiquita beach near Puerto Viejo. Book direct with Reservas Kalawala.",
       heading: "Casa Areka",
       featureName: "House Areka",
       checkIn: "3:00 PM",
@@ -83,9 +83,9 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
       ],
     },
     es: {
-      seoTitle: "Casa Areka - Retiro para Parejas con A/C",
+      seoTitle: "Casa Areka Playa Chiquita - Bungalow para Parejas con A/C",
       seoDescription:
-        "Nuevos bungalows totalmente equipados con A/C ubicados a 200mts de la hermosa playa Playa Chiquita, en uno de los barrios más seguros y tranquilos del Caribe. A pocos minutos de Puerto Viejo y Manzanillo, estamos perfectamente ubicados para visitar la playa Punta Uva y Arrecife.",
+        "Casa Areka: bungalow privado para dos con A/C y cocina completa, a 200 m de Playa Chiquita, cerca de Puerto Viejo. Reserva directo con Reservas Kalawala.",
       heading: "Casa Areka",
       featureName: "Casa Areka",
       checkIn: "3:00 PM",
@@ -584,9 +584,9 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
   },
   Giulia: {
     en: {
-      seoTitle: "Casa Giulia - Family Retreat",
+      seoTitle: "Casa Giulia Playa Chiquita - Family Home with A/C",
       seoDescription:
-        "New fully equipped Bungalows with A/C located 200mts from the beautiful Playa Chiquita beach, in one of the safest and calm neighborhoods in the Caribbean. Perfect for families up to 4 people.",
+        "Casa Giulia: 2-bedroom, 2-bathroom home for four with A/C, gas kitchen and a private porch, 200 m from Playa Chiquita beach, Puerto Viejo. Book direct.",
       heading: "Casa Giulia",
       featureName: "House Giulia",
       checkIn: "3:00 PM",
@@ -602,9 +602,9 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
       ],
     },
     es: {
-      seoTitle: "Casa Giulia - Retiro Familiar",
+      seoTitle: "Casa Giulia Playa Chiquita - Casa Familiar con A/C",
       seoDescription:
-        "Nuevos bungalows totalmente equipados con A/C ubicados a 200mts de la hermosa playa Playa Chiquita, en uno de los barrios más seguros y tranquilos del Caribe. Perfecto para familias hasta 4 personas.",
+        "Casa Giulia: casa de 2 dormitorios y 2 baños para cuatro, con A/C, cocina a gas y porche privado, a 200 m de Playa Chiquita, Puerto Viejo. Reserva directo.",
       heading: "Casa Giulia",
       featureName: "Casa Giulia",
       checkIn: "3:00 PM",
@@ -884,7 +884,7 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
   },
   Pappagallo: {
     en: {
-      seoTitle: "Casa Pappagallo - Fully equipped Home in Puerto Viejo",
+      seoTitle: "Casa Pappagallo Puerto Viejo - Home in Town for 5",
       seoDescription:
         "Welcome to Kalawala, a charming complex of two apartments located in the heart of Puerto Viejo. Each apartment is built entirely of wood and is situated above a delightful Italian bakery and are equipped with everything you need for a comfortable stay.",
       heading: "Casa Pappagallo",
@@ -903,7 +903,7 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
       ],
     },
     es: {
-      seoTitle: "Casa Pappagallo - Casa Totalmente Equipada en Puerto Viejo",
+      seoTitle: "Casa Pappagallo Puerto Viejo - Casa en el Centro para 5",
       seoDescription:
         "Bienvenido a Kalawala, un complejo encantador de dos apartamentos ubicado en el corazón de Puerto Viejo. Cada apartamento está construido completamente de madera y está situado encima de una deliciosa panadería italiana y están equipados con todo lo que necesitas para una estancia cómoda.",
       heading: "Casa Pappagallo",
@@ -1057,9 +1057,9 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
   },
   Plumeria: {
     en: {
-      seoTitle: "Casa Plumeria - Couples Retreat",
+      seoTitle: "Casa Plumeria Playa Chiquita - Couples Bungalow",
       seoDescription:
-        "New fully equipped Bungalows with A/C located 200mts from the beautiful Playa Chiquita beach, in one of the safest and calm neighborhoods in the Caribbean. A few minutes from Puerto Viejo and Manzanillo, we are perfectly located to visit Punta Uva beach and Arrecife.",
+        "Casa Plumeria: cozy bungalow for two with A/C, a full kitchen and a private porch, 200 m from Playa Chiquita beach near Puerto Viejo. Book direct with Reservas Kalawala.",
       heading: "Casa Plumeria",
       featureName: "House Plumeria",
       checkIn: "3:00 PM",
@@ -1074,9 +1074,9 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
       ],
     },
     es: {
-      seoTitle: "Casa Plumeria - Retiro para Parejas",
+      seoTitle: "Casa Plumeria Playa Chiquita - Bungalow para Parejas",
       seoDescription:
-        "Nuevos bungalows totalmente equipados con A/C ubicados a 200mts de la hermosa playa Playa Chiquita, en uno de los barrios más seguros y tranquilos del Caribe. A pocos minutos de Puerto Viejo y Manzanillo, estamos perfectamente ubicados para visitar la playa Punta Uva y Arrecife.",
+        "Casa Plumeria: acogedor bungalow para dos con A/C, cocina completa y porche privado, a 200 m de Playa Chiquita, cerca de Puerto Viejo. Reserva directo con Reservas Kalawala.",
       heading: "Casa Plumeria",
       featureName: "Casa Plumeria",
       checkIn: "3:00 PM",
@@ -1566,9 +1566,9 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
   },
   VillaCoral: {
     en: {
-      seoTitle: "Villa Coral - Home with private pool in Playa Chiquita",
+      seoTitle: "Villa Coral Puerto Viejo - Private Pool Villa, Playa Chiquita",
       seoDescription:
-        "Discover the perfect retreat in Playa Chiquita, Puerto Viejo. Our newly built luxury villa offers an ideal vacation experience, combining comfort and convenience in a serene tropical setting.",
+        "Villa Coral: newly built villa for two with its own private pool in Playa Chiquita, Puerto Viejo. A/C, kitchen and 100 Mbps Wi-Fi with a workspace. Book direct.",
       heading: "Villa Coral",
       featureName: "Villa Coral",
       checkIn: "3:00 PM",
@@ -1586,9 +1586,9 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
       ],
     },
     es: {
-      seoTitle: "Villa Coral - Casa con piscina privada en Playa Chiquita",
+      seoTitle: "Villa Coral Puerto Viejo - Villa con Piscina Privada",
       seoDescription:
-        "Descubre el retiro perfecto en Playa Chiquita, Puerto Viejo. Nuestra villa de lujo construida recientemente ofrece una experiencia vacacional ideal, combinando comodidad y conveniencia en un entorno tropical sereno.",
+        "Villa Coral: villa nueva para dos con piscina privada en Playa Chiquita, Puerto Viejo. A/C, cocina y Wi-Fi de 100 Mbps con espacio de trabajo. Reserva directo.",
       heading: "Villa Coral",
       featureName: "Villa Coral",
       checkIn: "3:00 PM",
@@ -1748,9 +1748,9 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
   },
   VillaMar: {
     en: {
-      seoTitle: "Villa Mar - Home with private pool in Playa Chiquita",
+      seoTitle: "Villa Mar Puerto Viejo - Private Pool Villa, Playa Chiquita",
       seoDescription:
-        "Discover the perfect retreat in Playa Chiquita, Puerto Viejo. Our newly built luxury villa offers an ideal vacation experience, combining comfort and convenience in a serene tropical setting.",
+        "Villa Mar: designer villa for two with a private pool in Playa Chiquita, Puerto Viejo, near Punta Uva. A/C, kitchen and fast Wi-Fi. Book direct with Reservas Kalawala.",
       heading: "Villa Mar",
       featureName: "Villa Mar",
       checkIn: "3:00 PM",
@@ -1768,9 +1768,9 @@ const CONTENT: Record<ListingKey, Partial<Record<Locale, ListingContent>>> = {
       ],
     },
     es: {
-      seoTitle: "Villa Mar - Casa con piscina privada en Playa Chiquita",
+      seoTitle: "Villa Mar Puerto Viejo - Villa con Piscina Privada",
       seoDescription:
-        "Descubre el retiro perfecto en Playa Chiquita, Puerto Viejo. Nuestra villa de lujo construida recientemente ofrece una experiencia vacacional ideal, combinando comodidad y conveniencia en un entorno tropical sereno.",
+        "Villa Mar: villa de diseño para dos con piscina privada en Playa Chiquita, Puerto Viejo, cerca de Punta Uva. A/C, cocina y Wi-Fi rápido. Reserva directo con Reservas Kalawala.",
       heading: "Villa Mar",
       featureName: "Villa Mar",
       checkIn: "3:00 PM",

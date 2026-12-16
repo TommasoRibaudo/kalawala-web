@@ -22,8 +22,8 @@ resume without re-investigating the codebase.
 | | |
 |---|---|
 | **Current phase** | **Nine languages, one (Dutch/`nl`) not yet shipped.** Eight languages (EN/ES/DE/FR/IT/PT/HE/HI) have been live and independently verified in production since 2026-08-10 (PRs #52, #54, #60, #61). A ninth, Dutch, was found built out in full but uncommitted, verified, and opened as PR #62 (branch `feat/i18n-phase-12-dutch`) — see [Phase 12](#phase-12--dutch-nl-ninth-language). Phase 11's P0 and P1/P2 items are all now done. P1/P2 minus hydration cause #3 opened as PR #63 (branch `fix/i18n-phase-11-p1-p2`, stacked on PR #62). Hydration cause #3 itself fixed and committed (not yet PR'd) on `fix/hydration-cause-3-manual-loader`, stacked on #63 — see the 2026-08-11 "Hydration cause #3 fixed" session log entry. **Phase 10 (GSC submission and monitoring) is done** — sitemap resubmitted and re-read (176 pages), indexing requested on all 8 home pages + 2 listings, Indexing/Enhancements/Crawl-stats reports checked directly against the live property, and 2/6/12-week monitoring reminders scheduled (2026-08-23/09-20/11-01); only the time-gated traffic comparisons themselves remain. Next: merge/deploy #62 → #63 → the hydration branch (open its PR first). |
-| **Last updated** | 2026-12-15 |
-| **Branch(es) in flight** | Casa Lirio pet-friendly (not i18n, see the 2026-12-15 session log): uncommitted in this checkout and in `booking-server`, waiting for the owner to review the diff. `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
+| **Last updated** | 2026-12-16 |
+| **Branch(es) in flight** | `feat/booking-conversion-tracking` (not i18n: property-page titles/descriptions, `alternateName` in JSON-LD, the date search on 13 more guides and tracked article CTAs, see the 2026-12-16 session log), PR into `dev` open; booking engine side `fix/server-conversion-secrets` in booking-server. `feat/lirio-pet-friendly` (not i18n: Casa Lirio pet-friendly, see the 2026-12-15 session log), merged via PR #181 and released to `main` via PR #182, deployed 2026-12-15 (run 49678733033); booking engine side merged as booking-server#33 and deployed (run 49677743674). `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
 | **Blocked on** | Nothing blocking. PostHog export (organic sessions, EN vs ES, 12 months) is still the one open Phase 0 owner action. A residual set of ~15-18 harmless-but-unexplained hydration console warnings is filed as a follow-up in the 2026-08-11 session log — needs a temporary non-minified dev build to pin down further, not blocking. `PROPERTY_MARKETING_CONFIG`/`locale === 'es'` fallback pattern from the Phase 8 session log still renders English for six locales in ~15 files — graceful, not broken, owner decision on a fast-follow still open. `VacationRental` structured data (flagged 2026-08-09 checking GSC Enhancements) — **fixed**, see PR #78. |
 
 Phase progress:
@@ -3153,3 +3153,47 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
   `amenityLabels` failure); `booking-api` `tsc` clean, Jest 878 passed.
   `/es/lirio` checked in the dev server: amenity, rules paragraph and
   `petsAllowed: true`.
+- Released: PR #181 into `dev`, PR #182 into `main`, site deploy run
+  49678733033 passed (type check, E2E, build). booking-server#33 merged into
+  `main`; deploy run 49677743674 passed after the owner approved Terraform
+  Apply (plan: only the 4 changes that appear on every plan), and the
+  migration Lambda applied 0033.
+- Verified live: `GET /api/properties` marks exactly Geco, Rana, Tucano,
+  Pappagallo and Lirio pet friendly, all homes bookable. A pet search on
+  `/en/book` (8-11 Feb 2027, 2 guests) shows 5 homes with Lirio first and the
+  new toggle note. `/en/lirio/` (with `petsAllowed: true`), `/es/lirio/` and
+  `/de/lirio/` show the rules paragraph; the pet-friendly category page says 5
+  homes (EN/ES); the Spanish home page and `llms.txt` name Lirio.
+
+### 2026-12-16 — Booking analytics review, server conversions fix, property SEO, article CTAs (not i18n, logged here per CLAUDE.md)
+
+- Review (GSC 3 months, GA4/PostHog 90 days, Smoobu Sep-Apr arrivals): 45
+  website bookings in 90 days (32 manual deposit confirmed by staff, 7
+  PayPal, 3 receipt uploads). Meta traffic is most of the booking searches
+  but almost no payments; direct, Instagram bio and Google convert. Of 81
+  people who chose the deposit checkout and uploaded nothing, 11 still became
+  website bookings (deposit sent outside the flow and confirmed by staff).
+- Root cause found for GA4 showing 0 `purchase`/`begin_checkout`/`search`:
+  in booking-server, `config.serverConversions` never received
+  `ga4ApiSecret`/`metaCapiAccessToken` (they sit in the booking API secret,
+  but nothing copied them in), so GA4 MP and Meta CAPI were silently off.
+  Fix on booking-server branch `fix/server-conversion-secrets`
+  (`resolveSecrets` in `loadConfig`, applied in `reportServerConversion`).
+  Prod `POSTHOG_PROJECT_API_KEY` is also empty, so `booking_confirmed_server`
+  never fires: needs `posthog_project_api_key` in `TFVARS_PROD` (owner).
+- Site (`feat/booking-conversion-tracking`): new EN/ES titles and unique meta
+  descriptions for Areka, Giulia, Plumeria, Villa Coral, Villa Mar (they
+  shared descriptions) and Pappagallo titles; `alternateName` on every
+  property's `VacationRental` for queries seen in GSC ("casapappagallo",
+  "villas coral", "casa gecko"). `BlogBookingPrompt` gains a `trip` topic
+  (`tripTitle` in all 9 catalogs) and now sits before the stay
+  recommendations on 13 more guides. New `article_cta_clicked` event
+  (PostHog + GA4) on StayRecommendation and WhyStayWithUs clicks.
+- Validation: web `tsc` clean; Jest 1055/1057 (the pre-existing
+  `amenityLabels` failure and a flaky `Booking.page.test` case that passes
+  alone and also fails on `dev`). booking-api `tsc` clean, Jest 883 passed.
+  Checked in the dev server: the trip prompt on `/en/cahuitaparkwhattodo/`
+  and the new title/description/`alternateName` on `/en/villacoral/`.
+- Baseline for the new Meta ad (`Kalawala_Sales_CRESP_BOT_..._9x16_VB`, the
+  only active one): 22 results 1-15 Dec. Re-check in 1-2 weeks; once the
+  server fix is live, Purchase for deposit bookings reaches Meta via CAPI.

@@ -110,6 +110,7 @@ export const de: Messages = {
       weatherMonthTitle: 'Kommen Sie im {month}?',
       busTitle: 'Mit dem Bus nach Puerto Viejo?',
       bestTimeTitle: 'Reisezeit gefunden?',
+      tripTitle: 'Planen Sie eine Reise nach Puerto Viejo?',
       subtitle: 'Wählen Sie Ihre Daten und sehen Sie, welche unserer Häuser frei sind und was sie kosten. Direkt gebucht erhalten Sie unseren besten Preis.',
       busSubtitle: 'Klären Sie gleich auch die Unterkunft: Wählen Sie Ihre Daten und sehen Sie, welche unserer Häuser frei sind.',
     },

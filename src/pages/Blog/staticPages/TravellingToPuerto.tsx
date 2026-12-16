@@ -9,6 +9,7 @@ import { Helmet } from "react-helmet";
 import ContactUs from "../../../components/ContactUs/ContactUs.component";
 import OtherBlogs from "../Components/OtherBlogs.Component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
+import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
@@ -92,6 +93,7 @@ const TravellingToPuerto = () => {
                         <br />
 
                         {/* Stay Recommendation Component - positioned in middle of article */}
+                        <BlogBookingPrompt locale={locale} topic="trip" />
                         <StayRecommendation
                             title={content.stayRecommendationTitle}
                             properties={generalPuertoViejoRecommendations(locale)}

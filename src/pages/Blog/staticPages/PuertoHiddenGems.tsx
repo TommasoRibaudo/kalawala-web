@@ -10,6 +10,7 @@ import ContactUs from "../../../components/ContactUs/ContactUs.component";
 import { Helmet } from "react-helmet";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
+import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { useLocale, useMessages } from "../../../i18n";
 import { homePath } from "../../../i18n/paths";
@@ -108,6 +109,7 @@ const PuertoHiddenGems = () => {
                         <br />
 
                         {/* Optional: Stay Recommendation Component - place near the top */}
+                        <BlogBookingPrompt locale={locale} topic="trip" />
                         <StayRecommendation
                             title={content.stayRecommendationTitle}
                             properties={generalPuertoViejoRecommendations(locale)}

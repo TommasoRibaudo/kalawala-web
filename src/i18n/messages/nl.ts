@@ -112,6 +112,7 @@ export const nl: Messages = {
       weatherMonthTitle: 'Kom je in {month}?',
       busTitle: 'Met de bus naar Puerto Viejo?',
       bestTimeTitle: 'Je seizoen gekozen?',
+      tripTitle: 'Plan je een reis naar Puerto Viejo?',
       subtitle: 'Kies je data en zie welke van onze huizen vrij zijn en wat ze kosten. Direct boeken geeft je onze beste prijs.',
       busSubtitle: 'Regel meteen ook je verblijf: kies je data en zie welke van onze huizen vrij zijn.',
     },

@@ -134,6 +134,16 @@ export const en = {
       subtitle: 'Pick your dates to see which of our homes are free and what they cost. Booking direct gets you our best price.',
       busSubtitle: 'Sort out where you\'ll stay too: pick your dates to see which of our homes are free.',
     },
+    transferCta: {
+      title: 'Need a ride to Puerto Viejo?',
+      subtitle: 'We run private transfers from Limón Airport and from San José, door to door to where you\'re staying. Message us on WhatsApp: we confirm the price and pickup time, and you book it right there in the chat.',
+      fromLimon: 'From Limón Airport',
+      fromSanJose: 'From San José',
+      prefillLimon: 'Hi! I\'d like to book a private transfer from Limón Airport to Puerto Viejo.',
+      prefillSanJose: 'Hi! I\'d like to book a private transfer from San José to Puerto Viejo.',
+      floatLabel: 'Book a private transfer on WhatsApp',
+      prefillGeneric: 'Hi! I\'d like to book a private transfer to Puerto Viejo.',
+    },
     weatherVariabilityNote: 'Puerto Viejo weather changes quickly, sometimes several times in one day. Use this as a guide to a typical year, not a guarantee.',
     indexTitle: 'Puerto Viejo Travel Guides | Reservas Kalawala',
     indexDescription:

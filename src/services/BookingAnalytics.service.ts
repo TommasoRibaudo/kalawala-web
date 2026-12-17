@@ -213,7 +213,12 @@ export type WhatsappClickLocation =
   | 'booking_checkout_paypal'
   | 'booking_checkout_deposit'
   | 'portal_detail_cancellation_blocked'
-  | 'portal_detail_contacts';
+  | 'portal_detail_contacts'
+  | 'blog_transfer'
+  | 'blog_transfer_float';
+
+/** The private transfer the WhatsApp bot can quote and book. */
+export type TransferRoute = 'limon_airport' | 'san_jose';
 
 export interface ContactWhatsappClickedProps {
   location: WhatsappClickLocation;
@@ -221,6 +226,10 @@ export interface ContactWhatsappClickedProps {
   property_id?: string;
   property_slug?: string;
   language: BookingAnalyticsLanguage;
+  /** On the blog transfer locations: which transfer the reader asked about. */
+  transfer_route?: TransferRoute;
+  /** On the blog transfer locations: the guide the click came from. */
+  blog_slug?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -617,6 +626,8 @@ export function trackContactWhatsappClicked(props: ContactWhatsappClickedProps):
     property_id: props.property_id ?? null,
     property_slug: props.property_slug ?? null,
     language: props.language,
+    transfer_route: props.transfer_route ?? null,
+    blog_slug: props.blog_slug ?? null,
   });
 
   fbqCustom('ContactWhatsApp', {

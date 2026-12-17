@@ -1,10 +1,13 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import TransferWhatsAppCta from '../TransferWhatsAppCta.component';
 import { trackContactWhatsappClicked } from '../../../services/BookingAnalytics.service';
+import { isPrerender } from '../../../utils/isPrerender';
 
 jest.mock('../../../services/BookingAnalytics.service', () => ({
   trackContactWhatsappClicked: jest.fn(),
 }));
+
+jest.mock('../../../utils/isPrerender', () => ({ isPrerender: jest.fn(() => false) }));
 
 function decodedText(link: HTMLElement): string {
   const url = new URL(link.getAttribute('href') as string);
@@ -84,6 +87,17 @@ describe('TransferWhatsAppCta', () => {
       });
       expect(screen.queryByRole('link', { name: 'Book a private transfer on WhatsApp' })).not.toBeInTheDocument();
       bubble.remove();
+    });
+
+    test('is left out of the react-snap snapshot', () => {
+      (isPrerender as jest.Mock).mockReturnValue(true);
+      try {
+        render(<TransferWhatsAppCta locale="en" blogSlug="puertoviejobyplane" />);
+        scrollTo(900);
+        expect(document.querySelector('.transfer-whatsapp-float')).toBeNull();
+      } finally {
+        (isPrerender as jest.Mock).mockReturnValue(false);
+      }
     });
   });
 });

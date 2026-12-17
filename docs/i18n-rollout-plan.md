@@ -3262,3 +3262,14 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
   page has a second, inert copy (opacity 0, `pointer-events: none`,
   `aria-hidden`, `tabindex=-1`) next to the live one. Invisible to visitors;
   fix is to render the portal only after mount.
+
+### 2026-12-17 — Duplicate floating transfer icon fixed (not i18n, logged here per CLAUDE.md)
+
+- `TransferWhatsAppFloat` now creates its portal only after mount, in an
+  effect guarded by `isPrerender()` (same pattern as ChatLauncher and the
+  cookie banner). The react-snap snapshot no longer contains the icon, so
+  hydration adds a single live copy.
+- Validation: web `tsc` clean; component suite 8/8 (new test: nothing is
+  rendered while prerendering). Local `npm run build` with react-snap:
+  `transfer-whatsapp-float` appears 0 times in the four guides' HTML, and
+  the card is still prerendered once on each.

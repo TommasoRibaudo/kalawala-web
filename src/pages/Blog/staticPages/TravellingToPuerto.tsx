@@ -12,6 +12,7 @@ import StayRecommendation from "../../../components/StayRecommendation/StayRecom
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
+import TransferWhatsAppCta from "../../../components/TransferWhatsAppCta/TransferWhatsAppCta.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
 import { homePath } from "../../../i18n/paths";
@@ -106,6 +107,7 @@ const TravellingToPuerto = () => {
                                 <br />
                             </React.Fragment>
                         ))}
+                        <TransferWhatsAppCta locale={locale} blogSlug="travellingtopuertoviejo" primaryRoute="san_jose" />
                         <p>
                             <Link to={pathForKey('blogSanjoseOptions', locale)}><strong>{internalLinkLabel('blogSanjoseOptions', locale)}</strong></Link>
                         </p>

@@ -122,6 +122,16 @@ export const es: Messages = {
       subtitle: 'Elige tus fechas y mira qué casas tenemos libres y cuánto cuestan. Reservando directo tienes el mejor precio.',
       busSubtitle: 'Resuelve también dónde dormir: elige tus fechas y mira qué casas tenemos libres.',
     },
+    transferCta: {
+      title: '¿Necesitas transporte a Puerto Viejo?',
+      subtitle: 'Hacemos transfers privados desde el aeropuerto de Limón y desde San José, puerta a puerta hasta tu alojamiento. Escríbenos por WhatsApp: te confirmamos el precio y la hora de recogida, y lo reservas ahí mismo en el chat.',
+      fromLimon: 'Desde el aeropuerto de Limón',
+      fromSanJose: 'Desde San José',
+      prefillLimon: '¡Hola! Quiero reservar un transfer privado del aeropuerto de Limón a Puerto Viejo.',
+      prefillSanJose: '¡Hola! Quiero reservar un transfer privado de San José a Puerto Viejo.',
+      floatLabel: 'Reserva un transfer privado por WhatsApp',
+      prefillGeneric: '¡Hola! Quiero reservar un transfer privado a Puerto Viejo.',
+    },
     indexTitle: 'Guías de Viaje de Puerto Viejo | Reservas Kalawala',
     indexDescription:
       'Diez guías locales de Puerto Viejo de Talamanca: cómo llegar, cómo moverte y qué hacer una vez que estés aquí.',

@@ -7,6 +7,7 @@ import ContactUs from "../../../components/ContactUs/ContactUs.component";
 import { Helmet } from "react-helmet";
 import OtherBlogs from "../Components/OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
+import TransferWhatsAppCta from "../../../components/TransferWhatsAppCta/TransferWhatsAppCta.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
@@ -132,6 +133,7 @@ const SanJoseToPuertoViejo = () => {
 
                         <h2>{content.transferHeading}</h2>
                         {content.transferParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <TransferWhatsAppCta locale={locale} blogSlug="san-jose-to-puerto-viejo" primaryRoute="san_jose" />
                         <br />
 
                         <h2>{content.flightHeading}</h2>

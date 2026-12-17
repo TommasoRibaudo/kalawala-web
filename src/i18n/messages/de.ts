@@ -114,6 +114,16 @@ export const de: Messages = {
       subtitle: 'Wählen Sie Ihre Daten und sehen Sie, welche unserer Häuser frei sind und was sie kosten. Direkt gebucht erhalten Sie unseren besten Preis.',
       busSubtitle: 'Klären Sie gleich auch die Unterkunft: Wählen Sie Ihre Daten und sehen Sie, welche unserer Häuser frei sind.',
     },
+    transferCta: {
+      title: 'Brauchen Sie eine Fahrt nach Puerto Viejo?',
+      subtitle: 'Wir organisieren Privattransfers vom Flughafen Limón und aus San José, von Tür zu Tür bis zu Ihrer Unterkunft. Schreiben Sie uns auf WhatsApp: Wir nennen Ihnen Preis und Abholzeit, und Sie buchen direkt im Chat.',
+      fromLimon: 'Ab Flughafen Limón',
+      fromSanJose: 'Ab San José',
+      prefillLimon: 'Hallo! Ich möchte einen Privattransfer vom Flughafen Limón nach Puerto Viejo buchen.',
+      prefillSanJose: 'Hallo! Ich möchte einen Privattransfer von San José nach Puerto Viejo buchen.',
+      floatLabel: 'Privattransfer per WhatsApp buchen',
+      prefillGeneric: 'Hallo! Ich möchte einen Privattransfer nach Puerto Viejo buchen.',
+    },
     indexTitle: 'Reiseführer für Puerto Viejo | Reservas Kalawala',
     indexDescription:
       'Zehn lokale Reiseführer für Puerto Viejo de Talamanca: Anreise, Fortbewegung vor Ort und was man hier unternehmen kann.',

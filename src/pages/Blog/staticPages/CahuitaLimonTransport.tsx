@@ -7,6 +7,7 @@ import ContactUs from "../../../components/ContactUs/ContactUs.component";
 import { Helmet } from "react-helmet";
 import OtherBlogs from "../Components/OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
+import TransferWhatsAppCta from "../../../components/TransferWhatsAppCta/TransferWhatsAppCta.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
@@ -156,6 +157,7 @@ const CahuitaLimonTransport = () => {
                         <p>
                             <Link to={pathForKey('blogSanjoseOptions', locale)}><strong>{content.sanJoseLinkText}</strong></Link>
                         </p>
+                        <TransferWhatsAppCta locale={locale} blogSlug="puerto-viejo-to-cahuita-and-limon" primaryRoute="limon_airport" />
                         <br />
 
                         <h2>{content.taxiHeading}</h2>

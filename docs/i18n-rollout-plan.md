@@ -23,7 +23,7 @@ resume without re-investigating the codebase.
 |---|---|
 | **Current phase** | **Nine languages, one (Dutch/`nl`) not yet shipped.** Eight languages (EN/ES/DE/FR/IT/PT/HE/HI) have been live and independently verified in production since 2026-08-10 (PRs #52, #54, #60, #61). A ninth, Dutch, was found built out in full but uncommitted, verified, and opened as PR #62 (branch `feat/i18n-phase-12-dutch`) — see [Phase 12](#phase-12--dutch-nl-ninth-language). Phase 11's P0 and P1/P2 items are all now done. P1/P2 minus hydration cause #3 opened as PR #63 (branch `fix/i18n-phase-11-p1-p2`, stacked on PR #62). Hydration cause #3 itself fixed and committed (not yet PR'd) on `fix/hydration-cause-3-manual-loader`, stacked on #63 — see the 2026-08-11 "Hydration cause #3 fixed" session log entry. **Phase 10 (GSC submission and monitoring) is done** — sitemap resubmitted and re-read (176 pages), indexing requested on all 8 home pages + 2 listings, Indexing/Enhancements/Crawl-stats reports checked directly against the live property, and 2/6/12-week monitoring reminders scheduled (2026-08-23/09-20/11-01); only the time-gated traffic comparisons themselves remain. Next: merge/deploy #62 → #63 → the hydration branch (open its PR first). |
 | **Last updated** | 2026-12-16 |
-| **Branch(es) in flight** | `feat/booking-conversion-tracking` (not i18n: property-page titles/descriptions, `alternateName` in JSON-LD, the date search on 13 more guides and tracked article CTAs, see the 2026-12-16 session log), merged via PR #184 and released to `main` via PR #185, deployed 2026-12-16 (run 49917696805); booking engine side booking-server#34 and #35 merged, prod deploy awaiting approval. `feat/lirio-pet-friendly` (not i18n: Casa Lirio pet-friendly, see the 2026-12-15 session log), merged via PR #181 and released to `main` via PR #182, deployed 2026-12-15 (run 49678733033); booking engine side merged as booking-server#33 and deployed (run 49677743674). `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
+| **Branch(es) in flight** | `feat/blog-transfer-whatsapp` (not i18n: private transfer WhatsApp buttons on the transport guides, see the second 2026-12-16 session log entry), committed, PR into `dev` not yet merged. `feat/booking-conversion-tracking` (not i18n: property-page titles/descriptions, `alternateName` in JSON-LD, the date search on 13 more guides and tracked article CTAs, see the 2026-12-16 session log), merged via PR #184 and released to `main` via PR #185, deployed 2026-12-16 (run 49917696805); booking engine side booking-server#34 and #35 merged, prod deploy awaiting approval. `feat/lirio-pet-friendly` (not i18n: Casa Lirio pet-friendly, see the 2026-12-15 session log), merged via PR #181 and released to `main` via PR #182, deployed 2026-12-15 (run 49678733033); booking engine side merged as booking-server#33 and deployed (run 49677743674). `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
 | **Blocked on** | Nothing blocking. PostHog export (organic sessions, EN vs ES, 12 months) is still the one open Phase 0 owner action. A residual set of ~15-18 harmless-but-unexplained hydration console warnings is filed as a follow-up in the 2026-08-11 session log — needs a temporary non-minified dev build to pin down further, not blocking. `PROPERTY_MARKETING_CONFIG`/`locale === 'es'` fallback pattern from the Phase 8 session log still renders English for six locales in ~15 files — graceful, not broken, owner decision on a fast-follow still open. `VacationRental` structured data (flagged 2026-08-09 checking GSC Enhancements) — **fixed**, see PR #78. |
 
 Phase progress:
@@ -3205,3 +3205,52 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
   0034) merged; prod deploy run 49919864504 waits for the owner's Terraform
   Apply approval. A scheduled check on 2026-12-30 compares against this
   baseline.
+
+### 2026-12-16 — Private transfer WhatsApp buttons on the transport guides (not i18n, logged here per CLAUDE.md)
+
+- The WhatsApp bot on the reservations line (+506 8463 2276) now quotes and
+  books private transfers from Limón Airport and from San José to Puerto
+  Viejo on its own. New `TransferWhatsAppCta` component: a card with two
+  buttons that open `wa.me/50684632276` with the route already written in
+  the page's language (`blog.transferCta` in all 9 catalogs). The article's
+  own route goes first.
+- Placed on San José to Puerto Viejo (after the private transfer section),
+  Puerto Viejo by plane (after the Limón transfer paragraphs), Cahuita and
+  Limón transport (after the Limón section) and Travelling to Puerto (after
+  the transfer paragraph). The inline "private transfer" link in Travelling
+  to Puerto now opens WhatsApp instead of an email, in all 9 languages.
+- Tracking: clicks fire the existing `contact_whatsapp_clicked` (PostHog,
+  GA4, Meta `ContactWhatsApp`) with the new location `blog_transfer` plus
+  `transfer_route` (`limon_airport`/`san_jose`) and `blog_slug`.
+- Mobile only (under 768px): a round WhatsApp icon floats just above the chat
+  button on the same four guides (`TransferWhatsAppFloat`, mounted by the
+  card through a portal). It shows after 400px of scroll and hides while the
+  inline card or the chat button's prompt bubble is on screen. It opens a
+  chat that doesn't name a route (`prefillGeneric`; the bot asks) and is
+  tracked as location `blog_transfer_float`. Its position follows the chat
+  button, which moves for the cookie banner.
+- New transfer prices from the owner: Limón Airport → Puerto Viejo US$100
+  (was ~US$75), San José → Puerto Viejo US$300 per vehicle (was
+  ~$180-250), then changed by the owner to US$280 for up to four people. Updated in the by-plane guide (quick facts, FAQ, body, 9
+  languages), the Cahuita/Limón guide (table and bus section, EN/ES), the
+  San José comparison table (9 languages) and the old by-plane card text in
+  `src/assets/blogs/blogs.ts`.
+- San José comparison table, rechecked online 2026-12-16 (9 languages):
+  shared shuttle ~$50-70 → ~$60-95 (Caribe Shuttle and Interbus $60-65 + tax
+  from San José hotels per Puerto Viejo Satellite; $95 from SJO airport per
+  costaricashuttlesbus.com). Flight + transfer ~$90-150 → ~$125-250 per
+  person (Sansa SJO-LIO about $100-150 one way, as the by-plane guide
+  already says, plus the $100 transfer split by 1-4 people). Value copy rewritten
+  in 9 languages for US$280 (up to 4 people; $70 each for four vs shuttle
+  ~$68-73 with tax): San José guide "for a group of four it costs about the
+  same per person as a shared shuttle"; the by-plane road-vs-flight line now
+  says a private transfer is much cheaper than flying for up to four (it
+  said "about the same"); the bus guide says "four", not "three or four".
+- Validation: web `tsc` clean; Jest 532/533 across the component, blog
+  prompt, i18n and analytics suites (the pre-existing `amenityLabels`
+  failure, also failing on `dev`), then 7/7 in the component suite after the
+  floating icon. Floating icon checked in headless mobile Chrome (iPhone 13):
+  hidden at the top, stacked above the chat button after scrolling, hidden
+  at the card, `display: none` at 1024px. Checked in the dev server on
+  `/en/puertoviejobyplane/` and `/es/san-jose-to-puerto-viejo/` (desktop and
+  mobile), prefilled texts decoded correctly.

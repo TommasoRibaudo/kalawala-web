@@ -116,6 +116,16 @@ export const nl: Messages = {
       subtitle: 'Kies je data en zie welke van onze huizen vrij zijn en wat ze kosten. Direct boeken geeft je onze beste prijs.',
       busSubtitle: 'Regel meteen ook je verblijf: kies je data en zie welke van onze huizen vrij zijn.',
     },
+    transferCta: {
+      title: 'Vervoer nodig naar Puerto Viejo?',
+      subtitle: 'We regelen privétransfers vanaf de luchthaven van Limón en vanuit San José, van deur tot deur naar je verblijf. Stuur ons een bericht op WhatsApp: we bevestigen de prijs en de ophaaltijd, en je boekt meteen in de chat.',
+      fromLimon: 'Vanaf luchthaven Limón',
+      fromSanJose: 'Vanuit San José',
+      prefillLimon: 'Hoi! Ik wil graag een privétransfer boeken van de luchthaven van Limón naar Puerto Viejo.',
+      prefillSanJose: 'Hoi! Ik wil graag een privétransfer boeken van San José naar Puerto Viejo.',
+      floatLabel: 'Boek een privétransfer via WhatsApp',
+      prefillGeneric: 'Hoi! Ik wil graag een privétransfer naar Puerto Viejo boeken.',
+    },
     indexTitle: 'Reisgidsen Puerto Viejo | Reservas Kalawala',
     indexDescription:
       'Tien lokale gidsen over Puerto Viejo de Talamanca: hoe je er komt, hoe je je verplaatst en wat je hier kunt doen.',

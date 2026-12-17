@@ -4,6 +4,7 @@ import type { Locale } from '../../i18n';
 import { getMessages } from '../../i18n';
 import { bookingLanguage } from '../../i18n/paths';
 import { trackContactWhatsappClicked } from '../../services/BookingAnalytics.service';
+import { isPrerender } from '../../utils/isPrerender';
 import { transferWhatsappUrl, WhatsAppGlyph } from './transferWhatsapp';
 
 /** Scroll depth before the icon shows, so it doesn't cover the article's opening. */
@@ -32,6 +33,17 @@ const TransferWhatsAppFloat: React.FC<TransferWhatsAppFloatProps> = ({ locale, b
   const [bottom, setBottom] = useState(FALLBACK_BOTTOM_PX);
   /** The chat button's prompt bubble covers this corner while it is open. */
   const [chatAskOpen, setChatAskOpen] = useState(false);
+  /**
+   * The portal is created only after mount and never during the react-snap
+   * crawl. Rendered straight away, the crawl saved it into each page's <body>
+   * and hydration then added a second, live copy beside it.
+   */
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    if (isPrerender()) return;
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SHOW_AFTER_PX);
@@ -81,6 +93,8 @@ const TransferWhatsAppFloat: React.FC<TransferWhatsAppFloatProps> = ({ locale, b
   }, []);
 
   const visible = scrolled && !cardOnScreen && !chatAskOpen;
+
+  if (!mounted) return null;
 
   return createPortal(
     <a

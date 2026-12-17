@@ -4307,7 +4307,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'For beach days, look at the waves as much as the rain. A calm sea matters more for swimming and snorkelling than an afternoon shower does.',
     ],
     rainyHeading: 'What to do when it rains',
-    rainyIntro: "A wet afternoon doesn't have to cost you the day:",
+    rainyIntro: "Some of the best things to do here are just as good in the rain:",
     rainyListItems: [
       'Take a cacao farm tour; most of it happens under a roof',
       'Visit a Bribri community to learn about cacao and traditional medicine',
@@ -4380,7 +4380,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'Para los días de playa, mira las olas tanto como la lluvia. Un mar en calma importa más para nadar y hacer snorkel que un aguacero por la tarde.',
     ],
     rainyHeading: 'Qué hacer cuando llueve',
-    rainyIntro: 'Una tarde de lluvia no tiene por qué arruinarte el día:',
+    rainyIntro: "Algunas de las mejores cosas que hacer aquí son igual de buenas con lluvia:",
     rainyListItems: [
       'Haz un tour de cacao; casi todo es bajo techo',
       'Visita una comunidad bribri para aprender sobre el cacao y la medicina tradicional',
@@ -4453,7 +4453,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'Achte für Strandtage genauso auf die Wellen wie auf den Regen. Zum Schwimmen und Schnorcheln zählt ein ruhiges Meer mehr als ein Schauer am Nachmittag.',
     ],
     rainyHeading: 'Was tun, wenn es regnet',
-    rainyIntro: 'Ein nasser Nachmittag muss dich nicht den ganzen Tag kosten:',
+    rainyIntro: "Einige der besten Dinge hier gehen bei Regen genauso gut:",
     rainyListItems: [
       'Mach eine Kakaofarm-Tour; das meiste findet unter einem Dach statt',
       'Besuche eine Bribri-Gemeinschaft und lerne etwas über Kakao und traditionelle Medizin',
@@ -4526,7 +4526,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       "Pour les journées de plage, regardez les vagues autant que la pluie. Une mer calme compte plus pour la baignade et le snorkeling qu'une averse l'après-midi.",
     ],
     rainyHeading: 'Que faire quand il pleut',
-    rainyIntro: "Un après-midi pluvieux ne doit pas vous coûter la journée :",
+    rainyIntro: "Certaines des meilleures choses à faire ici se font aussi bien sous la pluie :",
     rainyListItems: [
       "Visitez une plantation de cacao ; l'essentiel de la visite se passe à l'abri",
       'Rendez visite à une communauté bribri pour découvrir le cacao et la médecine traditionnelle',
@@ -4599,7 +4599,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'Per le giornate in spiaggia, guarda le onde tanto quanto la pioggia. Per nuotare e fare snorkeling conta di più un mare calmo che un acquazzone pomeridiano.',
     ],
     rainyHeading: 'Cosa fare quando piove',
-    rainyIntro: 'Un pomeriggio di pioggia non deve per forza costarti la giornata:',
+    rainyIntro: "Alcune delle cose migliori da fare qui funzionano benissimo anche con la pioggia:",
     rainyListItems: [
       'Fai un tour in una piantagione di cacao; quasi tutto si svolge al coperto',
       'Visita una comunità bribri per conoscere il cacao e la medicina tradizionale',
@@ -4672,7 +4672,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'Para dias de praia, olhe as ondas tanto quanto a chuva. Um mar calmo importa mais para nadar e fazer snorkel do que um aguaceiro à tarde.',
     ],
     rainyHeading: 'O que fazer quando chove',
-    rainyIntro: 'Uma tarde chuvosa não precisa custar o seu dia:',
+    rainyIntro: "Algumas das melhores coisas para fazer aqui funcionam muito bem com chuva:",
     rainyListItems: [
       'Faça um tour por uma fazenda de cacau; quase tudo acontece debaixo de um teto',
       'Visite uma comunidade bribri para conhecer o cacau e a medicina tradicional',
@@ -4745,7 +4745,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'לימי חוף, הסתכלו על הגלים לא פחות מאשר על הגשם. ים רגוע חשוב יותר לשחייה ולשנרקול מאשר ממטר של אחר הצהריים.',
     ],
     rainyHeading: 'מה לעשות כשיורד גשם',
-    rainyIntro: 'אחר צהריים גשום לא חייב לעלות לכם ביום שלם:',
+    rainyIntro: "חלק מהדברים הכי טובים לעשות כאן טובים באותה מידה גם בגשם:",
     rainyListItems: [
       'צאו לסיור בחוות קקאו; רובו מתקיים תחת גג',
       'בקרו בקהילה של בני הבריברי ולמדו על קקאו ועל רפואה מסורתית',
@@ -4818,7 +4818,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'समुद्र तट के दिनों के लिए बारिश जितना ही लहरों पर भी ध्यान दें। तैरने और स्नॉर्कलिंग के लिए शांत समुद्र दोपहर की बौछार से ज़्यादा मायने रखता है।',
     ],
     rainyHeading: 'बारिश हो तो क्या करें',
-    rainyIntro: 'बारिश वाली दोपहर का मतलब यह नहीं कि पूरा दिन बेकार जाए:',
+    rainyIntro: "यहां की कुछ सबसे अच्छी चीज़ें बारिश में भी उतनी ही अच्छी लगती हैं:",
     rainyListItems: [
       'कोको फ़ार्म का टूर करें; इसका ज़्यादातर हिस्सा छत के नीचे होता है',
       'कोको और पारंपरिक औषधि के बारे में जानने के लिए किसी ब्रिब्री समुदाय में जाएँ',
@@ -4891,7 +4891,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'Kijk voor een stranddag net zo goed naar de golven als naar de regen. Voor zwemmen en snorkelen telt een kalme zee zwaarder dan een bui in de middag.',
     ],
     rainyHeading: 'Wat te doen als het regent',
-    rainyIntro: 'Een natte middag hoeft je niet de hele dag te kosten:',
+    rainyIntro: "Een paar van de leukste dingen hier zijn net zo goed in de regen:",
     rainyListItems: [
       'Doe een tour over een cacaoboerderij; het meeste gebeurt onder een dak',
       'Bezoek een Bribri-gemeenschap en leer over cacao en traditionele geneeskunde',
@@ -5002,7 +5002,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in January',
       verdictHeading: 'Is January a good time to visit?',
       verdictParagraph:
-        "Yes, if you surf or do not mind some rain early on. For the calmest sea, September and October are better.",
+        "Yes. The surf is good, and after New Year week the town is quiet again. The early-January rain is what keeps the jungle this green.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -5043,7 +5043,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en enero',
       verdictHeading: '¿Es enero una buena época para visitar?',
       verdictParagraph:
-        "Sí, si surfeas o no te molesta algo de lluvia al principio. Para el mar más tranquilo, septiembre y octubre son mejores.",
+        "Sí. Hay buenas olas y, pasada la semana de Año Nuevo, el pueblo vuelve a estar tranquilo. La lluvia de principios de enero es lo que mantiene la selva tan verde.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -5084,7 +5084,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo man im Januar in Puerto Viejo übernachtet',
       verdictHeading: 'Ist der Januar eine gute Reisezeit?',
       verdictParagraph:
-        "Ja, wenn Sie surfen oder etwas Regen am Anfang Sie nicht stört. Das ruhigste Meer haben September und Oktober.",
+        "Ja. Die Wellen sind gut, und nach der Neujahrswoche wird der Ort wieder ruhig. Der Regen Anfang Januar ist der Grund, warum der Dschungel so grün ist.",
       hubLinkText: 'Zum vollständigen Monat-für-Monat-Wetterführer →',
       takeawaysHeading: 'Das Wichtigste in Kürze',
       takeawaysParagraph:
@@ -5125,7 +5125,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en janvier',
       verdictHeading: 'Janvier est-il un bon moment pour venir ?',
       verdictParagraph:
-        "Oui, si vous surfez ou si un peu de pluie en début de mois ne vous gêne pas. Pour la mer la plus calme, septembre et octobre sont meilleurs.",
+        "Oui. Les vagues sont bonnes et, passé la semaine du Nouvel An, le village redevient calme. C'est la pluie du début janvier qui garde la jungle aussi verte.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'À retenir',
       takeawaysParagraph:
@@ -5166,7 +5166,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a gennaio',
       verdictHeading: 'Gennaio è un buon momento per visitare?',
       verdictParagraph:
-        "Sì, se fai surf o non ti dispiace un po' di pioggia all'inizio. Per il mare più calmo, meglio settembre e ottobre.",
+        "Sì. Le onde sono buone e, passata la settimana di Capodanno, il paese torna tranquillo. È la pioggia di inizio gennaio a tenere la giungla così verde.",
       hubLinkText: 'Guarda la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -5207,7 +5207,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde ficar em Puerto Viejo em janeiro',
       verdictHeading: 'Janeiro é uma boa época para visitar?',
       verdictParagraph:
-        "Sim, se você surfa ou não se importa com um pouco de chuva no início. Para o mar mais calmo, setembro e outubro são melhores.",
+        "Sim. As ondas são boas e, passada a semana de Ano Novo, a cidade volta a ficar tranquila. É a chuva do começo de janeiro que deixa a selva tão verde.",
       hubLinkText: 'Ver o guia completo de clima mês a mês →',
       takeawaysHeading: 'Principais conclusões',
       takeawaysParagraph:
@@ -5248,7 +5248,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'איפה להתארח בPuerto Viejo בינואר',
       verdictHeading: 'האם ינואר הוא זמן טוב לביקור?',
       verdictParagraph:
-        "כן, אם אתם גולשים או לא אכפת לכם מקצת גשם בהתחלה. לים הכי רגוע, ספטמבר ואוקטובר עדיפים.",
+        "כן. הגלים טובים, ואחרי שבוע השנה החדשה העיירה נרגעת שוב. הגשם של תחילת ינואר הוא מה ששומר על הג'ונגל ירוק כל כך.",
       hubLinkText: 'למדריך מזג האוויר המלא חודש אחר חודש ←',
       takeawaysHeading: 'נקודות מפתח',
       takeawaysParagraph:
@@ -5289,7 +5289,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'जनवरी में Puerto Viejo में कहाँ ठहरें',
       verdictHeading: 'क्या जनवरी घूमने का अच्छा समय है?',
       verdictParagraph:
-        "हाँ, अगर आप सर्फ़ करते हैं या शुरुआत की थोड़ी बारिश से आपको परेशानी नहीं है। सबसे शांत समुद्र के लिए सितंबर और अक्टूबर बेहतर हैं।",
+        "हाँ। लहरें अच्छी रहती हैं, और नए साल वाले हफ्ते के बाद कस्बा फिर शांत हो जाता है। जनवरी की शुरुआत की बारिश ही जंगल को इतना हरा रखती है।",
       hubLinkText: 'महीने-दर-महीने की पूरी मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -5330,7 +5330,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in januari',
       verdictHeading: 'Is januari een goede tijd om te bezoeken?',
       verdictParagraph:
-        "Ja, als je surft of het niet erg vindt dat het in het begin wat regent. Voor de kalmste zee zijn september en oktober beter.",
+        "Ja. De golven zijn goed en na de week van oud en nieuw wordt het dorp weer rustig. Door de regen van begin januari is de jungle zo groen.",
       hubLinkText: 'Bekijk de volledige maand-voor-maand weergids →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -6472,7 +6472,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'How much does it rain?',
       rainParagraph:
-        "One of the wetter months. Plan beach time for the morning and keep the afternoons flexible.",
+        "One of the wetter months, and the start of the green season. Mornings are usually the best time for the beach, so save the afternoons for a park or a tour.",
       rainyDayIntro:
         "For the rainy afternoons:",
       rainyDayItems: [
@@ -6486,7 +6486,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in May',
       verdictHeading: 'Is May a good time to visit?',
       verdictParagraph:
-        "If you do not mind rain and like a quiet town, yes. For beach weather, choose September or October instead.",
+        "Yes, if you come for nature and a quiet town. Prices are low, and turtles are still nesting at Gandoca-Manzanillo.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -6513,7 +6513,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: '¿Cuánto llueve?',
       rainParagraph:
-        "Uno de los meses más lluviosos. Deja la playa para la mañana y las tardes abiertas.",
+        "Uno de los meses más lluviosos y el comienzo de la temporada verde. Las mañanas suelen ser el mejor momento para la playa, así que deja las tardes para un parque o un tour.",
       rainyDayIntro:
         "Para las tardes de lluvia:",
       rainyDayItems: [
@@ -6527,7 +6527,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en mayo',
       verdictHeading: '¿Es mayo una buena época para visitar?',
       verdictParagraph:
-        "Si no te molesta la lluvia y te gusta un pueblo tranquilo, sí. Para tiempo de playa, mejor septiembre u octubre.",
+        "Sí, si vienes por la naturaleza y un pueblo tranquilo. Los precios son bajos y las tortugas todavía anidan en Gandoca-Manzanillo.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -6554,7 +6554,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Wie viel regnet es?',
       rainParagraph:
-        "Einer der nasseren Monate. Plane Strandzeit für den Vormittag ein und halte die Nachmittage flexibel.",
+        "Einer der nasseren Monate und der Beginn der grünen Saison. Vormittags ist es meist am besten für den Strand, die Nachmittage hebst du dir für einen Park oder eine Tour auf.",
       rainyDayIntro:
         "Für die verregneten Nachmittage:",
       rainyDayItems: [
@@ -6568,7 +6568,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo du im Mai in Puerto Viejo übernachtest',
       verdictHeading: 'Ist der Mai eine gute Reisezeit?',
       verdictParagraph:
-        "Wenn dich Regen nicht stört und du einen ruhigen Ort magst, ja. Für Strandwetter nimm lieber September oder Oktober.",
+        "Ja, wenn du wegen der Natur und eines ruhigen Ortes kommst. Die Preise sind niedrig, und in Gandoca-Manzanillo nisten noch Schildkröten.",
       hubLinkText: 'Zum vollständigen Monat-für-Monat-Wetterguide →',
       takeawaysHeading: 'Das Wichtigste in Kürze',
       takeawaysParagraph:
@@ -6595,7 +6595,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Combien pleut-il ?',
       rainParagraph:
-        "L'un des mois les plus humides. Prévoyez la plage le matin et gardez les après-midi flexibles.",
+        "Un des mois les plus humides, et le début de la saison verte. Le matin est en général le meilleur moment pour la plage, alors gardez l'après-midi pour un parc ou une excursion.",
       rainyDayIntro:
         "Pour les après-midi pluvieux :",
       rainyDayItems: [
@@ -6609,7 +6609,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en mai',
       verdictHeading: 'Mai est-il une bonne période pour visiter ?',
       verdictParagraph:
-        "Si la pluie ne vous dérange pas et que vous aimez les villages tranquilles, oui. Pour le temps de plage, choisissez plutôt septembre ou octobre.",
+        "Oui, si vous venez pour la nature et un village calme. Les prix sont bas et les tortues pondent encore à Gandoca-Manzanillo.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'À retenir',
       takeawaysParagraph:
@@ -6636,7 +6636,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto piove?',
       rainParagraph:
-        "Uno dei mesi più piovosi. Organizza la spiaggia al mattino e tieni liberi i pomeriggi.",
+        "Uno dei mesi più piovosi, e l'inizio della stagione verde. La mattina di solito è il momento migliore per il mare, quindi tieni il pomeriggio per un parco o un tour.",
       rainyDayIntro:
         "Per i pomeriggi di pioggia:",
       rainyDayItems: [
@@ -6650,7 +6650,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a maggio',
       verdictHeading: 'Maggio è un buon periodo per visitare?',
       verdictParagraph:
-        "Sì, se la pioggia non ti disturba e ti piace un paese tranquillo. Per il tempo da spiaggia, scegli piuttosto settembre o ottobre.",
+        "Sì, se vieni per la natura e per un paese tranquillo. I prezzi sono bassi e le tartarughe nidificano ancora a Gandoca-Manzanillo.",
       hubLinkText: 'Vedi la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -6677,7 +6677,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto chove?',
       rainParagraph:
-        "Um dos meses mais chuvosos. Deixe a praia para a manhã e as tardes livres.",
+        "Um dos meses mais chuvosos e o começo da estação verde. As manhãs costumam ser a melhor hora para a praia, então guarde as tardes para um parque ou um passeio.",
       rainyDayIntro:
         "Para as tardes de chuva:",
       rainyDayItems: [
@@ -6691,7 +6691,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde ficar em Puerto Viejo em maio',
       verdictHeading: 'Maio é uma boa época para visitar?',
       verdictParagraph:
-        "Se você não se importa com chuva e gosta de uma vila tranquila, sim. Para tempo de praia, prefira setembro ou outubro.",
+        "Sim, se você vem pela natureza e por uma cidade tranquila. Os preços estão baixos e as tartarugas ainda desovam em Gandoca-Manzanillo.",
       hubLinkText: 'Veja o guia completo de clima mês a mês →',
       takeawaysHeading: 'Pontos principais',
       takeawaysParagraph:
@@ -6718,7 +6718,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'כמה יורד גשם?',
       rainParagraph:
-        "אחד החודשים הגשומים יותר. תכננו את זמן החוף לבוקר והשאירו את אחר הצהריים גמיש.",
+        "אחד החודשים הגשומים יותר, ותחילת העונה הירוקה. הבקרים הם בדרך כלל הזמן הטוב ביותר לחוף, אז השאירו את אחר הצהריים לפארק או לסיור.",
       rainyDayIntro:
         "לשעות אחר הצהריים הגשומות:",
       rainyDayItems: [
@@ -6732,7 +6732,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'איפה להתארח בפוארטו ויאחו במאי',
       verdictHeading: 'האם מאי הוא זמן טוב לביקור?',
       verdictParagraph:
-        "אם לא אכפת לכם מגשם ואתם אוהבים עיירה שקטה, כן. למזג אוויר של חוף, בחרו בספטמבר או באוקטובר.",
+        "כן, אם באים בשביל הטבע ועיירה שקטה. המחירים נמוכים, והצבים עדיין מקננים בגנדוקה-מנסניו.",
       hubLinkText: 'צפו במדריך מזג האוויר המלא חודש אחר חודש →',
       takeawaysHeading: 'נקודות עיקריות',
       takeawaysParagraph:
@@ -6759,7 +6759,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'कितनी बारिश होती है?',
       rainParagraph:
-        "ज़्यादा बारिश वाले महीनों में से एक। समुद्र तट का समय सुबह रखें और दोपहर को खुला छोड़ें।",
+        "यह ज़्यादा बारिश वाले महीनों में से है और हरे मौसम की शुरुआत भी। सुबह आम तौर पर बीच के लिए सबसे अच्छा समय होता है, इसलिए दोपहर किसी पार्क या टूर के लिए रखें।",
       rainyDayIntro:
         "बारिश वाली दोपहरों के लिए:",
       rainyDayItems: [
@@ -6773,7 +6773,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'मई में प्यूर्टो विएजो में कहाँ ठहरें',
       verdictHeading: 'क्या मई घूमने का अच्छा समय है?',
       verdictParagraph:
-        "अगर आपको बारिश से परेशानी नहीं है और शांत कस्बा पसंद है, तो हाँ। समुद्र तट वाले मौसम के लिए इसकी जगह सितंबर या अक्टूबर चुनें।",
+        "हाँ, अगर आप प्रकृति और एक शांत कस्बे के लिए आ रहे हैं। दाम कम रहते हैं, और गंडोका-मानसानियो में कछुए अब भी अंडे दे रहे होते हैं।",
       hubLinkText: 'महीने-दर-महीने का पूरा मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -6800,7 +6800,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Hoeveel regent het?',
       rainParagraph:
-        "Een van de nattere maanden. Plan je strandtijd in de ochtend en houd de middagen flexibel.",
+        "Een van de nattere maanden, en het begin van het groene seizoen. 's Ochtends is meestal het beste moment voor het strand, dus bewaar de middag voor een park of een tour.",
       rainyDayIntro:
         "Voor de regenachtige middagen:",
       rainyDayItems: [
@@ -6814,7 +6814,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in mei',
       verdictHeading: 'Is mei een goede tijd om te bezoeken?',
       verdictParagraph:
-        "Als je regen niet erg vindt en van een rustig dorp houdt, ja. Wil je strandweer, kies dan september of oktober.",
+        "Ja, als je komt voor de natuur en een rustig dorp. De prijzen zijn laag en in Gandoca-Manzanillo nestelen nog schildpadden.",
       hubLinkText: 'Bekijk de volledige maand-voor-maand weergids →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -6843,7 +6843,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'How much does it rain?',
       rainParagraph:
-        "Expect rain most days, often heavy but not continuous. A good rain jacket matters more this month than any other.",
+        "Expect rain most days, often heavy but not continuous. After a shower the forest fills with frogs, and that is a big part of why June is worth it. Bring a good rain jacket.",
       rainyDayIntro:
         "When it pours:",
       rainyDayItems: [
@@ -6857,7 +6857,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in June',
       verdictHeading: 'Is June a good time to visit?',
       verdictParagraph:
-        "Only if you are happy with a lot of rain. Wildlife and turtles are the reasons to come.",
+        "Yes, if you come for the wildlife. Turtles nest at Gandoca in June, and the town is quiet and cheap.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -6884,7 +6884,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: '¿Cuánto llueve?',
       rainParagraph:
-        "Cuenta con lluvia casi todos los días, muchas veces fuerte pero no continua. Este mes, una buena chaqueta para la lluvia importa más que nunca.",
+        "Cuenta con lluvia casi todos los días, muchas veces fuerte pero no continua. Después de un aguacero el bosque se llena de ranas, y eso es buena parte de lo que hace que junio valga la pena. Trae una buena chaqueta para la lluvia.",
       rainyDayIntro:
         "Cuando cae fuerte:",
       rainyDayItems: [
@@ -6898,7 +6898,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en junio',
       verdictHeading: '¿Es junio una buena época para visitar?',
       verdictParagraph:
-        "Solo si te parece bien mucha lluvia. La fauna y las tortugas son la razón para venir.",
+        "Sí, si vienes por la fauna. En junio las tortugas anidan en Gandoca, y el pueblo está tranquilo y barato.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -6925,7 +6925,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Wie viel regnet es?',
       rainParagraph:
-        "Rechne an den meisten Tagen mit Regen, oft kräftig, aber nicht ununterbrochen. Eine gute Regenjacke ist in diesem Monat wichtiger als in jedem anderen.",
+        "Rechne an den meisten Tagen mit Regen, oft kräftig, aber nicht ununterbrochen. Nach einem Schauer ist der Wald voller Frösche, und das ist ein guter Teil dessen, was den Juni lohnt. Pack eine gute Regenjacke ein.",
       rainyDayIntro:
         "Wenn es schüttet:",
       rainyDayItems: [
@@ -6939,7 +6939,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo man im Juni in Puerto Viejo übernachtet',
       verdictHeading: 'Ist der Juni eine gute Reisezeit?',
       verdictParagraph:
-        "Nur wenn dir viel Regen nichts ausmacht. Die Tierwelt und die Schildkröten sind die Gründe zu kommen.",
+        "Ja, wenn du wegen der Tierwelt kommst. Im Juni nisten Schildkröten in Gandoca, und der Ort ist ruhig und günstig.",
       hubLinkText: 'Zum vollständigen Wetterführer Monat für Monat →',
       takeawaysHeading: 'Wichtigste Punkte',
       takeawaysParagraph:
@@ -6966,7 +6966,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Combien pleut-il ?',
       rainParagraph:
-        "Attendez-vous à de la pluie presque tous les jours, souvent forte mais pas continue. Ce mois-ci plus que jamais, une bonne veste de pluie fait la différence.",
+        "Attendez-vous à de la pluie presque tous les jours, souvent forte mais pas continue. Après une averse, la forêt se remplit de grenouilles, et c'est en bonne partie ce qui fait l'intérêt de juin. Prévoyez une bonne veste de pluie.",
       rainyDayIntro:
         "Quand il pleut à verse :",
       rainyDayItems: [
@@ -6980,7 +6980,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en juin',
       verdictHeading: 'Juin est-il une bonne période pour visiter ?',
       verdictParagraph:
-        "Seulement si beaucoup de pluie ne vous dérange pas. On vient pour la faune et les tortues.",
+        "Oui, si vous venez pour la faune. En juin, les tortues pondent à Gandoca, et le village est calme et bon marché.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'Points clés',
       takeawaysParagraph:
@@ -7007,7 +7007,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto piove?',
       rainParagraph:
-        "Aspettati pioggia quasi ogni giorno, spesso forte ma non continua. Questo mese una buona giacca antipioggia conta più che in qualsiasi altro.",
+        "Aspettati pioggia quasi ogni giorno, spesso forte ma non continua. Dopo un acquazzone la foresta si riempie di rane, ed è buona parte del motivo per cui giugno vale la pena. Porta una buona giacca antipioggia.",
       rainyDayIntro:
         "Quando diluvia:",
       rainyDayItems: [
@@ -7021,7 +7021,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a giugno',
       verdictHeading: 'Giugno è un buon periodo per visitare?',
       verdictParagraph:
-        "Solo se ti va bene tanta pioggia. I motivi per venire sono la fauna e le tartarughe.",
+        "Sì, se vieni per gli animali. A giugno le tartarughe nidificano a Gandoca, e il paese è tranquillo ed economico.",
       hubLinkText: 'Consulta la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -7048,7 +7048,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto chove?',
       rainParagraph:
-        "Conte com chuva quase todos os dias, muitas vezes forte, mas não contínua. Neste mês, uma boa capa de chuva importa mais do que em qualquer outro.",
+        "Conte com chuva quase todos os dias, muitas vezes forte, mas não contínua. Depois de um temporal a floresta se enche de rãs, e isso é boa parte do que faz junho valer a pena. Traga uma boa capa de chuva.",
       rainyDayIntro:
         "Quando cai forte:",
       rainyDayItems: [
@@ -7062,7 +7062,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde se hospedar em Puerto Viejo em junho',
       verdictHeading: 'Junho é uma boa época para visitar?',
       verdictParagraph:
-        "Só se você não se importar com muita chuva. A fauna e as tartarugas são os motivos para vir.",
+        "Sim, se você vem pela vida selvagem. Em junho as tartarugas desovam em Gandoca, e a cidade fica tranquila e barata.",
       hubLinkText: 'Veja o guia completo de clima mês a mês →',
       takeawaysHeading: 'Pontos principais',
       takeawaysParagraph:
@@ -7089,7 +7089,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'כמה גשם יורד?',
       rainParagraph:
-        "צפו לגשם ברוב הימים, לרוב חזק אבל לא רצוף. מעיל גשם טוב חשוב בחודש הזה יותר מבכל חודש אחר.",
+        "צפו לגשם ברוב הימים, לעתים קרובות חזק אבל לא רצוף. אחרי מטר היער מתמלא בצפרדעים, וזה חלק גדול ממה שהופך את יוני לשווה. הביאו מעיל גשם טוב.",
       rainyDayIntro:
         "כשיורד מבול:",
       rainyDayItems: [
@@ -7103,7 +7103,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'היכן להתארח בפוארטו ויאחו ביוני',
       verdictHeading: 'האם יוני הוא זמן טוב לבקר?',
       verdictParagraph:
-        "רק אם אתם בסדר עם הרבה גשם. חיות הבר והצבים הם הסיבות לבוא.",
+        "כן, אם באים בשביל חיות הבר. ביוני הצבים מקננים בגנדוקה, והעיירה שקטה וזולה.",
       hubLinkText: 'צפו במדריך מזג האוויר המלא חודש אחר חודש ←',
       takeawaysHeading: 'נקודות עיקריות',
       takeawaysParagraph:
@@ -7130,7 +7130,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'कितनी बारिश होती है?',
       rainParagraph:
-        "ज़्यादातर दिनों में बारिश की उम्मीद रखें, अक्सर तेज़, पर लगातार नहीं। इस महीने एक अच्छी रेन जैकेट किसी भी और महीने से ज़्यादा ज़रूरी है।",
+        "ज़्यादातर दिनों बारिश की उम्मीद रखें, अक्सर तेज़ लेकिन लगातार नहीं। बौछार के बाद जंगल मेंढकों से भर जाता है, और जून में आने की यह एक बड़ी वजह है। एक अच्छी रेन जैकेट साथ लाएं।",
       rainyDayIntro:
         "जब मूसलाधार बारिश हो:",
       rainyDayItems: [
@@ -7144,7 +7144,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'जून में पुएर्तो विएखो में कहाँ ठहरें',
       verdictHeading: 'क्या जून घूमने के लिए अच्छा समय है?',
       verdictParagraph:
-        "सिर्फ़ तब, जब आपको बहुत बारिश से कोई दिक्कत न हो। आने की वजह वन्यजीव और कछुए हैं।",
+        "हाँ, अगर आप वन्यजीवों के लिए आ रहे हैं। जून में गंडोका में कछुए अंडे देते हैं, और कस्बा शांत और सस्ता रहता है।",
       hubLinkText: 'महीने-दर-महीने पूरी मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -7171,7 +7171,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Hoeveel regent het?',
       rainParagraph:
-        "Reken op regen op de meeste dagen, vaak hevig maar niet aanhoudend. Een goede regenjas is deze maand belangrijker dan in welke andere maand ook.",
+        "Reken op regen op de meeste dagen, vaak hevig maar niet aan één stuk. Na een bui zit het bos vol kikkers, en dat is een groot deel van waarom juni de moeite waard is. Neem een goede regenjas mee.",
       rainyDayIntro:
         "Als het giet:",
       rainyDayItems: [
@@ -7185,7 +7185,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in juni',
       verdictHeading: 'Is juni een goede tijd voor een bezoek?',
       verdictParagraph:
-        "Alleen als je het goed vindt dat het veel regent. De dieren en de schildpadden zijn de reden om te komen.",
+        "Ja, als je voor de dieren komt. In juni nestelen schildpadden in Gandoca, en het dorp is rustig en goedkoop.",
       hubLinkText: 'Bekijk de volledige weergids maand voor maand →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -7228,7 +7228,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in July',
       verdictHeading: 'Is July a good time to visit?',
       verdictParagraph:
-        "It can be, if your plans are flexible. Book ahead if your dates fall in the school holidays.",
+        "Yes, if your plans can move with the weather: the beach on the sunny days, the Jaguar Rescue Center or a tour on the wet ones. Book ahead if your dates fall in the school holidays.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -7269,7 +7269,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en julio',
       verdictHeading: '¿Es julio una buena época para visitar?',
       verdictParagraph:
-        "Puede serlo, si tus planes son flexibles. Reserva con tiempo si tus fechas coinciden con las vacaciones escolares.",
+        "Sí, si tus planes se pueden mover según el tiempo: playa en los días de sol, el Jaguar Rescue Center o un tour en los de lluvia. Reserva con tiempo si tus fechas caen en vacaciones escolares.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -7310,7 +7310,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo man im Juli in Puerto Viejo übernachtet',
       verdictHeading: 'Ist der Juli eine gute Reisezeit?',
       verdictParagraph:
-        "Ja, wenn deine Pläne flexibel sind. Fallen deine Reisedaten in die Schulferien, buche früh.",
+        "Ja, wenn sich deine Pläne nach dem Wetter richten können: Strand an den sonnigen Tagen, das Jaguar Rescue Center oder eine Tour an den nassen. Buche früh, wenn deine Daten in die Schulferien fallen.",
       hubLinkText: 'Zum vollständigen Wetterführer Monat für Monat →',
       takeawaysHeading: 'Das Wichtigste in Kürze',
       takeawaysParagraph:
@@ -7351,7 +7351,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en juillet',
       verdictHeading: 'Juillet est-il une bonne période pour visiter ?',
       verdictParagraph:
-        "Ça peut l'être, si vos plans sont flexibles. Réservez tôt si vos dates tombent pendant les vacances scolaires.",
+        "Oui, si vos plans peuvent suivre la météo : la plage les jours de soleil, le Jaguar Rescue Center ou une excursion les jours de pluie. Réservez tôt si vos dates tombent pendant les vacances scolaires.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'À retenir',
       takeawaysParagraph:
@@ -7392,7 +7392,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a luglio',
       verdictHeading: 'Luglio è un buon periodo per visitare?',
       verdictParagraph:
-        "Può esserlo, se i tuoi piani sono flessibili. Prenota in anticipo se le tue date cadono durante le vacanze scolastiche.",
+        "Sì, se i tuoi piani possono seguire il meteo: mare nei giorni di sole, il Jaguar Rescue Center o un tour in quelli di pioggia. Prenota per tempo se le tue date cadono nelle vacanze scolastiche.",
       hubLinkText: 'Guarda la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -7433,7 +7433,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde ficar em Puerto Viejo em julho',
       verdictHeading: 'Julho é uma boa época para visitar?',
       verdictParagraph:
-        "Pode ser, se os seus planos forem flexíveis. Reserve com antecedência se as suas datas caírem nas férias escolares.",
+        "Sim, se os seus planos puderem acompanhar o tempo: praia nos dias de sol, o Jaguar Rescue Center ou um passeio nos dias de chuva. Reserve com antecedência se as suas datas caírem nas férias escolares.",
       hubLinkText: 'Ver o guia completo de clima mês a mês →',
       takeawaysHeading: 'Pontos-chave',
       takeawaysParagraph:
@@ -7474,7 +7474,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'היכן להתארח בפוארטו ויאחו ביולי',
       verdictHeading: 'האם יולי הוא זמן טוב לבקר?',
       verdictParagraph:
-        "יכול להיות, אם התוכניות שלכם גמישות. הזמינו מראש אם התאריכים שלכם נופלים בחופשת בתי הספר.",
+        "כן, אם התוכניות שלכם יכולות לזוז לפי מזג האוויר: חוף בימים השמשיים, ה-Jaguar Rescue Center או סיור בימים הגשומים. הזמינו מראש אם התאריכים שלכם נופלים בחופשת בתי הספר.",
       hubLinkText: 'צפה במדריך מזג האוויר המלא חודש אחר חודש ←',
       takeawaysHeading: 'נקודות עיקריות',
       takeawaysParagraph:
@@ -7515,7 +7515,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'जुलाई में पुएर्तो विएजो में कहाँ ठहरें',
       verdictHeading: 'क्या जुलाई घूमने का अच्छा समय है?',
       verdictParagraph:
-        "हो सकता है, अगर आपकी योजना लचीली है। अगर आपकी तारीखें स्कूली छुट्टियों में पड़ती हैं, तो पहले से बुक करें।",
+        "हाँ, अगर आपकी योजनाएं मौसम के हिसाब से बदल सकती हैं: धूप वाले दिनों में बीच, बारिश वाले दिनों में जगुआर रेस्क्यू सेंटर या कोई टूर। अगर आपकी तारीखें स्कूल की छुट्टियों में पड़ती हैं तो पहले से बुक करें।",
       hubLinkText: 'महीने-दर-महीने पूरा मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -7556,7 +7556,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in juli',
       verdictHeading: 'Is juli een goede tijd om te bezoeken?',
       verdictParagraph:
-        "Dat kan, als je plannen flexibel zijn. Boek op tijd als je data in de schoolvakantie vallen.",
+        "Ja, als je plannen kunnen meebewegen met het weer: strand op de zonnige dagen, het Jaguar Rescue Center of een tour op de natte. Boek vooruit als je data in de schoolvakantie vallen.",
       hubLinkText: 'Bekijk de volledige weergids maand voor maand →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -8698,7 +8698,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'How much does it rain?',
       rainParagraph:
-        "High. Plan for rain and treat sunny days as a bonus.",
+        "High, and it can rain for days. That rain is why the rivers and waterfalls are full and the jungle is at its greenest. Keep the beach for the clearer days and use the wet ones for the Jaguar Rescue Center, a park or a Bribri tour.",
       rainyDayIntro:
         "For the many wet days:",
       rainyDayItems: [
@@ -8712,7 +8712,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in November',
       verdictHeading: 'Is November a good time to visit?',
       verdictParagraph:
-        "Only if you want a quiet, cheap stay and do not mind a lot of rain. For the beach, come in September or October.",
+        "Yes, if you want to see this coast at its greenest, with the beaches mostly to yourself and low prices. Come ready for rain and plan around it.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -8739,7 +8739,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: '¿Cuánto llueve?',
       rainParagraph:
-        "Alta. Cuenta con lluvia y toma los días de sol como un regalo.",
+        "Alta, y puede llover varios días seguidos. Esa lluvia es la razón de que los ríos y las cataratas estén llenos y la selva esté más verde que nunca. Deja la playa para los días más despejados y usa los de lluvia para el Jaguar Rescue Center, un parque o un tour bribri.",
       rainyDayIntro:
         "Para los muchos días de lluvia:",
       rainyDayItems: [
@@ -8753,7 +8753,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en noviembre',
       verdictHeading: '¿Es noviembre una buena época para visitar?',
       verdictParagraph:
-        "Solo si buscas una estancia tranquila y barata y no te molesta mucha lluvia. Para playa, ven en septiembre u octubre.",
+        "Sí, si quieres ver esta costa en su momento más verde, con las playas casi para ti y precios bajos. Ven preparado para la lluvia y organízate alrededor de ella.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -8780,7 +8780,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Wie viel regnet es?',
       rainParagraph:
-        "Hoch. Planen Sie mit Regen und sehen Sie Sonnentage als Bonus.",
+        "Hoch, und es kann tagelang regnen. Genau deshalb sind Flüsse und Wasserfälle voll und der Dschungel so grün wie sonst nie. Heb dir den Strand für die klareren Tage auf und nutze die nassen für das Jaguar Rescue Center, einen Park oder eine Tour zu den Bribri.",
       rainyDayIntro:
         "Für die vielen nassen Tage:",
       rainyDayItems: [
@@ -8794,7 +8794,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo Sie im November in Puerto Viejo übernachten',
       verdictHeading: 'Ist der November eine gute Reisezeit?',
       verdictParagraph:
-        "Nur wenn Sie einen ruhigen, günstigen Aufenthalt suchen und viel Regen Sie nicht stört. Für den Strand kommen Sie besser im September oder Oktober.",
+        "Ja, wenn du diese Küste in ihrem grünsten Zustand sehen willst, mit fast leeren Stränden und niedrigen Preisen. Komm auf Regen eingestellt und plane drumherum.",
       hubLinkText: 'Zum vollständigen Wetterführer Monat für Monat →',
       takeawaysHeading: 'Das Wichtigste in Kürze',
       takeawaysParagraph:
@@ -8821,7 +8821,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Combien pleut-il ?',
       rainParagraph:
-        "Forte. Prévoyez de la pluie et voyez les jours de soleil comme un bonus.",
+        "Forte, et il peut pleuvoir plusieurs jours d'affilée. C'est grâce à cette pluie que les rivières et les cascades sont pleines et que la jungle est à son plus vert. Gardez la plage pour les jours plus dégagés et profitez des jours de pluie pour le Jaguar Rescue Center, un parc ou une excursion chez les Bribri.",
       rainyDayIntro:
         "Pour les nombreux jours de pluie :",
       rainyDayItems: [
@@ -8835,7 +8835,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en novembre',
       verdictHeading: 'Novembre est-il une bonne période pour visiter ?',
       verdictParagraph:
-        "Seulement si vous cherchez un séjour calme et bon marché et que beaucoup de pluie ne vous gêne pas. Pour la plage, venez en septembre ou en octobre.",
+        "Oui, si vous voulez voir cette côte quand elle est la plus verte, avec les plages presque pour vous et des prix bas. Venez prêt pour la pluie et organisez-vous en fonction.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'À retenir',
       takeawaysParagraph:
@@ -8862,7 +8862,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto piove?',
       rainParagraph:
-        "Alta. Mettiti in conto la pioggia e considera i giorni di sole un extra.",
+        "Alta, e può piovere per giorni. È per questa pioggia che i fiumi e le cascate sono pieni e la giungla è più verde che mai. Tieni il mare per i giorni più sereni e usa quelli di pioggia per il Jaguar Rescue Center, un parco o un tour in territorio Bribri.",
       rainyDayIntro:
         "Per i molti giorni di pioggia:",
       rainyDayItems: [
@@ -8876,7 +8876,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a novembre',
       verdictHeading: 'Novembre è un buon periodo per visitare?',
       verdictParagraph:
-        "Solo se vuoi un soggiorno tranquillo ed economico e non ti dispiace molta pioggia. Per la spiaggia, vieni a settembre o a ottobre.",
+        "Sì, se vuoi vedere questa costa quando è più verde, con le spiagge quasi tutte per te e prezzi bassi. Vieni preparato alla pioggia e organizzati in base a lei.",
       hubLinkText: 'Vedi la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -8903,7 +8903,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto chove?',
       rainParagraph:
-        "Alta. Planeje contando com chuva e considere os dias de sol um bônus.",
+        "Alta, e pode chover por dias. É por causa dessa chuva que os rios e as cachoeiras estão cheios e a selva está mais verde do que nunca. Deixe a praia para os dias mais abertos e use os de chuva para o Jaguar Rescue Center, um parque ou um passeio ao território bribri.",
       rainyDayIntro:
         "Para os muitos dias de chuva:",
       rainyDayItems: [
@@ -8917,7 +8917,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde se hospedar em Puerto Viejo em novembro',
       verdictHeading: 'Novembro é uma boa época para visitar?',
       verdictParagraph:
-        "Só se você quer uma estadia tranquila e barata e não se importa com muita chuva. Para praia, venha em setembro ou outubro.",
+        "Sim, se você quer ver esta costa no seu momento mais verde, com as praias quase só para você e preços baixos. Venha preparado para a chuva e planeje em volta dela.",
       hubLinkText: 'Ver o guia completo de clima mês a mês →',
       takeawaysHeading: 'Pontos principais',
       takeawaysParagraph:
@@ -8944,7 +8944,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'כמה יורד גשם?',
       rainParagraph:
-        "גבוה. תכננו לגשם והתייחסו לימי שמש כבונוס.",
+        "גבוה, ויכול לרדת גשם כמה ימים ברצף. בזכות הגשם הזה הנהרות והמפלים מלאים והג'ונגל ירוק יותר מתמיד. השאירו את החוף לימים הבהירים יותר, ובימים הגשומים לכו ל-Jaguar Rescue Center, לאחד הפארקים או לסיור בטריטוריה של הבריברי.",
       rainyDayIntro:
         "לימים הרטובים הרבים:",
       rainyDayItems: [
@@ -8958,7 +8958,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'היכן להתארח בפוארטו ויאחו בנובמבר',
       verdictHeading: 'האם נובמבר הוא זמן טוב לביקור?',
       verdictParagraph:
-        "רק אם אתם רוצים חופשה שקטה וזולה ולא אכפת לכם מהרבה גשם. לחוף, בואו בספטמבר או באוקטובר.",
+        "כן, אם רוצים לראות את החוף הזה בשיא הירוק שלו, עם חופים כמעט ריקים ומחירים נמוכים. בואו מוכנים לגשם ותכננו סביבו.",
       hubLinkText: 'צפו במדריך מזג האוויר המלא חודש אחר חודש →',
       takeawaysHeading: 'עיקרי הדברים',
       takeawaysParagraph:
@@ -8985,7 +8985,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'कितनी बारिश होती है?',
       rainParagraph:
-        "ज़्यादा। बारिश को ध्यान में रखकर योजना बनाएँ और धूप वाले दिनों को बोनस समझें।",
+        "ज़्यादा, और कई दिनों तक बारिश हो सकती है। इसी बारिश की वजह से नदियां और झरने भरे रहते हैं और जंगल सबसे हरा होता है। बीच को साफ़ दिनों के लिए रखें और बारिश वाले दिनों में जगुआर रेस्क्यू सेंटर, किसी पार्क या ब्रिब्री इलाके के टूर पर जाएं।",
       rainyDayIntro:
         "बारिश वाले कई दिनों के लिए:",
       rainyDayItems: [
@@ -8999,7 +8999,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'नवंबर में पुएर्तो वियेखो में कहाँ ठहरें',
       verdictHeading: 'क्या नवंबर घूमने के लिए अच्छा समय है?',
       verdictParagraph:
-        "सिर्फ़ तब, जब आप शांत, सस्ता ठहराव चाहते हैं और बहुत बारिश से आपको परेशानी नहीं है। समुद्र तट के लिए सितंबर या अक्टूबर में आएँ।",
+        "हाँ, अगर आप इस तट को उसके सबसे हरे रूप में देखना चाहते हैं, लगभग खाली बीच और कम दामों के साथ। बारिश के लिए तैयार होकर आएं और उसके हिसाब से योजना बनाएं।",
       hubLinkText: 'महीने-दर-महीने का पूरा मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -9026,7 +9026,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Hoeveel regent het?',
       rainParagraph:
-        "Hoog. Reken op regen en zie zonnige dagen als een meevaller.",
+        "Hoog, en het kan dagen achter elkaar regenen. Door die regen staan de rivieren en watervallen vol en is de jungle op zijn groenst. Bewaar het strand voor de helderdere dagen en gebruik de natte voor het Jaguar Rescue Center, een park of een tour bij de Bribri.",
       rainyDayIntro:
         "Voor de vele natte dagen:",
       rainyDayItems: [
@@ -9040,7 +9040,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in november',
       verdictHeading: 'Is november een goede tijd om te bezoeken?',
       verdictParagraph:
-        "Alleen als je een rustig, goedkoop verblijf wilt en veel regen niet erg vindt. Kom voor het strand in september of oktober.",
+        "Ja, als je deze kust op zijn groenst wilt zien, met de stranden bijna voor jezelf en lage prijzen. Kom voorbereid op regen en plan eromheen.",
       hubLinkText: 'Bekijk de volledige weergids maand voor maand →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -9069,7 +9069,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'How much does it rain?',
       rainParagraph:
-        "High. Expect several wet days a week, sometimes heavy.",
+        "High: several wet days a week, sometimes heavy. Plan the beach for the clearer days and keep the Jaguar Rescue Center or a tour for the wet ones.",
       rainyDayIntro:
         "For the wet days:",
       rainyDayItems: [
@@ -9083,7 +9083,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in December',
       verdictHeading: 'Is December a good time to visit?',
       verdictParagraph:
-        "If you want the holiday atmosphere and the surf, yes, but expect rain and book early. For calm beach weather, come in September or October.",
+        "Yes, for the holiday atmosphere and the best surf of the year. Pack a rain jacket, plan a few things for the rainy days and book early.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -9110,7 +9110,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: '¿Cuánto llueve?',
       rainParagraph:
-        "Alta. Cuenta con varios días de lluvia por semana, a veces fuerte.",
+        "Alta: varios días de lluvia por semana, a veces fuerte. Planea la playa para los días más despejados y guarda el Jaguar Rescue Center o un tour para los de lluvia.",
       rainyDayIntro:
         "Para los días de lluvia:",
       rainyDayItems: [
@@ -9124,7 +9124,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en diciembre',
       verdictHeading: '¿Es diciembre una buena época para visitar?',
       verdictParagraph:
-        "Si buscas ambiente de fiestas y surf, sí, pero cuenta con lluvia y reserva pronto. Para playa con el mar en calma, ven en septiembre u octubre.",
+        "Sí, por el ambiente de fiestas y las mejores olas del año. Trae una chaqueta para la lluvia, ten algunos planes para los días lluviosos y reserva pronto.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -9151,7 +9151,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Wie viel regnet es?',
       rainParagraph:
-        "Hoch. Rechne mit mehreren nassen Tagen pro Woche, manchmal mit heftigem Regen.",
+        "Hoch: mehrere nasse Tage pro Woche, manchmal heftig. Plane den Strand für die klareren Tage und heb dir das Jaguar Rescue Center oder eine Tour für die nassen auf.",
       rainyDayIntro:
         "Für die nassen Tage:",
       rainyDayItems: [
@@ -9165,7 +9165,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo man im Dezember in Puerto Viejo übernachtet',
       verdictHeading: 'Ist der Dezember eine gute Reisezeit?',
       verdictParagraph:
-        "Wenn du Feiertagsstimmung und Surf suchst, ja, aber rechne mit Regen und buche früh. Für ruhiges Strandwetter komm im September oder Oktober.",
+        "Ja, wegen der Feiertagsstimmung und der besten Wellen des Jahres. Pack eine Regenjacke ein, plan ein paar Dinge für die Regentage und buche früh.",
       hubLinkText: 'Zum vollständigen Monat-für-Monat-Wetterguide →',
       takeawaysHeading: 'Das Wichtigste in Kürze',
       takeawaysParagraph:
@@ -9192,7 +9192,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Combien pleut-il ?',
       rainParagraph:
-        "Forte. Attendez-vous à plusieurs jours de pluie par semaine, parfois intense.",
+        "Forte : plusieurs jours de pluie par semaine, parfois intense. Prévoyez la plage pour les jours plus dégagés et gardez le Jaguar Rescue Center ou une excursion pour les jours de pluie.",
       rainyDayIntro:
         "Pour les jours de pluie :",
       rainyDayItems: [
@@ -9206,7 +9206,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en décembre',
       verdictHeading: 'Décembre est-il une bonne période pour visiter ?',
       verdictParagraph:
-        "Si vous voulez l'ambiance des fêtes et le surf, oui, mais attendez-vous à de la pluie et réservez tôt. Pour une mer calme et du temps de plage, venez en septembre ou en octobre.",
+        "Oui, pour l'ambiance des fêtes et les meilleures vagues de l'année. Prenez une veste de pluie, prévoyez quelques activités pour les jours pluvieux et réservez tôt.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'Points clés',
       takeawaysParagraph:
@@ -9233,7 +9233,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto piove?',
       rainParagraph:
-        "Alta. Aspettati diversi giorni di pioggia a settimana, a volte forte.",
+        "Alta: diversi giorni di pioggia a settimana, a volte forte. Programma il mare per i giorni più sereni e tieni il Jaguar Rescue Center o un tour per quelli di pioggia.",
       rainyDayIntro:
         "Per i giorni di pioggia:",
       rainyDayItems: [
@@ -9247,7 +9247,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a dicembre',
       verdictHeading: 'Dicembre è un buon periodo per visitare?',
       verdictParagraph:
-        "Se cerchi l'atmosfera delle feste e il surf, sì, ma aspettati pioggia e prenota presto. Per un tempo da spiaggia calmo, vieni a settembre o a ottobre.",
+        "Sì, per l'atmosfera delle feste e le onde migliori dell'anno. Porta una giacca antipioggia, tieni pronto qualche programma per i giorni di pioggia e prenota presto.",
       hubLinkText: 'Vedi la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -9274,7 +9274,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto chove?',
       rainParagraph:
-        "Alta. Conte com vários dias de chuva por semana, às vezes forte.",
+        "Alta: vários dias de chuva por semana, às vezes forte. Deixe a praia para os dias mais abertos e guarde o Jaguar Rescue Center ou um passeio para os de chuva.",
       rainyDayIntro:
         "Para os dias de chuva:",
       rainyDayItems: [
@@ -9288,7 +9288,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde se hospedar em Puerto Viejo em dezembro',
       verdictHeading: 'Dezembro é uma boa época para visitar?',
       verdictParagraph:
-        "Se você quer o clima de festas e o surfe, sim, mas conte com chuva e reserve cedo. Para tempo de praia calmo, venha em setembro ou outubro.",
+        "Sim, pelo clima de festas e pelas melhores ondas do ano. Traga uma capa de chuva, tenha alguns planos para os dias chuvosos e reserve cedo.",
       hubLinkText: 'Ver o guia completo de clima mês a mês →',
       takeawaysHeading: 'Principais conclusões',
       takeawaysParagraph:
@@ -9315,7 +9315,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'כמה גשם יורד?',
       rainParagraph:
-        "גבוה. צפו לכמה ימים רטובים בשבוע, לפעמים עם גשם חזק.",
+        "גבוה: כמה ימים גשומים בשבוע, לפעמים חזק. תכננו את החוף לימים הבהירים יותר ושמרו את ה-Jaguar Rescue Center או סיור לימים הגשומים.",
       rainyDayIntro:
         "לימים הרטובים:",
       rainyDayItems: [
@@ -9329,7 +9329,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'איפה להתארח בפוארטו ויאחו בדצמבר',
       verdictHeading: 'האם דצמבר הוא זמן טוב לביקור?',
       verdictParagraph:
-        "אם אתם רוצים את אווירת החגים ואת הגלישה, כן, אבל צפו לגשם והזמינו מוקדם. למזג אוויר רגוע של חוף, בואו בספטמבר או באוקטובר.",
+        "כן, בשביל אווירת החגים והגלים הטובים ביותר של השנה. הביאו מעיל גשם, תכננו כמה דברים לימים הגשומים והזמינו מוקדם.",
       hubLinkText: 'למדריך מזג האוויר המלא חודש אחר חודש →',
       takeawaysHeading: 'נקודות עיקריות',
       takeawaysParagraph:
@@ -9356,7 +9356,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'कितनी बारिश होती है?',
       rainParagraph:
-        "ज़्यादा। हफ़्ते में कई दिन बारिश की उम्मीद रखें, कभी-कभी तेज़।",
+        "ज़्यादा: हफ्ते में कई दिन बारिश, कभी-कभी तेज़। बीच साफ़ दिनों के लिए रखें और बारिश वाले दिनों के लिए जगुआर रेस्क्यू सेंटर या कोई टूर।",
       rainyDayIntro:
         "बारिश वाले दिनों के लिए:",
       rainyDayItems: [
@@ -9370,7 +9370,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'दिसंबर में प्यूर्टो विएखो में कहां ठहरें',
       verdictHeading: 'क्या दिसंबर घूमने का अच्छा समय है?',
       verdictParagraph:
-        "अगर आप छुट्टियों का माहौल और सर्फिंग चाहते हैं, तो हाँ, पर बारिश की उम्मीद रखें और जल्दी बुक करें। शांत समुद्र तट वाले मौसम के लिए सितंबर या अक्टूबर में आएँ।",
+        "हाँ, त्योहारों के माहौल और साल की सबसे अच्छी लहरों के लिए। रेन जैकेट साथ रखें, बारिश वाले दिनों के लिए कुछ योजनाएं बना लें और जल्दी बुक करें।",
       hubLinkText: 'पूरा महीने-दर-महीने मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -9397,7 +9397,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Hoeveel regent het?',
       rainParagraph:
-        "Hoog. Reken op meerdere natte dagen per week, soms met hevige regen.",
+        "Hoog: een paar natte dagen per week, soms hevig. Plan het strand op de helderdere dagen en bewaar het Jaguar Rescue Center of een tour voor de natte.",
       rainyDayIntro:
         "Voor de natte dagen:",
       rainyDayItems: [
@@ -9411,7 +9411,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in december',
       verdictHeading: 'Is december een goede tijd om te bezoeken?',
       verdictParagraph:
-        "Wil je de sfeer van de feestdagen en de golven, dan ja, maar reken op regen en boek vroeg. Voor kalm strandweer kom je in september of oktober.",
+        "Ja, voor de feestsfeer en de beste golven van het jaar. Neem een regenjas mee, bedenk een paar dingen voor de regendagen en boek vroeg.",
       hubLinkText: 'Bekijk de volledige maand-voor-maand weergids →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -9450,6 +9450,134 @@ export const weatherSeptemberContent = (locale: Locale): MonthlyWeatherContent =
 export const weatherOctoberContent = (locale: Locale): MonthlyWeatherContent => monthlyWeatherContent('october', locale);
 export const weatherNovemberContent = (locale: Locale): MonthlyWeatherContent => monthlyWeatherContent('november', locale);
 export const weatherDecemberContent = (locale: Locale): MonthlyWeatherContent => monthlyWeatherContent('december', locale);
+
+/**
+ * "Rain is part of the Caribbean" section, shared by the twelve monthly
+ * weather pages and the weather hub. The copy presents the rain as the reason
+ * the coast is green and full of animals, then gives the two local ways of
+ * guessing the next day: the forecast app the hosts use, and the rule that a
+ * night of heavy rain is usually followed by a better day. The hub already
+ * links forecast apps in its own section, so it renders without appParagraph.
+ */
+export interface RainyCaribbeanContent {
+  heading: string;
+  paragraphs: [string, string];
+  forecastHeading: string;
+  appParagraph: React.ReactNode;
+  patternParagraph: string;
+}
+
+const MSN_WEATHER_EN = 'https://www.msn.com/en-us/weather/forecast/in-Puerto-Viejo,Limon';
+const MSN_WEATHER_ES = 'https://www.msn.com/es-xl/el-tiempo/pronostico/in-Puerto-Viejo,Limon';
+const msnLink = (href: string) => (
+  <a href={href} target="_blank" rel="noopener noreferrer">Microsoft Weather</a>
+);
+
+const rainyCaribbean: Partial<Record<Locale, RainyCaribbeanContent>> = {
+  en: {
+    heading: 'Rain is part of the Caribbean',
+    paragraphs: [
+      "The jungle around Puerto Viejo is this green because it rains here, often and all year. You can't have one without the other. Enjoying the Caribbean properly means enjoying some rainy days too.",
+      "When it rains, animals come out more and the forest is at its best. It may not be a beach day, but it is a good one for the Jaguar Rescue Center or a walk in Cahuita National Park. You can also join a tour in Bribri territory to learn about cacao and traditional medicine.",
+    ],
+    forecastHeading: "Guessing tomorrow's weather",
+    appParagraph: <>We check {msnLink(MSN_WEATHER_EN)} every day. Of the forecasts we have tried, it is the one that gets Puerto Viejo right most often.</>,
+    patternParagraph:
+      "Local patterns help too. If it rained hard during the night, the next day is usually better, so that is the morning to plan the beach. If the forecast shows a wet day, keep it for the rescue center, a park or a tour.",
+  },
+  es: {
+    heading: 'La lluvia es parte del Caribe',
+    paragraphs: [
+      'La selva alrededor de Puerto Viejo es así de verde porque aquí llueve, seguido y todo el año. No se puede tener una cosa sin la otra. Disfrutar del Caribe de verdad también es disfrutar algunos días de lluvia.',
+      'Cuando llueve, los animales salen más y el bosque se ve en su mejor momento. Quizá no sea día de playa, pero sí uno bueno para el Jaguar Rescue Center o para caminar por el Parque Nacional Cahuita. También puedes hacer un tour en territorio bribri para aprender sobre el cacao y la medicina tradicional.',
+    ],
+    forecastHeading: 'Cómo adivinar el tiempo de mañana',
+    appParagraph: <>Nosotros revisamos {msnLink(MSN_WEATHER_ES)} todos los días. De los pronósticos que hemos probado, es el que más acierta con Puerto Viejo.</>,
+    patternParagraph:
+      'Los patrones locales también ayudan. Si llovió fuerte durante la noche, el día siguiente suele ser mejor, así que esa es la mañana para planear la playa. Si el pronóstico marca un día de lluvia, guárdalo para el centro de rescate, un parque o un tour.',
+  },
+  de: {
+    heading: 'Regen gehört zur Karibik',
+    paragraphs: [
+      'Der Dschungel rund um Puerto Viejo ist so grün, weil es hier oft und das ganze Jahr über regnet. Das eine gibt es nicht ohne das andere. Wer die Karibik richtig erleben will, erlebt auch ein paar Regentage.',
+      'Bei Regen kommen mehr Tiere heraus, und der Wald zeigt sich von seiner besten Seite. Vielleicht ist es kein Strandtag, aber ein guter Tag für das Jaguar Rescue Center oder eine Wanderung im Nationalpark Cahuita. Du kannst auch eine Tour ins Gebiet der Bribri machen und mehr über Kakao und traditionelle Medizin erfahren.',
+    ],
+    forecastHeading: 'Wie das Wetter morgen wird',
+    appParagraph: <>Wir schauen jeden Tag auf {msnLink(MSN_WEATHER_EN)}. Von allen Vorhersagen, die wir ausprobiert haben, liegt sie für Puerto Viejo am häufigsten richtig.</>,
+    patternParagraph:
+      'Auch die lokalen Muster helfen. Hat es nachts stark geregnet, wird der nächste Tag meistens besser, also plane an diesem Morgen den Strand. Zeigt die Vorhersage einen nassen Tag, heb ihn dir für die Auffangstation, einen Park oder eine Tour auf.',
+  },
+  fr: {
+    heading: 'La pluie fait partie des Caraïbes',
+    paragraphs: [
+      "Si la jungle autour de Puerto Viejo est aussi verte, c'est parce qu'il pleut ici, souvent et toute l'année. L'un ne va pas sans l'autre. Profiter vraiment des Caraïbes, c'est aussi profiter de quelques jours de pluie.",
+      "Quand il pleut, les animaux sortent davantage et la forêt est à son meilleur. Ce n'est peut-être pas un jour de plage, mais c'est un bon jour pour le Jaguar Rescue Center ou une balade dans le parc national de Cahuita. Vous pouvez aussi faire une excursion en territoire bribri pour découvrir le cacao et la médecine traditionnelle.",
+    ],
+    forecastHeading: 'Deviner le temps du lendemain',
+    appParagraph: <>Nous consultons {msnLink(MSN_WEATHER_EN)} tous les jours. Parmi les prévisions que nous avons essayées, c'est celle qui voit juste le plus souvent pour Puerto Viejo.</>,
+    patternParagraph:
+      "Les tendances locales aident aussi. S'il a beaucoup plu pendant la nuit, le lendemain est en général meilleur : c'est le matin à réserver pour la plage. Si les prévisions annoncent une journée pluvieuse, gardez-la pour le centre de sauvetage, un parc ou une excursion.",
+  },
+  it: {
+    heading: 'La pioggia fa parte del Caribe',
+    paragraphs: [
+      "La giungla intorno a Puerto Viejo è così verde perché qui piove, spesso e tutto l'anno. Non c'è l'una senza l'altra. Per goderti davvero il Caribe devi goderti anche qualche giorno di pioggia.",
+      'Quando piove gli animali escono di più e la foresta dà il meglio di sé. Magari non è una giornata da mare, ma è una buona giornata per il Jaguar Rescue Center o per una camminata nel Parco Nazionale di Cahuita. Puoi anche fare un tour nel territorio Bribri per conoscere il cacao e la medicina tradizionale.',
+    ],
+    forecastHeading: 'Come capire che tempo farà domani',
+    appParagraph: <>Noi guardiamo {msnLink(MSN_WEATHER_EN)} ogni giorno. Tra le previsioni che abbiamo provato, è quella che ci azzecca più spesso su Puerto Viejo.</>,
+    patternParagraph:
+      'Aiutano anche i segnali locali. Se di notte ha piovuto forte, il giorno dopo di solito è migliore, quindi è la mattina giusta per il mare. Se le previsioni danno una giornata di pioggia, tienila per il centro di recupero, un parco o un tour.',
+  },
+  pt: {
+    heading: 'A chuva faz parte do Caribe',
+    paragraphs: [
+      'A selva ao redor de Puerto Viejo é verde assim porque aqui chove, com frequência e o ano todo. Uma coisa não existe sem a outra. Aproveitar o Caribe de verdade também é aproveitar alguns dias de chuva.',
+      'Quando chove, os animais aparecem mais e a floresta fica no seu melhor. Talvez não seja dia de praia, mas é um bom dia para o Jaguar Rescue Center ou para uma caminhada no Parque Nacional Cahuita. Você também pode fazer um passeio ao território bribri para conhecer o cacau e a medicina tradicional.',
+    ],
+    forecastHeading: 'Como adivinhar o tempo de amanhã',
+    appParagraph: <>Nós olhamos o {msnLink(MSN_WEATHER_EN)} todos os dias. Das previsões que já testamos, é a que mais acerta em Puerto Viejo.</>,
+    patternParagraph:
+      'Os padrões locais também ajudam. Se choveu forte durante a noite, o dia seguinte costuma ser melhor, então essa é a manhã para planejar a praia. Se a previsão mostrar um dia de chuva, guarde-o para o centro de resgate, um parque ou um passeio.',
+  },
+  he: {
+    heading: 'הגשם הוא חלק מהקריביים',
+    paragraphs: [
+      'הג\'ונגל סביב פוארטו ויחו ירוק כל כך כי יורד כאן גשם, הרבה ולאורך כל השנה. אין אחד בלי השני. כדי ליהנות באמת מהקריביים צריך ליהנות גם מכמה ימי גשם.',
+      'כשיורד גשם, החיות יוצאות יותר והיער במיטבו. אולי זה לא יום לחוף, אבל זה יום טוב ל-Jaguar Rescue Center או להליכה בפארק הלאומי קאוויטה. אפשר גם לצאת לסיור בטריטוריה של הבריברי וללמוד על קקאו ועל רפואה מסורתית.',
+    ],
+    forecastHeading: 'איך לנחש את מזג האוויר של מחר',
+    appParagraph: <>אנחנו בודקים את {msnLink(MSN_WEATHER_EN)} כל יום. מכל התחזיות שניסינו, היא זו שצודקת הכי הרבה לגבי פוארטו ויחו.</>,
+    patternParagraph:
+      'גם הסימנים המקומיים עוזרים. אם ירד גשם חזק בלילה, היום שאחרי בדרך כלל טוב יותר, אז זה הבוקר לתכנן את החוף. אם התחזית מראה יום גשום, שמרו אותו למרכז ההצלה, לפארק או לסיור.',
+  },
+  hi: {
+    heading: 'बारिश कैरिबियन का हिस्सा है',
+    paragraphs: [
+      'प्वेर्तो वियेहो के आसपास का जंगल इतना हरा इसलिए है क्योंकि यहां बारिश होती है, अक्सर और पूरे साल। एक के बिना दूसरा नहीं मिलता। कैरिबियन का सच में मज़ा लेना है तो कुछ बारिश वाले दिनों का भी मज़ा लेना होगा।',
+      'बारिश में जानवर ज़्यादा बाहर आते हैं और जंगल अपने सबसे अच्छे रूप में होता है। शायद वह बीच का दिन न हो, लेकिन जगुआर रेस्क्यू सेंटर जाने या काहुइटा राष्ट्रीय उद्यान में पैदल घूमने के लिए अच्छा दिन है। आप ब्रिब्री इलाके का टूर भी कर सकते हैं और कोको और पारंपरिक चिकित्सा के बारे में जान सकते हैं।',
+    ],
+    forecastHeading: 'कल का मौसम कैसे भांपें',
+    appParagraph: <>हम हर दिन {msnLink(MSN_WEATHER_EN)} देखते हैं। जितने पूर्वानुमान हमने आज़माए हैं, उनमें प्वेर्तो वियेहो के लिए यही सबसे ज़्यादा बार सही निकलता है।</>,
+    patternParagraph:
+      'स्थानीय संकेत भी काम आते हैं। अगर रात में तेज़ बारिश हुई हो, तो अगला दिन आम तौर पर बेहतर होता है, इसलिए बीच के लिए वही सुबह चुनें। अगर पूर्वानुमान में बारिश वाला दिन दिखे, तो उसे रेस्क्यू सेंटर, किसी पार्क या टूर के लिए रखें।',
+  },
+  nl: {
+    heading: 'Regen hoort bij de Caribische kust',
+    paragraphs: [
+      'De jungle rond Puerto Viejo is zo groen omdat het hier regent, vaak en het hele jaar door. Het een gaat niet zonder het ander. Wie echt van de Caribische kust wil genieten, geniet ook van een paar regendagen.',
+      'Als het regent, komen er meer dieren tevoorschijn en ziet het bos er op zijn best uit. Misschien is het geen stranddag, maar wel een goede dag voor het Jaguar Rescue Center of een wandeling in Nationaal Park Cahuita. Je kunt ook een tour doen in het gebied van de Bribri en meer leren over cacao en traditionele geneeskunde.',
+    ],
+    forecastHeading: 'Hoe wordt het morgen?',
+    appParagraph: <>Wij kijken elke dag op {msnLink(MSN_WEATHER_EN)}. Van alle verwachtingen die we hebben geprobeerd, zit die voor Puerto Viejo het vaakst goed.</>,
+    patternParagraph:
+      "Lokale patronen helpen ook. Heeft het 's nachts hard geregend, dan is de volgende dag meestal beter, dus plan op die ochtend het strand. Geeft de verwachting een natte dag, bewaar die dan voor het opvangcentrum, een park of een tour.",
+  },
+};
+
+export function rainyCaribbeanContent(locale: Locale): RainyCaribbeanContent {
+  return rainyCaribbean[locale] ?? rainyCaribbean.en!;
+}
 
 /* ------------------------------------------------------------------ *
  * San José → Puerto Viejo — transport decision guide

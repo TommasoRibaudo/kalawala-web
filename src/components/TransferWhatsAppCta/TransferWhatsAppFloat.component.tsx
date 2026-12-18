@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import type { Locale } from '../../i18n';
 import { getMessages } from '../../i18n';
 import { bookingLanguage } from '../../i18n/paths';
-import { trackContactWhatsappClicked } from '../../services/BookingAnalytics.service';
+import { trackContactWhatsappClicked, type TourOption, type WhatsappClickLocation } from '../../services/BookingAnalytics.service';
 import { isPrerender } from '../../utils/isPrerender';
 import { transferWhatsappUrl, WhatsAppGlyph } from './transferWhatsapp';
 import './TransferWhatsAppFloat.style.scss';
@@ -19,6 +19,11 @@ interface TransferWhatsAppFloatProps {
   blogSlug: string;
   /** The offers block on the page; the icon steps aside while it is on screen. */
   cardRef: React.RefObject<HTMLElement>;
+  /** On a tour guide: the request, label and click location of the guide's own trip. */
+  prefill?: string;
+  label?: string;
+  location?: WhatsappClickLocation;
+  tourOption?: TourOption;
 }
 
 /**
@@ -27,8 +32,11 @@ interface TransferWhatsAppFloatProps {
  * transport guides. It opens the chat with a route-neutral request; the bot
  * asks where the reader is coming from.
  */
-const TransferWhatsAppFloat: React.FC<TransferWhatsAppFloatProps> = ({ locale, blogSlug, cardRef }) => {
+const TransferWhatsAppFloat: React.FC<TransferWhatsAppFloatProps> = ({
+  locale, blogSlug, cardRef, prefill, label, location = 'blog_transfer_float', tourOption,
+}) => {
   const t = getMessages(locale).blog.transferCta;
+  const floatLabel = label ?? t.floatLabel;
   const [scrolled, setScrolled] = useState(false);
   const [cardOnScreen, setCardOnScreen] = useState(false);
   const [bottom, setBottom] = useState(FALLBACK_BOTTOM_PX);
@@ -101,17 +109,18 @@ const TransferWhatsAppFloat: React.FC<TransferWhatsAppFloatProps> = ({ locale, b
     <a
       className={`transfer-whatsapp-float${visible ? ' transfer-whatsapp-float--visible' : ''}`}
       style={{ bottom }}
-      href={transferWhatsappUrl(t.prefillGeneric)}
+      href={transferWhatsappUrl(prefill ?? t.prefillGeneric)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={t.floatLabel}
-      title={t.floatLabel}
+      aria-label={floatLabel}
+      title={floatLabel}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       onClick={() => trackContactWhatsappClicked({
-        location: 'blog_transfer_float',
+        location,
         language: bookingLanguage(locale),
         blog_slug: blogSlug,
+        ...(tourOption ? { tour_option: tourOption } : {}),
       })}
     >
       <WhatsAppGlyph className="transfer-whatsapp-float__icon" />

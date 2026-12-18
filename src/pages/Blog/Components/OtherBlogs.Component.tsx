@@ -9,6 +9,7 @@ import { useMessages, type Locale } from '../../../i18n';
 import { blogArticleHeading } from '../../../i18n/blogArticleHeadings';
 import { routeKeyForSlug, pathForKey } from '../../../routes.config';
 import { isPrerender } from '../../../utils/isPrerender';
+import { TOUR_GUIDES, TOUR_GUIDE_NEIGHBOURS } from '../../../utils/constants';
 
 interface IOtherBlogs {
   currentBlog: string
@@ -53,14 +54,19 @@ const OtherBlogs: FC<IOtherBlogs> = ({ currentBlog, locale }) => {
   // "TenHoursInPuerto", "cahuitaParkwhattodo" — routeKeyForSlug already
   // lowercases both sides) so "exclude the current article" keeps working
   // regardless of casing drift between the two tables.
+  //
+  // A tour guide only shows the other tour and transport guides: it sells
+  // day trips and transfers, and must not lead into a home stay.
   const currentRouteKey = routeKeyForSlug(currentBlog);
+  const tourOnly = currentRouteKey !== undefined && TOUR_GUIDES.has(currentRouteKey);
   const filteredBlogs = useMemo(() =>
     blogs
       .map((blog) => ({ ...blog, routeKey: routeKeyForSlug(blog.id) }))
       .filter((blog): blog is typeof blog & { routeKey: NonNullable<typeof blog.routeKey> } =>
         blog.routeKey !== undefined && blog.routeKey !== currentRouteKey
+        && (!tourOnly || TOUR_GUIDES.has(blog.routeKey) || TOUR_GUIDE_NEIGHBOURS.has(blog.routeKey))
       ),
-    [currentRouteKey]
+    [currentRouteKey, tourOnly]
   )
 
   const sliderSettings = useMemo(() => ({

@@ -16,6 +16,11 @@ import { trackContactWhatsappClicked } from "../../services/BookingAnalytics.ser
 interface IFixedNavigation {
   isBlog: boolean
   /**
+   * Hides the "Book now" button. The tour guides set it: they sell day trips
+   * and transfers on WhatsApp and must not lead into a home booking.
+   */
+  hideBookNow?: boolean
+  /**
    * Overrides the locale taken from the URL. Only `Booking.page` needs it: that
    * page also treats a hand-typed lowercase `/bookes` as Spanish, which
    * `detectLocaleFromPath` deliberately does not match (it is case-sensitive, so
@@ -43,7 +48,7 @@ interface IFixedNavigation {
  *    `/HomeES` with no fragment; adding it matches English and the nav's own
  *    Home link.
  */
-const FixedNavigation = ({ isBlog, locale: localeOverride }: IFixedNavigation) => {
+const FixedNavigation = ({ isBlog, hideBookNow = false, locale: localeOverride }: IFixedNavigation) => {
   const [isActive, setIsActive] = useState<boolean>(true);
   const navbarRef = useRef<HTMLDivElement>(null);
   const detectedLocale = useLocale();
@@ -129,9 +134,11 @@ const FixedNavigation = ({ isBlog, locale: localeOverride }: IFixedNavigation) =
           />
         </Navbar.Brand>
         <div className="mobile-controls">
-          <a href={bookingPath(locale)} className="nav-cta-btn" aria-current={isOnBookingPage ? 'page' : undefined} onClick={handleBookNowClick}>
-            {m.nav.bookNow}
-          </a>
+          {!hideBookNow && (
+            <a href={bookingPath(locale)} className="nav-cta-btn" aria-current={isOnBookingPage ? 'page' : undefined} onClick={handleBookNowClick}>
+              {m.nav.bookNow}
+            </a>
+          )}
           <Navbar.Toggle aria-controls="basic-navbar-nav" className="dark-nav" onClick={handleToggleClick}>
             <img 
               src={SolidBars} 
@@ -161,9 +168,11 @@ const FixedNavigation = ({ isBlog, locale: localeOverride }: IFixedNavigation) =
             <LanguageSwitcher />
           </div>
         <div className="navbar-flag">
-            <a href={bookingPath(locale)} className="nav-cta-btn" aria-current={isOnBookingPage ? 'page' : undefined} onClick={handleBookNowClick}>
-              {m.nav.bookNow}
-            </a>
+            {!hideBookNow && (
+              <a href={bookingPath(locale)} className="nav-cta-btn" aria-current={isOnBookingPage ? 'page' : undefined} onClick={handleBookNowClick}>
+                {m.nav.bookNow}
+              </a>
+            )}
             <LanguageSwitcher />
         </div>
         </Navbar.Collapse>

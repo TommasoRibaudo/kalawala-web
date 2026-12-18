@@ -33,6 +33,14 @@ const ACTIVITY_LINKS: (RouteKey | null)[] = [
 // quad and scooter ride gets the rental and the guided tours.
 const ACTIVITY_OFFERS: Record<number, PartnerOffer[]> = { 9: ['rental', 'tour'] };
 
+// The tour guide an activity leads on to, paired by index the same way: the
+// rescue centre visit is part of the Caribbean full days. Only a link: the
+// tour's WhatsApp request lives on the guide, away from this page's stays.
+const ACTIVITY_TOUR_GUIDES: Record<number, RouteKey> = { 4: 'blogCaribbeanTours' };
+
+// Day trips and onward travel, linked from the itinerary section.
+const TOUR_GUIDE_LINKS: RouteKey[] = ['blogPacuareRafting', 'blogRaftingCompare', 'blogCaribbeanTours', 'blogTourTransfers'];
+
 const ThingsToDoPuertoViejo = () => {
     const locale = useLocale();
     const m = useMessages();
@@ -124,6 +132,9 @@ const ThingsToDoPuertoViejo = () => {
                                     {key && activity.linkText && (
                                         <p><Link to={pathForKey(key, locale)}><strong>{activity.linkText}</strong></Link></p>
                                     )}
+                                    {ACTIVITY_TOUR_GUIDES[i + 4] && (
+                                        <p><Link to={pathForKey(ACTIVITY_TOUR_GUIDES[i + 4], locale)}><strong>{internalLinkLabel(ACTIVITY_TOUR_GUIDES[i + 4], locale)}</strong></Link></p>
+                                    )}
                                     {ACTIVITY_OFFERS[i + 4] && (
                                         <PartnerOffers locale={locale} blogSlug="things-to-do-puerto-viejo" offers={ACTIVITY_OFFERS[i + 4]} />
                                     )}
@@ -143,6 +154,9 @@ const ThingsToDoPuertoViejo = () => {
                         <p>{content.itineraryParagraphs[1]}</p>
                         <p><Link to={pathForKey('blogSanjoseOptions', locale)}><strong>{content.itineraryLinkText}</strong></Link></p>
                         <p><Link to={pathForKey('blogFood', locale)}><strong>{internalLinkLabel('blogFood', locale)}</strong></Link></p>
+                        {TOUR_GUIDE_LINKS.map((key) => (
+                            <p key={key}><Link to={pathForKey(key, locale)}><strong>{internalLinkLabel(key, locale)}</strong></Link></p>
+                        ))}
                         <br />
 
                         <h2>{content.takeawaysHeading}</h2>

@@ -153,10 +153,15 @@ const IndigenousTravel = () => {
 
                         <ul>
                             {content.operators.map((op) => (
-                                <li key={op.href}>
-                                    <a href={op.href} target="_blank" rel="noopener noreferrer">
-                                        <strong>{op.name}</strong>
-                                    </a> – {op.description}
+                                <li key={op.name}>
+                                    {op.routeKey ? (
+                                        // Booked through us: our own guide, not the operator's site.
+                                        <Link to={pathForKey(op.routeKey, locale)}><strong>{op.name}</strong></Link>
+                                    ) : (
+                                        <a href={op.href} target="_blank" rel="noopener noreferrer">
+                                            <strong>{op.name}</strong>
+                                        </a>
+                                    )} – {op.description}
                                 </li>
                             ))}
                         </ul>

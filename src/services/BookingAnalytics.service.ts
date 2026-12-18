@@ -217,7 +217,23 @@ export type WhatsappClickLocation =
   | 'blog_transfer'
   | 'blog_transfer_float'
   | 'blog_rental'
-  | 'blog_tour';
+  | 'blog_tour'
+  | 'blog_tour_float';
+
+/**
+ * The Exploradores Outdoors day trips and transfers the tour guides offer,
+ * plus the private transfer they compare the shuttle with. Sent on the
+ * blog_tour locations (and blog_transfer for the private one) so the funnel
+ * can tell the options apart.
+ */
+export type TourOption =
+  | 'pacuare'
+  | 'reventazon'
+  | 'caribbean_half_day'
+  | 'caribbean_3in1'
+  | 'caribbean_full_day'
+  | 'shuttle'
+  | 'private_transfer';
 
 /**
  * The private transfer the WhatsApp bot can quote and book, named by its end
@@ -246,6 +262,8 @@ export interface ContactWhatsappClickedProps {
   transfer_passengers?: number;
   /** On the blog transfer locations: the guide the click came from. */
   blog_slug?: string;
+  /** On a tour guide's offer or float: the day trip or transfer option asked about. */
+  tour_option?: TourOption;
 }
 
 // ---------------------------------------------------------------------------

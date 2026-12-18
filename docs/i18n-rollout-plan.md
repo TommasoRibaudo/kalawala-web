@@ -23,7 +23,7 @@ resume without re-investigating the codebase.
 |---|---|
 | **Current phase** | **Nine languages, one (Dutch/`nl`) not yet shipped.** Eight languages (EN/ES/DE/FR/IT/PT/HE/HI) have been live and independently verified in production since 2026-08-10 (PRs #52, #54, #60, #61). A ninth, Dutch, was found built out in full but uncommitted, verified, and opened as PR #62 (branch `feat/i18n-phase-12-dutch`) — see [Phase 12](#phase-12--dutch-nl-ninth-language). Phase 11's P0 and P1/P2 items are all now done. P1/P2 minus hydration cause #3 opened as PR #63 (branch `fix/i18n-phase-11-p1-p2`, stacked on PR #62). Hydration cause #3 itself fixed and committed (not yet PR'd) on `fix/hydration-cause-3-manual-loader`, stacked on #63 — see the 2026-08-11 "Hydration cause #3 fixed" session log entry. **Phase 10 (GSC submission and monitoring) is done** — sitemap resubmitted and re-read (176 pages), indexing requested on all 8 home pages + 2 listings, Indexing/Enhancements/Crawl-stats reports checked directly against the live property, and 2/6/12-week monitoring reminders scheduled (2026-08-23/09-20/11-01); only the time-gated traffic comparisons themselves remain. Next: merge/deploy #62 → #63 → the hydration branch (open its PR first). |
 | **Last updated** | 2026-12-18 |
-| **Branch(es) in flight** | `feat/partner-offers` (not i18n: compact WhatsApp offer rows for vehicle rental, tours and private transfer in 9 languages, replacing the big transfer box; see the fourth 2026-12-18 session log entry), not yet committed. `feat/optional-portal-password` (not i18n: optional checkout password and phone country code by language, see the third 2026-12-18 session log entry), merged via PR #205 and released via PR #206, deployed 2026-12-18 (run 50346047436); booking-server#37 deployed first (run 50344311308). `fix/amenity-label-orphans` (PR #201), `content/guides-firsthand` (PR #202) and `feat/private-transfers-page` (PR #203), not i18n, see the second 2026-12-18 session log entry; open against `dev`. `content/rain-positive-weather` merged via PR #195 and released via PR #199. `feat/blog-transfer-whatsapp` (not i18n: private transfer WhatsApp buttons on the transport guides, see the second 2026-12-16 session log entry), merged via PR #189 and released to `main` via PR #190, deployed 2026-12-17 (run 49974338604); duplicate floating icon fixed in PR #192, released via PR #193, deployed 2026-12-17 (run 49978657650). `feat/booking-conversion-tracking` (not i18n: property-page titles/descriptions, `alternateName` in JSON-LD, the date search on 13 more guides and tracked article CTAs, see the 2026-12-16 session log), merged via PR #184 and released to `main` via PR #185, deployed 2026-12-16 (run 49917696805); booking engine side booking-server#34 and #35 merged, prod deploy awaiting approval. `feat/lirio-pet-friendly` (not i18n: Casa Lirio pet-friendly, see the 2026-12-15 session log), merged via PR #181 and released to `main` via PR #182, deployed 2026-12-15 (run 49678733033); booking engine side merged as booking-server#33 and deployed (run 49677743674). `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
+| **Branch(es) in flight** | `feat/exploradores-tour-guides` (not i18n: four EN/ES tour guides for Exploradores Outdoors day trips and the shuttle, booked on WhatsApp with no home booking, see the fifth 2026-12-18 session log entry), PR into `dev` open, not merged. `feat/partner-offers` (not i18n: compact WhatsApp offer rows for vehicle rental, tours and private transfer in 9 languages, replacing the big transfer box; see the fourth 2026-12-18 session log entry), not yet committed. `feat/optional-portal-password` (not i18n: optional checkout password and phone country code by language, see the third 2026-12-18 session log entry), merged via PR #205 and released via PR #206, deployed 2026-12-18 (run 50346047436); booking-server#37 deployed first (run 50344311308). `fix/amenity-label-orphans` (PR #201), `content/guides-firsthand` (PR #202) and `feat/private-transfers-page` (PR #203), not i18n, see the second 2026-12-18 session log entry; open against `dev`. `content/rain-positive-weather` merged via PR #195 and released via PR #199. `feat/blog-transfer-whatsapp` (not i18n: private transfer WhatsApp buttons on the transport guides, see the second 2026-12-16 session log entry), merged via PR #189 and released to `main` via PR #190, deployed 2026-12-17 (run 49974338604); duplicate floating icon fixed in PR #192, released via PR #193, deployed 2026-12-17 (run 49978657650). `feat/booking-conversion-tracking` (not i18n: property-page titles/descriptions, `alternateName` in JSON-LD, the date search on 13 more guides and tracked article CTAs, see the 2026-12-16 session log), merged via PR #184 and released to `main` via PR #185, deployed 2026-12-16 (run 49917696805); booking engine side booking-server#34 and #35 merged, prod deploy awaiting approval. `feat/lirio-pet-friendly` (not i18n: Casa Lirio pet-friendly, see the 2026-12-15 session log), merged via PR #181 and released to `main` via PR #182, deployed 2026-12-15 (run 49678733033); booking engine side merged as booking-server#33 and deployed (run 49677743674). `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
 | **Blocked on** | Nothing blocking. PostHog export (organic sessions, EN vs ES, 12 months) is still the one open Phase 0 owner action. A residual set of ~15-18 harmless-but-unexplained hydration console warnings is filed as a follow-up in the 2026-08-11 session log — needs a temporary non-minified dev build to pin down further, not blocking. `PROPERTY_MARKETING_CONFIG`/`locale === 'es'` fallback pattern from the Phase 8 session log still renders English for six locales in ~15 files — graceful, not broken, owner decision on a fast-follow still open. `VacationRental` structured data (flagged 2026-08-09 checking GSC Enhancements) — **fixed**, see PR #78. |
 
 Phase progress:
@@ -3444,3 +3444,45 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
 - Go live only after the rental and tours services are configured on the
   WhatsApp bot (coastal-bot PR #474), or the rows ask for things the bot
   cannot take yet.
+
+### 2026-12-18 — Exploradores tour guides (branch `feat/exploradores-tour-guides`, not i18n, logged here per CLAUDE.md)
+- Four new EN/ES guides, original copy, built on a shared
+  `src/pages/Blog/Components/TourGuidePage.tsx` (pattern of
+  PrivateTransfers.tsx): `pacuare-river-rafting-from-puerto-viejo`,
+  `reventazon-vs-pacuare-rafting`, `puerto-viejo-tours-kayak-snorkel-cahuita`,
+  `transfers-from-puerto-viejo-arenal-tortuguero` (shuttle vs private; sends
+  private San José/Limón prices to `private-transfers-puerto-viejo` instead
+  of repeating them). Content in `blog.tsx` (`TourGuideContent`). Day trips
+  only, 2027 rack rates + 13% IVA, 12 h cancellation, prepay link in colones,
+  4.5% fee non-refundable. Not stated, still unconfirmed: the Pacuare rapid
+  count and the Reventazón minimum age per section. No link to or text from
+  the Exploradores website.
+- No home booking on these pages: no `BookingSearchWidget`,
+  `BlogBookingPrompt` or stay blocks; `OtherBlogs` on a guide in the new
+  `TOUR_GUIDES` set (utils/constants.ts) shows only those guides and
+  `TOUR_GUIDE_NEIGHBOURS` (private transfers, bus, Cahuita/Limón).
+  The nav "Book now" button is hidden on them too (`FixedNavigation`
+  `hideBookNow`, set only by `TourGuidePage`); the chat launcher still shows.
+- WhatsApp: `PartnerOffers` gains offer types `pacuare`, `reventazon`,
+  `caribbean_half_day`, `caribbean_3in1`, `caribbean_full_day`, `shuttle`,
+  `private_transfer`; strings in `src/i18n/content/tourOffers.ts`, one fact
+  per line, EN/ES only. Analytics: `blog_tour_float` location and a
+  `tour_option` field; the private transfer stays `blog_transfer`. The mobile
+  float on a guide asks for the page's first option.
+- SEO: `TouristTrip` + `FAQPage` JSON-LD from `src/i18n/tourStructuredData.ts`.
+  `CONTENT_LOCALES` now lists en/es for the four guides plus the private
+  transfers, bus, beach-safety and Cahuita/Limón guides (all EN/ES-only
+  content), so their other-locale copies canonicalize to English and drop
+  out of the sitemap (460 URLs). `public/llms.txt` lists the guides; the
+  md pages and llms-full.txt do not (their list is hardcoded and already
+  missing the newer guides).
+- Linked from Things to Do (rescue-centre activity and itinerary) and Two
+  Days; the indigenous guide's Exploradores operator now links to our
+  Caribbean tours guide instead of exploradoresoutdoors.com (9 locales).
+- Checks: `tsc`, unit suite 1077/1077, `npm run build` OK, new
+  `tests/e2e/tour-guides.spec.ts` 16/16 (chromium + mobile-chrome) against
+  the served build. Full chromium E2E 170 passed, 4 failed: the
+  visual-regression snapshots, Linux baselines vs Windows fonts (~2%
+  pixels), pages untouched here.
+- Go live only once the coastal bot routes these prefills (its routing
+  evals replay the exact strings from `tourOffers.ts`).

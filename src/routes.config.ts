@@ -57,6 +57,7 @@ export type RouteKey =
   | 'blogWeatherJan' | 'blogWeatherFeb' | 'blogWeatherMar' | 'blogWeatherApr' | 'blogWeatherMay' | 'blogWeatherJun' | 'blogWeatherJul' | 'blogWeatherAug'
   | 'blogWeatherSep' | 'blogWeatherOct' | 'blogWeatherNov' | 'blogWeatherDec' | 'blogSanjoseOptions'
   | 'blogGandocaRefuge' | 'blogBeaches' | 'blogBocas' | 'blogThingsToDo' | 'blogWildlife' | 'blogFood' | 'blogCahuitaLimon' | 'blogBeachSafety' | 'blogPvToSanJoseBus' | 'blogPrivateTransfers'
+  | 'blogPacuareRafting' | 'blogRaftingCompare' | 'blogCaribbeanTours' | 'blogTourTransfers'
   | 'blogVacationRentals' | 'blogHousesCentro' | 'blogHousesPuntaUva' | 'blogFamilyHouses' | 'blogCouplesHouses' | 'blogPetFriendlyHouses'
   | 'success' | 'privacy' | 'chatbotPrivacy';
 
@@ -137,6 +138,10 @@ export const LOADERS: Record<RouteKey, () => Promise<{ default: ComponentType<an
   blogBeachSafety: () => import(/* webpackChunkName: "route-puerto-viejo-beach-safety-map" */ './pages/Blog/staticPages/BeachSafetyMap'),
   blogPvToSanJoseBus: () => import(/* webpackChunkName: "route-puerto-viejo-to-san-jose-bus" */ './pages/Blog/staticPages/PvToSanJoseBus'),
   blogPrivateTransfers: () => import(/* webpackChunkName: "route-private-transfers-puerto-viejo" */ './pages/Blog/staticPages/PrivateTransfers'),
+  blogPacuareRafting: () => import(/* webpackChunkName: "route-pacuare-river-rafting-from-puerto-viejo" */ './pages/Blog/staticPages/PacuareRafting'),
+  blogRaftingCompare: () => import(/* webpackChunkName: "route-reventazon-vs-pacuare-rafting" */ './pages/Blog/staticPages/ReventazonVsPacuare'),
+  blogCaribbeanTours: () => import(/* webpackChunkName: "route-puerto-viejo-tours-kayak-snorkel-cahuita" */ './pages/Blog/staticPages/CaribbeanTours'),
+  blogTourTransfers: () => import(/* webpackChunkName: "route-transfers-from-puerto-viejo-arenal-tortuguero" */ './pages/Blog/staticPages/TourTransfers'),
   blogVacationRentals: () => import(/* webpackChunkName: "route-vacation-rentals-puerto-viejo" */ './pages/Blog/staticPages/VacationRentalsHub'),
   blogHousesCentro: () => import(/* webpackChunkName: "route-puerto-viejo-centro-houses" */ './pages/Blog/staticPages/HousesCentro'),
   blogHousesPuntaUva: () => import(/* webpackChunkName: "route-punta-uva-vacation-homes" */ './pages/Blog/staticPages/HousesPuntaUva'),

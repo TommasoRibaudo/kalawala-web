@@ -243,6 +243,34 @@ export const blogs = [
         text: "Private transfers between Puerto Viejo, San José (SJO included) and Limón Airport: routes, prices, and a quote on WhatsApp in one step.",
         thumbnail:"https://lh3.googleusercontent.com/d/1JxE6lYoK9C2maxtGP9rlUp2a47Ce5C9W=w1000",
         pictures: ["", ""]
+    },
+    {
+        id: "pacuare-river-rafting-from-puerto-viejo",
+        title: "Pacuare River Rafting from Puerto Viejo",
+        text: "A one-day Pacuare rafting trip from the South Caribbean: pick-up times, class III-IV rapids, what is included, and booking on WhatsApp.",
+        thumbnail:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Rio_Pacuare_Costa_Rica_002.JPG/960px-Rio_Pacuare_Costa_Rica_002.JPG",
+        pictures: ["", ""]
+    },
+    {
+        id: "reventazon-vs-pacuare-rafting",
+        title: "Reventazón or Pacuare? Choosing Your Rafting Day",
+        text: "The two rafting rivers you can reach from Puerto Viejo in a day, compared: rapids, ages, who each one suits, and what happens at high water.",
+        thumbnail:"https://upload.wikimedia.org/wikipedia/commons/a/ab/R%C3%ADo_Reventaz%C3%B3n._Costa_Rica.JPG",
+        pictures: ["", ""]
+    },
+    {
+        id: "puerto-viejo-tours-kayak-snorkel-cahuita",
+        title: "Tours Around Puerto Viejo: Kayak, Snorkel, Cahuita and Chocolate",
+        text: "Guided half days and full days on the South Caribbean coast: Punta Uva kayak, Cahuita snorkel, Bribri chocolate, Gandoca-Manzanillo and the rescue centres.",
+        thumbnail:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Playa_de_Punta_Uva%2C_Costa_Rica.jpg/960px-Playa_de_Punta_Uva%2C_Costa_Rica.jpg",
+        pictures: ["", ""]
+    },
+    {
+        id: "transfers-from-puerto-viejo-arenal-tortuguero",
+        title: "Leaving Puerto Viejo: Shared Shuttle or Private Transfer?",
+        text: "The shared shuttle to San José, Arenal and Tortuguero compared with a private transfer: times, prices, and which one suits your group.",
+        thumbnail:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/A_Tortuguero_canal_-_Flickr_-_S._Rae.jpg/960px-A_Tortuguero_canal_-_Flickr_-_S._Rae.jpg",
+        pictures: ["", ""]
     }
 ]
 export const blogsES = [

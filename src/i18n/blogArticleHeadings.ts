@@ -35,6 +35,10 @@ import {
   beachSafetyMapContent,
   pvToSanJoseBusContent,
   privateTransfersContent,
+  pacuareRaftingContent,
+  raftingCompareContent,
+  caribbeanToursContent,
+  tourTransfersContent,
   resolveMonthlyWeatherYear,
 } from './content/blog';
 import { withScheduleYear } from '../pages/Blog/busSchedules';
@@ -84,6 +88,10 @@ const BLOG_HEADING_BY_ROUTE_KEY: Partial<Record<RouteKey, (locale: Locale) => st
   blogBeachSafety: (l) => beachSafetyMapContent(l).heading,
   blogPvToSanJoseBus: (l) => withScheduleYear(pvToSanJoseBusContent(l).heading),
   blogPrivateTransfers: (l) => privateTransfersContent(l).heading,
+  blogPacuareRafting: (l) => pacuareRaftingContent(l).heading,
+  blogRaftingCompare: (l) => raftingCompareContent(l).heading,
+  blogCaribbeanTours: (l) => caribbeanToursContent(l).heading,
+  blogTourTransfers: (l) => tourTransfersContent(l).heading,
 };
 
 export function blogArticleHeading(routeKey: RouteKey, locale: Locale): string {

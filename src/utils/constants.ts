@@ -3351,7 +3351,32 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   { key: 'beachSafety', routeKey: 'blogBeachSafety' },
   { key: 'pvToSanJoseBus', routeKey: 'blogPvToSanJoseBus' },
   { key: 'privateTransfers', routeKey: 'blogPrivateTransfers' },
+  { key: 'pacuareRafting', routeKey: 'blogPacuareRafting' },
+  { key: 'raftingCompare', routeKey: 'blogRaftingCompare' },
+  { key: 'caribbeanTours', routeKey: 'blogCaribbeanTours' },
+  { key: 'tourTransfers', routeKey: 'blogTourTransfers' },
 ];
+
+/**
+ * The tour and transport guides that sell Exploradores Outdoors day trips and
+ * transfers on WhatsApp. They never offer a home stay: no booking widget, no
+ * booking prompt, and their "other guides" slider stays within this set and
+ * TOUR_GUIDE_NEIGHBOURS, so a reader there is never pulled into a stay.
+ */
+export const TOUR_GUIDES: ReadonlySet<RouteKey> = new Set<RouteKey>([
+  'blogPacuareRafting',
+  'blogRaftingCompare',
+  'blogCaribbeanTours',
+  'blogTourTransfers',
+]);
+
+/** Transport guides a tour guide's slider may also show. */
+export const TOUR_GUIDE_NEIGHBOURS: ReadonlySet<RouteKey> = new Set<RouteKey>([
+  'blogPrivateTransfers',
+  'blogPvToSanJoseBus',
+  'blogBushours',
+  'blogCahuitaLimon',
+]);
 
 /**
  * Every property that has a listing page, in every language, keyed by

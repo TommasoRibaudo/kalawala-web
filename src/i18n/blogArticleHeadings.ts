@@ -34,6 +34,7 @@ import {
   cahuitaLimonTransportContent,
   beachSafetyMapContent,
   pvToSanJoseBusContent,
+  privateTransfersContent,
   resolveMonthlyWeatherYear,
 } from './content/blog';
 import { withScheduleYear } from '../pages/Blog/busSchedules';
@@ -82,6 +83,7 @@ const BLOG_HEADING_BY_ROUTE_KEY: Partial<Record<RouteKey, (locale: Locale) => st
   blogCahuitaLimon: (l) => cahuitaLimonTransportContent(l).heading,
   blogBeachSafety: (l) => beachSafetyMapContent(l).heading,
   blogPvToSanJoseBus: (l) => withScheduleYear(pvToSanJoseBusContent(l).heading),
+  blogPrivateTransfers: (l) => privateTransfersContent(l).heading,
 };
 
 export function blogArticleHeading(routeKey: RouteKey, locale: Locale): string {

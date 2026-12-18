@@ -51,6 +51,7 @@
     { "key": "blogCahuitaLimon", "chunk": "route-puerto-viejo-to-cahuita-and-limon", "slugs": { "en": "puerto-viejo-to-cahuita-and-limon", "es": "puerto-viejo-to-cahuita-and-limon" } },
     { "key": "blogBeachSafety", "chunk": "route-puerto-viejo-beach-safety-map", "slugs": { "en": "puerto-viejo-beach-safety-map", "es": "puerto-viejo-beach-safety-map" } },
     { "key": "blogPvToSanJoseBus", "chunk": "route-puerto-viejo-to-san-jose-bus", "slugs": { "en": "puerto-viejo-to-san-jose-bus", "es": "puerto-viejo-to-san-jose-bus" } },
+    { "key": "blogPrivateTransfers", "chunk": "route-private-transfers-puerto-viejo", "slugs": { "en": "private-transfers-puerto-viejo", "es": "private-transfers-puerto-viejo" } },
     { "key": "blogVacationRentals", "chunk": "route-vacation-rentals-puerto-viejo", "slugs": { "en": "vacation-rentals-puerto-viejo", "es": "vacation-rentals-puerto-viejo" } },
     { "key": "blogHousesCentro", "chunk": "route-puerto-viejo-centro-houses", "slugs": { "en": "puerto-viejo-centro-houses", "es": "puerto-viejo-centro-houses" } },
     { "key": "blogHousesPuntaUva", "chunk": "route-punta-uva-vacation-homes", "slugs": { "en": "punta-uva-vacation-homes", "es": "punta-uva-vacation-homes" } },

@@ -108,15 +108,6 @@ export const AMENITY_LABELS: Record<string, Partial<Record<'de' | 'fr' | 'it' | 
     hi: 'A/C वाले बेडरूम',
     nl: 'Slaapkamers met airco',
   },
-  'Outside Parking': {
-    de: 'Außenparkplatz',
-    fr: 'Parking extérieur',
-    it: 'Parcheggio esterno',
-    pt: 'Estacionamento exterior',
-    he: 'חניה בחוץ',
-    hi: 'बाहरी पार्किंग',
-    nl: 'Parkeerplaats buiten',
-  },
   '2 Private Equipped Bathrooms': {
     de: '2 private ausgestattete Badezimmer',
     fr: '2 salles de bain privées équipées',
@@ -152,15 +143,6 @@ export const AMENITY_LABELS: Record<string, Partial<Record<'de' | 'fr' | 'it' | 
     he: 'WiFi',
     hi: 'वाई-फाई',
     nl: 'Wifi',
-  },
-  'Unfenced Parking': {
-    de: 'Unumzäunter Parkplatz',
-    fr: 'Parking non clôturé',
-    it: 'Parcheggio non recintato',
-    pt: 'Estacionamento não vedado',
-    he: 'חניה לא גדורה',
-    hi: 'खुली पार्किंग',
-    nl: 'Onomheinde parkeerplaats',
   },
   '2 A/C': {
     de: '2 Klimaanlagen',

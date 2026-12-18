@@ -189,6 +189,17 @@ const LABELS: Partial<Record<RouteKey, Record<Locale, string>>> = {
     hi: 'क्या तैरना सुरक्षित है? सुरक्षा मानचित्र पर हर समुद्र तट देखें →',
     nl: 'Is zwemmen hier veilig? Bekijk elk strand op de veiligheidskaart →',
   },
+  blogPrivateTransfers: {
+    en: 'Private transfers: San José, SJO and Limón Airport, with prices →',
+    es: 'Transfers privados: San José, SJO y aeropuerto de Limón, con precios →',
+    de: 'Private Transfers: San José, SJO und Flughafen Limón, mit Preisen →',
+    fr: "Transferts privés : San José, SJO et aéroport de Limón, avec les prix →",
+    it: "Transfer privati: San José, SJO e aeroporto di Limón, con i prezzi →",
+    pt: 'Transfers privados: San José, SJO e aeroporto de Limón, com preços →',
+    he: 'הסעות פרטיות: סן חוזה, SJO ושדה התעופה של לימון, עם מחירים ←',
+    hi: 'निजी ट्रांसफ़र: सान होज़े, SJO और लिमोन एयरपोर्ट, कीमतों के साथ →',
+    nl: 'Privétransfers: San José, SJO en luchthaven Limón, met prijzen →',
+  },
   blogPvToSanJoseBus: {
     en: 'Bus from Puerto Viejo to San José: times, tickets and getting to SJO →',
     es: 'Bus de Puerto Viejo a San José: horarios, boletos y cómo llegar al aeropuerto →',

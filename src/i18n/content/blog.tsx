@@ -927,10 +927,10 @@ export interface GettingToGandocaContent {
 
 const gettingToGandoca: Partial<Record<Locale, GettingToGandocaContent>> = {
   de: {
-    seoTitle: 'So erreichen Sie das Nationale Wildschutzgebiet Gandoca-Manzanillo von Puerto Viejo, Costa Rica',
+    seoTitle: 'Schutzgebiet Gandoca-Manzanillo: Anreise ab Puerto Viejo',
     seoDescription:
-      'Von Puerto Viejo zum Schutzgebiet Gandoca-Manzanillo: mit dem Bus nach Manzanillo, mit gemietetem Roller oder 4x4 oder mit dem Auto. Es sind 14 km auf der Küstenstraße.',
-    heading: 'So erreichen Sie das Nationale Wildschutzgebiet Gandoca-Manzanillo von Puerto Viejo, Costa Rica',
+      'Von Puerto Viejo zum Schutzgebiet Gandoca-Manzanillo in Manzanillo: Bus, gemieteter Roller oder 4x4, oder das eigene Auto und wo man parkt. 14 km auf der Küstenstraße.',
+    heading: 'Schutzgebiet Gandoca-Manzanillo: Anreise ab Puerto Viejo',
     heroAlt: 'Nationales Wildschutzgebiet Gandoca-Manzanillo',
     intro:
       <>Das <a href="https://maps.app.goo.gl/orUHFbrZvpJH1fnb9" target="_blank" rel="noopener noreferrer">Nationale Wildschutzgebiet Gandoca-Manzanillo</a> beginnt dort, wo die Küstenstraße endet: in Manzanillo, 14 km südlich von Puerto Viejo. Es schützt Mangroven, Korallenriff, Regenwald und ruhige Strände bis zur Grenze nach Panama. So kommen Sie von Puerto Viejo aus hin.</>,
@@ -957,10 +957,10 @@ const gettingToGandoca: Partial<Record<Locale, GettingToGandocaContent>> = {
       'Unsere Häuser in Puerto Viejo und Playa Chiquita liegen auf dem Weg zum Schutzgebiet.',
   },
   en: {
-    seoTitle: 'How to Get to Gandoca-Manzanillo National Wildlife Refuge from Puerto Viejo, Costa Rica',
+    seoTitle: 'Gandoca-Manzanillo Refuge: How to Get There from Puerto Viejo',
     seoDescription:
-      "How to get from Puerto Viejo to the Gandoca-Manzanillo refuge: the bus to Manzanillo, renting a scooter or 4x4, and driving and parking. It is 14 km down the coast road.",
-    heading: 'How to Get to Gandoca-Manzanillo National Wildlife Refuge from Puerto Viejo, Costa Rica',
+      'Puerto Viejo to the Gandoca-Manzanillo refuge in Manzanillo: the bus, a rented scooter or 4x4, or your own car and where to park. It is 14 km down the coast road.',
+    heading: 'Gandoca-Manzanillo Refuge: How to Get There from Puerto Viejo',
     heroAlt: 'Gandoca-Manzanillo National Wildlife Refuge',
     intro:
       <>The <a href="https://maps.app.goo.gl/orUHFbrZvpJH1fnb9" target="_blank" rel="noopener noreferrer">Gandoca-Manzanillo National Wildlife Refuge</a> starts where the coast road ends, in Manzanillo, 14 km south of Puerto Viejo. It protects mangroves, coral reef, rainforest and quiet beaches all the way to the Panama border. Here is how to get there from Puerto Viejo.</>,
@@ -987,10 +987,10 @@ const gettingToGandoca: Partial<Record<Locale, GettingToGandocaContent>> = {
       "Our houses in Puerto Viejo and Playa Chiquita are on the way to the refuge.",
   },
   es: {
-    seoTitle: 'Cómo Llegar al Refugio Nacional Gandoca-Manzanillo desde Puerto Viejo, Costa Rica',
+    seoTitle: 'Refugio Gandoca-Manzanillo: cómo llegar desde Puerto Viejo',
     seoDescription:
-      "Cómo llegar de Puerto Viejo al refugio Gandoca-Manzanillo: el bus a Manzanillo, alquilar un scooter o un 4x4, y cómo ir en carro y dónde parquear. Son 14 km por la carretera de la costa.",
-    heading: 'Cómo Llegar al Refugio Nacional Gandoca-Manzanillo desde Puerto Viejo, Costa Rica',
+      'De Puerto Viejo al refugio Gandoca-Manzanillo, en Manzanillo: el bus, un scooter o 4x4 alquilado, o tu carro y dónde parquear. Son 14 km por la carretera de la costa.',
+    heading: 'Refugio Gandoca-Manzanillo: cómo llegar desde Puerto Viejo',
     heroAlt: 'Playa del Refugio Nacional Gandoca-Manzanillo',
     intro:
       <>El <a href="https://maps.app.goo.gl/orUHFbrZvpJH1fnb9" target="_blank" rel="noopener noreferrer">Refugio Nacional de Vida Silvestre Gandoca-Manzanillo</a> empieza donde termina la carretera de la costa, en Manzanillo, 14 km al sur de Puerto Viejo. Protege manglares, arrecife de coral, bosque tropical y playas tranquilas hasta la frontera con Panamá. Así se llega desde Puerto Viejo.</>,
@@ -1017,10 +1017,10 @@ const gettingToGandoca: Partial<Record<Locale, GettingToGandocaContent>> = {
       "Nuestras casas en Puerto Viejo y Playa Chiquita están de camino al refugio.",
   },
   fr: {
-    seoTitle: 'Comment se rendre au Refuge national de vie sauvage de Gandoca-Manzanillo depuis Puerto Viejo, Costa Rica',
+    seoTitle: 'Refuge Gandoca-Manzanillo : comment y aller depuis Puerto Viejo',
     seoDescription:
-      "Comment aller de Puerto Viejo au refuge de Gandoca-Manzanillo : le bus pour Manzanillo, la location d'un scooter ou d'un 4x4, la voiture et le stationnement. 14 km par la route côtière.",
-    heading: 'Comment se rendre au Refuge national de vie sauvage de Gandoca-Manzanillo depuis Puerto Viejo, Costa Rica',
+      'De Puerto Viejo au refuge Gandoca-Manzanillo, à Manzanillo : le bus, un scooter ou un 4x4 de location, ou la voiture et où se garer. 14 km par la route côtière.',
+    heading: 'Refuge Gandoca-Manzanillo : comment y aller depuis Puerto Viejo',
     heroAlt: 'Refuge national de vie sauvage de Gandoca-Manzanillo',
     intro:
       <>Le <a href="https://maps.app.goo.gl/orUHFbrZvpJH1fnb9" target="_blank" rel="noopener noreferrer">Refuge national de vie sauvage de Gandoca-Manzanillo</a> commence là où s'arrête la route côtière, à Manzanillo, 14 km au sud de Puerto Viejo. Il protège des mangroves, un récif corallien, de la forêt tropicale et des plages tranquilles jusqu'à la frontière panaméenne. Voici comment y aller depuis Puerto Viejo.</>,
@@ -1047,10 +1047,10 @@ const gettingToGandoca: Partial<Record<Locale, GettingToGandocaContent>> = {
       "Nos maisons à Puerto Viejo et à Playa Chiquita sont sur la route du refuge.",
   },
   he: {
-    seoTitle: 'כיצד להגיע לרפוגיו הלאומי לחיות בר גנדוקה-מנסניו מפוארטו ויחו, קוסטה ריקה',
+    seoTitle: 'רפוגיו גנדוקה-מנסניו: איך מגיעים מפוארטו ויחו',
     seoDescription:
-      'איך מגיעים מפוארטו ויחו לרפוגיו גנדוקה-מנסניו: האוטובוס למנסניו, שכירת קטנוע או רכב 4x4, ונסיעה וחניה ברכב. המרחק הוא 14 ק"מ בכביש החוף.',
-    heading: 'כיצד להגיע לרפוגיו הלאומי לחיות בר גנדוקה-מנסניו מפוארטו ויחו, קוסטה ריקה',
+      'מפוארטו ויחו לרפוגיו גנדוקה-מנסניו שבמנסניו: האוטובוס, קטנוע או 4x4 שכורים, או רכב ואיפה חונים. 14 ק"מ בכביש החוף.',
+    heading: 'רפוגיו גנדוקה-מנסניו: איך מגיעים מפוארטו ויחו',
     heroAlt: 'רפוגיו לחיות בר גנדוקה-מנסניו',
     intro:
       <>ה<a href="https://maps.app.goo.gl/orUHFbrZvpJH1fnb9" target="_blank" rel="noopener noreferrer">רפוגיו הלאומי לחיות בר גנדוקה-מנסניו</a> מתחיל במקום שבו נגמר כביש החוף, במנסניו, 14 ק"מ דרומית לפוארטו ויחו. הוא מגן על מנגרובים, שונית אלמוגים, יער גשם וחופים שקטים עד הגבול עם פנמה. כך מגיעים אליו מפוארטו ויחו.</>,
@@ -1077,10 +1077,10 @@ const gettingToGandoca: Partial<Record<Locale, GettingToGandocaContent>> = {
       "הבתים שלנו בפוארטו ויחו ובפלאיה צ'יקיטה נמצאים בדרך לרפוגיו.",
   },
   it: {
-    seoTitle: 'Come Arrivare al Rifugio Nazionale di Fauna Selvatica Gandoca-Manzanillo da Puerto Viejo, Costa Rica',
+    seoTitle: 'Rifugio Gandoca-Manzanillo: come arrivare da Puerto Viejo',
     seoDescription:
-      "Come arrivare da Puerto Viejo al rifugio Gandoca-Manzanillo: l'autobus per Manzanillo, il noleggio di uno scooter o di un 4x4, e in auto con parcheggio. Sono 14 km di strada costiera.",
-    heading: 'Come Arrivare al Rifugio Nazionale di Fauna Selvatica Gandoca-Manzanillo da Puerto Viejo, Costa Rica',
+      "Da Puerto Viejo al rifugio Gandoca-Manzanillo, a Manzanillo: l'autobus, uno scooter o un 4x4 a noleggio, o l'auto e dove parcheggiare. Sono 14 km di strada costiera.",
+    heading: 'Rifugio Gandoca-Manzanillo: come arrivare da Puerto Viejo',
     heroAlt: 'Rifugio Nazionale di Fauna Selvatica Gandoca-Manzanillo',
     intro:
       <>Il <a href="https://maps.app.goo.gl/orUHFbrZvpJH1fnb9" target="_blank" rel="noopener noreferrer">Rifugio Nazionale di Fauna Selvatica Gandoca-Manzanillo</a> comincia dove finisce la strada costiera, a Manzanillo, 14 km a sud di Puerto Viejo. Protegge mangrovie, barriera corallina, foresta pluviale e spiagge tranquille fino al confine con Panama. Ecco come arrivarci da Puerto Viejo.</>,
@@ -1107,10 +1107,10 @@ const gettingToGandoca: Partial<Record<Locale, GettingToGandocaContent>> = {
       'Le nostre case a Puerto Viejo e Playa Chiquita sono sulla strada per il rifugio.',
   },
   pt: {
-    seoTitle: 'Como Chegar ao Refúgio Nacional de Vida Silvestre Gandoca-Manzanillo a partir de Puerto Viejo, Costa Rica',
+    seoTitle: 'Refúgio Gandoca-Manzanillo: como chegar a partir de Puerto Viejo',
     seoDescription:
-      "Como ir de Puerto Viejo ao refúgio Gandoca-Manzanillo: o autocarro para Manzanillo, alugar uma scooter ou um 4x4, e ir de carro e estacionar. São 14 km pela estrada da costa.",
-    heading: 'Como Chegar ao Refúgio Nacional de Vida Silvestre Gandoca-Manzanillo a partir de Puerto Viejo, Costa Rica',
+      'De Puerto Viejo ao refúgio Gandoca-Manzanillo, em Manzanillo: o autocarro, uma scooter ou um 4x4 alugado, ou o carro e onde estacionar. São 14 km pela estrada da costa.',
+    heading: 'Refúgio Gandoca-Manzanillo: como chegar a partir de Puerto Viejo',
     heroAlt: 'Refúgio Nacional de Vida Silvestre Gandoca-Manzanillo',
     intro:
       <>O <a href="https://maps.app.goo.gl/orUHFbrZvpJH1fnb9" target="_blank" rel="noopener noreferrer">Refúgio Nacional de Vida Silvestre Gandoca-Manzanillo</a> começa onde acaba a estrada da costa, em Manzanillo, 14 km a sul de Puerto Viejo. Protege mangais, recife de coral, floresta tropical e praias tranquilas até à fronteira com o Panamá. Eis como lá chegar a partir de Puerto Viejo.</>,
@@ -1137,10 +1137,10 @@ const gettingToGandoca: Partial<Record<Locale, GettingToGandocaContent>> = {
       "As nossas casas em Puerto Viejo e Playa Chiquita ficam a caminho do refúgio.",
   },
   hi: {
-    seoTitle: 'प्वेर्तो वियेहो, कोस्टा रिका से गंडोका-मानसानियो राष्ट्रीय वन्यजीव शरण्यस्थल कैसे पहुंचें',
+    seoTitle: 'गंडोका-मानसानियो शरण्यस्थल: प्वेर्तो वियेहो से कैसे पहुँचें',
     seoDescription:
-      'प्वेर्तो वियेहो से गंडोका-मानसानियो शरण्यस्थल कैसे पहुँचें: मानसानियो की बस, स्कूटर या 4x4 किराए पर लेना, और कार से जाना व पार्किंग। यह तटीय सड़क पर 14 किमी दूर है।',
-    heading: 'प्वेर्तो वियेहो, कोस्टा रिका से गंडोका-मानसानियो राष्ट्रीय वन्यजीव शरण्यस्थल कैसे पहुंचें',
+      'प्वेर्तो वियेहो से मानसानियो में गंडोका-मानसानियो शरण्यस्थल: बस, किराए का स्कूटर या 4x4, या अपनी कार और पार्किंग। तटीय सड़क पर 14 किमी।',
+    heading: 'गंडोका-मानसानियो शरण्यस्थल: प्वेर्तो वियेहो से कैसे पहुँचें',
     heroAlt: 'गंडोका-मानसानियो राष्ट्रीय वन्यजीव शरण्यस्थल',
     intro:
       <><a href="https://maps.app.goo.gl/orUHFbrZvpJH1fnb9" target="_blank" rel="noopener noreferrer">गंडोका-मानसानियो राष्ट्रीय वन्यजीव शरण्यस्थल</a> वहाँ शुरू होता है जहाँ तटीय सड़क खत्म होती है: प्वेर्तो वियेहो से 14 किमी दक्षिण में, मानसानियो में। यह पनामा बॉर्डर तक मैंग्रोव, प्रवाल भित्ति, वर्षावन और शांत समुद्र तटों को संरक्षण देता है। प्वेर्तो वियेहो से वहाँ ऐसे पहुँचें।</>,
@@ -1167,10 +1167,10 @@ const gettingToGandoca: Partial<Record<Locale, GettingToGandocaContent>> = {
       'प्वेर्तो वियेहो और प्लाया चिकिता में हमारे घर शरण्यस्थल के रास्ते में ही हैं।',
   },
   nl: {
-    seoTitle: 'Zo kom je van Puerto Viejo naar het Nationaal Wildreservaat Gandoca-Manzanillo, Costa Rica',
+    seoTitle: 'Reservaat Gandoca-Manzanillo: zo kom je er vanuit Puerto Viejo',
     seoDescription:
-      'Zo kom je van Puerto Viejo naar het reservaat Gandoca-Manzanillo: de bus naar Manzanillo, een scooter of 4x4 huren, of met de auto en parkeren. Het is 14 km over de kustweg.',
-    heading: 'Zo kom je van Puerto Viejo naar het Nationaal Wildreservaat Gandoca-Manzanillo, Costa Rica',
+      'Van Puerto Viejo naar het reservaat Gandoca-Manzanillo in Manzanillo: de bus, een gehuurde scooter of 4x4, of de auto en waar je parkeert. 14 km over de kustweg.',
+    heading: 'Reservaat Gandoca-Manzanillo: zo kom je er vanuit Puerto Viejo',
     heroAlt: 'Nationaal Wildreservaat Gandoca-Manzanillo',
     intro:
       <>Het <a href="https://maps.app.goo.gl/orUHFbrZvpJH1fnb9" target="_blank" rel="noopener noreferrer">Nationaal Wildreservaat Gandoca-Manzanillo</a> begint waar de kustweg ophoudt, in Manzanillo, 14 km ten zuiden van Puerto Viejo. Het beschermt mangroven, koraalrif, regenwoud en rustige stranden tot aan de grens met Panama. Zo kom je er vanuit Puerto Viejo.</>,
@@ -1437,10 +1437,10 @@ export interface CahuitaParkContent {
 
 const cahuitaPark: Partial<Record<Locale, CahuitaParkContent>> = {
   en: {
-    seoTitle: 'Visiting Cahuita National Park: What to Know Before You Go',
+    seoTitle: 'Cahuita National Park: Entrance, Hours, Snorkeling & Tips',
     seoDescription:
-      "Cahuita National Park is one of the easiest and most relaxed national parks to visit on Costa Rica's Caribbean coast. It combines jungle trails, white-sand beaches, wildlife, and coral reefs in one place.",
-    heading: 'Visiting Cahuita National Park: What to Know Before You Go',
+      'Cahuita National Park from Puerto Viejo: the Playa Blanca entrance (by donation), the 4 PM closing, snorkeling the reef, the boat back and the plastic ban.',
+    heading: 'Cahuita National Park: Entrance, Hours, Snorkeling & Tips',
     photoCredit: <>Photo by <a href="https://haakonkrohn.com/" target="_blank" rel="noopener noreferrer">Haakon S. Krohn</a></>,
     introParagraphs: [
       "Cahuita National Park is one of the easiest and most relaxed national parks to visit on Costa Rica's Caribbean coast. It combines jungle trails, white-sand beaches, wildlife, and coral reefs in one place.",
@@ -1494,10 +1494,10 @@ const cahuitaPark: Partial<Record<Locale, CahuitaParkContent>> = {
     closing: <><strong>Cahuita National Park is calm, beautiful, and easy to visit.</strong> With a little planning, it is one of the best nature experiences on the Caribbean coast of Costa Rica.</>,
   },
   es: {
-    seoTitle: 'Visitar el Parque Nacional Cahuita: lo que tenés que saber',
+    seoTitle: 'Parque Nacional Cahuita: entrada, horario, snorkel y consejos',
     seoDescription:
-      'El Parque Nacional Cahuita es uno de los parques más accesibles y tranquilos del Caribe costarricense. Combina selva, playa, fauna y arrecife en un solo lugar.',
-    heading: 'Visitar el Parque Nacional Cahuita: lo que tenés que saber',
+      'El Parque Nacional Cahuita desde Puerto Viejo: la entrada de Playa Blanca (con donación), el cierre a las 4 p. m., snorkel en el arrecife, el bote de regreso y el plástico.',
+    heading: 'Parque Nacional Cahuita: entrada, horario, snorkel y consejos',
     photoCredit: <>Foto de <a href="https://haakonkrohn.com/" target="_blank" rel="noopener noreferrer">Haakon S. Krohn</a></>,
     introParagraphs: [
       'El Parque Nacional Cahuita es uno de los parques más accesibles y tranquilos del Caribe costarricense. Combina selva, playa, fauna y arrecife en un solo lugar.',
@@ -1556,10 +1556,10 @@ const cahuitaPark: Partial<Record<Locale, CahuitaParkContent>> = {
     closing: <><strong>El Parque Nacional Cahuita es fácil de visitar, natural y muy especial.</strong> Con una buena planificación, es una de las mejores experiencias del Caribe de Costa Rica.</>,
   },
   fr: {
-    seoTitle: "Visiter le parc national de Cahuita : ce qu'il faut savoir avant d'y aller",
+    seoTitle: 'Parc national de Cahuita : entrée, horaires, snorkeling et conseils',
     seoDescription:
-      "Le parc national de Cahuita est l'un des parcs nationaux les plus faciles et les plus paisibles à visiter sur la côte caribéenne du Costa Rica. Il combine sentiers de jungle, plages de sable blanc, faune sauvage et récifs coralliens en un seul lieu.",
-    heading: "Visiter le parc national de Cahuita : ce qu'il faut savoir avant d'y aller",
+      "Le parc national de Cahuita depuis Puerto Viejo : entrée de Playa Blanca (sur don), fermeture à 16 h, snorkeling sur le récif, retour en bateau, plastique interdit.",
+    heading: 'Parc national de Cahuita : entrée, horaires, snorkeling et conseils',
     photoCredit: <>Photo par <a href="https://haakonkrohn.com/" target="_blank" rel="noopener noreferrer">Haakon S. Krohn</a></>,
     introParagraphs: [
       "Le parc national de Cahuita est l'un des parcs nationaux les plus faciles et les plus paisibles à visiter sur la côte caribéenne du Costa Rica. Il combine sentiers de jungle, plages de sable blanc, faune sauvage et récifs coralliens en un seul lieu.",
@@ -1613,10 +1613,10 @@ const cahuitaPark: Partial<Record<Locale, CahuitaParkContent>> = {
     closing: <><strong>Le parc national de Cahuita est calme, magnifique et facile à visiter.</strong> Avec un peu de planification, c'est l'une des meilleures expériences nature de la côte caribéenne du Costa Rica.</>,
   },
   de: {
-    seoTitle: 'Besuch des Nationalparks Cahuita: Was Sie vorher wissen sollten',
+    seoTitle: 'Nationalpark Cahuita: Eingang, Öffnungszeiten, Schnorcheln & Tipps',
     seoDescription:
-      "Der Nationalpark Cahuita ist einer der am leichtesten zugänglichen und entspanntesten Nationalparks an der Karibikküste Costa Ricas. Er vereint Dschungelpfade, weiße Sandstrände, Tierwelt und Korallenriffe an einem einzigen Ort.",
-    heading: 'Besuch des Nationalparks Cahuita: Was Sie vorher wissen sollten',
+      'Der Nationalpark Cahuita ab Puerto Viejo: Eingang Playa Blanca (gegen Spende), Schließung um 16 Uhr, Schnorcheln am Riff, Bootsfahrt zurück und das Plastikverbot.',
+    heading: 'Nationalpark Cahuita: Eingang, Öffnungszeiten, Schnorcheln & Tipps',
     photoCredit: <>Foto von <a href="https://haakonkrohn.com/" target="_blank" rel="noopener noreferrer">Haakon S. Krohn</a></>,
     introParagraphs: [
       "Der Nationalpark Cahuita ist einer der am leichtesten zugänglichen und entspanntesten Nationalparks an der Karibikküste Costa Ricas. Er vereint Dschungelpfade, weiße Sandstrände, Tierwelt und Korallenriffe an einem einzigen Ort.",
@@ -1670,10 +1670,10 @@ const cahuitaPark: Partial<Record<Locale, CahuitaParkContent>> = {
     closing: <><strong>Der Nationalpark Cahuita ist ruhig, wunderschön und einfach zu besuchen.</strong> Mit ein wenig Planung ist er eines der besten Naturerlebnisse an der Karibikküste Costa Ricas.</>,
   },
   he: {
-    seoTitle: 'ביקור בפארק הלאומי קאוויטה: מה כדאי לדעת לפני שיוצאים',
+    seoTitle: 'הפארק הלאומי קאוויטה: כניסה, שעות, שנורקלינג וטיפים',
     seoDescription:
-      "הפארק הלאומי קאוויטה הוא אחד הפארקים הלאומיים הקלים והנינוחים ביותר לביקור בחוף הקריבי של קוסטה ריקה. הוא משלב שבילי ג'ונגל, חופי חול לבן, חיות בר ושוניות אלמוגים במקום אחד.",
-    heading: 'ביקור בפארק הלאומי קאוויטה: מה כדאי לדעת לפני שיוצאים',
+      'הפארק הלאומי קאוויטה מפוארטו ויחו: הכניסה בפלאיה בלנקה (בתרומה), הסגירה ב-16:00, שנורקלינג בשונית, חזרה בסירה ואיסור הפלסטיק.',
+    heading: 'הפארק הלאומי קאוויטה: כניסה, שעות, שנורקלינג וטיפים',
     photoCredit: <>צילום מאת <a href="https://haakonkrohn.com/" target="_blank" rel="noopener noreferrer">Haakon S. Krohn</a></>,
     introParagraphs: [
       "הפארק הלאומי קאוויטה הוא אחד הפארקים הלאומיים הקלים והנינוחים ביותר לביקור בחוף הקריבי של קוסטה ריקה. הוא משלב שבילי ג'ונגל, חופי חול לבן, חיות בר ושוניות אלמוגים במקום אחד.",
@@ -1727,10 +1727,10 @@ const cahuitaPark: Partial<Record<Locale, CahuitaParkContent>> = {
     closing: <><strong>הפארק הלאומי קאוויטה הוא שקט, יפהפה וקל לביקור.</strong> עם קצת תכנון, זוהי אחת מחוויות הטבע הטובות ביותר בחוף הקריבי של קוסטה ריקה.</>,
   },
   it: {
-    seoTitle: 'Visitare il Parco Nazionale di Cahuita: Cosa Sapere Prima di Partire',
+    seoTitle: 'Parco Nazionale di Cahuita: ingresso, orari, snorkeling e consigli',
     seoDescription:
-      "Il Parco Nazionale di Cahuita è uno dei parchi nazionali più semplici e rilassanti da visitare sulla costa caraibica della Costa Rica. Riunisce in un unico luogo sentieri nella giungla, spiagge di sabbia bianca, fauna selvatica e barriere coralline.",
-    heading: 'Visitare il Parco Nazionale di Cahuita: Cosa Sapere Prima di Partire',
+      "Il Parco Nazionale di Cahuita da Puerto Viejo: l'ingresso di Playa Blanca (a offerta), la chiusura alle 16, lo snorkeling sulla barriera, il ritorno in barca e il divieto di plastica.",
+    heading: 'Parco Nazionale di Cahuita: ingresso, orari, snorkeling e consigli',
     photoCredit: <>Foto di <a href="https://haakonkrohn.com/" target="_blank" rel="noopener noreferrer">Haakon S. Krohn</a></>,
     introParagraphs: [
       "Il Parco Nazionale di Cahuita è uno dei parchi nazionali più semplici e rilassanti da visitare sulla costa caraibica della Costa Rica. Riunisce in un unico luogo sentieri nella giungla, spiagge di sabbia bianca, fauna selvatica e barriere coralline.",
@@ -1784,10 +1784,10 @@ const cahuitaPark: Partial<Record<Locale, CahuitaParkContent>> = {
     closing: <><strong>Il Parco Nazionale di Cahuita è tranquillo, bellissimo e facile da visitare.</strong> Con un po' di pianificazione, è una delle migliori esperienze naturalistiche della costa caraibica della Costa Rica.</>,
   },
   pt: {
-    seoTitle: 'Visitar o Parque Nacional de Cahuita: o que precisa de saber antes de ir',
+    seoTitle: 'Parque Nacional de Cahuita: entrada, horário, snorkel e dicas',
     seoDescription:
-      "O Parque Nacional de Cahuita é um dos parques nacionais mais fáceis e descontraídos de visitar na costa caribenha da Costa Rica. Combina trilhos na selva, praias de areia branca, vida selvagem e recifes de coral, tudo num só lugar.",
-    heading: 'Visitar o Parque Nacional de Cahuita: o que precisa de saber antes de ir',
+      'O Parque Nacional de Cahuita a partir de Puerto Viejo: a entrada de Playa Blanca (por donativo), o fecho às 16h, snorkel no recife, o regresso de barco e a proibição de plástico.',
+    heading: 'Parque Nacional de Cahuita: entrada, horário, snorkel e dicas',
     photoCredit: <>Foto de <a href="https://haakonkrohn.com/" target="_blank" rel="noopener noreferrer">Haakon S. Krohn</a></>,
     introParagraphs: [
       "O Parque Nacional de Cahuita é um dos parques nacionais mais fáceis e descontraídos de visitar na costa caribenha da Costa Rica. Combina trilhos na selva, praias de areia branca, vida selvagem e recifes de coral, tudo num só lugar.",
@@ -1841,10 +1841,10 @@ const cahuitaPark: Partial<Record<Locale, CahuitaParkContent>> = {
     closing: <><strong>O Parque Nacional de Cahuita é calmo, bonito e fácil de visitar.</strong> Com um pouco de planeamento, é uma das melhores experiências de natureza na costa caribenha da Costa Rica.</>,
   },
   hi: {
-    seoTitle: 'काहुइटा राष्ट्रीय उद्यान जाना: जाने से पहले क्या जानें',
+    seoTitle: 'काहुइटा राष्ट्रीय उद्यान: प्रवेश, समय, स्नॉर्कलिंग और सुझाव',
     seoDescription:
-      "काहुइटा राष्ट्रीय उद्यान, कोस्टा रिका के कैरिबियन तट पर घूमने के लिए सबसे आसान और सबसे सुकूनभरे राष्ट्रीय उद्यानों में से एक है। यह एक ही जगह पर जंगल के रास्तों, सफेद रेत के समुद्र तटों, वन्यजीवों और प्रवाल भित्तियों को जोड़ता है।",
-    heading: 'काहुइटा राष्ट्रीय उद्यान जाना: जाने से पहले क्या जानें',
+      'प्वेर्तो वियेहो से काहुइटा राष्ट्रीय उद्यान: प्लाया ब्लांका का प्रवेश (दान पर), शाम 4 बजे बंद होना, रीफ़ पर स्नॉर्कलिंग, नाव से वापसी और प्लास्टिक पर रोक।',
+    heading: 'काहुइटा राष्ट्रीय उद्यान: प्रवेश, समय, स्नॉर्कलिंग और सुझाव',
     photoCredit: <>फोटो: <a href="https://haakonkrohn.com/" target="_blank" rel="noopener noreferrer">Haakon S. Krohn</a></>,
     introParagraphs: [
       "काहुइटा राष्ट्रीय उद्यान, कोस्टा रिका के कैरिबियन तट पर घूमने के लिए सबसे आसान और सबसे सुकूनभरे राष्ट्रीय उद्यानों में से एक है। यह एक ही जगह पर जंगल के रास्तों, सफेद रेत के समुद्र तटों, वन्यजीवों और प्रवाल भित्तियों को जोड़ता है।",
@@ -1898,10 +1898,10 @@ const cahuitaPark: Partial<Record<Locale, CahuitaParkContent>> = {
     closing: <><strong>काहुइटा राष्ट्रीय उद्यान शांत, खूबसूरत है और घूमने में आसान है।</strong> थोड़ी सी योजना के साथ, यह कोस्टा रिका के कैरिबियन तट पर सबसे बेहतरीन प्रकृति अनुभवों में से एक है।</>,
   },
   nl: {
-    seoTitle: 'Nationaal Park Cahuita bezoeken: wat je vooraf moet weten',
+    seoTitle: 'Nationaal Park Cahuita: ingang, openingstijden, snorkelen en tips',
     seoDescription:
-      'Nationaal Park Cahuita is een van de makkelijkst te bezoeken en meest ontspannen nationale parken aan de Caribische kust van Costa Rica. Het combineert junglepaden, witte zandstranden, wilde dieren en koraalriffen op één plek.',
-    heading: 'Nationaal Park Cahuita bezoeken: wat je vooraf moet weten',
+      'Nationaal Park Cahuita vanuit Puerto Viejo: de ingang bij Playa Blanca (op donatie), sluiting om 16.00 uur, snorkelen op het rif, met de boot terug en het plasticverbod.',
+    heading: 'Nationaal Park Cahuita: ingang, openingstijden, snorkelen en tips',
     photoCredit: <>Foto door <a href="https://haakonkrohn.com/" target="_blank" rel="noopener noreferrer">Haakon S. Krohn</a></>,
     introParagraphs: [
       'Nationaal Park Cahuita is een van de makkelijkst te bezoeken en meest ontspannen nationale parken aan de Caribische kust van Costa Rica. Het combineert junglepaden, witte zandstranden, wilde dieren en koraalriffen op één plek.',
@@ -13638,6 +13638,7 @@ const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
     tipsHeading: 'Tips for the ride',
     tipsItems: [
       'Bring water, a snack and something warm to wear. The road climbs through the mountains of Braulio Carrillo, and it gets cooler up there.',
+      'For the 3:00 AM bus, wait right at the stop. We do, and there are always other people waiting there at that hour. Try not to go on your own.',
       'Keep valuables with you, not in the overhead rack or the hold.',
       'After heavy rain, landslides sometimes close Route 32 and buses run late or take a detour. Leave extra time on rainy days.',
       'On Sundays and public holidays, check the times with MEPE before you set off.',
@@ -13706,6 +13707,7 @@ const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
     tipsHeading: 'Consejos para el viaje',
     tipsItems: [
       'Lleva agua, algo de comer y un abrigo. La carretera sube por las montañas de Braulio Carrillo y allá arriba hace más frío.',
+      'Para el bus de las 3:00 a. m., espera en la misma parada. Nosotros lo hacemos, y a esa hora siempre hay más gente esperando. Mejor no vayas solo.',
       'Lleva los objetos de valor contigo, no en el portaequipajes ni en la bodega.',
       'Después de lluvias fuertes, los derrumbes a veces cierran la Ruta 32 y los buses se atrasan o toman un desvío. Los días de lluvia, sal con tiempo.',
       'Los domingos y feriados, confirma los horarios con MEPE antes de salir.',
@@ -13726,4 +13728,120 @@ const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
 
 export function pvToSanJoseBusContent(locale: Locale): PvToSanJoseBusContent {
   return pvToSanJoseBus[locale] ?? pvToSanJoseBus.en!;
+}
+
+// ---------------------------------------------------------------------------
+// Private transfers: the page for the quote form itself. Every price and time
+// here is one the transport guides already state; anything they do not (the
+// Limón Airport to San José leg, groups over four) is quoted on WhatsApp.
+// ---------------------------------------------------------------------------
+
+export interface PrivateTransfersContent {
+  seoTitle: string;
+  seoDescription: string;
+  heading: string;
+  introParagraphs: string[];
+  pricesHeading: string;
+  tableRouteHeader: string;
+  tablePriceHeader: string;
+  tableTimeHeader: string;
+  /** [route, price, time] */
+  prices: [string, string, string][];
+  pricesNote: string;
+  howHeading: string;
+  howItems: string[];
+  doorHeading: string;
+  doorParagraphs: string[];
+  guidesHeading: string;
+  faqHeading: string;
+  faqItems: { q: string; a: string }[];
+}
+
+const privateTransfers: Partial<Record<Locale, PrivateTransfersContent>> = {
+  en: {
+    seoTitle: 'Private Transfers to Puerto Viejo: San José (SJO) & Limón Airport',
+    seoDescription:
+      'Private transfers between Puerto Viejo, San José (SJO included) and Limón Airport. US$300 from San José for up to four, about US$100 from Limón. Quote on WhatsApp.',
+    heading: 'Private transfers to and from Puerto Viejo',
+    introParagraphs: [
+      'We arrange private transfers between Puerto Viejo, San José (the airport included) and Limón Airport. The car is just for your group, it picks you up at your door and it leaves at the time you choose.',
+      'Pick your route, date and how many of you are travelling in the form below. It opens WhatsApp with your trip written out, and you get the price in the chat, where you can also book.',
+    ],
+    pricesHeading: 'Routes and prices',
+    tableRouteHeader: 'Route',
+    tablePriceHeader: 'Price',
+    tableTimeHeader: 'Time on the road',
+    prices: [
+      ['San José or SJO airport ↔ Puerto Viejo', 'US$300 per vehicle, up to four people', 'About 4.5 hours'],
+      ['Limón Airport (LIO) ↔ Puerto Viejo', 'About US$100', 'About 1 hour'],
+      ['Limón Airport ↔ San José', 'Ask for a quote', 'Ask for a quote'],
+    ],
+    pricesNote: 'More than four people? Pick the number in the form, and we will quote the trip for your group.',
+    howHeading: 'How booking works',
+    howItems: [
+      'Choose where you start, where you are going and the date. Tick "Return trip" if you need the ride back too.',
+      'Say how many people are travelling.',
+      'Tap "Get a quote on WhatsApp". The message is already written; send it as it is.',
+      'You get the price in the chat and can book it there.',
+    ],
+    doorHeading: 'Door to door, at your time',
+    doorParagraphs: [
+      'From San José, the driver collects you at your hotel or at the airport and drops you at your door in Puerto Viejo. Going back, you choose when to leave, which is the main reason people take a transfer before an early flight from SJO instead of the 3:00 AM bus.',
+      'At Limón Airport the driver meets you when you land and takes you straight to where you are staying.',
+    ],
+    guidesHeading: 'Other ways to travel',
+    faqHeading: 'Private transfer questions',
+    faqItems: [
+      { q: 'How much is a private transfer from San José to Puerto Viejo?', a: 'US$300 for the vehicle, for up to four people. It takes about 4.5 hours and picks you up anywhere in San José, the airport included.' },
+      { q: 'How much is a transfer from Limón Airport to Puerto Viejo?', a: 'About US$100. The driver meets you at the airport and the drive takes about an hour.' },
+      { q: 'We are more than four people. Can you take us?', a: 'Choose the number of passengers in the form and send the message. We will quote the trip for your group in the chat.' },
+      { q: 'Is it cheaper than the bus?', a: 'No. The direct MEPE bus costs about US$11 to US$13 a person. The transfer is for when time matters: it leaves when you want and goes door to door.' },
+      { q: 'How do I book?', a: 'Use the form on this page. It opens WhatsApp with your trip written out; you get the price in the chat and book it there.' },
+    ],
+  },
+  es: {
+    seoTitle: 'Transfer privado a Puerto Viejo: San José (SJO) y aeropuerto de Limón',
+    seoDescription:
+      'Transfers privados entre Puerto Viejo, San José (SJO incluido) y el aeropuerto de Limón. US$300 desde San José hasta 4 personas, unos US$100 desde Limón. Cotiza por WhatsApp.',
+    heading: 'Transfers privados desde y hacia Puerto Viejo',
+    introParagraphs: [
+      'Organizamos transfers privados entre Puerto Viejo, San José (aeropuerto incluido) y el aeropuerto de Limón. El carro es solo para tu grupo, te recoge en la puerta y sale a la hora que tú elijas.',
+      'Elige la ruta, la fecha y cuántos viajan en el formulario de abajo. Se abre WhatsApp con tu viaje ya escrito, y recibes el precio en el chat, donde también puedes reservar.',
+    ],
+    pricesHeading: 'Rutas y precios',
+    tableRouteHeader: 'Ruta',
+    tablePriceHeader: 'Precio',
+    tableTimeHeader: 'Duración',
+    prices: [
+      ['San José o aeropuerto SJO ↔ Puerto Viejo', 'US$300 por vehículo, hasta cuatro personas', 'Unas 4,5 horas'],
+      ['Aeropuerto de Limón (LIO) ↔ Puerto Viejo', 'Unos US$100', 'Una hora'],
+      ['Aeropuerto de Limón ↔ San José', 'Pide cotización', 'Pide cotización'],
+    ],
+    pricesNote: '¿Son más de cuatro? Elige el número en el formulario y te cotizamos el viaje para tu grupo.',
+    howHeading: 'Cómo se reserva',
+    howItems: [
+      'Elige de dónde sales, a dónde vas y la fecha. Marca "Ida y vuelta" si también necesitas la vuelta.',
+      'Indica cuántas personas viajan.',
+      'Toca "Cotizar por WhatsApp". El mensaje ya está escrito; envíalo tal cual.',
+      'Recibes el precio en el chat y puedes reservar ahí mismo.',
+    ],
+    doorHeading: 'Puerta a puerta, a tu hora',
+    doorParagraphs: [
+      'Desde San José, el chofer te recoge en tu hotel o en el aeropuerto y te deja en la puerta en Puerto Viejo. De regreso, tú eliges la hora de salida, que es la razón principal para tomar un transfer antes de un vuelo temprano en el SJO en vez del bus de las 3:00 a. m.',
+      'En el aeropuerto de Limón el chofer te espera cuando aterrizas y te lleva directo a tu alojamiento.',
+    ],
+    guidesHeading: 'Otras formas de viajar',
+    faqHeading: 'Preguntas sobre el transfer privado',
+    faqItems: [
+      { q: '¿Cuánto cuesta un transfer privado de San José a Puerto Viejo?', a: 'US$300 por vehículo, para hasta cuatro personas. Tarda unas 4,5 horas y te recoge en cualquier punto de San José, aeropuerto incluido.' },
+      { q: '¿Cuánto cuesta el transfer del aeropuerto de Limón a Puerto Viejo?', a: 'Unos US$100. El chofer te espera en el aeropuerto y el viaje dura una hora.' },
+      { q: 'Somos más de cuatro. ¿Nos pueden llevar?', a: 'Elige el número de pasajeros en el formulario y envía el mensaje. Te cotizamos el viaje para tu grupo en el chat.' },
+      { q: '¿Es más barato que el bus?', a: 'No. El bus directo de MEPE cuesta unos US$11 a US$13 por persona. El transfer es para cuando el tiempo importa: sale cuando quieras y va de puerta a puerta.' },
+      { q: '¿Cómo reservo?', a: 'Con el formulario de esta página. Abre WhatsApp con tu viaje ya escrito; recibes el precio en el chat y reservas ahí.' },
+    ],
+  },
+};
+
+export function privateTransfersContent(locale: Locale): PrivateTransfersContent {
+  return privateTransfers[locale] ?? privateTransfers.en!;
 }

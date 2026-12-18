@@ -13828,7 +13828,6 @@ const privateTransfers: Partial<Record<Locale, PrivateTransfersContent>> = {
       { q: 'How much is a transfer from Limón Airport to Puerto Viejo?', a: 'About US$100. The driver meets you at the airport and the drive takes about an hour.' },
       { q: 'We are more than four people. Can you take us?', a: 'Choose the number of passengers in the form and send the message. We will quote the trip for your group in the chat.' },
       { q: 'Is it cheaper than the bus?', a: 'No. The direct MEPE bus costs about US$11 to US$13 a person. The transfer is for when time matters: it leaves when you want and goes door to door.' },
-      { q: 'How do I book?', a: 'Use the form on this page. It opens WhatsApp with your trip written out; you get the price in the chat and book it there.' },
     ],
   },
   es: {

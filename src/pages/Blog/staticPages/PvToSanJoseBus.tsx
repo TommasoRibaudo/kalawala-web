@@ -9,6 +9,7 @@ import OtherBlogs from "../Components/OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
+import TransferWhatsAppCta from "../../../components/TransferWhatsAppCta/TransferWhatsAppCta.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
@@ -152,6 +153,7 @@ const PvToSanJoseBus = () => {
 
                         <h2>{content.fasterHeading}</h2>
                         {content.fasterParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <TransferWhatsAppCta locale={locale} blogSlug="puerto-viejo-to-san-jose-bus" from="puerto_viejo" to="san_jose" />
                         <p>
                             <Link to={pathForKey('blogSanjoseOptions', locale)}><strong>{internalLinkLabel('blogSanjoseOptions', locale)}</strong></Link>
                         </p>

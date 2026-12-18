@@ -107,7 +107,7 @@ const TravellingToPuerto = () => {
                                 <br />
                             </React.Fragment>
                         ))}
-                        <TransferWhatsAppCta locale={locale} blogSlug="travellingtopuertoviejo" primaryRoute="san_jose" />
+                        <TransferWhatsAppCta locale={locale} blogSlug="travellingtopuertoviejo" from="san_jose" />
                         <p>
                             <Link to={pathForKey('blogSanjoseOptions', locale)}><strong>{internalLinkLabel('blogSanjoseOptions', locale)}</strong></Link>
                         </p>

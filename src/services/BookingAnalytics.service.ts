@@ -217,8 +217,14 @@ export type WhatsappClickLocation =
   | 'blog_transfer'
   | 'blog_transfer_float';
 
-/** The private transfer the WhatsApp bot can quote and book. */
+/**
+ * The private transfer the WhatsApp bot can quote and book, named by its end
+ * away from Puerto Viejo. Absent for a San José ↔ Limón Airport trip.
+ */
 export type TransferRoute = 'limon_airport' | 'san_jose';
+
+/** The places the transfer quote form offers as origin and destination. */
+export type TransferPlace = 'puerto_viejo' | 'san_jose' | 'limon_airport';
 
 export interface ContactWhatsappClickedProps {
   location: WhatsappClickLocation;
@@ -228,6 +234,14 @@ export interface ContactWhatsappClickedProps {
   language: BookingAnalyticsLanguage;
   /** On the blog transfer locations: which transfer the reader asked about. */
   transfer_route?: TransferRoute;
+  /** On the transfer quote form: the trip the reader asked a price for. */
+  transfer_from?: TransferPlace;
+  transfer_to?: TransferPlace;
+  transfer_round_trip?: boolean;
+  /** Days between the click and the outbound date. */
+  transfer_days_ahead?: number;
+  /** Passengers picked in the quote form; 9 means nine or more. */
+  transfer_passengers?: number;
   /** On the blog transfer locations: the guide the click came from. */
   blog_slug?: string;
 }
@@ -627,6 +641,11 @@ export function trackContactWhatsappClicked(props: ContactWhatsappClickedProps):
     property_slug: props.property_slug ?? null,
     language: props.language,
     transfer_route: props.transfer_route ?? null,
+    transfer_from: props.transfer_from ?? null,
+    transfer_to: props.transfer_to ?? null,
+    transfer_round_trip: props.transfer_round_trip ?? null,
+    transfer_days_ahead: props.transfer_days_ahead ?? null,
+    transfer_passengers: props.transfer_passengers ?? null,
     blog_slug: props.blog_slug ?? null,
   });
 

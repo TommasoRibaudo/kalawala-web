@@ -236,13 +236,13 @@ export interface PuertoViejoByPlaneContent {
 
 const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
   en: {
-    seoTitle: 'Flights to Puerto Viejo, Costa Rica: Closest Airport & How to Fly There',
+    seoTitle: 'Closest Airport to Puerto Viejo, Costa Rica: Limón (LIO) & Flights',
     seoDescription:
-      "No airport in Puerto Viejo: the closest is Limón (LIO), an hour away. Fly San José–Limón with Sansa in about 45 minutes, then transfer. Fares, times and tips.",
-    heading: 'Flights to Puerto Viejo, Costa Rica',
+      "The closest airport to Puerto Viejo is Limón (LIO), about an hour's drive away. Fly from San José with Sansa in 45 minutes, then transfer. Fares, times and tips.",
+    heading: 'Closest Airport to Puerto Viejo, Costa Rica',
     heroAlt: 'Flying to Puerto Viejo Costa Rica',
     intro:
-      "Looking for flights to Puerto Viejo? There is no airport in Puerto Viejo itself, but you can fly most of the way: a short domestic flight from San José (SJO) to Limón, then a quick transfer down the coast. It is the fastest way to reach the Caribbean coast, and this guide walks through exactly how to do it.",
+      "The closest airport to Puerto Viejo is Limón (LIO), about an hour up the coast. There is no airport in Puerto Viejo itself, but you can fly most of the way: a short domestic flight from San José (SJO) to Limón, then a quick transfer down the coast. It is the fastest way to reach the Caribbean coast, and this guide walks through exactly how to do it.",
     stayRecommendationTitle: 'Where to stay when flying to Puerto Viejo?',
     quickFactsHeading: 'Flying to Puerto Viejo at a glance',
     quickFacts: [
@@ -288,15 +288,15 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   es: {
-    seoTitle: 'Vuelos a Puerto Viejo, Costa Rica: aeropuerto más cercano y cómo llegar',
+    seoTitle: 'Aeropuerto más cercano a Puerto Viejo, Costa Rica: Limón y vuelos',
     seoDescription:
-      'Puerto Viejo no tiene aeropuerto: el más cercano es Limón (LIO), a una hora. Vuela San José–Limón con Sansa en unos 45 minutos y toma un traslado. Precios y consejos.',
-    heading: 'Vuelos a Puerto Viejo, Costa Rica',
+      'El aeropuerto más cercano a Puerto Viejo es Limón (LIO), a una hora en carro. Vuela desde San José con Sansa en unos 45 minutos y toma un traslado. Precios y consejos.',
+    heading: 'Aeropuerto más cercano a Puerto Viejo, Costa Rica',
     // The pre-merge ES page's alt text ("Kayaking in Punta Uva") described a
     // different photo entirely; EN's alt was correct for this image.
     heroAlt: 'Flying to Puerto Viejo Costa Rica',
     intro:
-      '¿Buscas vuelos a Puerto Viejo? En Puerto Viejo no hay aeropuerto, pero puedes volar casi todo el camino: un corto vuelo doméstico de San José (SJO) a Limón y luego un rápido traslado por la costa. Es la forma más rápida de llegar al Caribe, y esta guía te explica exactamente cómo hacerlo.',
+      'El aeropuerto más cercano a Puerto Viejo es el de Limón (LIO), a una hora por la costa. En Puerto Viejo no hay aeropuerto, pero puedes volar casi todo el camino: un corto vuelo doméstico de San José (SJO) a Limón y luego un rápido traslado por la costa. Es la forma más rápida de llegar al Caribe, y esta guía te explica exactamente cómo hacerlo.',
     stayRecommendationTitle: '¿Dónde hospedarte cuando vueles a Puerto Viejo?',
     quickFactsHeading: 'Volar a Puerto Viejo en resumen',
     quickFacts: [
@@ -342,10 +342,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   de: {
-    seoTitle: 'Flüge nach Puerto Viejo, Costa Rica: So gelangen Sie an die Karibikküste',
+    seoTitle: 'Nächster Flughafen bei Puerto Viejo, Costa Rica: Limón und Flüge',
     seoDescription:
-      "Sie suchen Flüge nach Puerto Viejo? Der Ort selbst hat keinen Flughafen, aber ein kurzer Inlandsflug von San José (SJO) nach Limón plus ein schneller Transfer bringt Sie schnell an Costa Ricas Karibikküste. So geht's.",
-    heading: 'Flüge nach Puerto Viejo, Costa Rica',
+      'Der nächste Flughafen bei Puerto Viejo ist Limón (LIO), etwa eine Autostunde entfernt. Mit Sansa in 45 Minuten ab San José, dann Transfer. Preise, Zeiten und Tipps.',
+    heading: 'Nächster Flughafen bei Puerto Viejo, Costa Rica',
     heroAlt: 'Flug nach Puerto Viejo, Costa Rica',
     intro:
       "Sie suchen Flüge nach Puerto Viejo? In Puerto Viejo selbst gibt es keinen Flughafen, aber Sie können den größten Teil der Strecke fliegen: ein kurzer Inlandsflug von San José (SJO) nach Limón und anschließend ein schneller Transfer die Küste hinunter. Es ist der schnellste Weg an die Karibikküste, und dieser Leitfaden zeigt Ihnen genau, wie es geht.",
@@ -394,10 +394,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   fr: {
-    seoTitle: 'Vols pour Puerto Viejo, Costa Rica : comment rejoindre la côte caraïbe en avion',
+    seoTitle: 'Aéroport le plus proche de Puerto Viejo, Costa Rica : Limón et vols',
     seoDescription:
-      "Vous cherchez des vols pour Puerto Viejo ? Il n'y a pas d'aéroport dans la ville, mais un court vol intérieur de San José (SJO) à Limón, suivi d'un transfert rapide, vous conduit vite jusqu'à la côte caraïbe du Costa Rica. Voici comment.",
-    heading: 'Vols pour Puerto Viejo, Costa Rica',
+      "L'aéroport le plus proche de Puerto Viejo est Limón (LIO), à une heure de route. Vol depuis San José avec Sansa en 45 minutes, puis transfert. Prix, horaires et conseils.",
+    heading: 'Aéroport le plus proche de Puerto Viejo, Costa Rica',
     heroAlt: 'Vol vers Puerto Viejo, Costa Rica',
     intro:
       "Vous cherchez des vols pour Puerto Viejo ? Il n'y a pas d'aéroport à Puerto Viejo même, mais vous pouvez faire l'essentiel du trajet en avion : un court vol intérieur de San José (SJO) à Limón, puis un transfert rapide le long de la côte. C'est le moyen le plus rapide de rejoindre la côte caraïbe, et ce guide vous explique exactement comment procéder.",
@@ -446,10 +446,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   he: {
-    seoTitle: 'טיסות לפוארטו ויחו, קוסטה ריקה: איך טסים לחוף הקריבי',
+    seoTitle: 'שדה התעופה הקרוב לפוארטו ויחו, קוסטה ריקה: לימון וטיסות',
     seoDescription:
-      'מחפשים טיסות לפוארטו ויחו? בעיירה עצמה אין שדה תעופה, אך טיסה פנימית קצרה מסן חוזה (SJO) ללימון בתוספת הסעה מהירה מביאה אתכם במהירות אל החוף הקריבי של קוסטה ריקה. הנה איך.',
-    heading: 'טיסות לפוארטו ויחו, קוסטה ריקה',
+      'שדה התעופה הקרוב ביותר לפוארטו ויחו הוא לימון (LIO), כשעת נסיעה משם. טסים מסן חוזה עם Sansa בכ-45 דקות וממשיכים בהסעה. מחירים, זמנים וטיפים.',
+    heading: 'שדה התעופה הקרוב לפוארטו ויחו, קוסטה ריקה',
     heroAlt: 'טיסה לפוארטו ויחו, קוסטה ריקה',
     intro:
       'מחפשים טיסות לפוארטו ויחו? בפוארטו ויחו עצמה אין שדה תעופה, אך אפשר לטוס את רוב הדרך: טיסה פנימית קצרה מסן חוזה (SJO) ללימון, ואז הסעה מהירה לאורך החוף. זו הדרך המהירה ביותר להגיע אל החוף הקריבי, והמדריך הזה מסביר לכם בדיוק כיצד לעשות זאת.',
@@ -498,10 +498,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   it: {
-    seoTitle: 'Voli per Puerto Viejo, Costa Rica: come raggiungere la costa caraibica in aereo',
+    seoTitle: 'Aeroporto più vicino a Puerto Viejo, Costa Rica: Limón e voli',
     seoDescription:
-      "Cerchi voli per Puerto Viejo? In città non c'è un aeroporto, ma un breve volo nazionale da San José (SJO) a Limón più un rapido trasferimento ti portano velocemente sulla costa caraibica della Costa Rica. Ecco come.",
-    heading: 'Voli per Puerto Viejo, Costa Rica',
+      "L'aeroporto più vicino a Puerto Viejo è Limón (LIO), a circa un'ora d'auto. Volo da San José con Sansa in 45 minuti, poi transfer. Prezzi, orari e consigli.",
+    heading: 'Aeroporto più vicino a Puerto Viejo, Costa Rica',
     heroAlt: 'Volo verso Puerto Viejo, Costa Rica',
     intro:
       "Cerchi voli per Puerto Viejo? A Puerto Viejo stessa non c'è un aeroporto, ma puoi percorrere in aereo gran parte del tragitto: un breve volo nazionale da San José (SJO) a Limón, poi un rapido trasferimento lungo la costa. È il modo più veloce per raggiungere la costa caraibica, e questa guida ti spiega esattamente come fare.",
@@ -550,10 +550,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   pt: {
-    seoTitle: 'Voos para Puerto Viejo, Costa Rica: como chegar à costa caribenha de avião',
+    seoTitle: 'Aeroporto mais próximo de Puerto Viejo, Costa Rica: Limón e voos',
     seoDescription:
-      "À procura de voos para Puerto Viejo? A vila em si não tem aeroporto, mas um curto voo doméstico de San José (SJO) para Limón mais um transfer rápido levam-no depressa até à costa caribenha da Costa Rica. Veja como.",
-    heading: 'Voos para Puerto Viejo, Costa Rica',
+      'O aeroporto mais próximo de Puerto Viejo é Limón (LIO), a cerca de uma hora de carro. Voe de San José com a Sansa em 45 minutos e depois faça o transfer. Preços e dicas.',
+    heading: 'Aeroporto mais próximo de Puerto Viejo, Costa Rica',
     heroAlt: 'Voo para Puerto Viejo, Costa Rica',
     intro:
       "À procura de voos para Puerto Viejo? Em Puerto Viejo não existe aeroporto, mas pode fazer a maior parte do percurso de avião: um curto voo doméstico de San José (SJO) para Limón e depois um transfer rápido ao longo da costa. É a forma mais rápida de chegar à costa caribenha, e este guia mostra-lhe exatamente como fazê-lo.",
@@ -602,10 +602,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   hi: {
-    seoTitle: 'प्वेर्तो वियेहो, कोस्टा रिका के लिए उड़ानें: कैरिबियन तट तक हवाई जहाज़ से कैसे पहुंचें',
+    seoTitle: 'प्वेर्तो वियेहो, कोस्टा रिका का सबसे नज़दीकी हवाई अड्डा: लिमोन और उड़ानें',
     seoDescription:
-      "प्वेर्तो वियेहो के लिए उड़ानें ढूंढ रहे हैं? शहर में कोई हवाई अड्डा नहीं है, लेकिन सान होज़े (SJO) से लिमोन तक की एक छोटी घरेलू उड़ान और उसके बाद एक त्वरित ट्रांसफर आपको तेज़ी से कोस्टा रिका के कैरिबियन तट तक पहुंचा देता है। यहां जानिए कैसे।",
-    heading: 'प्वेर्तो वियेहो, कोस्टा रिका के लिए उड़ानें',
+      'प्वेर्तो वियेहो का सबसे नज़दीकी हवाई अड्डा लिमोन (LIO) है, कार से लगभग एक घंटे की दूरी पर। सान होज़े से Sansa की उड़ान लगभग 45 मिनट की है, फिर ट्रांसफर। किराया, समय और सुझाव।',
+    heading: 'प्वेर्तो वियेहो, कोस्टा रिका का सबसे नज़दीकी हवाई अड्डा',
     heroAlt: 'कोस्टा रिका के प्वेर्तो वियेहो के लिए उड़ान',
     intro:
       "प्वेर्तो वियेहो के लिए उड़ानें ढूंढ रहे हैं? प्वेर्तो वियेहो में खुद कोई हवाई अड्डा नहीं है, लेकिन आप अधिकांश रास्ता हवाई जहाज़ से तय कर सकते हैं: सान होज़े (SJO) से लिमोन तक की एक छोटी घरेलू उड़ान, और फिर तट के किनारे एक त्वरित ट्रांसफर। कैरिबियन तट तक पहुंचने का यह सबसे तेज़ तरीका है, और यह गाइड आपको बिल्कुल यही बताती है कि इसे कैसे करना है।",
@@ -654,10 +654,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   nl: {
-    seoTitle: 'Vluchten naar Puerto Viejo, Costa Rica: zo vlieg je naar de Caribische kust',
+    seoTitle: 'Dichtstbijzijnde luchthaven bij Puerto Viejo, Costa Rica: Limón',
     seoDescription:
-      'Op zoek naar vluchten naar Puerto Viejo? In het dorp zelf is geen luchthaven, maar een korte binnenlandse vlucht van San José (SJO) naar Limón plus een snelle transfer brengt je snel naar de Caribische kust van Costa Rica. Zo doe je dat.',
-    heading: 'Vluchten naar Puerto Viejo, Costa Rica',
+      'De dichtstbijzijnde luchthaven bij Puerto Viejo is Limón (LIO), een uur rijden. Vlieg vanaf San José met Sansa in 45 minuten en neem dan een transfer. Prijzen en tips.',
+    heading: 'Dichtstbijzijnde luchthaven bij Puerto Viejo, Costa Rica',
     heroAlt: 'Vliegen naar Puerto Viejo, Costa Rica',
     intro:
       'Op zoek naar vluchten naar Puerto Viejo? In Puerto Viejo zelf is geen luchthaven, maar je kunt het grootste deel van de reis vliegen: een korte binnenlandse vlucht van San José (SJO) naar Limón en daarna een snelle transfer langs de kust. Het is de snelste manier om de Caribische kust te bereiken, en deze gids legt precies uit hoe je dat doet.',
@@ -13540,4 +13540,202 @@ const beachSafetyMap: Partial<Record<Locale, BeachSafetyMapContent>> = {
 
 export function beachSafetyMapContent(locale: Locale): BeachSafetyMapContent {
   return beachSafetyMap[locale] ?? beachSafetyMap.en!;
+}
+
+// ---------------------------------------------------------------------------
+// Puerto Viejo → San José by bus
+// ---------------------------------------------------------------------------
+
+export interface PvToSanJoseBusContent {
+  /** Carries a `{{YEAR}}` placeholder, filled with the timetable check year. */
+  seoTitle: string;
+  /** Carries a `{{YEAR}}` placeholder, filled with the timetable check year. */
+  heading: string;
+  seoDescription: string;
+  heroAlt: string;
+  photoCredit: React.ReactNode;
+  /** Label before the month/year the timetable was last checked. */
+  checkedLabel: string;
+  introParagraphs: string[];
+  quickFactsHeading: string;
+  quickFacts: [string, string][];
+  timetableHeading: string;
+  timetableIntro: string;
+  tableRouteHeader: string;
+  tableDepartureHeader: string;
+  dayLabelFriSat: string;
+  dayLabelSatSun: string;
+  timetableNote: string;
+  stopHeading: string;
+  stopParagraphs: string[];
+  stayRecommendationTitle: string;
+  arrivalHeading: string;
+  arrivalParagraphs: string[];
+  flightHeading: string;
+  flightParagraphs: string[];
+  fasterHeading: string;
+  fasterParagraphs: string[];
+  tipsHeading: string;
+  tipsItems: string[];
+  faqHeading: string;
+  faqItems: { q: string; a: string }[];
+  contactHeading: string;
+  contactIntro: string;
+  takeawaysHeading: string;
+  takeawaysParagraph: string;
+}
+
+const PV_SJ_PHOTO_CREDIT_LINK = 'https://web.archive.org/web/20161028110553/http://www.panoramio.com/user/4645711?with_photo_id=101824520';
+
+const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
+  en: {
+    seoTitle: 'Puerto Viejo to San José Bus {{YEAR}}: MEPE Times, Tickets, Fare',
+    heading: 'Puerto Viejo to San José by Bus ({{YEAR}} Timetable)',
+    seoDescription:
+      'MEPE buses from Puerto Viejo to San José leave at 3:00, 5:30 and 9:00 AM, 12:00 and 4:00 PM, plus 8:00 AM at weekends. Tickets, fare and getting to SJO airport.',
+    heroAlt: 'MEPE buses parked at the bus station in Sixaola, Limón Province, Costa Rica',
+    photoCredit: <>Photo by <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'Times checked:',
+    introParagraphs: [
+      'The direct MEPE bus is the cheapest way to get from Puerto Viejo back to San José. It leaves from the centre of town five times a day, six at weekends, stops in Cahuita, and gets to the Caribbean bus terminal in San José about 4 to 5 hours later.',
+      'This page has the departure times, where to buy the ticket, what to expect when you arrive in San José, and how to time the trip if you have a flight to catch from SJO.',
+    ],
+    quickFactsHeading: 'The bus at a glance',
+    quickFacts: [
+      ['Departures from Puerto Viejo', '3:00, 5:30 and 9:00 AM, 12:00 and 4:00 PM, plus 8:00 AM on Saturdays and Sundays'],
+      ['Journey time', 'About 4 to 5 hours, longer with traffic or roadwork on Route 32'],
+      ['Fare', 'About US$11–13 one way, paid in colones'],
+      ['Stops', 'Cahuita, then on to the Gran Terminal del Caribe in San José'],
+      ['Tickets', 'At the MEPE booth next to the bus stop in Puerto Viejo'],
+      ['To SJO airport', 'Not direct: a 30 to 60 minute taxi or Uber from the terminal'],
+    ],
+    timetableHeading: 'Puerto Viejo ↔ San José timetable',
+    timetableIntro: 'Direct MEPE buses in both directions. The 8:00 AM bus from Puerto Viejo runs on Saturdays and Sundays only.',
+    tableRouteHeader: 'Route',
+    tableDepartureHeader: 'Departure times',
+    dayLabelFriSat: '(Fri–Sat)',
+    dayLabelSatSun: '(Sat–Sun)',
+    timetableNote: 'Times shift around public holidays. If your connection is tight, check with MEPE on WhatsApp first (the number is at the end of this page).',
+    stopHeading: 'Where to catch the bus and buy your ticket',
+    stopParagraphs: [
+      'The San José bus leaves from the centre of Puerto Viejo, by the basketball court and the Deleite ice cream shop. There are two stops close together: the larger one is for San José, the smaller one for Limón.',
+      'Buy your ticket at the MEPE booth next to the stop. The San José buses fill up at weekends, on public holidays and in high season, so buy it early, the day before if you can, and be at the stop a little ahead of time.',
+      'Pay in colones and bring small notes. Big bags go in the hold under the bus; keep your passport, phone and money with you.',
+    ],
+    stayRecommendationTitle: 'Where to stay before an early bus',
+    arrivalHeading: 'Arriving in San José',
+    arrivalParagraphs: [
+      'The bus ends at the Gran Terminal del Caribe, the Caribbean bus terminal on the north side of downtown San José. Taxis wait outside, and you can also order an Uber.',
+      'If you take a street taxi, use the red official ones and ask the driver to switch on the meter (the "maría").',
+    ],
+    flightHeading: 'Taking the bus to catch a flight from SJO',
+    flightParagraphs: [
+      'The bus does not go to the airport. Juan Santamaría International Airport (SJO) is in Alajuela, about 20 km west of the terminal, so you need a taxi or Uber for the last leg. Allow 30 to 60 minutes, more in the afternoon rush hour.',
+      'Add it up and the 3:00 AM bus gets you to the airport at around 8 or 9 AM, which works for flights from about midday. The 5:30 AM bus suits mid-afternoon flights at the earliest. For a morning flight, take a bus the day before and sleep near the airport, or book a private transfer that leaves Puerto Viejo in the small hours and takes you straight to the terminal.',
+    ],
+    fasterHeading: 'Faster and easier: private transfer or flight',
+    fasterParagraphs: [
+      'A private transfer picks you up at your door in Puerto Viejo and drops you wherever you need to be in San José, the airport included. It costs US$300 for the vehicle, for up to four people, takes about 4.5 hours, and leaves when you want it to. Before an early flight, that last part is what makes it worth it.',
+      'You can also fly: Sansa flies between Limón, about an hour north of Puerto Viejo, and San José in around 40 minutes.',
+    ],
+    tipsHeading: 'Tips for the ride',
+    tipsItems: [
+      'Bring water and a snack for the ride.',
+      'Bring a light jacket: it gets cooler as the road climbs through Braulio Carrillo, and some buses run the air conditioning hard.',
+      'Keep valuables with you, not in the overhead rack or in the hold.',
+      'Route 32 sometimes closes for landslides after heavy rain, and buses then run late or take a detour. On rainy days, leave extra time.',
+      'On Sundays and public holidays, check the times with MEPE before you go.',
+    ],
+    faqHeading: 'Puerto Viejo to San José bus: frequently asked questions',
+    faqItems: [
+      { q: 'What time is the first bus from Puerto Viejo to San José?', a: 'The first direct MEPE bus leaves Puerto Viejo at 3:00 AM. The next ones are at 5:30 AM, 8:00 AM (Saturdays and Sundays only) and 9:00 AM.' },
+      { q: 'How long is the bus from Puerto Viejo to San José?', a: 'About 4 to 5 hours, depending on traffic and roadwork on Route 32.' },
+      { q: 'How much is the bus from Puerto Viejo to San José?', a: 'About US$11–13 one way, paid in colones at the MEPE booth.' },
+      { q: 'Does the bus go to San José airport (SJO)?', a: 'No. It ends at the Caribbean terminal in downtown San José. From there it is a 30 to 60 minute taxi or Uber ride to the airport in Alajuela.' },
+      { q: 'Do I need to buy the ticket in advance?', a: 'It is a good idea at weekends, on holidays and in high season, when the San José buses fill up. Buy it at the MEPE booth by the stop in Puerto Viejo.' },
+      { q: 'Does the bus stop in Cahuita?', a: 'Yes. The direct San José bus stops in Cahuita, about half an hour after it leaves Puerto Viejo, so you can catch it there too.' },
+    ],
+    contactHeading: 'Checking a time with MEPE',
+    contactIntro: 'MEPE answers schedule questions on WhatsApp:',
+    takeawaysHeading: 'In short',
+    takeawaysParagraph:
+      'The MEPE bus is the cheap way back to San José: five departures a day, six at weekends, about 4 to 5 hours and around US$12. Buy your ticket early in busy periods, and if you have a morning flight, travel the day before or book a private transfer.',
+  },
+  es: {
+    seoTitle: 'Bus de Puerto Viejo a San José {{YEAR}}: horarios MEPE, boletos y precio',
+    heading: 'Bus de Puerto Viejo a San José (horario {{YEAR}})',
+    seoDescription:
+      'Buses MEPE de Puerto Viejo a San José: 3:00, 5:30 y 9:00 a. m., 12 m. y 4 p. m., y 8 a. m. sáb–dom. Dónde comprar el boleto, precio y cómo llegar al aeropuerto SJO.',
+    heroAlt: 'Buses de MEPE estacionados en la estación de Sixaola, provincia de Limón, Costa Rica',
+    photoCredit: <>Foto de <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'Horarios revisados:',
+    introParagraphs: [
+      'El bus directo de MEPE es la forma más barata de volver de Puerto Viejo a San José. Sale del centro del pueblo cinco veces al día, seis los fines de semana, para en Cahuita y llega a la terminal del Caribe en San José unas 4 a 5 horas después.',
+      'Aquí tienes los horarios de salida, dónde comprar el boleto, qué esperar al llegar a San José y cómo organizar el viaje si tienes que tomar un vuelo en el aeropuerto Juan Santamaría (SJO).',
+    ],
+    quickFactsHeading: 'El bus en resumen',
+    quickFacts: [
+      ['Salidas desde Puerto Viejo', '3:00, 5:30 y 9:00 a. m., 12:00 m. y 4:00 p. m., y a las 8:00 a. m. sábados y domingos'],
+      ['Duración', 'Unas 4 a 5 horas, más si hay tránsito u obras en la Ruta 32'],
+      ['Precio', 'Unos US$11–13 por trayecto, en colones'],
+      ['Paradas', 'Cahuita, y luego hasta la Gran Terminal del Caribe en San José'],
+      ['Boletos', 'En la caseta de MEPE junto a la parada de Puerto Viejo'],
+      ['Al aeropuerto SJO', 'No llega directo: 30 a 60 minutos en taxi o Uber desde la terminal'],
+    ],
+    timetableHeading: 'Horario Puerto Viejo ↔ San José',
+    timetableIntro: 'Buses directos de MEPE en los dos sentidos. El bus de las 8:00 a. m. desde Puerto Viejo sale solo sábados y domingos.',
+    tableRouteHeader: 'Ruta',
+    tableDepartureHeader: 'Horarios de salida',
+    dayLabelFriSat: '(vie–sáb)',
+    dayLabelSatSun: '(sáb–dom)',
+    timetableNote: 'Los horarios cambian en feriados. Si tienes una conexión justa, confírmala antes con MEPE por WhatsApp (el número está al final de la página).',
+    stopHeading: 'Dónde tomar el bus y comprar el boleto',
+    stopParagraphs: [
+      'El bus a San José sale del centro de Puerto Viejo, junto a la cancha de baloncesto y la heladería Deleite. Hay dos paradas muy cerca una de otra: la grande es para San José y la pequeña para Limón.',
+      'Compra el boleto en la caseta de MEPE junto a la parada. Los buses a San José se llenan los fines de semana, en feriados y en temporada alta, así que cómpralo con tiempo, el día antes si puedes, y llega a la parada un poco antes.',
+      'Paga en colones y lleva billetes pequeños. Las maletas grandes van en la bodega, debajo del bus; el pasaporte, el teléfono y el dinero, contigo.',
+    ],
+    stayRecommendationTitle: 'Dónde hospedarte antes de un bus temprano',
+    arrivalHeading: 'La llegada a San José',
+    arrivalParagraphs: [
+      'El bus termina en la Gran Terminal del Caribe, en el lado norte del centro de San José. Afuera hay taxis, y también puedes pedir un Uber.',
+      'Si tomas un taxi en la calle, que sea uno rojo oficial, y pide al chofer que encienda la maría.',
+    ],
+    flightHeading: 'En bus para tomar un vuelo en el SJO',
+    flightParagraphs: [
+      'El bus no va al aeropuerto. El Aeropuerto Internacional Juan Santamaría (SJO) está en Alajuela, a unos 20 km al oeste de la terminal, así que el último tramo es en taxi o Uber. Calcula de 30 a 60 minutos, más en la hora pico de la tarde.',
+      'Si sumas todo, el bus de las 3:00 a. m. te deja en el aeropuerto hacia las 8 o 9 a. m., lo que sirve para vuelos a partir del mediodía. El de las 5:30 a. m. sirve, como pronto, para vuelos a media tarde. Si tu vuelo sale en la mañana, viaja el día antes y duerme cerca del aeropuerto, o reserva un transfer privado que salga de Puerto Viejo de madrugada y te deje en la terminal.',
+    ],
+    fasterHeading: 'Más rápido y cómodo: transfer privado o avión',
+    fasterParagraphs: [
+      'Un transfer privado te recoge en la puerta en Puerto Viejo y te deja donde necesites en San José, aeropuerto incluido. Cuesta US$300 por vehículo, para hasta cuatro personas, tarda unas 4,5 horas y sale a la hora que tú quieras. Antes de un vuelo temprano, eso es lo que hace que valga la pena.',
+      'También puedes volar: Sansa vuela entre Limón, a una hora al norte de Puerto Viejo, y San José en unos 40 minutos.',
+    ],
+    tipsHeading: 'Consejos para el viaje',
+    tipsItems: [
+      'Lleva agua y algo de comer.',
+      'Lleva un abrigo ligero: hace más frío cuando la carretera sube por Braulio Carrillo, y algunos buses ponen el aire acondicionado muy fuerte.',
+      'Lleva los objetos de valor contigo, no en el portaequipajes ni en la bodega.',
+      'La Ruta 32 a veces se cierra por derrumbes después de lluvias fuertes, y los buses se atrasan o toman un desvío. Los días de lluvia, sal con tiempo de sobra.',
+      'Los domingos y feriados, confirma los horarios con MEPE antes de salir.',
+    ],
+    faqHeading: 'Bus de Puerto Viejo a San José: preguntas frecuentes',
+    faqItems: [
+      { q: '¿A qué hora sale el primer bus de Puerto Viejo a San José?', a: 'El primer bus directo de MEPE sale de Puerto Viejo a las 3:00 a. m. Los siguientes salen a las 5:30 a. m., a las 8:00 a. m. (solo sábados y domingos) y a las 9:00 a. m.' },
+      { q: '¿Cuánto dura el viaje en bus de Puerto Viejo a San José?', a: 'Unas 4 a 5 horas, según el tránsito y las obras en la Ruta 32.' },
+      { q: '¿Cuánto cuesta el bus de Puerto Viejo a San José?', a: 'Unos US$11–13 por trayecto, que se pagan en colones en la caseta de MEPE.' },
+      { q: '¿El bus llega al aeropuerto de San José (SJO)?', a: 'No. Termina en la terminal del Caribe, en el centro de San José. Desde ahí son de 30 a 60 minutos en taxi o Uber hasta el aeropuerto, en Alajuela.' },
+      { q: '¿Hay que comprar el boleto con anticipación?', a: 'Conviene hacerlo los fines de semana, en feriados y en temporada alta, cuando los buses a San José se llenan. Se compra en la caseta de MEPE junto a la parada de Puerto Viejo.' },
+      { q: '¿El bus para en Cahuita?', a: 'Sí. El bus directo a San José para en Cahuita, una media hora después de salir de Puerto Viejo, así que también puedes tomarlo ahí.' },
+    ],
+    contactHeading: 'Confirmar un horario con MEPE',
+    contactIntro: 'MEPE responde preguntas sobre horarios por WhatsApp:',
+    takeawaysHeading: 'En resumen',
+    takeawaysParagraph:
+      'El bus de MEPE es la forma barata de volver a San José: cinco salidas al día, seis los fines de semana, unas 4 a 5 horas y alrededor de US$12. Compra el boleto con tiempo en temporada alta y, si tu vuelo sale en la mañana, viaja el día antes o reserva un transfer privado.',
+  },
+};
+
+export function pvToSanJoseBusContent(locale: Locale): PvToSanJoseBusContent {
+  return pvToSanJoseBus[locale] ?? pvToSanJoseBus.en!;
 }

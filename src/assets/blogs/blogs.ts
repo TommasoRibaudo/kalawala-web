@@ -229,6 +229,13 @@ export const blogs = [
         text: "Rip currents, reef and lifeguard hours beach by beach, and how to read Caribbean Guard's free safety map of the South Caribbean coast.",
         thumbnail:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Playa_de_Punta_Uva%2C_Costa_Rica.jpg/960px-Playa_de_Punta_Uva%2C_Costa_Rica.jpg",
         pictures: ["", ""]
+    },
+    {
+        id: "puerto-viejo-to-san-jose-bus",
+        title: "Puerto Viejo to San José by Bus",
+        text: "The direct MEPE bus from Puerto Viejo back to San José: departure times, tickets, the fare, and how to get on to SJO airport for your flight.",
+        thumbnail:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg",
+        pictures: ["", ""]
     }
 ]
 export const blogsES = [

@@ -33,8 +33,10 @@ import {
   foodContent,
   cahuitaLimonTransportContent,
   beachSafetyMapContent,
+  pvToSanJoseBusContent,
   resolveMonthlyWeatherYear,
 } from './content/blog';
+import { withScheduleYear } from '../pages/Blog/busSchedules';
 
 /**
  * Every blog article's translated `heading` (and `seoTitle`), keyed by its
@@ -52,7 +54,7 @@ const BLOG_HEADING_BY_ROUTE_KEY: Partial<Record<RouteKey, (locale: Locale) => st
   blogSanjose: (l) => travellingToPuertoContent(l).heading,
   blogByplane: (l) => puertoViejoByPlaneContent(l).heading,
   blogTenhours: (l) => tenHoursInPuertoContent(l).heading,
-  blogBushours: (l) => busHoursContent(l).heading,
+  blogBushours: (l) => withScheduleYear(busHoursContent(l).heading),
   blogCahuitapark: (l) => cahuitaParkContent(l).heading,
   blogIndigenous: (l) => indigenousTravelContent(l).heading,
   blogBesttime: (l) => bestTimeToVisitContent(l).heading,
@@ -79,6 +81,7 @@ const BLOG_HEADING_BY_ROUTE_KEY: Partial<Record<RouteKey, (locale: Locale) => st
   blogFood: (l) => foodContent(l).heading,
   blogCahuitaLimon: (l) => cahuitaLimonTransportContent(l).heading,
   blogBeachSafety: (l) => beachSafetyMapContent(l).heading,
+  blogPvToSanJoseBus: (l) => withScheduleYear(pvToSanJoseBusContent(l).heading),
 };
 
 export function blogArticleHeading(routeKey: RouteKey, locale: Locale): string {

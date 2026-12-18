@@ -266,7 +266,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Flying vs driving or taking the bus',
     compareParagraph:
-      "By road, San José to Puerto Viejo takes about 4 to 5 hours over the mountains through Braulio Carrillo, and longer when Route 32 has roadwork or a landslide. The direct MEPE bus is the cheapest way down, and shared or private shuttles pick you up at your hotel. Flying cuts the trip to about 2.5 hours. For a group of up to four, though, a private transfer from San José costs US$280 for the whole car, much less than everyone's flights plus the transfer, and it takes you door to door.",
+      "By road, San José to Puerto Viejo takes about 4 to 5 hours over the mountains through Braulio Carrillo, and longer when Route 32 has roadwork or a landslide. The direct MEPE bus is the cheapest way down, and shared or private shuttles pick you up at your hotel. Flying cuts the trip to about 2.5 hours. For a group of up to four, though, a private transfer from San José costs US$300 for the whole car, much less than everyone's flights plus the transfer, and it takes you door to door.",
     faqHeading: 'Flights to Puerto Viejo: frequently asked questions',
     faqItems: [
       { q: 'What is the closest airport to Puerto Viejo, Costa Rica?', a: "Limón International Airport (LIO), about an hour north by car. It's the closest airport to Puerto Viejo with scheduled flights." },
@@ -320,7 +320,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Avión, carro o bus: cuál conviene',
     compareParagraph:
-      'Por carretera, de San José a Puerto Viejo son unas 4 a 5 horas cruzando la montaña por Braulio Carrillo, y más si hay obras o un derrumbe en la Ruta 32. El bus directo de MEPE es la forma más barata, y los shuttles compartidos o privados te recogen en tu hotel. En avión el viaje baja a unas 2,5 horas. Eso sí, para un grupo de hasta cuatro personas, un traslado privado desde San José cuesta US$280 por todo el vehículo, mucho menos que los vuelos de todos más el traslado, y te lleva puerta a puerta.',
+      'Por carretera, de San José a Puerto Viejo son unas 4 a 5 horas cruzando la montaña por Braulio Carrillo, y más si hay obras o un derrumbe en la Ruta 32. El bus directo de MEPE es la forma más barata, y los shuttles compartidos o privados te recogen en tu hotel. En avión el viaje baja a unas 2,5 horas. Eso sí, para un grupo de hasta cuatro personas, un traslado privado desde San José cuesta US$300 por todo el vehículo, mucho menos que los vuelos de todos más el traslado, y te lleva puerta a puerta.',
     faqHeading: 'Vuelos a Puerto Viejo: preguntas frecuentes',
     faqItems: [
       { q: '¿Cuál es el aeropuerto más cercano a Puerto Viejo, Costa Rica?', a: 'El Aeropuerto Internacional de Limón (LIO), a una hora al norte en carro. Es el aeropuerto más cercano a Puerto Viejo con vuelos regulares.' },
@@ -372,7 +372,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Flugzeug, Auto oder Bus im Vergleich',
     compareParagraph:
-      'Auf der Straße dauert die Fahrt von San José nach Puerto Viejo etwa 4 bis 5 Stunden über die Berge durch Braulio Carrillo, bei Baustellen oder Erdrutschen auf der Ruta 32 auch länger. Der direkte MEPE-Bus ist die günstigste Option, und Shared- oder Privat-Shuttles holen Sie am Hotel ab. Mit dem Flugzeug verkürzt sich die Reise auf etwa 2,5 Stunden. Für eine Gruppe von bis zu vier Personen kostet ein Privattransfer ab San José allerdings US$280 für das ganze Fahrzeug, viel weniger als die Flüge aller plus Transfer, und er bringt Sie direkt vor die Tür.',
+      'Auf der Straße dauert die Fahrt von San José nach Puerto Viejo etwa 4 bis 5 Stunden über die Berge durch Braulio Carrillo, bei Baustellen oder Erdrutschen auf der Ruta 32 auch länger. Der direkte MEPE-Bus ist die günstigste Option, und Shared- oder Privat-Shuttles holen Sie am Hotel ab. Mit dem Flugzeug verkürzt sich die Reise auf etwa 2,5 Stunden. Für eine Gruppe von bis zu vier Personen kostet ein Privattransfer ab San José allerdings US$300 für das ganze Fahrzeug, viel weniger als die Flüge aller plus Transfer, und er bringt Sie direkt vor die Tür.',
     faqHeading: 'Flüge nach Puerto Viejo: häufige Fragen',
     faqItems: [
       { q: 'Welcher Flughafen liegt Puerto Viejo, Costa Rica, am nächsten?', a: 'Der Internationale Flughafen Limón (LIO), etwa eine Autostunde nördlich. Er ist der nächstgelegene Flughafen mit Linienflügen.' },
@@ -424,7 +424,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Avion, voiture ou bus : que choisir ?',
     compareParagraph:
-      "Par la route, San José–Puerto Viejo prend environ 4 à 5 heures à travers les montagnes de Braulio Carrillo, et davantage en cas de travaux ou de glissement de terrain sur la Route 32. Le bus direct MEPE est l'option la moins chère, et les navettes partagées ou privées viennent vous chercher à votre hôtel. L'avion réduit le trajet à environ 2 h 30. Pour un groupe de quatre personnes maximum, en revanche, un transfert privé depuis San José coûte US$280 pour tout le véhicule, bien moins que les vols de chacun plus le transfert, et vous dépose devant la porte.",
+      "Par la route, San José–Puerto Viejo prend environ 4 à 5 heures à travers les montagnes de Braulio Carrillo, et davantage en cas de travaux ou de glissement de terrain sur la Route 32. Le bus direct MEPE est l'option la moins chère, et les navettes partagées ou privées viennent vous chercher à votre hôtel. L'avion réduit le trajet à environ 2 h 30. Pour un groupe de quatre personnes maximum, en revanche, un transfert privé depuis San José coûte US$300 pour tout le véhicule, bien moins que les vols de chacun plus le transfert, et vous dépose devant la porte.",
     faqHeading: 'Vols pour Puerto Viejo : questions fréquentes',
     faqItems: [
       { q: "Quel est l'aéroport le plus proche de Puerto Viejo, au Costa Rica ?", a: "L'aéroport international de Limón (LIO), à environ une heure de route au nord. C'est l'aéroport le plus proche de Puerto Viejo avec des vols réguliers." },
@@ -476,7 +476,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'מטוס, רכב או אוטובוס: מה משתלם',
     compareParagraph:
-      'בכביש, הדרך מסן חוזה לפוארטו ויחו לוקחת כ-4 עד 5 שעות דרך ההרים של בראוליו קריו, ויותר כשיש עבודות או מפולת בכביש 32. האוטובוס הישיר של MEPE הוא האפשרות הזולה ביותר, ושאטלים משותפים או פרטיים אוספים אתכם מהמלון. בטיסה הנסיעה מתקצרת לכשעתיים וחצי. עם זאת, לקבוצה של עד ארבעה אנשים, הסעה פרטית מסן חוזה עולה 280 דולר לכל הרכב, הרבה פחות מהטיסות של כולם יחד עם ההסעה, והיא מביאה אתכם עד הדלת.',
+      'בכביש, הדרך מסן חוזה לפוארטו ויחו לוקחת כ-4 עד 5 שעות דרך ההרים של בראוליו קריו, ויותר כשיש עבודות או מפולת בכביש 32. האוטובוס הישיר של MEPE הוא האפשרות הזולה ביותר, ושאטלים משותפים או פרטיים אוספים אתכם מהמלון. בטיסה הנסיעה מתקצרת לכשעתיים וחצי. עם זאת, לקבוצה של עד ארבעה אנשים, הסעה פרטית מסן חוזה עולה 300 דולר לכל הרכב, הרבה פחות מהטיסות של כולם יחד עם ההסעה, והיא מביאה אתכם עד הדלת.',
     faqHeading: 'טיסות לפוארטו ויחו: שאלות נפוצות',
     faqItems: [
       { q: 'מהו שדה התעופה הקרוב ביותר לפוארטו ויחו, קוסטה ריקה?', a: 'נמל התעופה הבינלאומי של לימון (LIO), כשעת נסיעה צפונה. זהו שדה התעופה הקרוב ביותר לפוארטו ויחו עם טיסות סדירות.' },
@@ -528,7 +528,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Aereo, auto o autobus: cosa conviene',
     compareParagraph:
-      "Su strada, da San José a Puerto Viejo ci vogliono circa 4–5 ore attraverso le montagne di Braulio Carrillo, e di più se sulla Ruta 32 ci sono lavori o una frana. L'autobus diretto MEPE è l'opzione più economica, e gli shuttle condivisi o privati ti vengono a prendere in hotel. In aereo il viaggio scende a circa 2 ore e mezza. Per un gruppo fino a quattro persone, però, un transfer privato da San José costa US$280 per tutto il veicolo, molto meno dei voli di tutti più il transfer, e ti porta fino alla porta.",
+      "Su strada, da San José a Puerto Viejo ci vogliono circa 4–5 ore attraverso le montagne di Braulio Carrillo, e di più se sulla Ruta 32 ci sono lavori o una frana. L'autobus diretto MEPE è l'opzione più economica, e gli shuttle condivisi o privati ti vengono a prendere in hotel. In aereo il viaggio scende a circa 2 ore e mezza. Per un gruppo fino a quattro persone, però, un transfer privato da San José costa US$300 per tutto il veicolo, molto meno dei voli di tutti più il transfer, e ti porta fino alla porta.",
     faqHeading: 'Voli per Puerto Viejo: domande frequenti',
     faqItems: [
       { q: "Qual è l'aeroporto più vicino a Puerto Viejo, in Costa Rica?", a: "L'Aeroporto Internazionale di Limón (LIO), circa un'ora a nord in auto. È l'aeroporto più vicino a Puerto Viejo con voli di linea." },
@@ -580,7 +580,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Avião, carro ou autocarro: o que compensa',
     compareParagraph:
-      'Por estrada, de San José a Puerto Viejo são cerca de 4 a 5 horas pelas montanhas de Braulio Carrillo, e mais se houver obras ou um deslizamento de terras na Ruta 32. O autocarro direto da MEPE é a opção mais barata, e os shuttles partilhados ou privados vão buscá-lo ao hotel. De avião, a viagem fica em cerca de 2h30. Para um grupo de até quatro pessoas, no entanto, um transfer privado a partir de San José custa US$280 pelo veículo todo, muito menos do que os voos de todos mais o transfer, e leva-o de porta a porta.',
+      'Por estrada, de San José a Puerto Viejo são cerca de 4 a 5 horas pelas montanhas de Braulio Carrillo, e mais se houver obras ou um deslizamento de terras na Ruta 32. O autocarro direto da MEPE é a opção mais barata, e os shuttles partilhados ou privados vão buscá-lo ao hotel. De avião, a viagem fica em cerca de 2h30. Para um grupo de até quatro pessoas, no entanto, um transfer privado a partir de San José custa US$300 pelo veículo todo, muito menos do que os voos de todos mais o transfer, e leva-o de porta a porta.',
     faqHeading: 'Voos para Puerto Viejo: perguntas frequentes',
     faqItems: [
       { q: 'Qual é o aeroporto mais próximo de Puerto Viejo, na Costa Rica?', a: 'O Aeroporto Internacional de Limón (LIO), a cerca de uma hora de carro para norte. É o aeroporto mais próximo de Puerto Viejo com voos regulares.' },
@@ -632,7 +632,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'हवाई जहाज़, कार या बस: क्या बेहतर है',
     compareParagraph:
-      'सड़क से सान होज़े से प्वेर्तो वियेहो तक ब्राउलियो कारियो के पहाड़ों से होकर लगभग 4 से 5 घंटे लगते हैं, और रूट 32 पर निर्माण कार्य या भूस्खलन हो तो इससे ज़्यादा। MEPE की सीधी बस सबसे सस्ता विकल्प है, और साझा या निजी शटल आपको होटल से ले जाती हैं। हवाई जहाज़ से यात्रा लगभग 2.5 घंटे की रह जाती है। हालांकि अधिकतम चार लोगों के समूह के लिए सान होज़े से निजी ट्रांसफर पूरी गाड़ी के लिए US$280 का है, जो सबकी उड़ानों और ट्रांसफर से काफ़ी सस्ता है, और यह आपको दरवाज़े तक पहुंचाता है।',
+      'सड़क से सान होज़े से प्वेर्तो वियेहो तक ब्राउलियो कारियो के पहाड़ों से होकर लगभग 4 से 5 घंटे लगते हैं, और रूट 32 पर निर्माण कार्य या भूस्खलन हो तो इससे ज़्यादा। MEPE की सीधी बस सबसे सस्ता विकल्प है, और साझा या निजी शटल आपको होटल से ले जाती हैं। हवाई जहाज़ से यात्रा लगभग 2.5 घंटे की रह जाती है। हालांकि अधिकतम चार लोगों के समूह के लिए सान होज़े से निजी ट्रांसफर पूरी गाड़ी के लिए US$300 का है, जो सबकी उड़ानों और ट्रांसफर से काफ़ी सस्ता है, और यह आपको दरवाज़े तक पहुंचाता है।',
     faqHeading: 'प्वेर्तो वियेहो की उड़ानें: अक्सर पूछे जाने वाले सवाल',
     faqItems: [
       { q: 'प्वेर्तो वियेहो, कोस्टा रिका का सबसे नज़दीकी हवाई अड्डा कौन सा है?', a: 'लिमोन अंतरराष्ट्रीय हवाई अड्डा (LIO), जो कार से लगभग एक घंटा उत्तर में है। नियमित उड़ानों वाला यही प्वेर्तो वियेहो का सबसे नज़दीकी हवाई अड्डा है।' },
@@ -684,7 +684,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Vliegtuig, auto of bus: wat is slim?',
     compareParagraph:
-      'Over de weg duurt San José–Puerto Viejo zo’n 4 tot 5 uur over de bergen door Braulio Carrillo, en langer bij wegwerkzaamheden of een aardverschuiving op Ruta 32. De directe MEPE-bus is het goedkoopst, en gedeelde of privéshuttles halen je op bij je hotel. Met het vliegtuig wordt de reis zo’n 2,5 uur. Voor een groep van maximaal vier kost een privétransfer vanuit San José wel US$280 voor de hele auto, veel minder dan ieders vlucht plus de transfer, en die zet je voor de deur af.',
+      'Over de weg duurt San José–Puerto Viejo zo’n 4 tot 5 uur over de bergen door Braulio Carrillo, en langer bij wegwerkzaamheden of een aardverschuiving op Ruta 32. De directe MEPE-bus is het goedkoopst, en gedeelde of privéshuttles halen je op bij je hotel. Met het vliegtuig wordt de reis zo’n 2,5 uur. Voor een groep van maximaal vier kost een privétransfer vanuit San José wel US$300 voor de hele auto, veel minder dan ieders vlucht plus de transfer, en die zet je voor de deur af.',
     faqHeading: 'Vluchten naar Puerto Viejo: veelgestelde vragen',
     faqItems: [
       { q: 'Wat is de dichtstbijzijnde luchthaven bij Puerto Viejo, Costa Rica?', a: 'De internationale luchthaven van Limón (LIO), ongeveer een uur rijden naar het noorden. Het is de dichtstbijzijnde luchthaven bij Puerto Viejo met lijnvluchten.' },
@@ -1231,7 +1231,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>Die andere Möglichkeit ist ein Bus von <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> von San José nach Limón und dann ein MEPE-Bus von Limón nach Puerto Viejo.</i></b>,
       <>Die Caribeños-Busse fahren an der <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños-Haltestelle</a> an der Calle Central, Cinco Esquinas, stündlich von 6 bis 19 Uhr ab. In Limón gehen Sie zur <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">MEPE-Haltestelle</a> beim Zentralmarkt und nehmen den stündlichen Bus nach Puerto Viejo.</>,
       'Von San José nach Limón brauchen Sie je nach Verkehr 3 bis 4 Stunden, und der letzte Bus von Limón nach Puerto Viejo fährt um 20 Uhr. Fahren Sie in San José früh genug los, um diesen Anschluss zu erreichen, sonst übernachten Sie in Limón.',
-      <>Wenn Sie lieber auf den Bus verzichten, holt Sie ein <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">privater Transfer</a> überall in San José ab und bringt Sie bis vor die Tür in Puerto Viejo. Mit viel Gepäck oder Kindern ist das die einfachste Lösung, und für eine Gruppe von vier Personen kostet er pro Kopf etwa so viel wie ein geteiltes Shuttle (US$280 gelten für bis zu vier Personen).</>,
+      <>Wenn Sie lieber auf den Bus verzichten, holt Sie ein <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">privater Transfer</a> überall in San José ab und bringt Sie bis vor die Tür in Puerto Viejo. Mit viel Gepäck oder Kindern ist das die einfachste Lösung, und für eine Gruppe von vier Personen kostet er pro Kopf etwa so viel wie ein geteiltes Shuttle (US$300 gelten für bis zu vier Personen).</>,
       'Wir können ihn für Sie organisieren: Fragen Sie uns nach Route und Preis.',
     ],
   },
@@ -1252,7 +1252,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>The other option is a <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> bus from San José to Limón, then a MEPE bus from Limón to Puerto Viejo.</i></b>,
       <>Caribeños buses leave from the <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños stop</a> on Calle Central, Cinco Esquinas, every hour from 6am to 7pm. In Limón, walk to the <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">MEPE stop</a> near the central market and take the hourly bus to Puerto Viejo.</>,
       'San José to Limón takes 3 to 4 hours depending on traffic, and the last bus from Limón to Puerto Viejo leaves at 8pm. Leave San José early enough to make that connection, or you will be spending the night in Limón.',
-      <>If you would rather skip the buses, a <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">private transfer</a> picks you up anywhere in San José and drops you at your door in Puerto Viejo. It is the easiest option with heavy luggage or children, and for a group of four it costs about the same per person as a shared shuttle (US$280 covers up to four people).</>,
+      <>If you would rather skip the buses, a <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">private transfer</a> picks you up anywhere in San José and drops you at your door in Puerto Viejo. It is the easiest option with heavy luggage or children, and for a group of four it costs about the same per person as a shared shuttle (US$300 covers up to four people).</>,
       'We can arrange one for you: ask us for the route and the price.',
     ],
   },
@@ -1273,7 +1273,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>La otra opción es un bus de <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> de San José a Limón, y luego un bus de MEPE de Limón a Puerto Viejo.</i></b>,
       <>Los buses de Caribeños salen de la <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">parada de Caribeños</a> en Calle Central, Cinco Esquinas, cada hora de 6 a. m. a 7 p. m. En Limón, camina hasta la <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">parada de MEPE</a> cerca del mercado central y toma el bus que sale cada hora a Puerto Viejo.</>,
       'De San José a Limón son de 3 a 4 horas según el tránsito, y el último bus de Limón a Puerto Viejo sale a las 8 p. m. Sal de San José con tiempo para hacer esa conexión, o tendrás que pasar la noche en Limón.',
-      <>Si prefieres no lidiar con buses, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">traslado privado</a> te recoge en cualquier punto de San José y te deja en la puerta en Puerto Viejo. Es lo más fácil con mucho equipaje o con niños, y para un grupo de cuatro cuesta por persona más o menos lo mismo que un shuttle compartido (US$280 cubren hasta cuatro personas).</>,
+      <>Si prefieres no lidiar con buses, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">traslado privado</a> te recoge en cualquier punto de San José y te deja en la puerta en Puerto Viejo. Es lo más fácil con mucho equipaje o con niños, y para un grupo de cuatro cuesta por persona más o menos lo mismo que un shuttle compartido (US$300 cubren hasta cuatro personas).</>,
       'Te lo podemos organizar: pregúntanos por la ruta y el precio.',
     ],
   },
@@ -1294,7 +1294,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>L'autre option est un bus <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> de San José à Limón, puis un bus MEPE de Limón à Puerto Viejo.</i></b>,
       <>Les bus Caribeños partent de l'<a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">arrêt Caribeños</a>, Calle Central, Cinco Esquinas, toutes les heures de 6h à 19h. À Limón, marchez jusqu'à l'<a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">arrêt MEPE</a> près du marché central et prenez le bus qui part toutes les heures pour Puerto Viejo.</>,
       "Comptez 3 à 4 heures de San José à Limón selon la circulation, et le dernier bus de Limón pour Puerto Viejo part à 20h. Quittez San José assez tôt pour avoir cette correspondance, sinon vous passerez la nuit à Limón.",
-      <>Si vous préférez éviter les bus, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfert privé</a> vient vous chercher n'importe où à San José et vous dépose devant votre porte à Puerto Viejo. C'est l'option la plus simple avec de gros bagages ou des enfants, et pour un groupe de quatre, le prix par personne est à peu près le même que celui d'une navette partagée (US$280 pour quatre personnes maximum).</>,
+      <>Si vous préférez éviter les bus, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfert privé</a> vient vous chercher n'importe où à San José et vous dépose devant votre porte à Puerto Viejo. C'est l'option la plus simple avec de gros bagages ou des enfants, et pour un groupe de quatre, le prix par personne est à peu près le même que celui d'une navette partagée (US$300 pour quatre personnes maximum).</>,
       "Nous pouvons l'organiser pour vous : demandez-nous l'itinéraire et le prix.",
     ],
   },
@@ -1315,7 +1315,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>האפשרות השנייה היא אוטובוס של <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> מסן חוזה ללימון, ואז אוטובוס של MEPE מלימון לפוארטו ויחו.</i></b>,
       <>אוטובוסי Caribeños יוצאים מ<a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">תחנת Caribeños</a> בקאיה סנטרל, סינקו אסקינאס, כל שעה מ-6:00 עד 19:00. בלימון, לכו ברגל ל<a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">תחנת MEPE</a> ליד השוק המרכזי ועלו על האוטובוס שיוצא כל שעה לפוארטו ויחו.</>,
       'הנסיעה מסן חוזה ללימון לוקחת 3 עד 4 שעות, תלוי בתנועה, והאוטובוס האחרון מלימון לפוארטו ויחו יוצא ב-20:00. צאו מסן חוזה מוקדם מספיק כדי להספיק את החיבור, אחרת תישנו בלימון.',
-      <>אם אתם מעדיפים לוותר על האוטובוסים, <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">הסעה פרטית</a> אוספת אתכם מכל מקום בסן חוזה ומורידה אתכם ליד הדלת בפוארטו ויחו. זו האפשרות הכי פשוטה עם מטען כבד או ילדים, ולקבוצה של ארבעה אנשים היא עולה לאדם בערך כמו הסעה משותפת (280 דולר לרכב, עד ארבעה אנשים).</>,
+      <>אם אתם מעדיפים לוותר על האוטובוסים, <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">הסעה פרטית</a> אוספת אתכם מכל מקום בסן חוזה ומורידה אתכם ליד הדלת בפוארטו ויחו. זו האפשרות הכי פשוטה עם מטען כבד או ילדים, ולקבוצה של ארבעה אנשים היא עולה לאדם בערך כמו הסעה משותפת (300 דולר לרכב, עד ארבעה אנשים).</>,
       'אנחנו יכולים לארגן לכם אחת: שאלו אותנו על המסלול והמחיר.',
     ],
   },
@@ -1336,7 +1336,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>L'altra opzione è un autobus <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> da San José a Limón, e poi un autobus MEPE da Limón a Puerto Viejo.</i></b>,
       <>Gli autobus Caribeños partono dalla <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">fermata di Caribeños</a> in Calle Central, Cinco Esquinas, ogni ora dalle 6:00 alle 19:00. A Limón, raggiungi a piedi la <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">fermata MEPE</a> vicino al mercato centrale e prendi l'autobus per Puerto Viejo, che parte ogni ora.</>,
       "Da San José a Limón ci vogliono dalle 3 alle 4 ore a seconda del traffico, e l'ultimo autobus da Limón a Puerto Viejo parte alle 20:00. Parti da San José abbastanza presto da prendere la coincidenza, altrimenti passerai la notte a Limón.",
-      <>Se preferisci evitare gli autobus, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfer privato</a> ti viene a prendere ovunque a San José e ti lascia davanti alla porta a Puerto Viejo. È l'opzione più semplice con bagagli pesanti o bambini, e per un gruppo di quattro persone costa a testa più o meno quanto una navetta condivisa (US$280 valgono fino a quattro persone).</>,
+      <>Se preferisci evitare gli autobus, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfer privato</a> ti viene a prendere ovunque a San José e ti lascia davanti alla porta a Puerto Viejo. È l'opzione più semplice con bagagli pesanti o bambini, e per un gruppo di quattro persone costa a testa più o meno quanto una navetta condivisa (US$300 valgono fino a quattro persone).</>,
       'Possiamo organizzarlo noi: chiedici percorso e prezzo.',
     ],
   },
@@ -1357,7 +1357,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>A outra opção é apanhar um autocarro da <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> de San José para Limón e depois um autocarro da MEPE de Limón para Puerto Viejo.</i></b>,
       <>Os autocarros da Caribeños partem da <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">paragem da Caribeños</a> na Calle Central, Cinco Esquinas, de hora a hora, das 6h às 19h. Em Limón, vá a pé até à <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">paragem da MEPE</a>, perto do mercado central, e apanhe o autocarro que sai de hora a hora para Puerto Viejo.</>,
       'De San José a Limón são 3 a 4 horas, conforme o trânsito, e o último autocarro de Limón para Puerto Viejo sai às 20h. Saia de San José com tempo para apanhar essa ligação, ou vai passar a noite em Limón.',
-      <>Se preferir evitar os autocarros, um <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfer privado</a> vai buscá-lo a qualquer ponto de San José e deixa-o à porta em Puerto Viejo. É a opção mais fácil com bagagem pesada ou crianças e, para um grupo de quatro pessoas, custa por pessoa mais ou menos o mesmo que um shuttle partilhado (US$280 cobrem até quatro pessoas).</>,
+      <>Se preferir evitar os autocarros, um <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfer privado</a> vai buscá-lo a qualquer ponto de San José e deixa-o à porta em Puerto Viejo. É a opção mais fácil com bagagem pesada ou crianças e, para um grupo de quatro pessoas, custa por pessoa mais ou menos o mesmo que um shuttle partilhado (US$300 cobrem até quatro pessoas).</>,
       'Podemos organizar um para si: peça-nos a rota e o preço.',
     ],
   },
@@ -1378,7 +1378,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>दूसरा विकल्प है सान होज़े से लिमोन तक <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> की बस, और फिर लिमोन से प्वेर्तो वियेहो तक MEPE की बस।</i></b>,
       <>Caribeños की बसें कैले सेंट्रल, सिंको एस्किनास पर स्थित <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños स्टॉप</a> से सुबह 6 बजे से शाम 7 बजे तक हर घंटे निकलती हैं। लिमोन में केंद्रीय बाज़ार के पास वाले <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">MEPE स्टॉप</a> तक पैदल जाएँ और प्वेर्तो वियेहो के लिए हर घंटे चलने वाली बस लें।</>,
       'ट्रैफ़िक के हिसाब से सान होज़े से लिमोन तक 3 से 4 घंटे लगते हैं, और लिमोन से प्वेर्तो वियेहो की आखिरी बस रात 8 बजे निकलती है। सान होज़े से इतनी जल्दी निकलें कि यह कनेक्शन मिल जाए, वरना रात लिमोन में बितानी पड़ेगी।',
-      <>अगर आप बसों के झंझट से बचना चाहते हैं, तो एक <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">निजी ट्रांसफ़र</a> आपको सान होज़े में कहीं से भी लेकर प्वेर्तो वियेहो में आपके दरवाज़े तक छोड़ देता है। भारी सामान या बच्चों के साथ यह सबसे आसान विकल्प है, और चार लोगों के समूह के लिए प्रति व्यक्ति इसका खर्च लगभग साझा शटल जितना है (US$280 में अधिकतम चार लोग)।</>,
+      <>अगर आप बसों के झंझट से बचना चाहते हैं, तो एक <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">निजी ट्रांसफ़र</a> आपको सान होज़े में कहीं से भी लेकर प्वेर्तो वियेहो में आपके दरवाज़े तक छोड़ देता है। भारी सामान या बच्चों के साथ यह सबसे आसान विकल्प है, और चार लोगों के समूह के लिए प्रति व्यक्ति इसका खर्च लगभग साझा शटल जितना है (US$300 में अधिकतम चार लोग)।</>,
       'हम आपके लिए इसका इंतज़ाम कर सकते हैं: मार्ग और कीमत के लिए हमसे पूछें।',
     ],
   },
@@ -1399,7 +1399,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>De andere optie is een bus van <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> van San José naar Limón, en daarna een bus van MEPE van Limón naar Puerto Viejo.</i></b>,
       <>Bussen van Caribeños vertrekken elk uur van 6.00 tot 19.00 uur vanaf de <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños-halte</a> aan de Calle Central, Cinco Esquinas. Loop in Limón naar de <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">MEPE-halte</a> bij de centrale markt en neem de bus die elk uur naar Puerto Viejo rijdt.</>,
       'Van San José naar Limón duurt 3 tot 4 uur, afhankelijk van het verkeer, en de laatste bus van Limón naar Puerto Viejo vertrekt om 20.00 uur. Vertrek vroeg genoeg uit San José om die aansluiting te halen, anders overnacht je in Limón.',
-      <>Wil je liever geen bus nemen, dan haalt <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">privévervoer</a> je overal in San José op en zet je af voor de deur in Puerto Viejo. Met zware bagage of kinderen is dat het makkelijkst, en met vier personen kost het per persoon ongeveer evenveel als een gedeelde shuttle (US$280 geldt voor maximaal vier personen).</>,
+      <>Wil je liever geen bus nemen, dan haalt <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">privévervoer</a> je overal in San José op en zet je af voor de deur in Puerto Viejo. Met zware bagage of kinderen is dat het makkelijkst, en met vier personen kost het per persoon ongeveer evenveel als een gedeelde shuttle (US$300 geldt voor maximaal vier personen).</>,
       'Wij kunnen het voor je regelen: vraag ons naar de route en de prijs.',
     ],
   },
@@ -9526,7 +9526,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Public bus (MEPE)', cost: '~$11-13', time: '~5-6 hrs', comfort: 'Basic', bestFor: 'Budget travellers' },
       { option: 'Shared shuttle', cost: '~$60-95', time: '~5 hrs', comfort: 'Comfortable', bestFor: 'Solo & couples, door-to-door' },
-      { option: 'Private transfer', cost: '$280 / vehicle', time: '~4.5 hrs', comfort: 'High', bestFor: 'Groups, families, luggage' },
+      { option: 'Private transfer', cost: '$300 / vehicle', time: '~4.5 hrs', comfort: 'High', bestFor: 'Groups, families, luggage' },
       { option: 'Flight + transfer', cost: '~$125-250', time: '~2.5-3 hrs', comfort: 'High', bestFor: 'Saving time' },
     ],
     busHeading: 'Option 1: the public bus (cheapest)',
@@ -9542,7 +9542,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Option 3: private transfer',
     transferParagraphs: [
-      'A private transfer is your own vehicle and driver, door to door, on your schedule. For a group of four it costs about the same per person as a shared shuttle (US$280 covers up to four people), and it is the most comfortable choice if you have a lot of luggage or want to stop along the way.',
+      'A private transfer is your own vehicle and driver, door to door, on your schedule. For a group of four it costs about the same per person as a shared shuttle (US$300 covers up to four people), and it is the most comfortable choice if you have a lot of luggage or want to stop along the way.',
       'We can arrange a private transfer for your stay with us. Just ask, and we will sort out the route, timing and price so your arrival is stress-free.',
     ],
     flightHeading: 'Option 4: domestic flight (fastest)',
@@ -9588,7 +9588,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Bus público (MEPE)', cost: '~$11-13', time: '~5-6 h', comfort: 'Básica', bestFor: 'Viajeros con presupuesto ajustado' },
       { option: 'Shuttle compartido', cost: '~$60-95', time: '~5 h', comfort: 'Cómoda', bestFor: 'Solos y parejas, puerta a puerta' },
-      { option: 'Transfer privado', cost: '$280 / vehículo', time: '~4.5 h', comfort: 'Alta', bestFor: 'Grupos, familias, equipaje' },
+      { option: 'Transfer privado', cost: '$300 / vehículo', time: '~4.5 h', comfort: 'Alta', bestFor: 'Grupos, familias, equipaje' },
       { option: 'Vuelo + transfer', cost: '~$125-250', time: '~2.5-3 h', comfort: 'Alta', bestFor: 'Ahorrar tiempo' },
     ],
     busHeading: 'Opción 1: el bus público (lo más barato)',
@@ -9604,7 +9604,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Opción 3: transfer privado',
     transferParagraphs: [
-      'Un transfer privado es tu propio vehículo y chofer, puerta a puerta y a tu horario. Para un grupo de cuatro cuesta por persona más o menos lo mismo que un shuttle compartido (US$280 cubren hasta cuatro personas), y es la opción más cómoda si llevas mucho equipaje o quieres parar por el camino.',
+      'Un transfer privado es tu propio vehículo y chofer, puerta a puerta y a tu horario. Para un grupo de cuatro cuesta por persona más o menos lo mismo que un shuttle compartido (US$300 cubren hasta cuatro personas), y es la opción más cómoda si llevas mucho equipaje o quieres parar por el camino.',
       'Podemos organizar un transfer privado para tu estadía con nosotros. Solo pídelo y nos encargamos de la ruta, el horario y el precio para que tu llegada sea sin estrés.',
     ],
     flightHeading: 'Opción 4: vuelo doméstico (lo más rápido)',
@@ -9650,7 +9650,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Öffentlicher Bus (MEPE)', cost: '~$11-13', time: '~5-6 Std.', comfort: 'Einfach', bestFor: 'Budgetreisende' },
       { option: 'Sammelshuttle', cost: '~$60-95', time: '~5 Std.', comfort: 'Komfortabel', bestFor: 'Alleinreisende & Paare, Tür zu Tür' },
-      { option: 'Privattransfer', cost: '$280 / Fahrzeug', time: '~4.5 Std.', comfort: 'Hoch', bestFor: 'Gruppen, Familien, Gepäck' },
+      { option: 'Privattransfer', cost: '$300 / Fahrzeug', time: '~4.5 Std.', comfort: 'Hoch', bestFor: 'Gruppen, Familien, Gepäck' },
       { option: 'Flug + Transfer', cost: '~$125-250', time: '~2.5-3 Std.', comfort: 'Hoch', bestFor: 'Zeit sparen' },
     ],
     busHeading: 'Option 1: Der öffentliche Bus (am günstigsten)',
@@ -9666,7 +9666,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Option 3: Privattransfer',
     transferParagraphs: [
-      'Ein Privattransfer ist dein eigenes Fahrzeug mit Fahrer, von Tür zu Tür und nach deinem Zeitplan. Für eine Gruppe von vier Personen kostet er pro Kopf etwa so viel wie ein Sammelshuttle (US$280 gelten für bis zu vier Personen), und er ist die bequemste Option, wenn du viel Gepäck hast oder unterwegs anhalten möchtest.',
+      'Ein Privattransfer ist dein eigenes Fahrzeug mit Fahrer, von Tür zu Tür und nach deinem Zeitplan. Für eine Gruppe von vier Personen kostet er pro Kopf etwa so viel wie ein Sammelshuttle (US$300 gelten für bis zu vier Personen), und er ist die bequemste Option, wenn du viel Gepäck hast oder unterwegs anhalten möchtest.',
       'Wir organisieren gern einen Privattransfer für deinen Aufenthalt bei uns. Frag einfach, und wir kümmern uns um Route, Zeit und Preis, damit deine Ankunft stressfrei verläuft.',
     ],
     flightHeading: 'Option 4: Inlandsflug (am schnellsten)',
@@ -9712,7 +9712,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Bus public (MEPE)', cost: '~$11-13', time: '~5-6 h', comfort: 'Basique', bestFor: 'Voyageurs à petit budget' },
       { option: 'Navette partagée', cost: '~$60-95', time: '~5 h', comfort: 'Confortable', bestFor: 'Solos & couples, porte à porte' },
-      { option: 'Transfert privé', cost: '$280 / véhicule', time: '~4.5 h', comfort: 'Élevé', bestFor: 'Groupes, familles, bagages' },
+      { option: 'Transfert privé', cost: '$300 / véhicule', time: '~4.5 h', comfort: 'Élevé', bestFor: 'Groupes, familles, bagages' },
       { option: 'Vol + transfert', cost: '~$125-250', time: '~2.5-3 h', comfort: 'Élevé', bestFor: 'Gagner du temps' },
     ],
     busHeading: 'Option 1 : le bus public (le moins cher)',
@@ -9728,7 +9728,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Option 3 : transfert privé',
     transferParagraphs: [
-      'Un transfert privé, c’est votre propre véhicule avec chauffeur, de porte à porte et à votre rythme. Pour un groupe de quatre, il revient à peu près au même prix par personne qu’une navette partagée (US$280 pour quatre personnes maximum), et c’est l’option la plus confortable si vous avez beaucoup de bagages ou voulez vous arrêter en chemin.',
+      'Un transfert privé, c’est votre propre véhicule avec chauffeur, de porte à porte et à votre rythme. Pour un groupe de quatre, il revient à peu près au même prix par personne qu’une navette partagée (US$300 pour quatre personnes maximum), et c’est l’option la plus confortable si vous avez beaucoup de bagages ou voulez vous arrêter en chemin.',
       'Nous pouvons organiser un transfert privé pour votre séjour chez nous. Demandez-nous, et nous nous occupons de l’itinéraire, des horaires et du prix pour que votre arrivée soit sans stress.',
     ],
     flightHeading: 'Option 4 : vol intérieur (le plus rapide)',
@@ -9774,7 +9774,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Bus pubblico (MEPE)', cost: '~$11-13', time: '~5-6 h', comfort: 'Essenziale', bestFor: 'Viaggiatori con budget ridotto' },
       { option: 'Navetta condivisa', cost: '~$60-95', time: '~5 h', comfort: 'Comodo', bestFor: 'Singoli e coppie, porta a porta' },
-      { option: 'Transfer privato', cost: '$280 / veicolo', time: '~4.5 h', comfort: 'Alto', bestFor: 'Gruppi, famiglie, bagagli' },
+      { option: 'Transfer privato', cost: '$300 / veicolo', time: '~4.5 h', comfort: 'Alto', bestFor: 'Gruppi, famiglie, bagagli' },
       { option: 'Volo + transfer', cost: '~$125-250', time: '~2.5-3 h', comfort: 'Alto', bestFor: 'Risparmiare tempo' },
     ],
     busHeading: 'Opzione 1: il bus pubblico (il più economico)',
@@ -9790,7 +9790,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Opzione 3: transfer privato',
     transferParagraphs: [
-      'Un transfer privato è il tuo veicolo con autista, porta a porta e secondo i tuoi orari. Per un gruppo di quattro costa a persona più o meno quanto una navetta condivisa (US$280 valgono fino a quattro persone), ed è l’opzione più comoda se hai molti bagagli o vuoi fermarti lungo il percorso.',
+      'Un transfer privato è il tuo veicolo con autista, porta a porta e secondo i tuoi orari. Per un gruppo di quattro costa a persona più o meno quanto una navetta condivisa (US$300 valgono fino a quattro persone), ed è l’opzione più comoda se hai molti bagagli o vuoi fermarti lungo il percorso.',
       'Possiamo organizzare un transfer privato per il tuo soggiorno con noi. Basta chiederlo e pensiamo noi a percorso, orari e prezzo, così il tuo arrivo è senza stress.',
     ],
     flightHeading: 'Opzione 4: volo interno (il più veloce)',
@@ -9836,7 +9836,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Ônibus público (MEPE)', cost: '~$11-13', time: '~5-6 h', comfort: 'Básico', bestFor: 'Viajantes com orçamento apertado' },
       { option: 'Shuttle compartilhado', cost: '~$60-95', time: '~5 h', comfort: 'Confortável', bestFor: 'Sozinhos e casais, porta a porta' },
-      { option: 'Transfer privado', cost: '$280 / veículo', time: '~4.5 h', comfort: 'Alto', bestFor: 'Grupos, famílias, bagagem' },
+      { option: 'Transfer privado', cost: '$300 / veículo', time: '~4.5 h', comfort: 'Alto', bestFor: 'Grupos, famílias, bagagem' },
       { option: 'Voo + transfer', cost: '~$125-250', time: '~2.5-3 h', comfort: 'Alto', bestFor: 'Economizar tempo' },
     ],
     busHeading: 'Opção 1: o ônibus público (mais barato)',
@@ -9852,7 +9852,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Opção 3: transfer privado',
     transferParagraphs: [
-      'Um transfer privado é o seu próprio veículo com motorista, porta a porta e no seu horário. Para um grupo de quatro custa por pessoa mais ou menos o mesmo que um shuttle compartilhado (US$280 cobrem até quatro pessoas), e é a opção mais confortável se você leva muita bagagem ou quer parar pelo caminho.',
+      'Um transfer privado é o seu próprio veículo com motorista, porta a porta e no seu horário. Para um grupo de quatro custa por pessoa mais ou menos o mesmo que um shuttle compartilhado (US$300 cobrem até quatro pessoas), e é a opção mais confortável se você leva muita bagagem ou quer parar pelo caminho.',
       'Podemos organizar um transfer privado para a sua estadia conosco. É só pedir, e cuidamos da rota, do horário e do preço para que a sua chegada seja sem estresse.',
     ],
     flightHeading: 'Opção 4: voo doméstico (mais rápido)',
@@ -9898,7 +9898,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'אוטובוס ציבורי (MEPE)', cost: '~$11-13', time: '~5-6 שעות', comfort: 'בסיסית', bestFor: 'מטיילים בתקציב מצומצם' },
       { option: 'שאטל משותף', cost: '~$60-95', time: '~5 שעות', comfort: 'נוחה', bestFor: 'יחידים וזוגות, מדלת לדלת' },
-      { option: 'הסעה פרטית', cost: '$280 / רכב', time: '~4.5 שעות', comfort: 'גבוהה', bestFor: 'קבוצות, משפחות, מזוודות' },
+      { option: 'הסעה פרטית', cost: '$300 / רכב', time: '~4.5 שעות', comfort: 'גבוהה', bestFor: 'קבוצות, משפחות, מזוודות' },
       { option: 'טיסה + הסעה', cost: '~$125-250', time: '~2.5-3 שעות', comfort: 'גבוהה', bestFor: 'חיסכון בזמן' },
     ],
     busHeading: 'אפשרות 1: האוטובוס הציבורי (הזול ביותר)',
@@ -9914,7 +9914,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'אפשרות 3: הסעה פרטית',
     transferParagraphs: [
-      'הסעה פרטית היא רכב ונהג משלכם, מדלת לדלת ולפי הזמנים שלכם. לקבוצה של ארבעה אנשים היא עולה לאדם בערך כמו שאטל משותף (280 דולר לרכב, עד ארבעה אנשים), וזו האפשרות הנוחה ביותר למי שנוסע עם הרבה מזוודות או רוצה לעצור בדרך.',
+      'הסעה פרטית היא רכב ונהג משלכם, מדלת לדלת ולפי הזמנים שלכם. לקבוצה של ארבעה אנשים היא עולה לאדם בערך כמו שאטל משותף (300 דולר לרכב, עד ארבעה אנשים), וזו האפשרות הנוחה ביותר למי שנוסע עם הרבה מזוודות או רוצה לעצור בדרך.',
       'נשמח לארגן לכם הסעה פרטית לשהות אצלנו. רק בקשו, ואנחנו נדאג למסלול, לזמנים ולמחיר כדי שההגעה שלכם תהיה נטולת דאגות.',
     ],
     flightHeading: 'אפשרות 4: טיסה פנימית (המהירה ביותר)',
@@ -9960,7 +9960,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'सार्वजनिक बस (MEPE)', cost: '~$11-13', time: '~5-6 घंटे', comfort: 'सामान्य', bestFor: 'कम बजट वाले यात्री' },
       { option: 'साझा शटल', cost: '~$60-95', time: '~5 घंटे', comfort: 'आरामदेह', bestFor: 'अकेले और जोड़े, दरवाज़े से दरवाज़े तक' },
-      { option: 'निजी ट्रांसफर', cost: '$280 / वाहन', time: '~4.5 घंटे', comfort: 'उच्च', bestFor: 'समूह, परिवार, सामान' },
+      { option: 'निजी ट्रांसफर', cost: '$300 / वाहन', time: '~4.5 घंटे', comfort: 'उच्च', bestFor: 'समूह, परिवार, सामान' },
       { option: 'फ्लाइट + ट्रांसफर', cost: '~$125-250', time: '~2.5-3 घंटे', comfort: 'उच्च', bestFor: 'समय बचाना' },
     ],
     busHeading: 'विकल्प 1: सार्वजनिक बस (सबसे सस्ती)',
@@ -9976,7 +9976,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'विकल्प 3: निजी ट्रांसफर',
     transferParagraphs: [
-      'निजी ट्रांसफर आपका अपना वाहन और ड्राइवर है, दरवाज़े से दरवाज़े तक, आपके समय के अनुसार। चार लोगों के समूह के लिए इसका प्रति व्यक्ति खर्च लगभग साझा शटल जितना है (US$280 में अधिकतम चार लोग), और जिनके पास ढेर सारा सामान है या जो रास्ते में रुकना चाहते हैं, उनके लिए यह सबसे आरामदेह विकल्प है।',
+      'निजी ट्रांसफर आपका अपना वाहन और ड्राइवर है, दरवाज़े से दरवाज़े तक, आपके समय के अनुसार। चार लोगों के समूह के लिए इसका प्रति व्यक्ति खर्च लगभग साझा शटल जितना है (US$300 में अधिकतम चार लोग), और जिनके पास ढेर सारा सामान है या जो रास्ते में रुकना चाहते हैं, उनके लिए यह सबसे आरामदेह विकल्प है।',
       'हम आपके हमारे यहाँ ठहरने के लिए निजी ट्रांसफर की व्यवस्था कर सकते हैं। बस कहिए, और हम रास्ता, समय और कीमत संभाल लेंगे ताकि आपका आगमन तनावमुक्त रहे।',
     ],
     flightHeading: 'विकल्प 4: घरेलू फ्लाइट (सबसे तेज़)',
@@ -10022,7 +10022,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Openbare bus (MEPE)', cost: '~$11-13', time: '~5-6 u', comfort: 'Basic', bestFor: 'Reizigers met een klein budget' },
       { option: 'Gedeelde shuttle', cost: '~$60-95', time: '~5 u', comfort: 'Comfortabel', bestFor: 'Alleenreizigers & stellen, deur tot deur' },
-      { option: 'Privétransfer', cost: '$280 / voertuig', time: '~4.5 u', comfort: 'Hoog', bestFor: 'Groepen, gezinnen, bagage' },
+      { option: 'Privétransfer', cost: '$300 / voertuig', time: '~4.5 u', comfort: 'Hoog', bestFor: 'Groepen, gezinnen, bagage' },
       { option: 'Vlucht + transfer', cost: '~$125-250', time: '~2.5-3 u', comfort: 'Hoog', bestFor: 'Tijd besparen' },
     ],
     busHeading: 'Optie 1: de openbare bus (goedkoopst)',
@@ -10038,7 +10038,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Optie 3: privétransfer',
     transferParagraphs: [
-      'Een privétransfer is je eigen voertuig met chauffeur, van deur tot deur en op jouw schema. Met vier personen kost het per persoon ongeveer evenveel als een gedeelde shuttle (US$280 geldt voor maximaal vier personen), en het is de comfortabelste optie als je veel bagage hebt of onderweg wilt stoppen.',
+      'Een privétransfer is je eigen voertuig met chauffeur, van deur tot deur en op jouw schema. Met vier personen kost het per persoon ongeveer evenveel als een gedeelde shuttle (US$300 geldt voor maximaal vier personen), en het is de comfortabelste optie als je veel bagage hebt of onderweg wilt stoppen.',
       'We regelen graag een privétransfer voor je verblijf bij ons. Vraag het ons gewoon, en wij zorgen voor de route, de timing en de prijs zodat je aankomst zonder stress verloopt.',
     ],
     flightHeading: 'Optie 4: binnenlandse vlucht (snelst)',

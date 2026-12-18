@@ -3277,3 +3277,16 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
   all jobs green). Checked live: 0 floating icons in the static HTML of the
   four guides, exactly one visible icon after hydration, cards and prices
   unchanged.
+
+### 2026-12-17 — San José private transfer price raised to US$300 (not i18n, logged here per CLAUDE.md)
+
+- Owner request: private transfer San José → Puerto Viejo is now US$300 per
+  vehicle (up to four people), was US$280. Limón Airport → Puerto Viejo stays
+  US$100.
+- Changed every `$280` in `src/i18n/content/blog.tsx` (9 locales: by-plane
+  guide, San José guide, bus guide, San José comparison table and its value
+  copy), including the three Hebrew lines that write the number without the
+  dollar sign. No `280` price remains in `src/`. `src/assets/blogs/blogs.ts`
+  carried no price. "About the same per person as a shared shuttle" still
+  holds ($75 each for four vs ~$68-73 with tax), so the wording was left.
+- `tsc` clean. Not yet released.

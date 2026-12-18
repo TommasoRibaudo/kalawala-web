@@ -94,7 +94,8 @@ export interface CreatePayPalHoldRequest {
     country?: string;
     message?: string;
   };
-  portalPassword: string;
+  /** Optional: without one the guest books normally but has no portal access. */
+  portalPassword?: string;
   termsAccepted: boolean;
   marketingConsent?: boolean;
   nonRefundable?: boolean;
@@ -602,7 +603,7 @@ export async function createPayPalHold(request: CreatePayPalHoldRequest): Promis
       propertyId: request.propertyId,
       paymentMethod: 'paypal',
       guest: pruneOptionalFields(request.guest),
-      portalPassword: request.portalPassword,
+      ...(request.portalPassword ? { portalPassword: request.portalPassword } : {}),
       termsAccepted: request.termsAccepted,
       marketingConsent: request.marketingConsent === true,
       // Re-sent because the guest may have accepted the cookie banner after searching.
@@ -647,7 +648,7 @@ export async function createDepositHold(request: CreateDepositHoldRequest): Prom
       bookingSessionId: request.bookingSessionId,
       propertyId: request.propertyId,
       guest: pruneOptionalFields(request.guest),
-      portalPassword: request.portalPassword,
+      ...(request.portalPassword ? { portalPassword: request.portalPassword } : {}),
       termsAccepted: request.termsAccepted,
       marketingConsent: request.marketingConsent === true,
       // Re-sent because the guest may have accepted the cookie banner after searching.

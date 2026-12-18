@@ -150,7 +150,7 @@ async function reachCheckout(paymentButton: RegExp) {
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
   fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
-  fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
+  fireEvent.change(screen.getByLabelText('Create a password to manage your booking (optional)'), { target: { value: 'long-secure-password' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
 }
 

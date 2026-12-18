@@ -652,7 +652,7 @@ test('creates a PayPal hold from the property result card and shows the live hol
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
   fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
   fireEvent.change(screen.getByLabelText('Country'), { target: { value: 'Costa Rica' } });
-  fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
+  fireEvent.change(screen.getByLabelText('Create a password to manage your booking (optional)'), { target: { value: 'long-secure-password' } });
   fireEvent.change(screen.getByLabelText('Message for Kalawala'), { target: { value: 'Late arrival' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
@@ -770,7 +770,7 @@ test('shows a clear message when PayPal hold creation loses the availability rac
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
   fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
-  fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
+  fireEvent.change(screen.getByLabelText('Create a password to manage your booking (optional)'), { target: { value: 'long-secure-password' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
 
@@ -1168,7 +1168,7 @@ function fillGuestDetails() {
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
   fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
-  fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
+  fireEvent.change(screen.getByLabelText('Create a password to manage your booking (optional)'), { target: { value: 'long-secure-password' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
 }
 
@@ -1223,6 +1223,63 @@ test('deposit checkout collects guest details and creates a real hold', async ()
   expect(holdBody).not.toHaveProperty('nonRefundable');
 });
 
+// The portal password is optional (a replay showed a guest abandoning checkout
+// at the password field). Left empty, nothing is sent and the booking is marked
+// as having no portal access in this browser.
+test('deposit checkout books without a portal password and sends none', async () => {
+  mockJsonResponses([{ body: SEARCH_RESULT_FIXTURE }, { body: DEPOSIT_HOLD_FIXTURE }]);
+  window.sessionStorage.setItem('kalawala_portal_autologin', 'left-from-an-earlier-checkout');
+
+  await reachDepositCheckout();
+  fillGuestDetails();
+  fireEvent.change(screen.getByLabelText('Create a password to manage your booking (optional)'), { target: { value: '' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
+
+  await screen.findByText('KWL-DEP12345');
+  const holdBody = JSON.parse((bookingApiCalls()[1][1] as RequestInit & { body: string }).body);
+  expect(holdBody).not.toHaveProperty('portalPassword');
+  expect(screen.queryByText('Use at least 8 characters.')).not.toBeInTheDocument();
+  expect(window.localStorage.getItem('kalawala_portal_no_password')).toContain('KWL-DEP12345');
+  // A password stashed by an earlier checkout must not be used to sign this guest in.
+  expect(window.sessionStorage.getItem('kalawala_portal_autologin')).toBeNull();
+  expect(window.localStorage.getItem('kalawala_portal_credentials') ?? '').not.toContain('KWL-DEP12345');
+});
+
+test('the checkout phone starts with the page language country code', async () => {
+  mockJsonResponses([{ body: SEARCH_RESULT_FIXTURE }]);
+
+  await reachDepositCheckout();
+  expect(screen.getByLabelText('Phone')).toHaveValue('+1 ');
+});
+
+test('a booking made without a portal password offers contact instead of Manage booking', async () => {
+  window.sessionStorage.setItem(
+    'kalawala_booking_confirmation',
+    JSON.stringify({
+      booking: {
+        bookingSessionId: '3d0f8ac0-5c30-4b09-bb49-12fd1df120f1',
+        reservationPublicId: 'res_NOPASS1',
+        status: 'booking_confirmed',
+        language: 'en',
+        arrivalDate: '2099-06-10',
+        departureDate: '2099-06-14',
+        guests: 2,
+        property: { propertyId: 'b8a1f2e7-86d3-4c30-8f6a-8046a5f9a111', slug: 'Geco', listingUrl: '/Geco', name: 'Casa Geco' },
+        price: { currency: 'USD', totalAmountCents: 51000 },
+      },
+      payment: { method: 'paypal', status: 'captured', paypalOrderId: 'PAY-ORDER-123' },
+    })
+  );
+  window.sessionStorage.setItem('kalawala_booking_confirmation_tracked_res_NOPASS1', '1');
+  window.localStorage.setItem('kalawala_portal_no_password', JSON.stringify(['res_NOPASS1']));
+
+  renderBookingPage('/en/book/confirmed');
+
+  await screen.findByRole('heading', { name: 'Booking confirmed' });
+  expect(screen.queryByRole('button', { name: 'Manage booking' })).not.toBeInTheDocument();
+  expect(screen.getByText(/You booked without a portal password/)).toBeInTheDocument();
+});
+
 test('deposit checkout validates the portal password before calling the API', async () => {
   mockJsonResponses([{ body: SEARCH_RESULT_FIXTURE }]);
 
@@ -1231,7 +1288,7 @@ test('deposit checkout validates the portal password before calling the API', as
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
   fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
-  fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'short' } });
+  fireEvent.change(screen.getByLabelText('Create a password to manage your booking (optional)'), { target: { value: 'short' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
   fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
 
@@ -1250,7 +1307,7 @@ test('deposit checkout requires a phone with a country code before calling the A
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
   fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '8888 8888' } });
-  fireEvent.change(screen.getByLabelText('Create a password to manage your booking'), { target: { value: 'long-secure-password' } });
+  fireEvent.change(screen.getByLabelText('Create a password to manage your booking (optional)'), { target: { value: 'long-secure-password' } });
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
   fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
 

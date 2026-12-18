@@ -74,7 +74,7 @@ const Section: React.FC<{ section: TourGuideSection }> = ({ section }) => (
 /**
  * The layout every tour guide shares: Exploradores Outdoors day trips and
  * transfers sold on WhatsApp. Modelled on PrivateTransfers.tsx, minus
- * everything that books a home: no BookingSearchWidget, no BlogBookingPrompt,
+ * everything that books a home: no nav "Book now" button, no BookingSearchWidget, no BlogBookingPrompt,
  * no stay recommendations, and an OtherBlogs slider that stays among the tour
  * and transport guides (see TOUR_GUIDES in utils/constants.ts). The WhatsApp
  * bot must never take a reader from here into a home-stay conversation.
@@ -99,7 +99,7 @@ const TourGuidePage: React.FC<TourGuidePageProps> = ({ routeKey, slug, content: 
         <script type="application/ld+json">{JSON.stringify(faqPageJsonLd(content.faqItems))}</script>
       </Helmet>
 
-      <FixedNavigation isBlog={true} />
+      <FixedNavigation isBlog={true} hideBookNow={true} />
 
       <Row className="subContainer" style={{ justifyContent: 'center' }}>
         <Col className="info col" lg={{ order: 'first', span: 8 }} md={{ order: 'first', span: 10 }} sm={12} xs={12}>

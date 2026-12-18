@@ -7,8 +7,8 @@ import { test, expect } from './fixtures/base.fixture';
  * reverse) is the failure this guards against.
  *
  * Each guide must show its WhatsApp rows with the exact one-fact-per-line
- * requests the bot's routing evals replay, and no booking-search widget or
- * booking prompt. Keep the strings here in step with
+ * requests the bot's routing evals replay, and no booking-search widget, booking
+ * prompt or nav "Book now" button. Keep the strings here in step with
  * src/i18n/content/tourOffers.ts.
  */
 
@@ -63,6 +63,7 @@ test.describe('Tour guides', () => {
         await expect(appPage.locator('.booking-search-widget')).toHaveCount(0);
         await expect(appPage.locator('.blog-booking-prompt')).toHaveCount(0);
         await expect(appPage.locator('.blog-smoobu-container')).toHaveCount(0);
+        await expect(appPage.locator('.nav-cta-btn')).toHaveCount(0);
 
         await expect(appPage.locator('link[rel="canonical"]')).toHaveAttribute(
           'href',

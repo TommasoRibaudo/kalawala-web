@@ -3461,7 +3461,8 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
   `BlogBookingPrompt` or stay blocks; `OtherBlogs` on a guide in the new
   `TOUR_GUIDES` set (utils/constants.ts) shows only those guides and
   `TOUR_GUIDE_NEIGHBOURS` (private transfers, bus, Cahuita/Limón).
-  The global nav "Book now" button and the chat launcher still show.
+  The nav "Book now" button is hidden on them too (`FixedNavigation`
+  `hideBookNow`, set only by `TourGuidePage`); the chat launcher still shows.
 - WhatsApp: `PartnerOffers` gains offer types `pacuare`, `reventazon`,
   `caribbean_half_day`, `caribbean_3in1`, `caribbean_full_day`, `shuttle`,
   `private_transfer`; strings in `src/i18n/content/tourOffers.ts`, one fact

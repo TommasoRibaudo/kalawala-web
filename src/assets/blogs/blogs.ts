@@ -236,6 +236,13 @@ export const blogs = [
         text: "The direct MEPE bus from Puerto Viejo back to San José: departure times, tickets, the fare, and how to get on to SJO airport for your flight.",
         thumbnail:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg",
         pictures: ["", ""]
+    },
+    {
+        id: "private-transfers-puerto-viejo",
+        title: "Private Transfers to and from Puerto Viejo",
+        text: "Private transfers between Puerto Viejo, San José (SJO included) and Limón Airport: routes, prices, and a quote on WhatsApp in one step.",
+        thumbnail:"https://lh3.googleusercontent.com/d/1JxE6lYoK9C2maxtGP9rlUp2a47Ce5C9W=w1000",
+        pictures: ["", ""]
     }
 ]
 export const blogsES = [

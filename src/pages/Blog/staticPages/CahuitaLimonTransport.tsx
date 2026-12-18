@@ -158,6 +158,9 @@ const CahuitaLimonTransport = () => {
                             <Link to={pathForKey('blogSanjoseOptions', locale)}><strong>{content.sanJoseLinkText}</strong></Link>
                         </p>
                         <TransferWhatsAppCta locale={locale} blogSlug="puerto-viejo-to-cahuita-and-limon" from="limon_airport" />
+                        <p>
+                            <Link to={pathForKey('blogPrivateTransfers', locale)}><strong>{internalLinkLabel('blogPrivateTransfers', locale)}</strong></Link>
+                        </p>
                         <br />
 
                         <h2>{content.taxiHeading}</h2>

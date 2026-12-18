@@ -155,6 +155,9 @@ const PvToSanJoseBus = () => {
                         {content.fasterParagraphs.map((p, i) => <p key={i}>{p}</p>)}
                         <TransferWhatsAppCta locale={locale} blogSlug="puerto-viejo-to-san-jose-bus" from="puerto_viejo" to="san_jose" />
                         <p>
+                            <Link to={pathForKey('blogPrivateTransfers', locale)}><strong>{internalLinkLabel('blogPrivateTransfers', locale)}</strong></Link>
+                        </p>
+                        <p>
                             <Link to={pathForKey('blogSanjoseOptions', locale)}><strong>{internalLinkLabel('blogSanjoseOptions', locale)}</strong></Link>
                         </p>
                         <p>

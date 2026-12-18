@@ -13729,3 +13729,119 @@ const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
 export function pvToSanJoseBusContent(locale: Locale): PvToSanJoseBusContent {
   return pvToSanJoseBus[locale] ?? pvToSanJoseBus.en!;
 }
+
+// ---------------------------------------------------------------------------
+// Private transfers: the page for the quote form itself. Every price and time
+// here is one the transport guides already state; anything they do not (the
+// Limón Airport to San José leg, groups over four) is quoted on WhatsApp.
+// ---------------------------------------------------------------------------
+
+export interface PrivateTransfersContent {
+  seoTitle: string;
+  seoDescription: string;
+  heading: string;
+  introParagraphs: string[];
+  pricesHeading: string;
+  tableRouteHeader: string;
+  tablePriceHeader: string;
+  tableTimeHeader: string;
+  /** [route, price, time] */
+  prices: [string, string, string][];
+  pricesNote: string;
+  howHeading: string;
+  howItems: string[];
+  doorHeading: string;
+  doorParagraphs: string[];
+  guidesHeading: string;
+  faqHeading: string;
+  faqItems: { q: string; a: string }[];
+}
+
+const privateTransfers: Partial<Record<Locale, PrivateTransfersContent>> = {
+  en: {
+    seoTitle: 'Private Transfers to Puerto Viejo: San José (SJO) & Limón Airport',
+    seoDescription:
+      'Private transfers between Puerto Viejo, San José (SJO included) and Limón Airport. US$300 from San José for up to four, about US$100 from Limón. Quote on WhatsApp.',
+    heading: 'Private transfers to and from Puerto Viejo',
+    introParagraphs: [
+      'We arrange private transfers between Puerto Viejo, San José (the airport included) and Limón Airport. The car is just for your group, it picks you up at your door and it leaves at the time you choose.',
+      'Pick your route, date and how many of you are travelling in the form below. It opens WhatsApp with your trip written out, and you get the price in the chat, where you can also book.',
+    ],
+    pricesHeading: 'Routes and prices',
+    tableRouteHeader: 'Route',
+    tablePriceHeader: 'Price',
+    tableTimeHeader: 'Time on the road',
+    prices: [
+      ['San José or SJO airport ↔ Puerto Viejo', 'US$300 per vehicle, up to four people', 'About 4.5 hours'],
+      ['Limón Airport (LIO) ↔ Puerto Viejo', 'About US$100', 'About 1 hour'],
+      ['Limón Airport ↔ San José', 'Ask for a quote', 'Ask for a quote'],
+    ],
+    pricesNote: 'More than four people? Pick the number in the form, and we will quote the trip for your group.',
+    howHeading: 'How booking works',
+    howItems: [
+      'Choose where you start, where you are going and the date. Tick "Return trip" if you need the ride back too.',
+      'Say how many people are travelling.',
+      'Tap "Get a quote on WhatsApp". The message is already written; send it as it is.',
+      'You get the price in the chat and can book it there.',
+    ],
+    doorHeading: 'Door to door, at your time',
+    doorParagraphs: [
+      'From San José, the driver collects you at your hotel or at the airport and drops you at your door in Puerto Viejo. Going back, you choose when to leave, which is the main reason people take a transfer before an early flight from SJO instead of the 3:00 AM bus.',
+      'At Limón Airport the driver meets you when you land and takes you straight to where you are staying.',
+    ],
+    guidesHeading: 'Other ways to travel',
+    faqHeading: 'Private transfer questions',
+    faqItems: [
+      { q: 'How much is a private transfer from San José to Puerto Viejo?', a: 'US$300 for the vehicle, for up to four people. It takes about 4.5 hours and picks you up anywhere in San José, the airport included.' },
+      { q: 'How much is a transfer from Limón Airport to Puerto Viejo?', a: 'About US$100. The driver meets you at the airport and the drive takes about an hour.' },
+      { q: 'We are more than four people. Can you take us?', a: 'Choose the number of passengers in the form and send the message. We will quote the trip for your group in the chat.' },
+      { q: 'Is it cheaper than the bus?', a: 'No. The direct MEPE bus costs about US$11 to US$13 a person. The transfer is for when time matters: it leaves when you want and goes door to door.' },
+      { q: 'How do I book?', a: 'Use the form on this page. It opens WhatsApp with your trip written out; you get the price in the chat and book it there.' },
+    ],
+  },
+  es: {
+    seoTitle: 'Transfer privado a Puerto Viejo: San José (SJO) y aeropuerto de Limón',
+    seoDescription:
+      'Transfers privados entre Puerto Viejo, San José (SJO incluido) y el aeropuerto de Limón. US$300 desde San José hasta 4 personas, unos US$100 desde Limón. Cotiza por WhatsApp.',
+    heading: 'Transfers privados desde y hacia Puerto Viejo',
+    introParagraphs: [
+      'Organizamos transfers privados entre Puerto Viejo, San José (aeropuerto incluido) y el aeropuerto de Limón. El carro es solo para tu grupo, te recoge en la puerta y sale a la hora que tú elijas.',
+      'Elige la ruta, la fecha y cuántos viajan en el formulario de abajo. Se abre WhatsApp con tu viaje ya escrito, y recibes el precio en el chat, donde también puedes reservar.',
+    ],
+    pricesHeading: 'Rutas y precios',
+    tableRouteHeader: 'Ruta',
+    tablePriceHeader: 'Precio',
+    tableTimeHeader: 'Duración',
+    prices: [
+      ['San José o aeropuerto SJO ↔ Puerto Viejo', 'US$300 por vehículo, hasta cuatro personas', 'Unas 4,5 horas'],
+      ['Aeropuerto de Limón (LIO) ↔ Puerto Viejo', 'Unos US$100', 'Una hora'],
+      ['Aeropuerto de Limón ↔ San José', 'Pide cotización', 'Pide cotización'],
+    ],
+    pricesNote: '¿Son más de cuatro? Elige el número en el formulario y te cotizamos el viaje para tu grupo.',
+    howHeading: 'Cómo se reserva',
+    howItems: [
+      'Elige de dónde sales, a dónde vas y la fecha. Marca "Ida y vuelta" si también necesitas la vuelta.',
+      'Indica cuántas personas viajan.',
+      'Toca "Cotizar por WhatsApp". El mensaje ya está escrito; envíalo tal cual.',
+      'Recibes el precio en el chat y puedes reservar ahí mismo.',
+    ],
+    doorHeading: 'Puerta a puerta, a tu hora',
+    doorParagraphs: [
+      'Desde San José, el chofer te recoge en tu hotel o en el aeropuerto y te deja en la puerta en Puerto Viejo. De regreso, tú eliges la hora de salida, que es la razón principal para tomar un transfer antes de un vuelo temprano en el SJO en vez del bus de las 3:00 a. m.',
+      'En el aeropuerto de Limón el chofer te espera cuando aterrizas y te lleva directo a tu alojamiento.',
+    ],
+    guidesHeading: 'Otras formas de viajar',
+    faqHeading: 'Preguntas sobre el transfer privado',
+    faqItems: [
+      { q: '¿Cuánto cuesta un transfer privado de San José a Puerto Viejo?', a: 'US$300 por vehículo, para hasta cuatro personas. Tarda unas 4,5 horas y te recoge en cualquier punto de San José, aeropuerto incluido.' },
+      { q: '¿Cuánto cuesta el transfer del aeropuerto de Limón a Puerto Viejo?', a: 'Unos US$100. El chofer te espera en el aeropuerto y el viaje dura una hora.' },
+      { q: 'Somos más de cuatro. ¿Nos pueden llevar?', a: 'Elige el número de pasajeros en el formulario y envía el mensaje. Te cotizamos el viaje para tu grupo en el chat.' },
+      { q: '¿Es más barato que el bus?', a: 'No. El bus directo de MEPE cuesta unos US$11 a US$13 por persona. El transfer es para cuando el tiempo importa: sale cuando quieras y va de puerta a puerta.' },
+      { q: '¿Cómo reservo?', a: 'Con el formulario de esta página. Abre WhatsApp con tu viaje ya escrito; recibes el precio en el chat y reservas ahí.' },
+    ],
+  },
+};
+
+export function privateTransfersContent(locale: Locale): PrivateTransfersContent {
+  return privateTransfers[locale] ?? privateTransfers.en!;
+}

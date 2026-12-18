@@ -3401,7 +3401,7 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
 - Why: a PostHog replay (mobile, 1:53) showed a guest reach PayPal
   checkout for Villa Mar Dec 24–26 (US$383), clear the phone error, then
   leave at the "use at least 8 characters" password error.
-- booking-server `feat/optional-portal-password` (committed, not pushed):
+- booking-server `feat/optional-portal-password` (booking-server#37):
   `portalPassword` optional on PayPal and deposit holds (8+ characters
   still enforced when given); no hash stored without one; portal login
   refuses such a booking with the same 401 as a wrong password; the

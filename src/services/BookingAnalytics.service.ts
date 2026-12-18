@@ -240,6 +240,8 @@ export interface ContactWhatsappClickedProps {
   transfer_round_trip?: boolean;
   /** Days between the click and the outbound date. */
   transfer_days_ahead?: number;
+  /** Passengers picked in the quote form; 9 means nine or more. */
+  transfer_passengers?: number;
   /** On the blog transfer locations: the guide the click came from. */
   blog_slug?: string;
 }
@@ -643,6 +645,7 @@ export function trackContactWhatsappClicked(props: ContactWhatsappClickedProps):
     transfer_to: props.transfer_to ?? null,
     transfer_round_trip: props.transfer_round_trip ?? null,
     transfer_days_ahead: props.transfer_days_ahead ?? null,
+    transfer_passengers: props.transfer_passengers ?? null,
     blog_slug: props.blog_slug ?? null,
   });
 

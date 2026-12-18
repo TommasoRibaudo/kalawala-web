@@ -7,11 +7,20 @@ import {
   type TransferPlace,
   type TransferRoute,
 } from '../../services/BookingAnalytics.service';
-import { transferQuoteMessage, transferWhatsappUrl, WhatsAppGlyph } from './transferWhatsapp';
+import {
+  MAX_PASSENGERS,
+  passengersLabel,
+  transferQuoteMessage,
+  transferWhatsappUrl,
+  WhatsAppGlyph,
+} from './transferWhatsapp';
 import TransferWhatsAppFloat from './TransferWhatsAppFloat.component';
 import './TransferWhatsAppCta.style.scss';
 
 const PLACES: TransferPlace[] = ['puerto_viejo', 'san_jose', 'limon_airport'];
+const PASSENGER_CHOICES = Array.from({ length: MAX_PASSENGERS }, (_, i) => i + 1);
+
+type Missing = 'date' | 'passengers' | 'returnDate';
 
 interface TransferWhatsAppCtaProps {
   locale: Locale;
@@ -55,6 +64,7 @@ const TransferWhatsAppCta: React.FC<TransferWhatsAppCtaProps> = ({ locale, blogS
   const cardRef = useRef<HTMLElement>(null);
   const dateRef = useRef<HTMLInputElement>(null);
   const returnDateRef = useRef<HTMLInputElement>(null);
+  const passengersRef = useRef<HTMLSelectElement>(null);
   const id = useId();
 
   const [from, setFrom] = useState<TransferPlace>(initialFrom);
@@ -64,6 +74,8 @@ const TransferWhatsAppCta: React.FC<TransferWhatsAppCtaProps> = ({ locale, blogS
   const [date, setDate] = useState('');
   const [roundTrip, setRoundTrip] = useState(false);
   const [returnDate, setReturnDate] = useState('');
+  // Empty until the reader picks: the bot needs a real number, not a default.
+  const [passengers, setPassengers] = useState('');
   const [hint, setHint] = useState<string | null>(null);
   // Set after mount: the prerendered page would otherwise carry the build day.
   const [minDate, setMinDate] = useState<string | undefined>(undefined);
@@ -84,16 +96,36 @@ const TransferWhatsAppCta: React.FC<TransferWhatsAppCtaProps> = ({ locale, blogS
     setHint(null);
   };
 
-  const missing: 'date' | 'returnDate' | null = !date ? 'date' : roundTrip && !returnDate ? 'returnDate' : null;
+  const missing: Missing | null = !date
+    ? 'date'
+    : roundTrip && !returnDate
+      ? 'returnDate'
+      : !passengers
+        ? 'passengers'
+        : null;
   const message = missing
     ? null
-    : transferQuoteMessage({ from, to, date, returnDate: roundTrip ? returnDate : undefined }, t, locale);
+    : transferQuoteMessage(
+      { from, to, date, returnDate: roundTrip ? returnDate : undefined, passengers: Number(passengers) },
+      t,
+      locale,
+    );
+  const hints: Record<Missing, string> = {
+    date: t.pickDate,
+    returnDate: t.pickReturnDate,
+    passengers: t.pickPassengers,
+  };
+  const fields: Record<Missing, React.RefObject<HTMLInputElement | HTMLSelectElement>> = {
+    date: dateRef,
+    returnDate: returnDateRef,
+    passengers: passengersRef,
+  };
 
   const onSubmit = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (missing) {
       event.preventDefault();
-      setHint(missing === 'date' ? t.pickDate : t.pickReturnDate);
-      (missing === 'date' ? dateRef : returnDateRef).current?.focus();
+      setHint(hints[missing]);
+      fields[missing].current?.focus();
       return;
     }
     trackContactWhatsappClicked({
@@ -104,6 +136,7 @@ const TransferWhatsAppCta: React.FC<TransferWhatsAppCtaProps> = ({ locale, blogS
       transfer_to: to,
       transfer_round_trip: roundTrip,
       transfer_days_ahead: daysAhead(date),
+      transfer_passengers: Number(passengers),
       blog_slug: blogSlug,
     });
   };
@@ -175,6 +208,23 @@ const TransferWhatsAppCta: React.FC<TransferWhatsAppCtaProps> = ({ locale, blogS
             </label>
           )}
         </div>
+
+        <label className="transfer-quote__field transfer-quote__passengers" htmlFor={`${id}-passengers`}>
+          <span className="transfer-quote__label">{t.passengersLabel}</span>
+          <select
+            ref={passengersRef}
+            id={`${id}-passengers`}
+            value={passengers}
+            aria-invalid={hint !== null && missing === 'passengers'}
+            onChange={(e) => {
+              setPassengers(e.target.value);
+              setHint(null);
+            }}
+          >
+            <option value="" disabled>{t.choosePassengers}</option>
+            {PASSENGER_CHOICES.map((n) => <option key={n} value={n}>{passengersLabel(n)}</option>)}
+          </select>
+        </label>
 
         <a
           className="transfer-whatsapp-cta__button transfer-quote__submit"

@@ -111,6 +111,12 @@
     }
   }
 
+  // Its own row under the dates; a two-digit number needs no full width.
+  &__passengers {
+    flex: none;
+    max-width: 180px;
+  }
+
   &__label {
     font-size: 0.85rem;
     font-weight: 600;

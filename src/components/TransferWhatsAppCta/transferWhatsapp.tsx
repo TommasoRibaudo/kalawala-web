@@ -16,12 +16,21 @@ export interface TransferQuote {
   date: string;
   /** yyyy-mm-dd; absent for a one-way trip. */
   returnDate?: string;
+  /** How many people travel; MAX_PASSENGERS stands for that many or more. */
+  passengers: number;
+}
+
+/** The last choice in the passengers list, shown and sent as "9+". */
+export const MAX_PASSENGERS = 9;
+
+export function passengersLabel(passengers: number): string {
+  return passengers >= MAX_PASSENGERS ? `${MAX_PASSENGERS}+` : String(passengers);
 }
 
 /** Wording the message needs, from the page's transferCta messages. */
 export interface TransferQuoteWords {
   places: Record<TransferPlace, string>;
-  message: { intro: string; from: string; to: string; date: string; returnDate: string; oneWay: string };
+  message: { intro: string; from: string; to: string; date: string; passengers: string; returnDate: string; oneWay: string };
 }
 
 /** "Friday, 9 January 2027" in the page language, read as a calendar date (no timezone shift). */
@@ -44,6 +53,7 @@ export function transferQuoteMessage(quote: TransferQuote, words: TransferQuoteW
     `${message.to}: ${places[quote.to]}`,
     `${message.date}: ${formatTransferDate(quote.date, locale)}`,
     quote.returnDate ? `${message.returnDate}: ${formatTransferDate(quote.returnDate, locale)}` : message.oneWay,
+    `${message.passengers}: ${passengersLabel(quote.passengers)}`,
   ].join('\n');
 }
 

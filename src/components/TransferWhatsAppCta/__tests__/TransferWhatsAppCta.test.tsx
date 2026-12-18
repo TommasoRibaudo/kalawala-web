@@ -53,9 +53,20 @@ describe('TransferWhatsAppCta', () => {
     expect(trackContactWhatsappClicked).not.toHaveBeenCalled();
   });
 
+  test('asks how many people are travelling, with no number picked for them', () => {
+    render(<TransferWhatsAppCta locale="en" blogSlug="san-jose-to-puerto-viejo" />);
+    expect(screen.getByLabelText('Passengers')).toHaveValue('');
+    pickDate('Date', '2027-01-08');
+    fireEvent.click(quoteButton());
+    expect(screen.getByRole('status')).toHaveTextContent('Tell us how many people are travelling.');
+    expect(screen.getByLabelText('Passengers')).toHaveFocus();
+    expect(trackContactWhatsappClicked).not.toHaveBeenCalled();
+  });
+
   test('writes a one-way quote request for the bot', () => {
     render(<TransferWhatsAppCta locale="en" blogSlug="san-jose-to-puerto-viejo" />);
     pickDate('Date', '2027-01-08');
+    pickDate('Passengers', '3');
     const link = quoteButton();
     expect(link.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/50684632276\?text=/);
     expect(link).toHaveAttribute('target', '_blank');
@@ -65,6 +76,7 @@ describe('TransferWhatsAppCta', () => {
       'To: Puerto Viejo',
       'Date: Friday, January 8, 2027',
       'One way',
+      'Passengers: 3',
     ].join('\n'));
   });
 
@@ -75,12 +87,14 @@ describe('TransferWhatsAppCta', () => {
     fireEvent.click(quoteButton());
     expect(screen.getByRole('status')).toHaveTextContent('Pick the date of your return trip too.');
     pickDate('Return date', '2027-01-15');
+    pickDate('Passengers', '9');
     expect(decodedText(quoteButton())).toBe([
       "Hi! I'd like a quote for a private transfer.",
       'From: Limón Airport',
       'To: Puerto Viejo',
       'Date: Friday, January 8, 2027',
       'Return: Friday, January 15, 2027',
+      'Passengers: 9+',
     ].join('\n'));
   });
 
@@ -97,22 +111,25 @@ describe('TransferWhatsAppCta', () => {
     render(<TransferWhatsAppCta locale="es" blogSlug="puertoviejobyplane" from="limon_airport" />);
     expect(screen.getByRole('heading', { name: '¿Necesitas un transfer privado?' })).toBeInTheDocument();
     pickDate('Fecha', '2027-01-08');
+    pickDate('Pasajeros', '2');
     expect(decodedText(quoteButton('Cotizar por WhatsApp'))).toBe([
       '¡Hola! Quiero cotizar un transfer privado.',
       'Desde: Aeropuerto de Limón',
       'Hasta: Puerto Viejo',
       'Fecha: viernes, 8 de enero de 2027',
       'Solo ida',
+      'Pasajeros: 2',
     ].join('\n'));
   });
 
-  test('tracks the trip, the guide and how far ahead it is', () => {
+  test('tracks the trip, the group size, the guide and how far ahead it is', () => {
     jest.useFakeTimers().setSystemTime(new Date(2027, 0, 1, 12));
     try {
       render(<TransferWhatsAppCta locale="en" blogSlug="puerto-viejo-to-san-jose-bus" from="puerto_viejo" />);
       pickDate('Date', '2027-01-08');
       fireEvent.click(screen.getByLabelText('Return trip'));
       pickDate('Return date', '2027-01-15');
+      pickDate('Passengers', '4');
       fireEvent.click(quoteButton());
       expect(trackContactWhatsappClicked).toHaveBeenCalledWith({
         location: 'blog_transfer',
@@ -122,6 +139,7 @@ describe('TransferWhatsAppCta', () => {
         transfer_to: 'san_jose',
         transfer_round_trip: true,
         transfer_days_ahead: 7,
+        transfer_passengers: 4,
         blog_slug: 'puerto-viejo-to-san-jose-bus',
       });
     } finally {

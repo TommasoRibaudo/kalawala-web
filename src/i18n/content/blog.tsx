@@ -279,7 +279,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>To book your flight, head to <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> and pick your travel dates and times, then enter your personal and payment details to confirm. Sansa Airlines runs several flights a day, so you can usually find one that fits your schedule.</>,
       <>The first leg is a flight to San Jose International Airport, also known as <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), the largest airport in Costa Rica. It connects to plenty of international destinations, so it's a practical place to start. After you land, clear customs and head to the Domestic Gate: there is a big old airplane parked outside, so you can't miss it.</>,
-      <>The flight takes about 40 minutes on a small but safe Cessna, with a bird's-eye view of <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Braulio Carrillo National Park</a> below.</>,
+      <>The flight takes about 45 minutes on a small but safe Cessna, with a bird's-eye view of <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Braulio Carrillo National Park</a> below.</>,
       "Once you land in Limón, a private transfer runs to Puerto Viejo for about $100 USD. The driver meets you at the airport and takes you straight to your accommodation. You can also catch a bus or taxi from Limón, but we'd sort out the private transfer ahead of time to save time and steer clear of any scams.",
     ],
     closingParagraphs: [
@@ -333,7 +333,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Para reservar tu vuelo, entra en <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> y selecciona tus fechas y horarios de viaje. Después ingresas tus datos personales y de pago para completar la reserva. Sansa Airlines tiene varios vuelos al día, así que suele ser fácil encontrar uno que encaje con tu horario.</>,
       <>El primer tramo es un vuelo al Aeropuerto Internacional de San José, también conocido como <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), el aeropuerto más grande de Costa Rica. Conecta con muchos destinos internacionales, así que es un buen punto de partida. Al aterrizar, pasa la aduana y dirígete al Gate Doméstico: afuera hay un avión antiguo grande, así que es fácil de reconocer.</>,
-      <>El vuelo dura unos 40 minutos en un Cessna pequeño pero seguro, con una vista panorámica del <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parque Nacional Braulio Carrillo</a>.</>,
+      <>El vuelo dura unos 45 minutos en un Cessna pequeño pero seguro, con una vista panorámica del <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parque Nacional Braulio Carrillo</a>.</>,
       'Al llegar a Limón, un traslado privado te lleva a Puerto Viejo por unos $100 USD. El chófer te espera en el aeropuerto y te lleva directo a tu alojamiento, sin complicaciones. También puedes tomar un autobús o un taxi desde Limón, pero te recomendamos organizar el traslado privado con antelación para ahorrar tiempo y evitar posibles estafas.',
     ],
     closingParagraphs: [
@@ -385,7 +385,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Um Ihren Flug zu buchen, gehen Sie auf <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> und wählen Sie Ihre Reisedaten und -zeiten aus. Danach geben Sie Ihre persönlichen Daten und Zahlungsinformationen ein, um die Buchung abzuschließen. Sansa Airlines fliegt mehrmals täglich, sodass sich meist ein Flug findet, der zu Ihrem Zeitplan passt.</>,
       <>Der erste Abschnitt ist der Flug zum Internationalen Flughafen von San José, auch bekannt als <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), dem größten Flughafen Costa Ricas. Er ist gut mit vielen internationalen Zielen verbunden und damit ein bequemer Ausgangspunkt. Nach der Landung gehen Sie durch den Zoll zum Inlandsterminal: Draußen steht ein großes altes Flugzeug, das leicht zu erkennen ist.</>,
-      <>Der Flug dauert etwa 40 Minuten in einer kleinen, aber sicheren Cessna und bietet Ihnen einen Blick aus der Vogelperspektive auf den <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Nationalpark Braulio Carrillo</a>.</>,
+      <>Der Flug dauert etwa 45 Minuten in einer kleinen, aber sicheren Cessna und bietet Ihnen einen Blick aus der Vogelperspektive auf den <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Nationalpark Braulio Carrillo</a>.</>,
       "Sobald Sie in Limón ankommen, bringt Sie ein privater Transfer für etwa 100 USD nach Puerto Viejo. Ein Fahrer wartet am Flughafen auf Sie und bringt Sie direkt zu Ihrer Unterkunft, ganz ohne Stress. Alternativ nehmen Sie einen Bus oder ein Taxi von Limón, wir empfehlen jedoch, den privaten Transfer im Voraus zu organisieren, um Zeit zu sparen und mögliche Betrugsversuche zu vermeiden.",
     ],
     closingParagraphs: [
@@ -437,7 +437,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Pour réserver votre vol, rendez-vous sur <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> et sélectionnez vos dates et horaires de voyage. Vous saisissez ensuite vos informations personnelles et de paiement pour finaliser la réservation. Sansa Airlines propose plusieurs vols par jour, il est donc facile d'en trouver un qui convienne à votre emploi du temps.</>,
       <>La première étape est un vol jusqu'à l'aéroport international de San José, également connu sous le nom de <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), le plus grand aéroport du Costa Rica. Il est bien relié à de nombreuses destinations internationales, ce qui en fait un point de départ commode. Une fois arrivé, passez la douane et dirigez-vous vers la porte des vols intérieurs : un grand vieil avion trône à l'extérieur, difficile de le manquer.</>,
-      <>Le vol dure environ 40 minutes à bord d'un petit Cessna sûr, avec une vue à vol d'oiseau sur le <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">parc national Braulio Carrillo</a>.</>,
+      <>Le vol dure environ 45 minutes à bord d'un petit Cessna sûr, avec une vue à vol d'oiseau sur le <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">parc national Braulio Carrillo</a>.</>,
       "Une fois arrivé à Limón, un transfert privé vous conduit à Puerto Viejo pour environ 100 USD. Le chauffeur vous attend à l'aéroport et vous emmène directement à votre hébergement, sans tracas. Vous pouvez aussi prendre un bus ou un taxi depuis Limón, mais nous vous conseillons d'organiser le transfert privé à l'avance pour gagner du temps et éviter les arnaques.",
     ],
     closingParagraphs: [
@@ -489,7 +489,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>כדי להזמין את הטיסה, היכנסו לאתר <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> ובחרו את תאריכי ושעות הנסיעה. לאחר מכן תזינו את הפרטים האישיים ופרטי התשלום כדי להשלים את ההזמנה. ל-Sansa Airlines יש כמה טיסות ביום, כך שקל למצוא אחת שמתאימה ללוח הזמנים שלכם.</>,
       <>הקטע הראשון הוא טיסה לנמל התעופה הבינלאומי של סן חוזה, המוכר גם בשם <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">חואן סנטמריה</a> (SJO), שדה התעופה הגדול ביותר בקוסטה ריקה. הוא מחובר היטב ליעדים בינלאומיים רבים, ולכן הוא נקודת פתיחה נוחה. אחרי הנחיתה תעברו את המכס ותפנו לשער הטיסות הפנימיות: בחוץ עומד מטוס ישן וגדול, כך שקשה לפספס אותו.</>,
-      <>הטיסה נמשכת כ-40 דקות במטוס Cessna קטן אך בטוח, המעניק לכם נוף ציפור על <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">הפארק הלאומי בראוליו קריו</a>.</>,
+      <>הטיסה נמשכת כ-45 דקות במטוס Cessna קטן אך בטוח, המעניק לכם נוף ציפור על <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">הפארק הלאומי בראוליו קריו</a>.</>,
       "כשתגיעו ללימון, הסעה פרטית תיקח אתכם לפוארטו ויחו תמורת כ-100 דולר אמריקאי. הנהג יחכה לכם בשדה התעופה וייקח אתכם ישירות למקום האירוח, בלי כאב ראש. אפשר גם לקחת אוטובוס או מונית מלימון, אבל כדאי לתאם את ההסעה הפרטית מראש כדי לחסוך זמן ולהימנע מהונאות.",
     ],
     closingParagraphs: [
@@ -541,7 +541,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Per prenotare il tuo volo, vai su <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> e seleziona le date e gli orari del tuo viaggio. Poi inserisci i tuoi dati personali e di pagamento per completare la prenotazione. Sansa Airlines ha diversi voli al giorno, così è facile trovarne uno adatto ai tuoi orari.</>,
       <>La prima tappa è un volo fino all'Aeroporto Internazionale di San José, conosciuto anche come <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), il più grande aeroporto della Costa Rica. È ben collegato con molte destinazioni internazionali, quindi è un comodo punto di partenza. Dopo l'atterraggio, passa la dogana e dirigiti verso il Gate Nazionale: fuori c'è un vecchio aereo di grandi dimensioni, difficile non notarlo.</>,
-      <>Il volo dura circa 40 minuti su un piccolo ma sicuro Cessna, che ti regala una vista dall'alto sul <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parco Nazionale Braulio Carrillo</a>.</>,
+      <>Il volo dura circa 45 minuti su un piccolo ma sicuro Cessna, che ti regala una vista dall'alto sul <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parco Nazionale Braulio Carrillo</a>.</>,
       "Una volta arrivato a Limón, un trasferimento privato ti porta a Puerto Viejo per circa 100 USD. L'autista ti aspetta in aeroporto e ti accompagna direttamente al tuo alloggio, senza pensieri. In alternativa puoi prendere un autobus o un taxi da Limón, ma ti consigliamo di organizzare il trasferimento privato in anticipo per risparmiare tempo ed evitare possibili truffe.",
     ],
     closingParagraphs: [
@@ -593,7 +593,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Para reservar o seu voo, aceda a <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> e selecione as suas datas e horários de viagem. A seguir, introduz os seus dados pessoais e de pagamento para concluir a reserva. A Sansa Airlines tem vários voos por dia, por isso é fácil encontrar um que se ajuste ao seu horário.</>,
       <>A primeira etapa é um voo até ao Aeroporto Internacional de San José, também conhecido como <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), o maior aeroporto da Costa Rica. Está bem ligado a muitos destinos internacionais, por isso é um ponto de partida prático. Depois de aterrar, passe pela alfândega e dirija-se ao Portão Doméstico: há um grande avião antigo lá fora, difícil de não ver.</>,
-      <>O voo demora aproximadamente 40 minutos num pequeno mas seguro Cessna, oferecendo-lhe uma vista aérea do <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parque Nacional Braulio Carrillo</a>.</>,
+      <>O voo demora aproximadamente 45 minutos num pequeno mas seguro Cessna, oferecendo-lhe uma vista aérea do <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parque Nacional Braulio Carrillo</a>.</>,
       "Assim que chegar a Limón, um transfer privado leva-o até Puerto Viejo por aproximadamente 100 USD. O motorista espera-o no aeroporto e leva-o diretamente ao seu alojamento, sem complicações. Em alternativa, pode apanhar um autocarro ou táxi de Limón, mas recomendamos que organize o transfer privado com antecedência para poupar tempo e evitar possíveis burlas.",
     ],
     closingParagraphs: [
@@ -645,7 +645,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>अपनी फ्लाइट बुक करने के लिए, <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> पर जाएं और अपनी यात्रा की तारीखें और समय चुनें। इसके बाद बुकिंग पूरी करने के लिए अपनी व्यक्तिगत और भुगतान जानकारी दर्ज करें। Sansa Airlines दिनभर में कई फ्लाइटें चलाती है, इसलिए अपने कार्यक्रम के अनुसार फ्लाइट ढूंढना आसान रहता है।</>,
       <>पहला चरण है सान होज़े अंतरराष्ट्रीय हवाई अड्डे तक की उड़ान, जिसे <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO) के नाम से भी जाना जाता है, जो कोस्टा रिका का सबसे बड़ा हवाई अड्डा है। यह कई अंतरराष्ट्रीय गंतव्यों से अच्छी तरह जुड़ा है, इसलिए यहां से शुरुआत करना सुविधाजनक है। उतरने के बाद सीमा शुल्क (कस्टम्स) पार करके घरेलू गेट की ओर जाएं: बाहर एक बड़ा पुराना हवाई जहाज़ रखा है, जिसे पहचानना मुश्किल नहीं।</>,
-      <>फ्लाइट एक छोटे लेकिन सुरक्षित सेस्ना (Cessna) विमान में लगभग 40 मिनट की होती है, जो आपको <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Braulio Carrillo National Park</a> का विहंगम दृश्य दिखाती है।</>,
+      <>फ्लाइट एक छोटे लेकिन सुरक्षित सेस्ना (Cessna) विमान में लगभग 45 मिनट की होती है, जो आपको <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Braulio Carrillo National Park</a> का विहंगम दृश्य दिखाती है।</>,
       "लिमोन पहुंचने के बाद, एक निजी ट्रांसफर आपको लगभग $100 USD में प्वेर्तो वियेहो तक पहुंचा देगा। ड्राइवर हवाई अड्डे पर आपका इंतज़ार करेगा और आपको सीधे आपके ठहरने की जगह तक ले जाएगा, बिना किसी झंझट के। आप चाहें तो लिमोन से बस या टैक्सी भी ले सकते हैं, लेकिन समय बचाने और किसी भी धोखाधड़ी से बचने के लिए निजी ट्रांसफर पहले से तय कर लेना बेहतर है।",
     ],
     closingParagraphs: [
@@ -697,7 +697,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Om je vlucht te boeken, ga je naar <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> en kies je je reisdata en -tijden. Daarna voer je je persoonlijke gegevens en betaalgegevens in om je boeking af te ronden. Sansa Airlines vliegt meerdere keren per dag, dus je vindt meestal wel een vlucht die in je schema past.</>,
       <>Het eerste deel is de vlucht naar de internationale luchthaven van San José, ook bekend als <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), de grootste luchthaven van Costa Rica. Hij is goed verbonden met veel internationale bestemmingen, dus een handig vertrekpunt. Na de landing ga je door de douane naar de binnenlandse gate: er staat buiten een groot, oud vliegtuig, dus je vindt het zo.</>,
-      <>De vlucht duurt ongeveer 40 minuten in een kleine maar veilige Cessna, met uitzicht in vogelvlucht over <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Nationaal Park Braulio Carrillo</a>.</>,
+      <>De vlucht duurt ongeveer 45 minuten in een kleine maar veilige Cessna, met uitzicht in vogelvlucht over <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Nationaal Park Braulio Carrillo</a>.</>,
       'Zodra je in Limón aankomt, brengt een privétransfer je voor ongeveer 100 USD naar Puerto Viejo. De chauffeur wacht je op bij de luchthaven en brengt je rechtstreeks naar je accommodatie, zonder gedoe. Je kunt ook een bus of taxi nemen vanuit Limón, maar we raden aan om de privétransfer vooraf te regelen om tijd te besparen en oplichting te vermijden.',
     ],
     closingParagraphs: [
@@ -9675,7 +9675,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     flightHeading: 'Option 4: domestic flight (fastest)',
     flightParagraphs: [
-      'If time matters more than money, you can fly. Domestic airlines link San José (SJO) with Limón in about 40 minutes, and from Limón it is a short transfer (around an hour) to Puerto Viejo.',
+      'If time matters more than money, you can fly. Domestic airlines link San José (SJO) with Limón in about 45 minutes, and from Limón it is a short transfer (around an hour) to Puerto Viejo.',
       'It is the quickest way to cross the country, and you get an aerial view of the rainforest on the way. You just add a transfer at the Limón end.',
     ],
     flightLinkText: 'Read our guide to reaching Puerto Viejo by plane →',
@@ -9737,7 +9737,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     flightHeading: 'Opción 4: vuelo doméstico (lo más rápido)',
     flightParagraphs: [
-      'Si el tiempo importa más que el dinero, puedes volar. Las aerolíneas domésticas conectan San José (SJO) con Limón en unos 40 minutos, y desde Limón es un transfer corto (alrededor de una hora) hasta Puerto Viejo.',
+      'Si el tiempo importa más que el dinero, puedes volar. Las aerolíneas domésticas conectan San José (SJO) con Limón en unos 45 minutos, y desde Limón es un transfer corto (alrededor de una hora) hasta Puerto Viejo.',
       'Es la forma más rápida de cruzar el país, y de paso ves la selva desde el aire. Solo añades un transfer en Limón.',
     ],
     flightLinkText: 'Lee nuestra guía para llegar a Puerto Viejo en avión →',
@@ -9799,7 +9799,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     flightHeading: 'Option 4: Inlandsflug (am schnellsten)',
     flightParagraphs: [
-      'Wenn Zeit wichtiger ist als Geld, kannst du fliegen. Inlandsfluggesellschaften verbinden San José (SJO) in etwa 40 Minuten mit Limón, und von Limón ist es ein kurzer Transfer (rund eine Stunde) nach Puerto Viejo.',
+      'Wenn Zeit wichtiger ist als Geld, kannst du fliegen. Inlandsfluggesellschaften verbinden San José (SJO) in etwa 45 Minuten mit Limón, und von Limón ist es ein kurzer Transfer (rund eine Stunde) nach Puerto Viejo.',
       'Es ist die schnellste Art, das Land zu durchqueren, und du siehst dabei den Regenwald aus der Luft. Du fügst nur einen Transfer ab Limón hinzu.',
     ],
     flightLinkText: 'Lies unseren Leitfaden, wie du Puerto Viejo mit dem Flugzeug erreichst →',
@@ -9861,7 +9861,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     flightHeading: 'Option 4 : vol intérieur (le plus rapide)',
     flightParagraphs: [
-      'Si le temps compte plus que l’argent, vous pouvez prendre l’avion. Les compagnies intérieures relient San José (SJO) à Limón en environ 40 minutes, et depuis Limón, un court transfert (environ une heure) vous mène à Puerto Viejo.',
+      'Si le temps compte plus que l’argent, vous pouvez prendre l’avion. Les compagnies intérieures relient San José (SJO) à Limón en environ 45 minutes, et depuis Limón, un court transfert (environ une heure) vous mène à Puerto Viejo.',
       'C’est le moyen le plus rapide de traverser le pays, et vous voyez la forêt tropicale d’en haut au passage. Il suffit d’ajouter un transfert côté Limón.',
     ],
     flightLinkText: 'Lisez notre guide pour rejoindre Puerto Viejo en avion →',
@@ -9923,7 +9923,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     flightHeading: 'Opzione 4: volo interno (il più veloce)',
     flightParagraphs: [
-      'Se il tempo conta più del denaro, puoi volare. Le compagnie interne collegano San José (SJO) con Limón in circa 40 minuti, e da Limón è un breve transfer (circa un’ora) fino a Puerto Viejo.',
+      'Se il tempo conta più del denaro, puoi volare. Le compagnie interne collegano San José (SJO) con Limón in circa 45 minuti, e da Limón è un breve transfer (circa un’ora) fino a Puerto Viejo.',
       'È il modo più rapido per attraversare il paese e ti fa vedere la foresta pluviale dall’alto. Basta aggiungere un transfer dal lato di Limón.',
     ],
     flightLinkText: 'Leggi la nostra guida per raggiungere Puerto Viejo in aereo →',
@@ -9985,7 +9985,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     flightHeading: 'Opção 4: voo doméstico (mais rápido)',
     flightParagraphs: [
-      'Se o tempo importa mais que o dinheiro, você pode voar. As companhias domésticas ligam San José (SJO) a Limón em cerca de 40 minutos, e de Limón é um transfer curto (por volta de uma hora) até Puerto Viejo.',
+      'Se o tempo importa mais que o dinheiro, você pode voar. As companhias domésticas ligam San José (SJO) a Limón em cerca de 45 minutos, e de Limón é um transfer curto (por volta de uma hora) até Puerto Viejo.',
       'É a forma mais rápida de atravessar o país e você ainda vê a floresta tropical do alto. Você só adiciona um transfer no lado de Limón.',
     ],
     flightLinkText: 'Leia o nosso guia para chegar a Puerto Viejo de avião →',
@@ -10047,7 +10047,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     flightHeading: 'אפשרות 4: טיסה פנימית (המהירה ביותר)',
     flightParagraphs: [
-      'אם הזמן חשוב יותר מהכסף, אפשר לטוס. חברות תעופה פנימיות מקשרות בין San José (SJO) ל-Limón בכ-40 דקות, ומ-Limón זו הסעה קצרה (כשעה) עד Puerto Viejo.',
+      'אם הזמן חשוב יותר מהכסף, אפשר לטוס. חברות תעופה פנימיות מקשרות בין San José (SJO) ל-Limón בכ-45 דקות, ומ-Limón זו הסעה קצרה (כשעה) עד Puerto Viejo.',
       'זו הדרך המהירה ביותר לחצות את המדינה, ובדרך רואים את יער הגשם מלמעלה. רק מוסיפים הסעה בצד של Limón.',
     ],
     flightLinkText: 'קראו את המדריך שלנו להגעה ל-Puerto Viejo במטוס ←',
@@ -10109,7 +10109,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     flightHeading: 'विकल्प 4: घरेलू फ्लाइट (सबसे तेज़)',
     flightParagraphs: [
-      'अगर समय पैसे से ज़्यादा मायने रखता है, तो आप उड़ान भर सकते हैं। घरेलू एयरलाइंस San José (SJO) को Limón से करीब 40 मिनट में जोड़ती हैं, और Limón से Puerto Viejo तक एक छोटा ट्रांसफर (लगभग एक घंटा) है।',
+      'अगर समय पैसे से ज़्यादा मायने रखता है, तो आप उड़ान भर सकते हैं। घरेलू एयरलाइंस San José (SJO) को Limón से करीब 45 मिनट में जोड़ती हैं, और Limón से Puerto Viejo तक एक छोटा ट्रांसफर (लगभग एक घंटा) है।',
       'यह देश को पार करने का सबसे तेज़ तरीका है और रास्ते में आपको वर्षावन का हवाई नज़ारा भी मिलता है। आपको बस Limón की ओर एक ट्रांसफर जोड़ना है।',
     ],
     flightLinkText: 'हवाई जहाज़ से Puerto Viejo पहुँचने की हमारी गाइड पढ़ें →',
@@ -10171,7 +10171,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     flightHeading: 'Optie 4: binnenlandse vlucht (snelst)',
     flightParagraphs: [
-      'Als tijd belangrijker is dan geld, kun je vliegen. Binnenlandse luchtvaartmaatschappijen verbinden San José (SJO) in ongeveer 40 minuten met Limón, en vanaf Limón is het een korte transfer (ongeveer een uur) naar Puerto Viejo.',
+      'Als tijd belangrijker is dan geld, kun je vliegen. Binnenlandse luchtvaartmaatschappijen verbinden San José (SJO) in ongeveer 45 minuten met Limón, en vanaf Limón is het een korte transfer (ongeveer een uur) naar Puerto Viejo.',
       'Het is de snelste manier om het land over te steken en je ziet het regenwoud onderweg vanuit de lucht. Je voegt alleen een transfer toe aan de kant van Limón.',
     ],
     flightLinkText: 'Lees onze gids om Puerto Viejo met het vliegtuig te bereiken →',
@@ -13633,7 +13633,7 @@ const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
     fasterHeading: 'Private transfer or flight',
     fasterParagraphs: [
       'A private transfer collects you at your door in Puerto Viejo and takes you anywhere in San José, including the airport. It costs US$300 for the car (up to four people), takes about 4.5 hours, and leaves at whatever time you choose, which is the main reason to take one before an early flight.',
-      'Sansa also flies between Limón, about an hour north of Puerto Viejo, and San José. The flight takes around 40 minutes.',
+      'Sansa also flies between Limón, about an hour north of Puerto Viejo, and San José. The flight takes around 45 minutes.',
     ],
     tipsHeading: 'Tips for the ride',
     tipsItems: [
@@ -13701,7 +13701,7 @@ const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
     fasterHeading: 'Transfer privado o avión',
     fasterParagraphs: [
       'Un transfer privado te recoge en la puerta en Puerto Viejo y te lleva a cualquier punto de San José, aeropuerto incluido. Cuesta US$300 por vehículo (hasta cuatro personas), tarda unas 4,5 horas y sale a la hora que tú elijas, que es la razón principal para tomarlo antes de un vuelo temprano.',
-      'Sansa también vuela entre Limón, a una hora al norte de Puerto Viejo, y San José. El vuelo dura unos 40 minutos.',
+      'Sansa también vuela entre Limón, a una hora al norte de Puerto Viejo, y San José. El vuelo dura unos 45 minutos.',
     ],
     tipsHeading: 'Consejos para el viaje',
     tipsItems: [

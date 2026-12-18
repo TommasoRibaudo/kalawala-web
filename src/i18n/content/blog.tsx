@@ -13638,6 +13638,7 @@ const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
     tipsHeading: 'Tips for the ride',
     tipsItems: [
       'Bring water, a snack and something warm to wear. The road climbs through the mountains of Braulio Carrillo, and it gets cooler up there.',
+      'For the 3:00 AM bus, wait right at the stop. We do, and there are always other people waiting there at that hour. Try not to go on your own.',
       'Keep valuables with you, not in the overhead rack or the hold.',
       'After heavy rain, landslides sometimes close Route 32 and buses run late or take a detour. Leave extra time on rainy days.',
       'On Sundays and public holidays, check the times with MEPE before you set off.',
@@ -13706,6 +13707,7 @@ const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
     tipsHeading: 'Consejos para el viaje',
     tipsItems: [
       'Lleva agua, algo de comer y un abrigo. La carretera sube por las montañas de Braulio Carrillo y allá arriba hace más frío.',
+      'Para el bus de las 3:00 a. m., espera en la misma parada. Nosotros lo hacemos, y a esa hora siempre hay más gente esperando. Mejor no vayas solo.',
       'Lleva los objetos de valor contigo, no en el portaequipajes ni en la bodega.',
       'Después de lluvias fuertes, los derrumbes a veces cierran la Ruta 32 y los buses se atrasan o toman un desvío. Los días de lluvia, sal con tiempo.',
       'Los domingos y feriados, confirma los horarios con MEPE antes de salir.',

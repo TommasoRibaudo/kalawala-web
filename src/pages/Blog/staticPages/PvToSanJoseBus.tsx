@@ -183,10 +183,6 @@ const PvToSanJoseBus = () => {
                         <h2>{content.contactHeading}</h2>
                         <p>{content.contactIntro}</p>
                         <p><strong>WhatsApp: <a href="https://wa.me/50672852592" target="_blank" rel="noopener noreferrer">+(506) 7285-2592</a></strong></p>
-                        <br />
-
-                        <h2>{content.takeawaysHeading}</h2>
-                        <p>{content.takeawaysParagraph}</p>
                     </div>
 
                     <div className="blog-smoobu-container" style={{ maxWidth: 1000, marginTop: '2rem', marginBottom: '2rem' }}>

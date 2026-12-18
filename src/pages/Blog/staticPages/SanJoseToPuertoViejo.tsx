@@ -135,6 +135,9 @@ const SanJoseToPuertoViejo = () => {
                         <h2>{content.transferHeading}</h2>
                         {content.transferParagraphs.map((p, i) => <p key={i}>{p}</p>)}
                         <TransferWhatsAppCta locale={locale} blogSlug="san-jose-to-puerto-viejo" from="san_jose" />
+                        <p>
+                            <Link to={pathForKey('blogPrivateTransfers', locale)}><strong>{internalLinkLabel('blogPrivateTransfers', locale)}</strong></Link>
+                        </p>
                         <br />
 
                         <h2>{content.flightHeading}</h2>

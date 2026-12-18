@@ -129,6 +129,9 @@ const PuertoViejoByPlane = () => {
                         ))}
                         <TransferWhatsAppCta locale={locale} blogSlug="puertoviejobyplane" from="limon_airport" />
                         <p>
+                            <Link to={pathForKey('blogPrivateTransfers', locale)}><strong>{internalLinkLabel('blogPrivateTransfers', locale)}</strong></Link>
+                        </p>
+                        <p>
                             <Link to={pathForKey('blogCahuitaLimon', locale)}><strong>{internalLinkLabel('blogCahuitaLimon', locale)}</strong></Link>
                         </p>
                         <br />

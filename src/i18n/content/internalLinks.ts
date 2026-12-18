@@ -189,6 +189,17 @@ const LABELS: Partial<Record<RouteKey, Record<Locale, string>>> = {
     hi: 'क्या तैरना सुरक्षित है? सुरक्षा मानचित्र पर हर समुद्र तट देखें →',
     nl: 'Is zwemmen hier veilig? Bekijk elk strand op de veiligheidskaart →',
   },
+  blogPvToSanJoseBus: {
+    en: 'Bus from Puerto Viejo to San José: times, tickets and getting to SJO →',
+    es: 'Bus de Puerto Viejo a San José: horarios, boletos y cómo llegar al aeropuerto →',
+    de: 'Bus von Puerto Viejo nach San José: Abfahrten, Tickets und Weg zum Flughafen →',
+    fr: "Bus de Puerto Viejo à San José : horaires, billets et accès à l'aéroport →",
+    it: "Autobus da Puerto Viejo a San José: orari, biglietti e come arrivare all'aeroporto →",
+    pt: 'Autocarro de Puerto Viejo para San José: horários, bilhetes e ida ao aeroporto →',
+    he: 'אוטובוס מפוארטו ויאחו לסן חוזה: שעות, כרטיסים והדרך לשדה התעופה ←',
+    hi: 'प्वेर्तो विएखो से सान होज़े की बस: समय, टिकट और एयरपोर्ट तक कैसे पहुँचें →',
+    nl: 'Bus van Puerto Viejo naar San José: vertrektijden, tickets en naar de luchthaven →',
+  },
   blogVacationRentals: {
     en: 'Browse all our vacation rentals in Puerto Viejo →',
     es: 'Explora todas nuestras casas vacacionales en Puerto Viejo →',

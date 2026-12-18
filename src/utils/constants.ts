@@ -3349,6 +3349,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   { key: 'food', routeKey: 'blogFood' },
   { key: 'cahuitaLimon', routeKey: 'blogCahuitaLimon' },
   { key: 'beachSafety', routeKey: 'blogBeachSafety' },
+  { key: 'pvToSanJoseBus', routeKey: 'blogPvToSanJoseBus' },
 ];
 
 /**

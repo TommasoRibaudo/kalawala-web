@@ -17,7 +17,10 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { busHoursContent, BusHoursContent } from "../../../i18n/content/blog";
-import { LIMON_PUERTO_VIEJO_SCHEDULE, SCHEDULES_CHECKED } from "../busSchedules";
+import {
+    LIMON_PUERTO_VIEJO_SCHEDULE, SCHEDULES_CHECKED, PUERTO_VIEJO_TO_SAN_JOSE, SAN_JOSE_TO_PUERTO_VIEJO,
+    departureLabels, withScheduleYear,
+} from "../busSchedules";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg";
 
@@ -77,12 +80,12 @@ const BusHours = () => {
     const locale = useLocale();
     const m = useMessages();
     const raw = busHoursContent(locale);
-    const year = String(SCHEDULES_CHECKED.year);
     const content: BusHoursContent = {
         ...raw,
-        seoTitle: raw.seoTitle.replace("{{YEAR}}", year),
-        heading: raw.heading.replace("{{YEAR}}", year),
+        seoTitle: withScheduleYear(raw.seoTitle),
+        heading: withScheduleYear(raw.heading),
     };
+    const dayLabels = { friSat: content.dayLabelFriSat, satSun: content.dayLabelSatSun };
     const checkedMonth = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" })
         .format(new Date(Date.UTC(SCHEDULES_CHECKED.year, SCHEDULES_CHECKED.month - 1, 1)));
 
@@ -120,9 +123,12 @@ const BusHours = () => {
                         <h3><strong>{content.sanJoseHeading}</strong></h3>
                         <p>{content.sanJoseIntro}</p>
                         <SimpleScheduleTable content={content} rows={[
-                            ["San José → Puerto Viejo", ["6:00 AM", "8:00 AM", "10:00 AM", `12:00 PM ${content.dayLabelFriSat}`, "2:00 PM", "4:00 PM"]],
-                            ["Puerto Viejo → San José", ["3:00 AM", "5:30 AM", `8:00 AM ${content.dayLabelSatSun}`, "9:00 AM", "12:00 PM", "4:00 PM"]],
+                            ["San José → Puerto Viejo", departureLabels(SAN_JOSE_TO_PUERTO_VIEJO, dayLabels)],
+                            ["Puerto Viejo → San José", departureLabels(PUERTO_VIEJO_TO_SAN_JOSE, dayLabels)],
                         ]} />
+                        <p>
+                            <Link to={pathForKey("blogPvToSanJoseBus", locale)}><strong>{internalLinkLabel("blogPvToSanJoseBus", locale)}</strong></Link>
+                        </p>
                         <p>
                             <Link to={pathForKey("blogSanjoseOptions", locale)}><strong>{internalLinkLabel("blogSanjoseOptions", locale)}</strong></Link>
                         </p>

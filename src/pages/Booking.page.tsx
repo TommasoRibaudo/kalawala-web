@@ -7,7 +7,8 @@ import { faCalendarDays, faUser, faWifi, faSnowflake, faCar, faKitchenSet, faArr
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import FixedNavigation from '../components/FixedNavigation/FixedNavigation.component';
 import { bookingLanguage, useLocale } from '../i18n';
-import { persistPortalSession, savePortalCredentials, readPortalCredentials, removePortalCredentials } from '../services/PortalSession.service';
+import { persistPortalSession, savePortalCredentials, readPortalCredentials, removePortalCredentials, markNoPortalAccess, hasNoPortalAccess } from '../services/PortalSession.service';
+import { PHONE_PLACEHOLDER, initialPhoneValue } from '../utils/phonePrefix';
 import {
   BookingApiError,
   BookingAvailableProperty,
@@ -236,6 +237,11 @@ const initialPayPalHoldForm: PayPalHoldFormState = {
   firstName: '', lastName: '', email: '', phone: '', country: '', message: '', portalPassword: '', termsAccepted: false,
 };
 
+/** A fresh checkout form, with the phone already holding the page language's country code. */
+function initialHoldFormFor(language: BookingLanguage): PayPalHoldFormState {
+  return { ...initialPayPalHoldForm, phone: initialPhoneValue(language) };
+}
+
 type DepositReceiptState =
   | { status: 'idle' }
   | { status: 'uploading' }
@@ -420,7 +426,7 @@ const BookingPage = () => {
   const [isCreatingDepositHold, setIsCreatingDepositHold] = React.useState(false);
   const [receiptState, setReceiptState] = React.useState<DepositReceiptState>({ status: 'idle' });
   const [checkoutProperty, setCheckoutProperty] = React.useState<BookingAvailableProperty | null>(null);
-  const [holdForm, setHoldForm] = React.useState<PayPalHoldFormState>(initialPayPalHoldForm);
+  const [holdForm, setHoldForm] = React.useState<PayPalHoldFormState>(() => initialHoldFormFor(language));
   const [holdFieldErrors, setHoldFieldErrors] = React.useState<Record<string, string>>({});
   // Bumped whenever a submit leaves field errors behind (from the browser's own
   // checks or the API's), so the effect below can bring the first one into view:
@@ -802,7 +808,7 @@ const BookingPage = () => {
     if (!result?.quoteId || !result.bookingSessionId) { setDepositError(strings.checkoutUnavailable); return; }
     setDepositError(null); setCheckoutProperty(null); setHoldError(null); setHoldResponse(null); setPayPalOrderError(null);
     setDepositProperty(property); setDepositHoldResponse(null); setReceiptState({ status: 'idle' });
-    setHoldForm(initialPayPalHoldForm); setHoldFieldErrors({});
+    setHoldForm(initialHoldFormFor(language)); setHoldFieldErrors({});
     if (property.price) { trackPaymentMethodSelected({ quote_id: result.quoteId, property_id: property.propertyId, payment_type: 'manual_deposit', value_cents: property.price.totalAmountCents, currency: property.price.currency, language }); }
     trackManualDepositHandoffClicked({ contact_method: 'deposit_checkout', quote_id: result.quoteId, property_id: property.propertyId, property_slug: property.slug, language });
     formStartTrackedRef.current = false;
@@ -894,13 +900,13 @@ const BookingPage = () => {
     setHoldFieldErrors(validation); setDepositError(null);
     if (Object.keys(validation).length > 0) { setFieldErrorFocusRequest((n) => n + 1); return; }
 
-    persistPortalAutoLogin(holdForm.portalPassword);
+    stashPortalAutoLogin(holdForm.portalPassword);
     setIsCreatingDepositHold(true);
     try {
       const outcome = await createHoldWithRecovery(
         result,
         depositProperty,
-        (quote, property, captchaToken) => createDepositHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, portalPassword: holdForm.portalPassword, termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}) }),
+        (quote, property, captchaToken) => createDepositHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, ...(holdForm.portalPassword ? { portalPassword: holdForm.portalPassword } : {}), termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}) }),
         setDepositProperty,
       );
       if (!outcome.ok) { setDepositError(outcome.message); return; }
@@ -910,7 +916,7 @@ const BookingPage = () => {
       persistDepositCheckoutState(response);
       // The booking is not confirmed yet, but the guest will need these to log in
       // once staff verify the transfer.
-      if (response.booking?.reservationPublicId) { savePortalCredentials(response.booking.reservationPublicId, holdForm.portalPassword); }
+      if (response.booking?.reservationPublicId) { rememberPortalAccess(response.booking.reservationPublicId, holdForm.portalPassword); }
       if (property.price) { trackCheckoutStarted({ quote_id: quote.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: property.price.totalAmountCents, currency: property.price.currency, arrival_date: quote.arrivalDate, departure_date: quote.departureDate, guests: quote.guests, language }); }
       // The hold response renders the bank details, so the guest is now off to
       // their bank — the deposit path's equivalent of the PayPal redirect.
@@ -949,7 +955,7 @@ const BookingPage = () => {
     // step the guest is actually looking at (#333) — clicking the property card
     // would otherwise do nothing visible at all.
     if (!result?.quoteId || !result.bookingSessionId) { setDepositError(strings.checkoutUnavailable); return; }
-    setDepositError(null); setCheckoutProperty(property); setHoldForm(initialPayPalHoldForm); setHoldFieldErrors({}); setHoldError(null); setHoldResponse(null); setPayPalOrderError(null);
+    setDepositError(null); setCheckoutProperty(property); setHoldForm(initialHoldFormFor(language)); setHoldFieldErrors({}); setHoldError(null); setHoldResponse(null); setPayPalOrderError(null);
     if (property.price) { trackPaymentMethodSelected({ quote_id: result.quoteId, property_id: property.propertyId, payment_type: 'paypal', value_cents: property.price.totalAmountCents, currency: property.price.currency, language }); }
     formStartTrackedRef.current = false;
     trackBookingFormViewed({ quote_id: result.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, payment_type: 'paypal', value_cents: property.price?.totalAmountCents ?? null, currency: property.price?.currency ?? null, language });
@@ -977,20 +983,20 @@ const BookingPage = () => {
     const validation = validatePayPalHoldForm(holdForm, strings);
     setHoldFieldErrors(validation); setHoldError(null); setHoldCaptchaRequired(false);
     if (Object.keys(validation).length > 0) { setFieldErrorFocusRequest((n) => n + 1); return; }
-    persistPortalAutoLogin(holdForm.portalPassword);
+    stashPortalAutoLogin(holdForm.portalPassword);
     setIsCreatingHold(true);
     try {
       const outcome = await createHoldWithRecovery(
         result,
         checkoutProperty,
-        (quote, property, captchaToken) => createPayPalHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, portalPassword: holdForm.portalPassword, termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}) }),
+        (quote, property, captchaToken) => createPayPalHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, ...(holdForm.portalPassword ? { portalPassword: holdForm.portalPassword } : {}), termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}) }),
         setCheckoutProperty,
       );
       if (!outcome.ok) { setHoldResponse(null); setHoldError(outcome.message); return; }
       const { value: response, quote, property } = outcome;
       setHoldResponse(response); setPayPalOrderError(null);
       // Persist credentials to the durable cache now that we have the reservation ID.
-      if (response.booking?.reservationPublicId) { savePortalCredentials(response.booking.reservationPublicId, holdForm.portalPassword); }
+      if (response.booking?.reservationPublicId) { rememberPortalAccess(response.booking.reservationPublicId, holdForm.portalPassword); }
       if (property.price) { trackCheckoutStarted({ quote_id: quote.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: property.price.totalAmountCents, currency: property.price.currency, arrival_date: quote.arrivalDate, departure_date: quote.departureDate, guests: quote.guests, language }); }
     } catch (holdCreationError) {
       setHoldResponse(null);
@@ -1647,12 +1653,12 @@ const BookingPropertyCard = ({ property, strings, language, nonRefundable, onMan
  *
  * `idPrefix` keeps control ids unique when more than one instance is mounted.
  */
-const GuestDetailsFields = ({ idPrefix, form, fieldErrors, strings, onChange }: { idPrefix: string; form: PayPalHoldFormState; fieldErrors: Record<string, string>; strings: BookingStrings; onChange: (u: Partial<PayPalHoldFormState>) => void }) => (
+const GuestDetailsFields = ({ idPrefix, form, fieldErrors, strings, language, onChange }: { idPrefix: string; form: PayPalHoldFormState; fieldErrors: Record<string, string>; strings: BookingStrings; language: BookingLanguage; onChange: (u: Partial<PayPalHoldFormState>) => void }) => (
   <Row className="g-3">
     <Col md={6}><Form.Group controlId={`${idPrefix}FirstName`}><Form.Label>{strings.firstName}</Form.Label><Form.Control value={form.firstName} isInvalid={Boolean(fieldErrors.firstName)} onChange={(e) => onChange({ firstName: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.firstName}</Form.Control.Feedback></Form.Group></Col>
     <Col md={6}><Form.Group controlId={`${idPrefix}LastName`}><Form.Label>{strings.lastName}</Form.Label><Form.Control value={form.lastName} isInvalid={Boolean(fieldErrors.lastName)} onChange={(e) => onChange({ lastName: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.lastName}</Form.Control.Feedback></Form.Group></Col>
     <Col md={6}><Form.Group controlId={`${idPrefix}Email`}><Form.Label>{strings.email}</Form.Label><Form.Control type="email" value={form.email} isInvalid={Boolean(fieldErrors.email)} onChange={(e) => onChange({ email: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.email}</Form.Control.Feedback></Form.Group></Col>
-    <Col md={6}><Form.Group controlId={`${idPrefix}Phone`}><Form.Label>{strings.phone}</Form.Label><Form.Control type="tel" autoComplete="tel" inputMode="tel" placeholder="+506 8888 8888" value={form.phone} isInvalid={Boolean(fieldErrors.phone)} onChange={(e) => onChange({ phone: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.phone}</Form.Control.Feedback></Form.Group></Col>
+    <Col md={6}><Form.Group controlId={`${idPrefix}Phone`}><Form.Label>{strings.phone}</Form.Label><Form.Control type="tel" autoComplete="tel" inputMode="tel" placeholder={PHONE_PLACEHOLDER[language]} value={form.phone} isInvalid={Boolean(fieldErrors.phone)} onChange={(e) => onChange({ phone: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.phone}</Form.Control.Feedback></Form.Group></Col>
     <Col md={6}><Form.Group controlId={`${idPrefix}Country`}><Form.Label>{strings.country}</Form.Label><Form.Control value={form.country} onChange={(e) => onChange({ country: e.target.value })} /></Form.Group></Col>
     <Col md={6}><Form.Group controlId={`${idPrefix}PortalPassword`}><Form.Label>{strings.portalPassword}</Form.Label><Form.Control type="password" autoComplete="new-password" value={form.portalPassword} isInvalid={Boolean(fieldErrors.portalPassword)} onChange={(e) => onChange({ portalPassword: e.target.value })} /><Form.Text>{strings.portalPasswordHelp}</Form.Text><Form.Control.Feedback type="invalid">{fieldErrors.portalPassword}</Form.Control.Feedback></Form.Group></Col>
     <Col xs={12}><Form.Group controlId={`${idPrefix}Message`}><Form.Label>{strings.specialRequests}</Form.Label><Form.Control as="textarea" rows={3} value={form.message} onChange={(e) => onChange({ message: e.target.value })} /></Form.Group></Col>
@@ -1688,7 +1694,7 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
       ) : (
         <Form className="booking-checkout-panel__form" onSubmit={onSubmit} noValidate>
           <h3>{strings.guestDetails}</h3>
-          <GuestDetailsFields idPrefix="paypalHold" form={form} fieldErrors={fieldErrors} strings={strings} onChange={onChange} />
+          <GuestDetailsFields idPrefix="paypalHold" form={form} fieldErrors={fieldErrors} strings={strings} language={language} onChange={onChange} />
           {holdCaptchaRequired && <div className="booking-captcha-widget" aria-live="polite"><Spinner animation="border" size="sm" /> {strings.searching}</div>}
           <div className="booking-checkout-panel__actions"><Button type="submit" className="booking-search-submit" disabled={isCreatingHold || holdCaptchaRequired}>{isCreatingHold ? <><Spinner animation="border" size="sm" /> {strings.creatingHold}</> : strings.continueToPayment}</Button></div>
         </Form>
@@ -1743,9 +1749,13 @@ const BookingConfirmationPanel = ({ result, kicker, strings, language, onManageB
         <div><dt>{strings.guests}</dt><dd>{strings.depositGuests(result.booking.guests)}</dd></div>
         <div><dt>{strings.status}</dt><dd>{strings.paymentConfirmed}</dd></div>
       </dl>
-      <Button className="booking-confirmation-panel__manage" type="button" disabled={isNavigating} onClick={handleManageClick}>
-        {isNavigating ? <><Spinner animation="border" size="sm" /> {strings.manageBooking}</> : strings.manageBooking}
-      </Button>
+      {hasNoPortalAccess(result.booking.reservationPublicId) ? (
+        <p className="booking-confirmation-panel__no-portal">{strings.noPortalAccessNote}</p>
+      ) : (
+        <Button className="booking-confirmation-panel__manage" type="button" disabled={isNavigating} onClick={handleManageClick}>
+          {isNavigating ? <><Spinner animation="border" size="sm" /> {strings.manageBooking}</> : strings.manageBooking}
+        </Button>
+      )}
     </section>
   );
 };
@@ -1861,7 +1871,7 @@ const DepositCheckoutPanel = ({ result, property, strings, language, withPet, no
       ) : (
         <Form className="booking-checkout-panel__form" onSubmit={onSubmit} noValidate>
           <h3>{strings.guestDetails}</h3>
-          <GuestDetailsFields idPrefix="depositHold" form={form} fieldErrors={fieldErrors} strings={strings} onChange={onChange} />
+          <GuestDetailsFields idPrefix="depositHold" form={form} fieldErrors={fieldErrors} strings={strings} language={language} onChange={onChange} />
           <div className="booking-checkout-panel__actions">
             <Button type="submit" className="booking-search-submit" disabled={isCreatingHold}>
               {isCreatingHold ? <><Spinner animation="border" size="sm" /> {strings.creatingHold}</> : strings.depositReserveDates}
@@ -2090,7 +2100,8 @@ function validatePayPalHoldForm(form: PayPalHoldFormState, strings: BookingStrin
   if (!form.lastName.trim()) errors.lastName = strings.validationRequired;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = strings.validationEmail;
   if (!isInternationalPhone(form.phone.trim())) errors.phone = strings.validationPhone;
-  if (form.portalPassword.length < 8) errors.portalPassword = strings.validationPortalPassword;
+  // Optional: left empty, the guest books without portal access.
+  if (form.portalPassword.length > 0 && form.portalPassword.length < 8) errors.portalPassword = strings.validationPortalPassword;
   if (!form.termsAccepted) errors.termsAccepted = strings.validationTerms;
   return errors;
 }
@@ -2225,6 +2236,18 @@ function buildListingUrl(slug: string, language: BookingLanguage): string {
 function persistPortalAutoLogin(password: string): void { try { window.sessionStorage.setItem(portalAutoLoginKey, password); } catch { /* non-critical */ } }
 function readPortalAutoLogin(): string | null { try { return window.sessionStorage.getItem(portalAutoLoginKey); } catch { return null; } }
 function clearPortalAutoLogin(): void { try { window.sessionStorage.removeItem(portalAutoLoginKey); } catch { /* non-critical */ } }
+/** Stash this checkout's password, or clear one left by an earlier checkout when the guest set none. */
+function stashPortalAutoLogin(password: string): void { if (password) persistPortalAutoLogin(password); else clearPortalAutoLogin(); }
+/**
+ * Once the reservation ID is known: cache the password for quick sign-in, or,
+ * when the guest set none, record that this booking has no portal access so the
+ * confirmation page does not offer a sign-in that the API will refuse.
+ */
+function rememberPortalAccess(reservationPublicId: string, password: string): void {
+  if (password) { savePortalCredentials(reservationPublicId, password); return; }
+  removePortalCredentials(reservationPublicId);
+  markNoPortalAccess(reservationPublicId);
+}
 
 /**
  * A guest clicking through the wizard and hitting a JS exception (as opposed

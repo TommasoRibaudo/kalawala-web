@@ -102,6 +102,41 @@ export function removePortalCredentials(reservationPublicId: string): void {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Bookings made without a portal password
+//
+// The portal password is optional at checkout and the API refuses to sign in a
+// booking that has none. Remember those reservation IDs in this browser so the
+// confirmation page shows how to reach us instead of a sign-in that will fail.
+// ---------------------------------------------------------------------------
+
+const noPortalAccessKey = 'kalawala_portal_no_password';
+const MAX_NO_PORTAL_ACCESS = 20;
+
+function readNoPortalAccessList(): string[] {
+  try {
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(noPortalAccessKey) ?? '[]');
+    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Record that this reservation was booked without a portal password. */
+export function markNoPortalAccess(reservationPublicId: string): void {
+  try {
+    const list = [reservationPublicId, ...readNoPortalAccessList().filter((id) => id !== reservationPublicId)];
+    window.localStorage.setItem(noPortalAccessKey, JSON.stringify(list.slice(0, MAX_NO_PORTAL_ACCESS)));
+  } catch {
+    // Non-critical: the portal login refuses the booking anyway.
+  }
+}
+
+/** True when this browser booked the reservation without a portal password. */
+export function hasNoPortalAccess(reservationPublicId: string): boolean {
+  return readNoPortalAccessList().includes(reservationPublicId);
+}
+
 /**
  * Wipe the entire credential cache.
  */

@@ -14157,7 +14157,7 @@ const raftingCompare: Partial<Record<Locale, TourGuideContent>> = {
         heading: 'Choose the Reventazón if…',
         paragraphs: [
           'You are rafting with children, it is your first time in a raft, or someone in the group is nervous about the water. The El Carmen section is class II-III: enough splash to be fun, with more breathing space between the rapids.',
-          'The minimum age is lower than on the Pacuare and depends on which section you run, so put the children’s ages in your message and we match them to the right run.',
+          "The minimum age is lower than on the Pacuare and depends on which section you run, so put the children's ages in your message and we match them to the right run.",
         ],
       },
       {
@@ -14177,7 +14177,7 @@ const raftingCompare: Partial<Record<Locale, TourGuideContent>> = {
     faqHeading: 'Pacuare or Reventazón: questions',
     faqItems: [
       { q: 'Which is better, the Pacuare or the Reventazón?', a: 'Neither: they suit different groups. The Pacuare (class III-IV, 12 and up) is wilder and goes through a deep canyon. The Reventazón (class II-III) is gentler and takes younger children.' },
-      { q: 'Is the Reventazón good for kids?', a: 'Yes, it is the river we suggest for families. The minimum age depends on the section, so send us the children’s ages and we confirm which run they can join.' },
+      { q: 'Is the Reventazón good for kids?', a: "Yes, it is the river we suggest for families. The minimum age depends on the section, so send us the children's ages and we confirm which run they can join." },
       { q: 'Do they cost the same?', a: 'Yes. Both are $99 per person plus 13% IVA.' },
       { q: 'Can a Pacuare trip be moved to the Reventazón?', a: 'Yes. When the Pacuare is too high to raft safely, the operator moves the trip to the Reventazón.' },
       { q: 'How do I book?', a: 'Tap the button for the river you want. WhatsApp opens with the tour already written; add the date, how many of you are going and where to pick you up.' },
@@ -14285,7 +14285,7 @@ const caribbeanTours: Partial<Record<Locale, TourGuideContent>> = {
       {
         heading: 'The 3-in-1, $99 + IVA',
         paragraphs: [
-          'If you cannot pick one, the 3-in-1 fits three activities into a single day for far less than three half days would cost. Tell us what interests you most when you write, and we confirm the day’s plan with you.',
+          "If you cannot pick one, the 3-in-1 fits three activities into a single day for far less than three half days would cost. Tell us what interests you most when you write, and we confirm the day's plan with you.",
         ],
       },
       {
@@ -14395,7 +14395,7 @@ const tourTransfers: Partial<Record<Locale, TourGuideContent>> = {
     heroAlt: 'A boat on a canal in Tortuguero, Costa Rica',
     introParagraphs: [
       'When it is time to move on to La Fortuna and the Arenal volcano, to the canals of Tortuguero or back to San José, you have two comfortable options besides the public bus. The shared shuttle is the budget one: a set departure, a price per person and other travellers on board. The private transfer is just for your group and leaves when you say.',
-      'We book both on WhatsApp. This page is about choosing between them.',
+      'We book both on WhatsApp.',
     ],
     sections: [
       {
@@ -14406,7 +14406,7 @@ const tourTransfers: Partial<Record<Locale, TourGuideContent>> = {
             ['Who is on board', 'Other travellers going the same way', 'Only your group'],
             ['When it leaves', 'Early: pick-up between about 5:20 and 6:30 a.m.', 'At the time you choose'],
             ['Pick-up', 'Set points along the coast', 'Your door'],
-            ['Stops', 'On the shuttle’s own schedule', 'Wherever you ask'],
+            ['Stops', "On the shuttle's own schedule", 'Wherever you ask'],
             ['Price', '$65 + IVA per person', 'Per vehicle, quoted for your route'],
             ['Goes to', 'San José, Arenal, Tortuguero', 'Wherever you are going next'],
           ],
@@ -14431,7 +14431,7 @@ const tourTransfers: Partial<Record<Locale, TourGuideContent>> = {
         heading: 'Which one to book',
         items: [
           'The shuttle, if you are one or two people, travel light and do not mind the early start.',
-          'A private transfer, if you are three or more, travelling with small children or a lot of luggage, have a flight to catch, or simply want to choose when you leave.',
+          'A private transfer, if you are three or more, travelling with small children or a lot of luggage, have a flight to catch, or want to choose when you leave.',
         ],
       },
     ],
@@ -14463,7 +14463,7 @@ const tourTransfers: Partial<Record<Locale, TourGuideContent>> = {
     heroAlt: 'Un bote en un canal de Tortuguero, Costa Rica',
     introParagraphs: [
       'Cuando llega la hora de seguir hacia La Fortuna y el volcán Arenal, a los canales de Tortuguero o de vuelta a San José, tienes dos opciones cómodas además del bus público. El shuttle compartido es la económica: salida fija, precio por persona y otros viajeros a bordo. El transfer privado es solo para tu grupo y sale cuando tú digas.',
-      'Reservamos los dos por WhatsApp. Esta página es para elegir entre ellos.',
+      'Reservamos los dos por WhatsApp.',
     ],
     sections: [
       {
@@ -14499,7 +14499,7 @@ const tourTransfers: Partial<Record<Locale, TourGuideContent>> = {
         heading: 'Cuál reservar',
         items: [
           'El shuttle, si son una o dos personas, viajan livianos y no les molesta madrugar.',
-          'Un transfer privado, si son tres o más, viajan con niños pequeños o mucho equipaje, tienen un vuelo que tomar o simplemente quieren elegir cuándo salir.',
+          'Un transfer privado, si son tres o más, viajan con niños pequeños o mucho equipaje, tienen un vuelo que tomar o quieren elegir cuándo salir.',
         ],
       },
     ],

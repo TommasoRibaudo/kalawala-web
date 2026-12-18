@@ -236,13 +236,13 @@ export interface PuertoViejoByPlaneContent {
 
 const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
   en: {
-    seoTitle: 'Flights to Puerto Viejo, Costa Rica: Closest Airport & How to Fly There',
+    seoTitle: 'Closest Airport to Puerto Viejo, Costa Rica: Limón (LIO) & Flights',
     seoDescription:
-      "No airport in Puerto Viejo: the closest is Limón (LIO), an hour away. Fly San José–Limón with Sansa in about 45 minutes, then transfer. Fares, times and tips.",
-    heading: 'Flights to Puerto Viejo, Costa Rica',
+      "The closest airport to Puerto Viejo is Limón (LIO), about an hour's drive away. Fly from San José with Sansa in 45 minutes, then transfer. Fares, times and tips.",
+    heading: 'Closest Airport to Puerto Viejo, Costa Rica',
     heroAlt: 'Flying to Puerto Viejo Costa Rica',
     intro:
-      "Looking for flights to Puerto Viejo? There is no airport in Puerto Viejo itself, but you can fly most of the way: a short domestic flight from San José (SJO) to Limón, then a quick transfer down the coast. It is the fastest way to reach the Caribbean coast, and this guide walks through exactly how to do it.",
+      "Puerto Viejo has no airport of its own. The closest is Limón (LIO), about an hour up the coast, so you can fly most of the way: a short domestic flight from San José (SJO) to Limón, then a transfer down the coast. It is the fastest way to get to the Caribbean side of Costa Rica.",
     stayRecommendationTitle: 'Where to stay when flying to Puerto Viejo?',
     quickFactsHeading: 'Flying to Puerto Viejo at a glance',
     quickFacts: [
@@ -266,7 +266,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Flying vs driving or taking the bus',
     compareParagraph:
-      "By road, San José to Puerto Viejo takes about 4 to 5 hours over the mountains through Braulio Carrillo, and longer when Route 32 has roadwork or a landslide. The direct MEPE bus is the cheapest way down, and shared or private shuttles pick you up at your hotel. Flying cuts the trip to about 2.5 hours. For a group of up to four, though, a private transfer from San José costs US$280 for the whole car, much less than everyone's flights plus the transfer, and it takes you door to door.",
+      "By road, San José to Puerto Viejo takes about 4 to 5 hours over the mountains through Braulio Carrillo, and longer when Route 32 has roadwork or a landslide. The direct MEPE bus is the cheapest way down, and shared or private shuttles pick you up at your hotel. Flying cuts the trip to about 2.5 hours. For a group of up to four, though, a private transfer from San José costs US$300 for the whole car, much less than everyone's flights plus the transfer, and it takes you door to door.",
     faqHeading: 'Flights to Puerto Viejo: frequently asked questions',
     faqItems: [
       { q: 'What is the closest airport to Puerto Viejo, Costa Rica?', a: "Limón International Airport (LIO), about an hour north by car. It's the closest airport to Puerto Viejo with scheduled flights." },
@@ -279,7 +279,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>To book your flight, head to <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> and pick your travel dates and times, then enter your personal and payment details to confirm. Sansa Airlines runs several flights a day, so you can usually find one that fits your schedule.</>,
       <>The first leg is a flight to San Jose International Airport, also known as <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), the largest airport in Costa Rica. It connects to plenty of international destinations, so it's a practical place to start. After you land, clear customs and head to the Domestic Gate: there is a big old airplane parked outside, so you can't miss it.</>,
-      <>The flight takes about 40 minutes on a small but safe Cessna, with a bird's-eye view of <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Braulio Carrillo National Park</a> below.</>,
+      <>The flight takes about 45 minutes on a small but safe Cessna, with a bird's-eye view of <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Braulio Carrillo National Park</a> below.</>,
       "Once you land in Limón, a private transfer runs to Puerto Viejo for about $100 USD. The driver meets you at the airport and takes you straight to your accommodation. You can also catch a bus or taxi from Limón, but we'd sort out the private transfer ahead of time to save time and steer clear of any scams.",
     ],
     closingParagraphs: [
@@ -288,15 +288,15 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   es: {
-    seoTitle: 'Vuelos a Puerto Viejo, Costa Rica: aeropuerto más cercano y cómo llegar',
+    seoTitle: 'Aeropuerto más cercano a Puerto Viejo, Costa Rica: Limón y vuelos',
     seoDescription:
-      'Puerto Viejo no tiene aeropuerto: el más cercano es Limón (LIO), a una hora. Vuela San José–Limón con Sansa en unos 45 minutos y toma un traslado. Precios y consejos.',
-    heading: 'Vuelos a Puerto Viejo, Costa Rica',
+      'El aeropuerto más cercano a Puerto Viejo es Limón (LIO), a una hora en carro. Vuela desde San José con Sansa en unos 45 minutos y toma un traslado. Precios y consejos.',
+    heading: 'Aeropuerto más cercano a Puerto Viejo, Costa Rica',
     // The pre-merge ES page's alt text ("Kayaking in Punta Uva") described a
     // different photo entirely; EN's alt was correct for this image.
     heroAlt: 'Flying to Puerto Viejo Costa Rica',
     intro:
-      '¿Buscas vuelos a Puerto Viejo? En Puerto Viejo no hay aeropuerto, pero puedes volar casi todo el camino: un corto vuelo doméstico de San José (SJO) a Limón y luego un rápido traslado por la costa. Es la forma más rápida de llegar al Caribe, y esta guía te explica exactamente cómo hacerlo.',
+      'Puerto Viejo no tiene aeropuerto propio. El más cercano es el de Limón (LIO), a una hora por la costa, así que puedes volar casi todo el camino: un vuelo doméstico corto de San José (SJO) a Limón y luego un traslado por la costa. Es la forma más rápida de llegar al Caribe de Costa Rica.',
     stayRecommendationTitle: '¿Dónde hospedarte cuando vueles a Puerto Viejo?',
     quickFactsHeading: 'Volar a Puerto Viejo en resumen',
     quickFacts: [
@@ -320,7 +320,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Avión, carro o bus: cuál conviene',
     compareParagraph:
-      'Por carretera, de San José a Puerto Viejo son unas 4 a 5 horas cruzando la montaña por Braulio Carrillo, y más si hay obras o un derrumbe en la Ruta 32. El bus directo de MEPE es la forma más barata, y los shuttles compartidos o privados te recogen en tu hotel. En avión el viaje baja a unas 2,5 horas. Eso sí, para un grupo de hasta cuatro personas, un traslado privado desde San José cuesta US$280 por todo el vehículo, mucho menos que los vuelos de todos más el traslado, y te lleva puerta a puerta.',
+      'Por carretera, de San José a Puerto Viejo son unas 4 a 5 horas cruzando la montaña por Braulio Carrillo, y más si hay obras o un derrumbe en la Ruta 32. El bus directo de MEPE es la forma más barata, y los shuttles compartidos o privados te recogen en tu hotel. En avión el viaje baja a unas 2,5 horas. Eso sí, para un grupo de hasta cuatro personas, un traslado privado desde San José cuesta US$300 por todo el vehículo, mucho menos que los vuelos de todos más el traslado, y te lleva puerta a puerta.',
     faqHeading: 'Vuelos a Puerto Viejo: preguntas frecuentes',
     faqItems: [
       { q: '¿Cuál es el aeropuerto más cercano a Puerto Viejo, Costa Rica?', a: 'El Aeropuerto Internacional de Limón (LIO), a una hora al norte en carro. Es el aeropuerto más cercano a Puerto Viejo con vuelos regulares.' },
@@ -333,7 +333,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Para reservar tu vuelo, entra en <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> y selecciona tus fechas y horarios de viaje. Después ingresas tus datos personales y de pago para completar la reserva. Sansa Airlines tiene varios vuelos al día, así que suele ser fácil encontrar uno que encaje con tu horario.</>,
       <>El primer tramo es un vuelo al Aeropuerto Internacional de San José, también conocido como <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), el aeropuerto más grande de Costa Rica. Conecta con muchos destinos internacionales, así que es un buen punto de partida. Al aterrizar, pasa la aduana y dirígete al Gate Doméstico: afuera hay un avión antiguo grande, así que es fácil de reconocer.</>,
-      <>El vuelo dura unos 40 minutos en un Cessna pequeño pero seguro, con una vista panorámica del <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parque Nacional Braulio Carrillo</a>.</>,
+      <>El vuelo dura unos 45 minutos en un Cessna pequeño pero seguro, con una vista panorámica del <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parque Nacional Braulio Carrillo</a>.</>,
       'Al llegar a Limón, un traslado privado te lleva a Puerto Viejo por unos $100 USD. El chófer te espera en el aeropuerto y te lleva directo a tu alojamiento, sin complicaciones. También puedes tomar un autobús o un taxi desde Limón, pero te recomendamos organizar el traslado privado con antelación para ahorrar tiempo y evitar posibles estafas.',
     ],
     closingParagraphs: [
@@ -342,10 +342,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   de: {
-    seoTitle: 'Flüge nach Puerto Viejo, Costa Rica: So gelangen Sie an die Karibikküste',
+    seoTitle: 'Nächster Flughafen bei Puerto Viejo, Costa Rica: Limón und Flüge',
     seoDescription:
-      "Sie suchen Flüge nach Puerto Viejo? Der Ort selbst hat keinen Flughafen, aber ein kurzer Inlandsflug von San José (SJO) nach Limón plus ein schneller Transfer bringt Sie schnell an Costa Ricas Karibikküste. So geht's.",
-    heading: 'Flüge nach Puerto Viejo, Costa Rica',
+      'Der nächste Flughafen bei Puerto Viejo ist Limón (LIO), etwa eine Autostunde entfernt. Mit Sansa in 45 Minuten ab San José, dann Transfer. Preise, Zeiten und Tipps.',
+    heading: 'Nächster Flughafen bei Puerto Viejo, Costa Rica',
     heroAlt: 'Flug nach Puerto Viejo, Costa Rica',
     intro:
       "Sie suchen Flüge nach Puerto Viejo? In Puerto Viejo selbst gibt es keinen Flughafen, aber Sie können den größten Teil der Strecke fliegen: ein kurzer Inlandsflug von San José (SJO) nach Limón und anschließend ein schneller Transfer die Küste hinunter. Es ist der schnellste Weg an die Karibikküste, und dieser Leitfaden zeigt Ihnen genau, wie es geht.",
@@ -372,7 +372,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Flugzeug, Auto oder Bus im Vergleich',
     compareParagraph:
-      'Auf der Straße dauert die Fahrt von San José nach Puerto Viejo etwa 4 bis 5 Stunden über die Berge durch Braulio Carrillo, bei Baustellen oder Erdrutschen auf der Ruta 32 auch länger. Der direkte MEPE-Bus ist die günstigste Option, und Shared- oder Privat-Shuttles holen Sie am Hotel ab. Mit dem Flugzeug verkürzt sich die Reise auf etwa 2,5 Stunden. Für eine Gruppe von bis zu vier Personen kostet ein Privattransfer ab San José allerdings US$280 für das ganze Fahrzeug, viel weniger als die Flüge aller plus Transfer, und er bringt Sie direkt vor die Tür.',
+      'Auf der Straße dauert die Fahrt von San José nach Puerto Viejo etwa 4 bis 5 Stunden über die Berge durch Braulio Carrillo, bei Baustellen oder Erdrutschen auf der Ruta 32 auch länger. Der direkte MEPE-Bus ist die günstigste Option, und Shared- oder Privat-Shuttles holen Sie am Hotel ab. Mit dem Flugzeug verkürzt sich die Reise auf etwa 2,5 Stunden. Für eine Gruppe von bis zu vier Personen kostet ein Privattransfer ab San José allerdings US$300 für das ganze Fahrzeug, viel weniger als die Flüge aller plus Transfer, und er bringt Sie direkt vor die Tür.',
     faqHeading: 'Flüge nach Puerto Viejo: häufige Fragen',
     faqItems: [
       { q: 'Welcher Flughafen liegt Puerto Viejo, Costa Rica, am nächsten?', a: 'Der Internationale Flughafen Limón (LIO), etwa eine Autostunde nördlich. Er ist der nächstgelegene Flughafen mit Linienflügen.' },
@@ -385,7 +385,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Um Ihren Flug zu buchen, gehen Sie auf <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> und wählen Sie Ihre Reisedaten und -zeiten aus. Danach geben Sie Ihre persönlichen Daten und Zahlungsinformationen ein, um die Buchung abzuschließen. Sansa Airlines fliegt mehrmals täglich, sodass sich meist ein Flug findet, der zu Ihrem Zeitplan passt.</>,
       <>Der erste Abschnitt ist der Flug zum Internationalen Flughafen von San José, auch bekannt als <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), dem größten Flughafen Costa Ricas. Er ist gut mit vielen internationalen Zielen verbunden und damit ein bequemer Ausgangspunkt. Nach der Landung gehen Sie durch den Zoll zum Inlandsterminal: Draußen steht ein großes altes Flugzeug, das leicht zu erkennen ist.</>,
-      <>Der Flug dauert etwa 40 Minuten in einer kleinen, aber sicheren Cessna und bietet Ihnen einen Blick aus der Vogelperspektive auf den <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Nationalpark Braulio Carrillo</a>.</>,
+      <>Der Flug dauert etwa 45 Minuten in einer kleinen, aber sicheren Cessna und bietet Ihnen einen Blick aus der Vogelperspektive auf den <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Nationalpark Braulio Carrillo</a>.</>,
       "Sobald Sie in Limón ankommen, bringt Sie ein privater Transfer für etwa 100 USD nach Puerto Viejo. Ein Fahrer wartet am Flughafen auf Sie und bringt Sie direkt zu Ihrer Unterkunft, ganz ohne Stress. Alternativ nehmen Sie einen Bus oder ein Taxi von Limón, wir empfehlen jedoch, den privaten Transfer im Voraus zu organisieren, um Zeit zu sparen und mögliche Betrugsversuche zu vermeiden.",
     ],
     closingParagraphs: [
@@ -394,10 +394,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   fr: {
-    seoTitle: 'Vols pour Puerto Viejo, Costa Rica : comment rejoindre la côte caraïbe en avion',
+    seoTitle: 'Aéroport le plus proche de Puerto Viejo, Costa Rica : Limón et vols',
     seoDescription:
-      "Vous cherchez des vols pour Puerto Viejo ? Il n'y a pas d'aéroport dans la ville, mais un court vol intérieur de San José (SJO) à Limón, suivi d'un transfert rapide, vous conduit vite jusqu'à la côte caraïbe du Costa Rica. Voici comment.",
-    heading: 'Vols pour Puerto Viejo, Costa Rica',
+      "L'aéroport le plus proche de Puerto Viejo est Limón (LIO), à une heure de route. Vol depuis San José avec Sansa en 45 minutes, puis transfert. Prix, horaires et conseils.",
+    heading: 'Aéroport le plus proche de Puerto Viejo, Costa Rica',
     heroAlt: 'Vol vers Puerto Viejo, Costa Rica',
     intro:
       "Vous cherchez des vols pour Puerto Viejo ? Il n'y a pas d'aéroport à Puerto Viejo même, mais vous pouvez faire l'essentiel du trajet en avion : un court vol intérieur de San José (SJO) à Limón, puis un transfert rapide le long de la côte. C'est le moyen le plus rapide de rejoindre la côte caraïbe, et ce guide vous explique exactement comment procéder.",
@@ -424,7 +424,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Avion, voiture ou bus : que choisir ?',
     compareParagraph:
-      "Par la route, San José–Puerto Viejo prend environ 4 à 5 heures à travers les montagnes de Braulio Carrillo, et davantage en cas de travaux ou de glissement de terrain sur la Route 32. Le bus direct MEPE est l'option la moins chère, et les navettes partagées ou privées viennent vous chercher à votre hôtel. L'avion réduit le trajet à environ 2 h 30. Pour un groupe de quatre personnes maximum, en revanche, un transfert privé depuis San José coûte US$280 pour tout le véhicule, bien moins que les vols de chacun plus le transfert, et vous dépose devant la porte.",
+      "Par la route, San José–Puerto Viejo prend environ 4 à 5 heures à travers les montagnes de Braulio Carrillo, et davantage en cas de travaux ou de glissement de terrain sur la Route 32. Le bus direct MEPE est l'option la moins chère, et les navettes partagées ou privées viennent vous chercher à votre hôtel. L'avion réduit le trajet à environ 2 h 30. Pour un groupe de quatre personnes maximum, en revanche, un transfert privé depuis San José coûte US$300 pour tout le véhicule, bien moins que les vols de chacun plus le transfert, et vous dépose devant la porte.",
     faqHeading: 'Vols pour Puerto Viejo : questions fréquentes',
     faqItems: [
       { q: "Quel est l'aéroport le plus proche de Puerto Viejo, au Costa Rica ?", a: "L'aéroport international de Limón (LIO), à environ une heure de route au nord. C'est l'aéroport le plus proche de Puerto Viejo avec des vols réguliers." },
@@ -437,7 +437,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Pour réserver votre vol, rendez-vous sur <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> et sélectionnez vos dates et horaires de voyage. Vous saisissez ensuite vos informations personnelles et de paiement pour finaliser la réservation. Sansa Airlines propose plusieurs vols par jour, il est donc facile d'en trouver un qui convienne à votre emploi du temps.</>,
       <>La première étape est un vol jusqu'à l'aéroport international de San José, également connu sous le nom de <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), le plus grand aéroport du Costa Rica. Il est bien relié à de nombreuses destinations internationales, ce qui en fait un point de départ commode. Une fois arrivé, passez la douane et dirigez-vous vers la porte des vols intérieurs : un grand vieil avion trône à l'extérieur, difficile de le manquer.</>,
-      <>Le vol dure environ 40 minutes à bord d'un petit Cessna sûr, avec une vue à vol d'oiseau sur le <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">parc national Braulio Carrillo</a>.</>,
+      <>Le vol dure environ 45 minutes à bord d'un petit Cessna sûr, avec une vue à vol d'oiseau sur le <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">parc national Braulio Carrillo</a>.</>,
       "Une fois arrivé à Limón, un transfert privé vous conduit à Puerto Viejo pour environ 100 USD. Le chauffeur vous attend à l'aéroport et vous emmène directement à votre hébergement, sans tracas. Vous pouvez aussi prendre un bus ou un taxi depuis Limón, mais nous vous conseillons d'organiser le transfert privé à l'avance pour gagner du temps et éviter les arnaques.",
     ],
     closingParagraphs: [
@@ -446,10 +446,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   he: {
-    seoTitle: 'טיסות לפוארטו ויחו, קוסטה ריקה: איך טסים לחוף הקריבי',
+    seoTitle: 'שדה התעופה הקרוב לפוארטו ויחו, קוסטה ריקה: לימון וטיסות',
     seoDescription:
-      'מחפשים טיסות לפוארטו ויחו? בעיירה עצמה אין שדה תעופה, אך טיסה פנימית קצרה מסן חוזה (SJO) ללימון בתוספת הסעה מהירה מביאה אתכם במהירות אל החוף הקריבי של קוסטה ריקה. הנה איך.',
-    heading: 'טיסות לפוארטו ויחו, קוסטה ריקה',
+      'שדה התעופה הקרוב ביותר לפוארטו ויחו הוא לימון (LIO), כשעת נסיעה משם. טסים מסן חוזה עם Sansa בכ-45 דקות וממשיכים בהסעה. מחירים, זמנים וטיפים.',
+    heading: 'שדה התעופה הקרוב לפוארטו ויחו, קוסטה ריקה',
     heroAlt: 'טיסה לפוארטו ויחו, קוסטה ריקה',
     intro:
       'מחפשים טיסות לפוארטו ויחו? בפוארטו ויחו עצמה אין שדה תעופה, אך אפשר לטוס את רוב הדרך: טיסה פנימית קצרה מסן חוזה (SJO) ללימון, ואז הסעה מהירה לאורך החוף. זו הדרך המהירה ביותר להגיע אל החוף הקריבי, והמדריך הזה מסביר לכם בדיוק כיצד לעשות זאת.',
@@ -476,7 +476,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'מטוס, רכב או אוטובוס: מה משתלם',
     compareParagraph:
-      'בכביש, הדרך מסן חוזה לפוארטו ויחו לוקחת כ-4 עד 5 שעות דרך ההרים של בראוליו קריו, ויותר כשיש עבודות או מפולת בכביש 32. האוטובוס הישיר של MEPE הוא האפשרות הזולה ביותר, ושאטלים משותפים או פרטיים אוספים אתכם מהמלון. בטיסה הנסיעה מתקצרת לכשעתיים וחצי. עם זאת, לקבוצה של עד ארבעה אנשים, הסעה פרטית מסן חוזה עולה 280 דולר לכל הרכב, הרבה פחות מהטיסות של כולם יחד עם ההסעה, והיא מביאה אתכם עד הדלת.',
+      'בכביש, הדרך מסן חוזה לפוארטו ויחו לוקחת כ-4 עד 5 שעות דרך ההרים של בראוליו קריו, ויותר כשיש עבודות או מפולת בכביש 32. האוטובוס הישיר של MEPE הוא האפשרות הזולה ביותר, ושאטלים משותפים או פרטיים אוספים אתכם מהמלון. בטיסה הנסיעה מתקצרת לכשעתיים וחצי. עם זאת, לקבוצה של עד ארבעה אנשים, הסעה פרטית מסן חוזה עולה 300 דולר לכל הרכב, הרבה פחות מהטיסות של כולם יחד עם ההסעה, והיא מביאה אתכם עד הדלת.',
     faqHeading: 'טיסות לפוארטו ויחו: שאלות נפוצות',
     faqItems: [
       { q: 'מהו שדה התעופה הקרוב ביותר לפוארטו ויחו, קוסטה ריקה?', a: 'נמל התעופה הבינלאומי של לימון (LIO), כשעת נסיעה צפונה. זהו שדה התעופה הקרוב ביותר לפוארטו ויחו עם טיסות סדירות.' },
@@ -489,7 +489,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>כדי להזמין את הטיסה, היכנסו לאתר <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> ובחרו את תאריכי ושעות הנסיעה. לאחר מכן תזינו את הפרטים האישיים ופרטי התשלום כדי להשלים את ההזמנה. ל-Sansa Airlines יש כמה טיסות ביום, כך שקל למצוא אחת שמתאימה ללוח הזמנים שלכם.</>,
       <>הקטע הראשון הוא טיסה לנמל התעופה הבינלאומי של סן חוזה, המוכר גם בשם <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">חואן סנטמריה</a> (SJO), שדה התעופה הגדול ביותר בקוסטה ריקה. הוא מחובר היטב ליעדים בינלאומיים רבים, ולכן הוא נקודת פתיחה נוחה. אחרי הנחיתה תעברו את המכס ותפנו לשער הטיסות הפנימיות: בחוץ עומד מטוס ישן וגדול, כך שקשה לפספס אותו.</>,
-      <>הטיסה נמשכת כ-40 דקות במטוס Cessna קטן אך בטוח, המעניק לכם נוף ציפור על <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">הפארק הלאומי בראוליו קריו</a>.</>,
+      <>הטיסה נמשכת כ-45 דקות במטוס Cessna קטן אך בטוח, המעניק לכם נוף ציפור על <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">הפארק הלאומי בראוליו קריו</a>.</>,
       "כשתגיעו ללימון, הסעה פרטית תיקח אתכם לפוארטו ויחו תמורת כ-100 דולר אמריקאי. הנהג יחכה לכם בשדה התעופה וייקח אתכם ישירות למקום האירוח, בלי כאב ראש. אפשר גם לקחת אוטובוס או מונית מלימון, אבל כדאי לתאם את ההסעה הפרטית מראש כדי לחסוך זמן ולהימנע מהונאות.",
     ],
     closingParagraphs: [
@@ -498,10 +498,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   it: {
-    seoTitle: 'Voli per Puerto Viejo, Costa Rica: come raggiungere la costa caraibica in aereo',
+    seoTitle: 'Aeroporto più vicino a Puerto Viejo, Costa Rica: Limón e voli',
     seoDescription:
-      "Cerchi voli per Puerto Viejo? In città non c'è un aeroporto, ma un breve volo nazionale da San José (SJO) a Limón più un rapido trasferimento ti portano velocemente sulla costa caraibica della Costa Rica. Ecco come.",
-    heading: 'Voli per Puerto Viejo, Costa Rica',
+      "L'aeroporto più vicino a Puerto Viejo è Limón (LIO), a circa un'ora d'auto. Volo da San José con Sansa in 45 minuti, poi transfer. Prezzi, orari e consigli.",
+    heading: 'Aeroporto più vicino a Puerto Viejo, Costa Rica',
     heroAlt: 'Volo verso Puerto Viejo, Costa Rica',
     intro:
       "Cerchi voli per Puerto Viejo? A Puerto Viejo stessa non c'è un aeroporto, ma puoi percorrere in aereo gran parte del tragitto: un breve volo nazionale da San José (SJO) a Limón, poi un rapido trasferimento lungo la costa. È il modo più veloce per raggiungere la costa caraibica, e questa guida ti spiega esattamente come fare.",
@@ -528,7 +528,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Aereo, auto o autobus: cosa conviene',
     compareParagraph:
-      "Su strada, da San José a Puerto Viejo ci vogliono circa 4–5 ore attraverso le montagne di Braulio Carrillo, e di più se sulla Ruta 32 ci sono lavori o una frana. L'autobus diretto MEPE è l'opzione più economica, e gli shuttle condivisi o privati ti vengono a prendere in hotel. In aereo il viaggio scende a circa 2 ore e mezza. Per un gruppo fino a quattro persone, però, un transfer privato da San José costa US$280 per tutto il veicolo, molto meno dei voli di tutti più il transfer, e ti porta fino alla porta.",
+      "Su strada, da San José a Puerto Viejo ci vogliono circa 4–5 ore attraverso le montagne di Braulio Carrillo, e di più se sulla Ruta 32 ci sono lavori o una frana. L'autobus diretto MEPE è l'opzione più economica, e gli shuttle condivisi o privati ti vengono a prendere in hotel. In aereo il viaggio scende a circa 2 ore e mezza. Per un gruppo fino a quattro persone, però, un transfer privato da San José costa US$300 per tutto il veicolo, molto meno dei voli di tutti più il transfer, e ti porta fino alla porta.",
     faqHeading: 'Voli per Puerto Viejo: domande frequenti',
     faqItems: [
       { q: "Qual è l'aeroporto più vicino a Puerto Viejo, in Costa Rica?", a: "L'Aeroporto Internazionale di Limón (LIO), circa un'ora a nord in auto. È l'aeroporto più vicino a Puerto Viejo con voli di linea." },
@@ -541,7 +541,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Per prenotare il tuo volo, vai su <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> e seleziona le date e gli orari del tuo viaggio. Poi inserisci i tuoi dati personali e di pagamento per completare la prenotazione. Sansa Airlines ha diversi voli al giorno, così è facile trovarne uno adatto ai tuoi orari.</>,
       <>La prima tappa è un volo fino all'Aeroporto Internazionale di San José, conosciuto anche come <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), il più grande aeroporto della Costa Rica. È ben collegato con molte destinazioni internazionali, quindi è un comodo punto di partenza. Dopo l'atterraggio, passa la dogana e dirigiti verso il Gate Nazionale: fuori c'è un vecchio aereo di grandi dimensioni, difficile non notarlo.</>,
-      <>Il volo dura circa 40 minuti su un piccolo ma sicuro Cessna, che ti regala una vista dall'alto sul <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parco Nazionale Braulio Carrillo</a>.</>,
+      <>Il volo dura circa 45 minuti su un piccolo ma sicuro Cessna, che ti regala una vista dall'alto sul <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parco Nazionale Braulio Carrillo</a>.</>,
       "Una volta arrivato a Limón, un trasferimento privato ti porta a Puerto Viejo per circa 100 USD. L'autista ti aspetta in aeroporto e ti accompagna direttamente al tuo alloggio, senza pensieri. In alternativa puoi prendere un autobus o un taxi da Limón, ma ti consigliamo di organizzare il trasferimento privato in anticipo per risparmiare tempo ed evitare possibili truffe.",
     ],
     closingParagraphs: [
@@ -550,10 +550,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   pt: {
-    seoTitle: 'Voos para Puerto Viejo, Costa Rica: como chegar à costa caribenha de avião',
+    seoTitle: 'Aeroporto mais próximo de Puerto Viejo, Costa Rica: Limón e voos',
     seoDescription:
-      "À procura de voos para Puerto Viejo? A vila em si não tem aeroporto, mas um curto voo doméstico de San José (SJO) para Limón mais um transfer rápido levam-no depressa até à costa caribenha da Costa Rica. Veja como.",
-    heading: 'Voos para Puerto Viejo, Costa Rica',
+      'O aeroporto mais próximo de Puerto Viejo é Limón (LIO), a cerca de uma hora de carro. Voe de San José com a Sansa em 45 minutos e depois faça o transfer. Preços e dicas.',
+    heading: 'Aeroporto mais próximo de Puerto Viejo, Costa Rica',
     heroAlt: 'Voo para Puerto Viejo, Costa Rica',
     intro:
       "À procura de voos para Puerto Viejo? Em Puerto Viejo não existe aeroporto, mas pode fazer a maior parte do percurso de avião: um curto voo doméstico de San José (SJO) para Limón e depois um transfer rápido ao longo da costa. É a forma mais rápida de chegar à costa caribenha, e este guia mostra-lhe exatamente como fazê-lo.",
@@ -580,7 +580,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Avião, carro ou autocarro: o que compensa',
     compareParagraph:
-      'Por estrada, de San José a Puerto Viejo são cerca de 4 a 5 horas pelas montanhas de Braulio Carrillo, e mais se houver obras ou um deslizamento de terras na Ruta 32. O autocarro direto da MEPE é a opção mais barata, e os shuttles partilhados ou privados vão buscá-lo ao hotel. De avião, a viagem fica em cerca de 2h30. Para um grupo de até quatro pessoas, no entanto, um transfer privado a partir de San José custa US$280 pelo veículo todo, muito menos do que os voos de todos mais o transfer, e leva-o de porta a porta.',
+      'Por estrada, de San José a Puerto Viejo são cerca de 4 a 5 horas pelas montanhas de Braulio Carrillo, e mais se houver obras ou um deslizamento de terras na Ruta 32. O autocarro direto da MEPE é a opção mais barata, e os shuttles partilhados ou privados vão buscá-lo ao hotel. De avião, a viagem fica em cerca de 2h30. Para um grupo de até quatro pessoas, no entanto, um transfer privado a partir de San José custa US$300 pelo veículo todo, muito menos do que os voos de todos mais o transfer, e leva-o de porta a porta.',
     faqHeading: 'Voos para Puerto Viejo: perguntas frequentes',
     faqItems: [
       { q: 'Qual é o aeroporto mais próximo de Puerto Viejo, na Costa Rica?', a: 'O Aeroporto Internacional de Limón (LIO), a cerca de uma hora de carro para norte. É o aeroporto mais próximo de Puerto Viejo com voos regulares.' },
@@ -593,7 +593,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Para reservar o seu voo, aceda a <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> e selecione as suas datas e horários de viagem. A seguir, introduz os seus dados pessoais e de pagamento para concluir a reserva. A Sansa Airlines tem vários voos por dia, por isso é fácil encontrar um que se ajuste ao seu horário.</>,
       <>A primeira etapa é um voo até ao Aeroporto Internacional de San José, também conhecido como <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), o maior aeroporto da Costa Rica. Está bem ligado a muitos destinos internacionais, por isso é um ponto de partida prático. Depois de aterrar, passe pela alfândega e dirija-se ao Portão Doméstico: há um grande avião antigo lá fora, difícil de não ver.</>,
-      <>O voo demora aproximadamente 40 minutos num pequeno mas seguro Cessna, oferecendo-lhe uma vista aérea do <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parque Nacional Braulio Carrillo</a>.</>,
+      <>O voo demora aproximadamente 45 minutos num pequeno mas seguro Cessna, oferecendo-lhe uma vista aérea do <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Parque Nacional Braulio Carrillo</a>.</>,
       "Assim que chegar a Limón, um transfer privado leva-o até Puerto Viejo por aproximadamente 100 USD. O motorista espera-o no aeroporto e leva-o diretamente ao seu alojamento, sem complicações. Em alternativa, pode apanhar um autocarro ou táxi de Limón, mas recomendamos que organize o transfer privado com antecedência para poupar tempo e evitar possíveis burlas.",
     ],
     closingParagraphs: [
@@ -602,10 +602,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   hi: {
-    seoTitle: 'प्वेर्तो वियेहो, कोस्टा रिका के लिए उड़ानें: कैरिबियन तट तक हवाई जहाज़ से कैसे पहुंचें',
+    seoTitle: 'प्वेर्तो वियेहो, कोस्टा रिका का सबसे नज़दीकी हवाई अड्डा: लिमोन और उड़ानें',
     seoDescription:
-      "प्वेर्तो वियेहो के लिए उड़ानें ढूंढ रहे हैं? शहर में कोई हवाई अड्डा नहीं है, लेकिन सान होज़े (SJO) से लिमोन तक की एक छोटी घरेलू उड़ान और उसके बाद एक त्वरित ट्रांसफर आपको तेज़ी से कोस्टा रिका के कैरिबियन तट तक पहुंचा देता है। यहां जानिए कैसे।",
-    heading: 'प्वेर्तो वियेहो, कोस्टा रिका के लिए उड़ानें',
+      'प्वेर्तो वियेहो का सबसे नज़दीकी हवाई अड्डा लिमोन (LIO) है, कार से लगभग एक घंटे की दूरी पर। सान होज़े से Sansa की उड़ान लगभग 45 मिनट की है, फिर ट्रांसफर। किराया, समय और सुझाव।',
+    heading: 'प्वेर्तो वियेहो, कोस्टा रिका का सबसे नज़दीकी हवाई अड्डा',
     heroAlt: 'कोस्टा रिका के प्वेर्तो वियेहो के लिए उड़ान',
     intro:
       "प्वेर्तो वियेहो के लिए उड़ानें ढूंढ रहे हैं? प्वेर्तो वियेहो में खुद कोई हवाई अड्डा नहीं है, लेकिन आप अधिकांश रास्ता हवाई जहाज़ से तय कर सकते हैं: सान होज़े (SJO) से लिमोन तक की एक छोटी घरेलू उड़ान, और फिर तट के किनारे एक त्वरित ट्रांसफर। कैरिबियन तट तक पहुंचने का यह सबसे तेज़ तरीका है, और यह गाइड आपको बिल्कुल यही बताती है कि इसे कैसे करना है।",
@@ -632,7 +632,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'हवाई जहाज़, कार या बस: क्या बेहतर है',
     compareParagraph:
-      'सड़क से सान होज़े से प्वेर्तो वियेहो तक ब्राउलियो कारियो के पहाड़ों से होकर लगभग 4 से 5 घंटे लगते हैं, और रूट 32 पर निर्माण कार्य या भूस्खलन हो तो इससे ज़्यादा। MEPE की सीधी बस सबसे सस्ता विकल्प है, और साझा या निजी शटल आपको होटल से ले जाती हैं। हवाई जहाज़ से यात्रा लगभग 2.5 घंटे की रह जाती है। हालांकि अधिकतम चार लोगों के समूह के लिए सान होज़े से निजी ट्रांसफर पूरी गाड़ी के लिए US$280 का है, जो सबकी उड़ानों और ट्रांसफर से काफ़ी सस्ता है, और यह आपको दरवाज़े तक पहुंचाता है।',
+      'सड़क से सान होज़े से प्वेर्तो वियेहो तक ब्राउलियो कारियो के पहाड़ों से होकर लगभग 4 से 5 घंटे लगते हैं, और रूट 32 पर निर्माण कार्य या भूस्खलन हो तो इससे ज़्यादा। MEPE की सीधी बस सबसे सस्ता विकल्प है, और साझा या निजी शटल आपको होटल से ले जाती हैं। हवाई जहाज़ से यात्रा लगभग 2.5 घंटे की रह जाती है। हालांकि अधिकतम चार लोगों के समूह के लिए सान होज़े से निजी ट्रांसफर पूरी गाड़ी के लिए US$300 का है, जो सबकी उड़ानों और ट्रांसफर से काफ़ी सस्ता है, और यह आपको दरवाज़े तक पहुंचाता है।',
     faqHeading: 'प्वेर्तो वियेहो की उड़ानें: अक्सर पूछे जाने वाले सवाल',
     faqItems: [
       { q: 'प्वेर्तो वियेहो, कोस्टा रिका का सबसे नज़दीकी हवाई अड्डा कौन सा है?', a: 'लिमोन अंतरराष्ट्रीय हवाई अड्डा (LIO), जो कार से लगभग एक घंटा उत्तर में है। नियमित उड़ानों वाला यही प्वेर्तो वियेहो का सबसे नज़दीकी हवाई अड्डा है।' },
@@ -645,7 +645,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>अपनी फ्लाइट बुक करने के लिए, <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> पर जाएं और अपनी यात्रा की तारीखें और समय चुनें। इसके बाद बुकिंग पूरी करने के लिए अपनी व्यक्तिगत और भुगतान जानकारी दर्ज करें। Sansa Airlines दिनभर में कई फ्लाइटें चलाती है, इसलिए अपने कार्यक्रम के अनुसार फ्लाइट ढूंढना आसान रहता है।</>,
       <>पहला चरण है सान होज़े अंतरराष्ट्रीय हवाई अड्डे तक की उड़ान, जिसे <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO) के नाम से भी जाना जाता है, जो कोस्टा रिका का सबसे बड़ा हवाई अड्डा है। यह कई अंतरराष्ट्रीय गंतव्यों से अच्छी तरह जुड़ा है, इसलिए यहां से शुरुआत करना सुविधाजनक है। उतरने के बाद सीमा शुल्क (कस्टम्स) पार करके घरेलू गेट की ओर जाएं: बाहर एक बड़ा पुराना हवाई जहाज़ रखा है, जिसे पहचानना मुश्किल नहीं।</>,
-      <>फ्लाइट एक छोटे लेकिन सुरक्षित सेस्ना (Cessna) विमान में लगभग 40 मिनट की होती है, जो आपको <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Braulio Carrillo National Park</a> का विहंगम दृश्य दिखाती है।</>,
+      <>फ्लाइट एक छोटे लेकिन सुरक्षित सेस्ना (Cessna) विमान में लगभग 45 मिनट की होती है, जो आपको <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Braulio Carrillo National Park</a> का विहंगम दृश्य दिखाती है।</>,
       "लिमोन पहुंचने के बाद, एक निजी ट्रांसफर आपको लगभग $100 USD में प्वेर्तो वियेहो तक पहुंचा देगा। ड्राइवर हवाई अड्डे पर आपका इंतज़ार करेगा और आपको सीधे आपके ठहरने की जगह तक ले जाएगा, बिना किसी झंझट के। आप चाहें तो लिमोन से बस या टैक्सी भी ले सकते हैं, लेकिन समय बचाने और किसी भी धोखाधड़ी से बचने के लिए निजी ट्रांसफर पहले से तय कर लेना बेहतर है।",
     ],
     closingParagraphs: [
@@ -654,10 +654,10 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
   },
   nl: {
-    seoTitle: 'Vluchten naar Puerto Viejo, Costa Rica: zo vlieg je naar de Caribische kust',
+    seoTitle: 'Dichtstbijzijnde luchthaven bij Puerto Viejo, Costa Rica: Limón',
     seoDescription:
-      'Op zoek naar vluchten naar Puerto Viejo? In het dorp zelf is geen luchthaven, maar een korte binnenlandse vlucht van San José (SJO) naar Limón plus een snelle transfer brengt je snel naar de Caribische kust van Costa Rica. Zo doe je dat.',
-    heading: 'Vluchten naar Puerto Viejo, Costa Rica',
+      'De dichtstbijzijnde luchthaven bij Puerto Viejo is Limón (LIO), een uur rijden. Vlieg vanaf San José met Sansa in 45 minuten en neem dan een transfer. Prijzen en tips.',
+    heading: 'Dichtstbijzijnde luchthaven bij Puerto Viejo, Costa Rica',
     heroAlt: 'Vliegen naar Puerto Viejo, Costa Rica',
     intro:
       'Op zoek naar vluchten naar Puerto Viejo? In Puerto Viejo zelf is geen luchthaven, maar je kunt het grootste deel van de reis vliegen: een korte binnenlandse vlucht van San José (SJO) naar Limón en daarna een snelle transfer langs de kust. Het is de snelste manier om de Caribische kust te bereiken, en deze gids legt precies uit hoe je dat doet.',
@@ -684,7 +684,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     ],
     compareHeading: 'Vliegtuig, auto of bus: wat is slim?',
     compareParagraph:
-      'Over de weg duurt San José–Puerto Viejo zo’n 4 tot 5 uur over de bergen door Braulio Carrillo, en langer bij wegwerkzaamheden of een aardverschuiving op Ruta 32. De directe MEPE-bus is het goedkoopst, en gedeelde of privéshuttles halen je op bij je hotel. Met het vliegtuig wordt de reis zo’n 2,5 uur. Voor een groep van maximaal vier kost een privétransfer vanuit San José wel US$280 voor de hele auto, veel minder dan ieders vlucht plus de transfer, en die zet je voor de deur af.',
+      'Over de weg duurt San José–Puerto Viejo zo’n 4 tot 5 uur over de bergen door Braulio Carrillo, en langer bij wegwerkzaamheden of een aardverschuiving op Ruta 32. De directe MEPE-bus is het goedkoopst, en gedeelde of privéshuttles halen je op bij je hotel. Met het vliegtuig wordt de reis zo’n 2,5 uur. Voor een groep van maximaal vier kost een privétransfer vanuit San José wel US$300 voor de hele auto, veel minder dan ieders vlucht plus de transfer, en die zet je voor de deur af.',
     faqHeading: 'Vluchten naar Puerto Viejo: veelgestelde vragen',
     faqItems: [
       { q: 'Wat is de dichtstbijzijnde luchthaven bij Puerto Viejo, Costa Rica?', a: 'De internationale luchthaven van Limón (LIO), ongeveer een uur rijden naar het noorden. Het is de dichtstbijzijnde luchthaven bij Puerto Viejo met lijnvluchten.' },
@@ -697,7 +697,7 @@ const puertoViejoByPlane: Partial<Record<Locale, PuertoViejoByPlaneContent>> = {
     bodyParagraphs: [
       <>Om je vlucht te boeken, ga je naar <a href="https://www.flysansa.com" target="_blank" rel="noopener noreferrer">flysansa.com</a> en kies je je reisdata en -tijden. Daarna voer je je persoonlijke gegevens en betaalgegevens in om je boeking af te ronden. Sansa Airlines vliegt meerdere keren per dag, dus je vindt meestal wel een vlucht die in je schema past.</>,
       <>Het eerste deel is de vlucht naar de internationale luchthaven van San José, ook bekend als <a href="https://maps.app.goo.gl/4wEYh3ZHCWNWSrQo6" target="_blank" rel="noopener noreferrer">Juan Santamaría</a> (SJO), de grootste luchthaven van Costa Rica. Hij is goed verbonden met veel internationale bestemmingen, dus een handig vertrekpunt. Na de landing ga je door de douane naar de binnenlandse gate: er staat buiten een groot, oud vliegtuig, dus je vindt het zo.</>,
-      <>De vlucht duurt ongeveer 40 minuten in een kleine maar veilige Cessna, met uitzicht in vogelvlucht over <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Nationaal Park Braulio Carrillo</a>.</>,
+      <>De vlucht duurt ongeveer 45 minuten in een kleine maar veilige Cessna, met uitzicht in vogelvlucht over <a href="https://maps.app.goo.gl/ZZoEh3xB5jQGG4Mf9" target="_blank" rel="noopener noreferrer">Nationaal Park Braulio Carrillo</a>.</>,
       'Zodra je in Limón aankomt, brengt een privétransfer je voor ongeveer 100 USD naar Puerto Viejo. De chauffeur wacht je op bij de luchthaven en brengt je rechtstreeks naar je accommodatie, zonder gedoe. Je kunt ook een bus of taxi nemen vanuit Limón, maar we raden aan om de privétransfer vooraf te regelen om tijd te besparen en oplichting te vermijden.',
     ],
     closingParagraphs: [
@@ -1231,7 +1231,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>Die andere Möglichkeit ist ein Bus von <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> von San José nach Limón und dann ein MEPE-Bus von Limón nach Puerto Viejo.</i></b>,
       <>Die Caribeños-Busse fahren an der <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños-Haltestelle</a> an der Calle Central, Cinco Esquinas, stündlich von 6 bis 19 Uhr ab. In Limón gehen Sie zur <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">MEPE-Haltestelle</a> beim Zentralmarkt und nehmen den stündlichen Bus nach Puerto Viejo.</>,
       'Von San José nach Limón brauchen Sie je nach Verkehr 3 bis 4 Stunden, und der letzte Bus von Limón nach Puerto Viejo fährt um 20 Uhr. Fahren Sie in San José früh genug los, um diesen Anschluss zu erreichen, sonst übernachten Sie in Limón.',
-      <>Wenn Sie lieber auf den Bus verzichten, holt Sie ein <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">privater Transfer</a> überall in San José ab und bringt Sie bis vor die Tür in Puerto Viejo. Mit viel Gepäck oder Kindern ist das die einfachste Lösung, und für eine Gruppe von vier Personen kostet er pro Kopf etwa so viel wie ein geteiltes Shuttle (US$280 gelten für bis zu vier Personen).</>,
+      <>Wenn Sie lieber auf den Bus verzichten, holt Sie ein <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">privater Transfer</a> überall in San José ab und bringt Sie bis vor die Tür in Puerto Viejo. Mit viel Gepäck oder Kindern ist das die einfachste Lösung, und für eine Gruppe von vier Personen kostet er pro Kopf etwa so viel wie ein geteiltes Shuttle (US$300 gelten für bis zu vier Personen).</>,
       'Wir können ihn für Sie organisieren: Fragen Sie uns nach Route und Preis.',
     ],
   },
@@ -1252,7 +1252,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>The other option is a <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> bus from San José to Limón, then a MEPE bus from Limón to Puerto Viejo.</i></b>,
       <>Caribeños buses leave from the <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños stop</a> on Calle Central, Cinco Esquinas, every hour from 6am to 7pm. In Limón, walk to the <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">MEPE stop</a> near the central market and take the hourly bus to Puerto Viejo.</>,
       'San José to Limón takes 3 to 4 hours depending on traffic, and the last bus from Limón to Puerto Viejo leaves at 8pm. Leave San José early enough to make that connection, or you will be spending the night in Limón.',
-      <>If you would rather skip the buses, a <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">private transfer</a> picks you up anywhere in San José and drops you at your door in Puerto Viejo. It is the easiest option with heavy luggage or children, and for a group of four it costs about the same per person as a shared shuttle (US$280 covers up to four people).</>,
+      <>If you would rather skip the buses, a <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">private transfer</a> picks you up anywhere in San José and drops you at your door in Puerto Viejo. It is the easiest option with heavy luggage or children, and for a group of four it costs about the same per person as a shared shuttle (US$300 covers up to four people).</>,
       'We can arrange one for you: ask us for the route and the price.',
     ],
   },
@@ -1273,7 +1273,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>La otra opción es un bus de <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> de San José a Limón, y luego un bus de MEPE de Limón a Puerto Viejo.</i></b>,
       <>Los buses de Caribeños salen de la <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">parada de Caribeños</a> en Calle Central, Cinco Esquinas, cada hora de 6 a. m. a 7 p. m. En Limón, camina hasta la <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">parada de MEPE</a> cerca del mercado central y toma el bus que sale cada hora a Puerto Viejo.</>,
       'De San José a Limón son de 3 a 4 horas según el tránsito, y el último bus de Limón a Puerto Viejo sale a las 8 p. m. Sal de San José con tiempo para hacer esa conexión, o tendrás que pasar la noche en Limón.',
-      <>Si prefieres no lidiar con buses, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">traslado privado</a> te recoge en cualquier punto de San José y te deja en la puerta en Puerto Viejo. Es lo más fácil con mucho equipaje o con niños, y para un grupo de cuatro cuesta por persona más o menos lo mismo que un shuttle compartido (US$280 cubren hasta cuatro personas).</>,
+      <>Si prefieres no lidiar con buses, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">traslado privado</a> te recoge en cualquier punto de San José y te deja en la puerta en Puerto Viejo. Es lo más fácil con mucho equipaje o con niños, y para un grupo de cuatro cuesta por persona más o menos lo mismo que un shuttle compartido (US$300 cubren hasta cuatro personas).</>,
       'Te lo podemos organizar: pregúntanos por la ruta y el precio.',
     ],
   },
@@ -1294,7 +1294,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>L'autre option est un bus <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> de San José à Limón, puis un bus MEPE de Limón à Puerto Viejo.</i></b>,
       <>Les bus Caribeños partent de l'<a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">arrêt Caribeños</a>, Calle Central, Cinco Esquinas, toutes les heures de 6h à 19h. À Limón, marchez jusqu'à l'<a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">arrêt MEPE</a> près du marché central et prenez le bus qui part toutes les heures pour Puerto Viejo.</>,
       "Comptez 3 à 4 heures de San José à Limón selon la circulation, et le dernier bus de Limón pour Puerto Viejo part à 20h. Quittez San José assez tôt pour avoir cette correspondance, sinon vous passerez la nuit à Limón.",
-      <>Si vous préférez éviter les bus, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfert privé</a> vient vous chercher n'importe où à San José et vous dépose devant votre porte à Puerto Viejo. C'est l'option la plus simple avec de gros bagages ou des enfants, et pour un groupe de quatre, le prix par personne est à peu près le même que celui d'une navette partagée (US$280 pour quatre personnes maximum).</>,
+      <>Si vous préférez éviter les bus, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfert privé</a> vient vous chercher n'importe où à San José et vous dépose devant votre porte à Puerto Viejo. C'est l'option la plus simple avec de gros bagages ou des enfants, et pour un groupe de quatre, le prix par personne est à peu près le même que celui d'une navette partagée (US$300 pour quatre personnes maximum).</>,
       "Nous pouvons l'organiser pour vous : demandez-nous l'itinéraire et le prix.",
     ],
   },
@@ -1315,7 +1315,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>האפשרות השנייה היא אוטובוס של <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> מסן חוזה ללימון, ואז אוטובוס של MEPE מלימון לפוארטו ויחו.</i></b>,
       <>אוטובוסי Caribeños יוצאים מ<a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">תחנת Caribeños</a> בקאיה סנטרל, סינקו אסקינאס, כל שעה מ-6:00 עד 19:00. בלימון, לכו ברגל ל<a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">תחנת MEPE</a> ליד השוק המרכזי ועלו על האוטובוס שיוצא כל שעה לפוארטו ויחו.</>,
       'הנסיעה מסן חוזה ללימון לוקחת 3 עד 4 שעות, תלוי בתנועה, והאוטובוס האחרון מלימון לפוארטו ויחו יוצא ב-20:00. צאו מסן חוזה מוקדם מספיק כדי להספיק את החיבור, אחרת תישנו בלימון.',
-      <>אם אתם מעדיפים לוותר על האוטובוסים, <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">הסעה פרטית</a> אוספת אתכם מכל מקום בסן חוזה ומורידה אתכם ליד הדלת בפוארטו ויחו. זו האפשרות הכי פשוטה עם מטען כבד או ילדים, ולקבוצה של ארבעה אנשים היא עולה לאדם בערך כמו הסעה משותפת (280 דולר לרכב, עד ארבעה אנשים).</>,
+      <>אם אתם מעדיפים לוותר על האוטובוסים, <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">הסעה פרטית</a> אוספת אתכם מכל מקום בסן חוזה ומורידה אתכם ליד הדלת בפוארטו ויחו. זו האפשרות הכי פשוטה עם מטען כבד או ילדים, ולקבוצה של ארבעה אנשים היא עולה לאדם בערך כמו הסעה משותפת (300 דולר לרכב, עד ארבעה אנשים).</>,
       'אנחנו יכולים לארגן לכם אחת: שאלו אותנו על המסלול והמחיר.',
     ],
   },
@@ -1336,7 +1336,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>L'altra opzione è un autobus <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> da San José a Limón, e poi un autobus MEPE da Limón a Puerto Viejo.</i></b>,
       <>Gli autobus Caribeños partono dalla <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">fermata di Caribeños</a> in Calle Central, Cinco Esquinas, ogni ora dalle 6:00 alle 19:00. A Limón, raggiungi a piedi la <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">fermata MEPE</a> vicino al mercato centrale e prendi l'autobus per Puerto Viejo, che parte ogni ora.</>,
       "Da San José a Limón ci vogliono dalle 3 alle 4 ore a seconda del traffico, e l'ultimo autobus da Limón a Puerto Viejo parte alle 20:00. Parti da San José abbastanza presto da prendere la coincidenza, altrimenti passerai la notte a Limón.",
-      <>Se preferisci evitare gli autobus, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfer privato</a> ti viene a prendere ovunque a San José e ti lascia davanti alla porta a Puerto Viejo. È l'opzione più semplice con bagagli pesanti o bambini, e per un gruppo di quattro persone costa a testa più o meno quanto una navetta condivisa (US$280 valgono fino a quattro persone).</>,
+      <>Se preferisci evitare gli autobus, un <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfer privato</a> ti viene a prendere ovunque a San José e ti lascia davanti alla porta a Puerto Viejo. È l'opzione più semplice con bagagli pesanti o bambini, e per un gruppo di quattro persone costa a testa più o meno quanto una navetta condivisa (US$300 valgono fino a quattro persone).</>,
       'Possiamo organizzarlo noi: chiedici percorso e prezzo.',
     ],
   },
@@ -1357,7 +1357,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>A outra opção é apanhar um autocarro da <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> de San José para Limón e depois um autocarro da MEPE de Limón para Puerto Viejo.</i></b>,
       <>Os autocarros da Caribeños partem da <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">paragem da Caribeños</a> na Calle Central, Cinco Esquinas, de hora a hora, das 6h às 19h. Em Limón, vá a pé até à <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">paragem da MEPE</a>, perto do mercado central, e apanhe o autocarro que sai de hora a hora para Puerto Viejo.</>,
       'De San José a Limón são 3 a 4 horas, conforme o trânsito, e o último autocarro de Limón para Puerto Viejo sai às 20h. Saia de San José com tempo para apanhar essa ligação, ou vai passar a noite em Limón.',
-      <>Se preferir evitar os autocarros, um <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfer privado</a> vai buscá-lo a qualquer ponto de San José e deixa-o à porta em Puerto Viejo. É a opção mais fácil com bagagem pesada ou crianças e, para um grupo de quatro pessoas, custa por pessoa mais ou menos o mesmo que um shuttle partilhado (US$280 cobrem até quatro pessoas).</>,
+      <>Se preferir evitar os autocarros, um <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">transfer privado</a> vai buscá-lo a qualquer ponto de San José e deixa-o à porta em Puerto Viejo. É a opção mais fácil com bagagem pesada ou crianças e, para um grupo de quatro pessoas, custa por pessoa mais ou menos o mesmo que um shuttle partilhado (US$300 cobrem até quatro pessoas).</>,
       'Podemos organizar um para si: peça-nos a rota e o preço.',
     ],
   },
@@ -1378,7 +1378,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>दूसरा विकल्प है सान होज़े से लिमोन तक <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> की बस, और फिर लिमोन से प्वेर्तो वियेहो तक MEPE की बस।</i></b>,
       <>Caribeños की बसें कैले सेंट्रल, सिंको एस्किनास पर स्थित <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños स्टॉप</a> से सुबह 6 बजे से शाम 7 बजे तक हर घंटे निकलती हैं। लिमोन में केंद्रीय बाज़ार के पास वाले <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">MEPE स्टॉप</a> तक पैदल जाएँ और प्वेर्तो वियेहो के लिए हर घंटे चलने वाली बस लें।</>,
       'ट्रैफ़िक के हिसाब से सान होज़े से लिमोन तक 3 से 4 घंटे लगते हैं, और लिमोन से प्वेर्तो वियेहो की आखिरी बस रात 8 बजे निकलती है। सान होज़े से इतनी जल्दी निकलें कि यह कनेक्शन मिल जाए, वरना रात लिमोन में बितानी पड़ेगी।',
-      <>अगर आप बसों के झंझट से बचना चाहते हैं, तो एक <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">निजी ट्रांसफ़र</a> आपको सान होज़े में कहीं से भी लेकर प्वेर्तो वियेहो में आपके दरवाज़े तक छोड़ देता है। भारी सामान या बच्चों के साथ यह सबसे आसान विकल्प है, और चार लोगों के समूह के लिए प्रति व्यक्ति इसका खर्च लगभग साझा शटल जितना है (US$280 में अधिकतम चार लोग)।</>,
+      <>अगर आप बसों के झंझट से बचना चाहते हैं, तो एक <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">निजी ट्रांसफ़र</a> आपको सान होज़े में कहीं से भी लेकर प्वेर्तो वियेहो में आपके दरवाज़े तक छोड़ देता है। भारी सामान या बच्चों के साथ यह सबसे आसान विकल्प है, और चार लोगों के समूह के लिए प्रति व्यक्ति इसका खर्च लगभग साझा शटल जितना है (US$300 में अधिकतम चार लोग)।</>,
       'हम आपके लिए इसका इंतज़ाम कर सकते हैं: मार्ग और कीमत के लिए हमसे पूछें।',
     ],
   },
@@ -1399,7 +1399,7 @@ const travellingToPuerto: Partial<Record<Locale, TravellingToPuertoContent>> = {
       <b><i>De andere optie is een bus van <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños</a> van San José naar Limón, en daarna een bus van MEPE van Limón naar Puerto Viejo.</i></b>,
       <>Bussen van Caribeños vertrekken elk uur van 6.00 tot 19.00 uur vanaf de <a href="https://maps.app.goo.gl/a5kV7YvzybHjVae28" target="_blank" rel="noopener noreferrer">Caribeños-halte</a> aan de Calle Central, Cinco Esquinas. Loop in Limón naar de <a href="https://maps.app.goo.gl/WV4CmLqzco2Eft7y9" target="_blank" rel="noopener noreferrer">MEPE-halte</a> bij de centrale markt en neem de bus die elk uur naar Puerto Viejo rijdt.</>,
       'Van San José naar Limón duurt 3 tot 4 uur, afhankelijk van het verkeer, en de laatste bus van Limón naar Puerto Viejo vertrekt om 20.00 uur. Vertrek vroeg genoeg uit San José om die aansluiting te halen, anders overnacht je in Limón.',
-      <>Wil je liever geen bus nemen, dan haalt <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">privévervoer</a> je overal in San José op en zet je af voor de deur in Puerto Viejo. Met zware bagage of kinderen is dat het makkelijkst, en met vier personen kost het per persoon ongeveer evenveel als een gedeelde shuttle (US$280 geldt voor maximaal vier personen).</>,
+      <>Wil je liever geen bus nemen, dan haalt <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">privévervoer</a> je overal in San José op en zet je af voor de deur in Puerto Viejo. Met zware bagage of kinderen is dat het makkelijkst, en met vier personen kost het per persoon ongeveer evenveel als een gedeelde shuttle (US$300 geldt voor maximaal vier personen).</>,
       'Wij kunnen het voor je regelen: vraag ons naar de route en de prijs.',
     ],
   },
@@ -4307,7 +4307,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'For beach days, look at the waves as much as the rain. A calm sea matters more for swimming and snorkelling than an afternoon shower does.',
     ],
     rainyHeading: 'What to do when it rains',
-    rainyIntro: "A wet afternoon doesn't have to cost you the day:",
+    rainyIntro: "Some of the best things to do here are just as good in the rain:",
     rainyListItems: [
       'Take a cacao farm tour; most of it happens under a roof',
       'Visit a Bribri community to learn about cacao and traditional medicine',
@@ -4380,7 +4380,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'Para los días de playa, mira las olas tanto como la lluvia. Un mar en calma importa más para nadar y hacer snorkel que un aguacero por la tarde.',
     ],
     rainyHeading: 'Qué hacer cuando llueve',
-    rainyIntro: 'Una tarde de lluvia no tiene por qué arruinarte el día:',
+    rainyIntro: "Algunas de las mejores cosas que hacer aquí son igual de buenas con lluvia:",
     rainyListItems: [
       'Haz un tour de cacao; casi todo es bajo techo',
       'Visita una comunidad bribri para aprender sobre el cacao y la medicina tradicional',
@@ -4453,7 +4453,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'Achte für Strandtage genauso auf die Wellen wie auf den Regen. Zum Schwimmen und Schnorcheln zählt ein ruhiges Meer mehr als ein Schauer am Nachmittag.',
     ],
     rainyHeading: 'Was tun, wenn es regnet',
-    rainyIntro: 'Ein nasser Nachmittag muss dich nicht den ganzen Tag kosten:',
+    rainyIntro: "Einige der besten Dinge hier gehen bei Regen genauso gut:",
     rainyListItems: [
       'Mach eine Kakaofarm-Tour; das meiste findet unter einem Dach statt',
       'Besuche eine Bribri-Gemeinschaft und lerne etwas über Kakao und traditionelle Medizin',
@@ -4526,7 +4526,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       "Pour les journées de plage, regardez les vagues autant que la pluie. Une mer calme compte plus pour la baignade et le snorkeling qu'une averse l'après-midi.",
     ],
     rainyHeading: 'Que faire quand il pleut',
-    rainyIntro: "Un après-midi pluvieux ne doit pas vous coûter la journée :",
+    rainyIntro: "Certaines des meilleures choses à faire ici se font aussi bien sous la pluie :",
     rainyListItems: [
       "Visitez une plantation de cacao ; l'essentiel de la visite se passe à l'abri",
       'Rendez visite à une communauté bribri pour découvrir le cacao et la médecine traditionnelle',
@@ -4599,7 +4599,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'Per le giornate in spiaggia, guarda le onde tanto quanto la pioggia. Per nuotare e fare snorkeling conta di più un mare calmo che un acquazzone pomeridiano.',
     ],
     rainyHeading: 'Cosa fare quando piove',
-    rainyIntro: 'Un pomeriggio di pioggia non deve per forza costarti la giornata:',
+    rainyIntro: "Alcune delle cose migliori da fare qui funzionano benissimo anche con la pioggia:",
     rainyListItems: [
       'Fai un tour in una piantagione di cacao; quasi tutto si svolge al coperto',
       'Visita una comunità bribri per conoscere il cacao e la medicina tradizionale',
@@ -4672,7 +4672,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'Para dias de praia, olhe as ondas tanto quanto a chuva. Um mar calmo importa mais para nadar e fazer snorkel do que um aguaceiro à tarde.',
     ],
     rainyHeading: 'O que fazer quando chove',
-    rainyIntro: 'Uma tarde chuvosa não precisa custar o seu dia:',
+    rainyIntro: "Algumas das melhores coisas para fazer aqui funcionam muito bem com chuva:",
     rainyListItems: [
       'Faça um tour por uma fazenda de cacau; quase tudo acontece debaixo de um teto',
       'Visite uma comunidade bribri para conhecer o cacau e a medicina tradicional',
@@ -4745,7 +4745,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'לימי חוף, הסתכלו על הגלים לא פחות מאשר על הגשם. ים רגוע חשוב יותר לשחייה ולשנרקול מאשר ממטר של אחר הצהריים.',
     ],
     rainyHeading: 'מה לעשות כשיורד גשם',
-    rainyIntro: 'אחר צהריים גשום לא חייב לעלות לכם ביום שלם:',
+    rainyIntro: "חלק מהדברים הכי טובים לעשות כאן טובים באותה מידה גם בגשם:",
     rainyListItems: [
       'צאו לסיור בחוות קקאו; רובו מתקיים תחת גג',
       'בקרו בקהילה של בני הבריברי ולמדו על קקאו ועל רפואה מסורתית',
@@ -4818,7 +4818,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'समुद्र तट के दिनों के लिए बारिश जितना ही लहरों पर भी ध्यान दें। तैरने और स्नॉर्कलिंग के लिए शांत समुद्र दोपहर की बौछार से ज़्यादा मायने रखता है।',
     ],
     rainyHeading: 'बारिश हो तो क्या करें',
-    rainyIntro: 'बारिश वाली दोपहर का मतलब यह नहीं कि पूरा दिन बेकार जाए:',
+    rainyIntro: "यहां की कुछ सबसे अच्छी चीज़ें बारिश में भी उतनी ही अच्छी लगती हैं:",
     rainyListItems: [
       'कोको फ़ार्म का टूर करें; इसका ज़्यादातर हिस्सा छत के नीचे होता है',
       'कोको और पारंपरिक औषधि के बारे में जानने के लिए किसी ब्रिब्री समुदाय में जाएँ',
@@ -4891,7 +4891,7 @@ const weatherHub: Partial<Record<Locale, WeatherHubContent>> = {
       'Kijk voor een stranddag net zo goed naar de golven als naar de regen. Voor zwemmen en snorkelen telt een kalme zee zwaarder dan een bui in de middag.',
     ],
     rainyHeading: 'Wat te doen als het regent',
-    rainyIntro: 'Een natte middag hoeft je niet de hele dag te kosten:',
+    rainyIntro: "Een paar van de leukste dingen hier zijn net zo goed in de regen:",
     rainyListItems: [
       'Doe een tour over een cacaoboerderij; het meeste gebeurt onder een dak',
       'Bezoek een Bribri-gemeenschap en leer over cacao en traditionele geneeskunde',
@@ -5002,7 +5002,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in January',
       verdictHeading: 'Is January a good time to visit?',
       verdictParagraph:
-        "Yes, if you surf or do not mind some rain early on. For the calmest sea, September and October are better.",
+        "Yes. The surf is good, and after New Year week the town is quiet again. The early-January rain is what keeps the jungle this green.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -5043,7 +5043,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en enero',
       verdictHeading: '¿Es enero una buena época para visitar?',
       verdictParagraph:
-        "Sí, si surfeas o no te molesta algo de lluvia al principio. Para el mar más tranquilo, septiembre y octubre son mejores.",
+        "Sí. Hay buenas olas y, pasada la semana de Año Nuevo, el pueblo vuelve a estar tranquilo. La lluvia de principios de enero es lo que mantiene la selva tan verde.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -5084,7 +5084,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo man im Januar in Puerto Viejo übernachtet',
       verdictHeading: 'Ist der Januar eine gute Reisezeit?',
       verdictParagraph:
-        "Ja, wenn Sie surfen oder etwas Regen am Anfang Sie nicht stört. Das ruhigste Meer haben September und Oktober.",
+        "Ja. Die Wellen sind gut, und nach der Neujahrswoche wird der Ort wieder ruhig. Der Regen Anfang Januar ist der Grund, warum der Dschungel so grün ist.",
       hubLinkText: 'Zum vollständigen Monat-für-Monat-Wetterführer →',
       takeawaysHeading: 'Das Wichtigste in Kürze',
       takeawaysParagraph:
@@ -5125,7 +5125,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en janvier',
       verdictHeading: 'Janvier est-il un bon moment pour venir ?',
       verdictParagraph:
-        "Oui, si vous surfez ou si un peu de pluie en début de mois ne vous gêne pas. Pour la mer la plus calme, septembre et octobre sont meilleurs.",
+        "Oui. Les vagues sont bonnes et, passé la semaine du Nouvel An, le village redevient calme. C'est la pluie du début janvier qui garde la jungle aussi verte.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'À retenir',
       takeawaysParagraph:
@@ -5166,7 +5166,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a gennaio',
       verdictHeading: 'Gennaio è un buon momento per visitare?',
       verdictParagraph:
-        "Sì, se fai surf o non ti dispiace un po' di pioggia all'inizio. Per il mare più calmo, meglio settembre e ottobre.",
+        "Sì. Le onde sono buone e, passata la settimana di Capodanno, il paese torna tranquillo. È la pioggia di inizio gennaio a tenere la giungla così verde.",
       hubLinkText: 'Guarda la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -5207,7 +5207,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde ficar em Puerto Viejo em janeiro',
       verdictHeading: 'Janeiro é uma boa época para visitar?',
       verdictParagraph:
-        "Sim, se você surfa ou não se importa com um pouco de chuva no início. Para o mar mais calmo, setembro e outubro são melhores.",
+        "Sim. As ondas são boas e, passada a semana de Ano Novo, a cidade volta a ficar tranquila. É a chuva do começo de janeiro que deixa a selva tão verde.",
       hubLinkText: 'Ver o guia completo de clima mês a mês →',
       takeawaysHeading: 'Principais conclusões',
       takeawaysParagraph:
@@ -5248,7 +5248,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'איפה להתארח בPuerto Viejo בינואר',
       verdictHeading: 'האם ינואר הוא זמן טוב לביקור?',
       verdictParagraph:
-        "כן, אם אתם גולשים או לא אכפת לכם מקצת גשם בהתחלה. לים הכי רגוע, ספטמבר ואוקטובר עדיפים.",
+        "כן. הגלים טובים, ואחרי שבוע השנה החדשה העיירה נרגעת שוב. הגשם של תחילת ינואר הוא מה ששומר על הג'ונגל ירוק כל כך.",
       hubLinkText: 'למדריך מזג האוויר המלא חודש אחר חודש ←',
       takeawaysHeading: 'נקודות מפתח',
       takeawaysParagraph:
@@ -5289,7 +5289,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'जनवरी में Puerto Viejo में कहाँ ठहरें',
       verdictHeading: 'क्या जनवरी घूमने का अच्छा समय है?',
       verdictParagraph:
-        "हाँ, अगर आप सर्फ़ करते हैं या शुरुआत की थोड़ी बारिश से आपको परेशानी नहीं है। सबसे शांत समुद्र के लिए सितंबर और अक्टूबर बेहतर हैं।",
+        "हाँ। लहरें अच्छी रहती हैं, और नए साल वाले हफ्ते के बाद कस्बा फिर शांत हो जाता है। जनवरी की शुरुआत की बारिश ही जंगल को इतना हरा रखती है।",
       hubLinkText: 'महीने-दर-महीने की पूरी मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -5330,7 +5330,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in januari',
       verdictHeading: 'Is januari een goede tijd om te bezoeken?',
       verdictParagraph:
-        "Ja, als je surft of het niet erg vindt dat het in het begin wat regent. Voor de kalmste zee zijn september en oktober beter.",
+        "Ja. De golven zijn goed en na de week van oud en nieuw wordt het dorp weer rustig. Door de regen van begin januari is de jungle zo groen.",
       hubLinkText: 'Bekijk de volledige maand-voor-maand weergids →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -6472,7 +6472,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'How much does it rain?',
       rainParagraph:
-        "One of the wetter months. Plan beach time for the morning and keep the afternoons flexible.",
+        "One of the wetter months, and the start of the green season. Mornings are usually the best time for the beach, so save the afternoons for a park or a tour.",
       rainyDayIntro:
         "For the rainy afternoons:",
       rainyDayItems: [
@@ -6486,7 +6486,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in May',
       verdictHeading: 'Is May a good time to visit?',
       verdictParagraph:
-        "If you do not mind rain and like a quiet town, yes. For beach weather, choose September or October instead.",
+        "Yes, if you come for nature and a quiet town. Prices are low, and turtles are still nesting at Gandoca-Manzanillo.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -6513,7 +6513,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: '¿Cuánto llueve?',
       rainParagraph:
-        "Uno de los meses más lluviosos. Deja la playa para la mañana y las tardes abiertas.",
+        "Uno de los meses más lluviosos y el comienzo de la temporada verde. Las mañanas suelen ser el mejor momento para la playa, así que deja las tardes para un parque o un tour.",
       rainyDayIntro:
         "Para las tardes de lluvia:",
       rainyDayItems: [
@@ -6527,7 +6527,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en mayo',
       verdictHeading: '¿Es mayo una buena época para visitar?',
       verdictParagraph:
-        "Si no te molesta la lluvia y te gusta un pueblo tranquilo, sí. Para tiempo de playa, mejor septiembre u octubre.",
+        "Sí, si vienes por la naturaleza y un pueblo tranquilo. Los precios son bajos y las tortugas todavía anidan en Gandoca-Manzanillo.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -6554,7 +6554,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Wie viel regnet es?',
       rainParagraph:
-        "Einer der nasseren Monate. Plane Strandzeit für den Vormittag ein und halte die Nachmittage flexibel.",
+        "Einer der nasseren Monate und der Beginn der grünen Saison. Vormittags ist es meist am besten für den Strand, die Nachmittage hebst du dir für einen Park oder eine Tour auf.",
       rainyDayIntro:
         "Für die verregneten Nachmittage:",
       rainyDayItems: [
@@ -6568,7 +6568,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo du im Mai in Puerto Viejo übernachtest',
       verdictHeading: 'Ist der Mai eine gute Reisezeit?',
       verdictParagraph:
-        "Wenn dich Regen nicht stört und du einen ruhigen Ort magst, ja. Für Strandwetter nimm lieber September oder Oktober.",
+        "Ja, wenn du wegen der Natur und eines ruhigen Ortes kommst. Die Preise sind niedrig, und in Gandoca-Manzanillo nisten noch Schildkröten.",
       hubLinkText: 'Zum vollständigen Monat-für-Monat-Wetterguide →',
       takeawaysHeading: 'Das Wichtigste in Kürze',
       takeawaysParagraph:
@@ -6595,7 +6595,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Combien pleut-il ?',
       rainParagraph:
-        "L'un des mois les plus humides. Prévoyez la plage le matin et gardez les après-midi flexibles.",
+        "Un des mois les plus humides, et le début de la saison verte. Le matin est en général le meilleur moment pour la plage, alors gardez l'après-midi pour un parc ou une excursion.",
       rainyDayIntro:
         "Pour les après-midi pluvieux :",
       rainyDayItems: [
@@ -6609,7 +6609,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en mai',
       verdictHeading: 'Mai est-il une bonne période pour visiter ?',
       verdictParagraph:
-        "Si la pluie ne vous dérange pas et que vous aimez les villages tranquilles, oui. Pour le temps de plage, choisissez plutôt septembre ou octobre.",
+        "Oui, si vous venez pour la nature et un village calme. Les prix sont bas et les tortues pondent encore à Gandoca-Manzanillo.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'À retenir',
       takeawaysParagraph:
@@ -6636,7 +6636,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto piove?',
       rainParagraph:
-        "Uno dei mesi più piovosi. Organizza la spiaggia al mattino e tieni liberi i pomeriggi.",
+        "Uno dei mesi più piovosi, e l'inizio della stagione verde. La mattina di solito è il momento migliore per il mare, quindi tieni il pomeriggio per un parco o un tour.",
       rainyDayIntro:
         "Per i pomeriggi di pioggia:",
       rainyDayItems: [
@@ -6650,7 +6650,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a maggio',
       verdictHeading: 'Maggio è un buon periodo per visitare?',
       verdictParagraph:
-        "Sì, se la pioggia non ti disturba e ti piace un paese tranquillo. Per il tempo da spiaggia, scegli piuttosto settembre o ottobre.",
+        "Sì, se vieni per la natura e per un paese tranquillo. I prezzi sono bassi e le tartarughe nidificano ancora a Gandoca-Manzanillo.",
       hubLinkText: 'Vedi la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -6677,7 +6677,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto chove?',
       rainParagraph:
-        "Um dos meses mais chuvosos. Deixe a praia para a manhã e as tardes livres.",
+        "Um dos meses mais chuvosos e o começo da estação verde. As manhãs costumam ser a melhor hora para a praia, então guarde as tardes para um parque ou um passeio.",
       rainyDayIntro:
         "Para as tardes de chuva:",
       rainyDayItems: [
@@ -6691,7 +6691,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde ficar em Puerto Viejo em maio',
       verdictHeading: 'Maio é uma boa época para visitar?',
       verdictParagraph:
-        "Se você não se importa com chuva e gosta de uma vila tranquila, sim. Para tempo de praia, prefira setembro ou outubro.",
+        "Sim, se você vem pela natureza e por uma cidade tranquila. Os preços estão baixos e as tartarugas ainda desovam em Gandoca-Manzanillo.",
       hubLinkText: 'Veja o guia completo de clima mês a mês →',
       takeawaysHeading: 'Pontos principais',
       takeawaysParagraph:
@@ -6718,7 +6718,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'כמה יורד גשם?',
       rainParagraph:
-        "אחד החודשים הגשומים יותר. תכננו את זמן החוף לבוקר והשאירו את אחר הצהריים גמיש.",
+        "אחד החודשים הגשומים יותר, ותחילת העונה הירוקה. הבקרים הם בדרך כלל הזמן הטוב ביותר לחוף, אז השאירו את אחר הצהריים לפארק או לסיור.",
       rainyDayIntro:
         "לשעות אחר הצהריים הגשומות:",
       rainyDayItems: [
@@ -6732,7 +6732,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'איפה להתארח בפוארטו ויאחו במאי',
       verdictHeading: 'האם מאי הוא זמן טוב לביקור?',
       verdictParagraph:
-        "אם לא אכפת לכם מגשם ואתם אוהבים עיירה שקטה, כן. למזג אוויר של חוף, בחרו בספטמבר או באוקטובר.",
+        "כן, אם באים בשביל הטבע ועיירה שקטה. המחירים נמוכים, והצבים עדיין מקננים בגנדוקה-מנסניו.",
       hubLinkText: 'צפו במדריך מזג האוויר המלא חודש אחר חודש →',
       takeawaysHeading: 'נקודות עיקריות',
       takeawaysParagraph:
@@ -6759,7 +6759,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'कितनी बारिश होती है?',
       rainParagraph:
-        "ज़्यादा बारिश वाले महीनों में से एक। समुद्र तट का समय सुबह रखें और दोपहर को खुला छोड़ें।",
+        "यह ज़्यादा बारिश वाले महीनों में से है और हरे मौसम की शुरुआत भी। सुबह आम तौर पर बीच के लिए सबसे अच्छा समय होता है, इसलिए दोपहर किसी पार्क या टूर के लिए रखें।",
       rainyDayIntro:
         "बारिश वाली दोपहरों के लिए:",
       rainyDayItems: [
@@ -6773,7 +6773,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'मई में प्यूर्टो विएजो में कहाँ ठहरें',
       verdictHeading: 'क्या मई घूमने का अच्छा समय है?',
       verdictParagraph:
-        "अगर आपको बारिश से परेशानी नहीं है और शांत कस्बा पसंद है, तो हाँ। समुद्र तट वाले मौसम के लिए इसकी जगह सितंबर या अक्टूबर चुनें।",
+        "हाँ, अगर आप प्रकृति और एक शांत कस्बे के लिए आ रहे हैं। दाम कम रहते हैं, और गंडोका-मानसानियो में कछुए अब भी अंडे दे रहे होते हैं।",
       hubLinkText: 'महीने-दर-महीने का पूरा मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -6800,7 +6800,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Hoeveel regent het?',
       rainParagraph:
-        "Een van de nattere maanden. Plan je strandtijd in de ochtend en houd de middagen flexibel.",
+        "Een van de nattere maanden, en het begin van het groene seizoen. 's Ochtends is meestal het beste moment voor het strand, dus bewaar de middag voor een park of een tour.",
       rainyDayIntro:
         "Voor de regenachtige middagen:",
       rainyDayItems: [
@@ -6814,7 +6814,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in mei',
       verdictHeading: 'Is mei een goede tijd om te bezoeken?',
       verdictParagraph:
-        "Als je regen niet erg vindt en van een rustig dorp houdt, ja. Wil je strandweer, kies dan september of oktober.",
+        "Ja, als je komt voor de natuur en een rustig dorp. De prijzen zijn laag en in Gandoca-Manzanillo nestelen nog schildpadden.",
       hubLinkText: 'Bekijk de volledige maand-voor-maand weergids →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -6843,7 +6843,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'How much does it rain?',
       rainParagraph:
-        "Expect rain most days, often heavy but not continuous. A good rain jacket matters more this month than any other.",
+        "Expect rain most days, often heavy but not continuous. After a shower the forest fills with frogs, and that is a big part of why June is worth it. Bring a good rain jacket.",
       rainyDayIntro:
         "When it pours:",
       rainyDayItems: [
@@ -6857,7 +6857,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in June',
       verdictHeading: 'Is June a good time to visit?',
       verdictParagraph:
-        "Only if you are happy with a lot of rain. Wildlife and turtles are the reasons to come.",
+        "Yes, if you come for the wildlife. Turtles nest at Gandoca in June, and the town is quiet and cheap.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -6884,7 +6884,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: '¿Cuánto llueve?',
       rainParagraph:
-        "Cuenta con lluvia casi todos los días, muchas veces fuerte pero no continua. Este mes, una buena chaqueta para la lluvia importa más que nunca.",
+        "Cuenta con lluvia casi todos los días, muchas veces fuerte pero no continua. Después de un aguacero el bosque se llena de ranas, y eso es buena parte de lo que hace que junio valga la pena. Trae una buena chaqueta para la lluvia.",
       rainyDayIntro:
         "Cuando cae fuerte:",
       rainyDayItems: [
@@ -6898,7 +6898,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en junio',
       verdictHeading: '¿Es junio una buena época para visitar?',
       verdictParagraph:
-        "Solo si te parece bien mucha lluvia. La fauna y las tortugas son la razón para venir.",
+        "Sí, si vienes por la fauna. En junio las tortugas anidan en Gandoca, y el pueblo está tranquilo y barato.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -6925,7 +6925,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Wie viel regnet es?',
       rainParagraph:
-        "Rechne an den meisten Tagen mit Regen, oft kräftig, aber nicht ununterbrochen. Eine gute Regenjacke ist in diesem Monat wichtiger als in jedem anderen.",
+        "Rechne an den meisten Tagen mit Regen, oft kräftig, aber nicht ununterbrochen. Nach einem Schauer ist der Wald voller Frösche, und das ist ein guter Teil dessen, was den Juni lohnt. Pack eine gute Regenjacke ein.",
       rainyDayIntro:
         "Wenn es schüttet:",
       rainyDayItems: [
@@ -6939,7 +6939,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo man im Juni in Puerto Viejo übernachtet',
       verdictHeading: 'Ist der Juni eine gute Reisezeit?',
       verdictParagraph:
-        "Nur wenn dir viel Regen nichts ausmacht. Die Tierwelt und die Schildkröten sind die Gründe zu kommen.",
+        "Ja, wenn du wegen der Tierwelt kommst. Im Juni nisten Schildkröten in Gandoca, und der Ort ist ruhig und günstig.",
       hubLinkText: 'Zum vollständigen Wetterführer Monat für Monat →',
       takeawaysHeading: 'Wichtigste Punkte',
       takeawaysParagraph:
@@ -6966,7 +6966,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Combien pleut-il ?',
       rainParagraph:
-        "Attendez-vous à de la pluie presque tous les jours, souvent forte mais pas continue. Ce mois-ci plus que jamais, une bonne veste de pluie fait la différence.",
+        "Attendez-vous à de la pluie presque tous les jours, souvent forte mais pas continue. Après une averse, la forêt se remplit de grenouilles, et c'est en bonne partie ce qui fait l'intérêt de juin. Prévoyez une bonne veste de pluie.",
       rainyDayIntro:
         "Quand il pleut à verse :",
       rainyDayItems: [
@@ -6980,7 +6980,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en juin',
       verdictHeading: 'Juin est-il une bonne période pour visiter ?',
       verdictParagraph:
-        "Seulement si beaucoup de pluie ne vous dérange pas. On vient pour la faune et les tortues.",
+        "Oui, si vous venez pour la faune. En juin, les tortues pondent à Gandoca, et le village est calme et bon marché.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'Points clés',
       takeawaysParagraph:
@@ -7007,7 +7007,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto piove?',
       rainParagraph:
-        "Aspettati pioggia quasi ogni giorno, spesso forte ma non continua. Questo mese una buona giacca antipioggia conta più che in qualsiasi altro.",
+        "Aspettati pioggia quasi ogni giorno, spesso forte ma non continua. Dopo un acquazzone la foresta si riempie di rane, ed è buona parte del motivo per cui giugno vale la pena. Porta una buona giacca antipioggia.",
       rainyDayIntro:
         "Quando diluvia:",
       rainyDayItems: [
@@ -7021,7 +7021,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a giugno',
       verdictHeading: 'Giugno è un buon periodo per visitare?',
       verdictParagraph:
-        "Solo se ti va bene tanta pioggia. I motivi per venire sono la fauna e le tartarughe.",
+        "Sì, se vieni per gli animali. A giugno le tartarughe nidificano a Gandoca, e il paese è tranquillo ed economico.",
       hubLinkText: 'Consulta la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -7048,7 +7048,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto chove?',
       rainParagraph:
-        "Conte com chuva quase todos os dias, muitas vezes forte, mas não contínua. Neste mês, uma boa capa de chuva importa mais do que em qualquer outro.",
+        "Conte com chuva quase todos os dias, muitas vezes forte, mas não contínua. Depois de um temporal a floresta se enche de rãs, e isso é boa parte do que faz junho valer a pena. Traga uma boa capa de chuva.",
       rainyDayIntro:
         "Quando cai forte:",
       rainyDayItems: [
@@ -7062,7 +7062,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde se hospedar em Puerto Viejo em junho',
       verdictHeading: 'Junho é uma boa época para visitar?',
       verdictParagraph:
-        "Só se você não se importar com muita chuva. A fauna e as tartarugas são os motivos para vir.",
+        "Sim, se você vem pela vida selvagem. Em junho as tartarugas desovam em Gandoca, e a cidade fica tranquila e barata.",
       hubLinkText: 'Veja o guia completo de clima mês a mês →',
       takeawaysHeading: 'Pontos principais',
       takeawaysParagraph:
@@ -7089,7 +7089,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'כמה גשם יורד?',
       rainParagraph:
-        "צפו לגשם ברוב הימים, לרוב חזק אבל לא רצוף. מעיל גשם טוב חשוב בחודש הזה יותר מבכל חודש אחר.",
+        "צפו לגשם ברוב הימים, לעתים קרובות חזק אבל לא רצוף. אחרי מטר היער מתמלא בצפרדעים, וזה חלק גדול ממה שהופך את יוני לשווה. הביאו מעיל גשם טוב.",
       rainyDayIntro:
         "כשיורד מבול:",
       rainyDayItems: [
@@ -7103,7 +7103,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'היכן להתארח בפוארטו ויאחו ביוני',
       verdictHeading: 'האם יוני הוא זמן טוב לבקר?',
       verdictParagraph:
-        "רק אם אתם בסדר עם הרבה גשם. חיות הבר והצבים הם הסיבות לבוא.",
+        "כן, אם באים בשביל חיות הבר. ביוני הצבים מקננים בגנדוקה, והעיירה שקטה וזולה.",
       hubLinkText: 'צפו במדריך מזג האוויר המלא חודש אחר חודש ←',
       takeawaysHeading: 'נקודות עיקריות',
       takeawaysParagraph:
@@ -7130,7 +7130,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'कितनी बारिश होती है?',
       rainParagraph:
-        "ज़्यादातर दिनों में बारिश की उम्मीद रखें, अक्सर तेज़, पर लगातार नहीं। इस महीने एक अच्छी रेन जैकेट किसी भी और महीने से ज़्यादा ज़रूरी है।",
+        "ज़्यादातर दिनों बारिश की उम्मीद रखें, अक्सर तेज़ लेकिन लगातार नहीं। बौछार के बाद जंगल मेंढकों से भर जाता है, और जून में आने की यह एक बड़ी वजह है। एक अच्छी रेन जैकेट साथ लाएं।",
       rainyDayIntro:
         "जब मूसलाधार बारिश हो:",
       rainyDayItems: [
@@ -7144,7 +7144,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'जून में पुएर्तो विएखो में कहाँ ठहरें',
       verdictHeading: 'क्या जून घूमने के लिए अच्छा समय है?',
       verdictParagraph:
-        "सिर्फ़ तब, जब आपको बहुत बारिश से कोई दिक्कत न हो। आने की वजह वन्यजीव और कछुए हैं।",
+        "हाँ, अगर आप वन्यजीवों के लिए आ रहे हैं। जून में गंडोका में कछुए अंडे देते हैं, और कस्बा शांत और सस्ता रहता है।",
       hubLinkText: 'महीने-दर-महीने पूरी मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -7171,7 +7171,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Hoeveel regent het?',
       rainParagraph:
-        "Reken op regen op de meeste dagen, vaak hevig maar niet aanhoudend. Een goede regenjas is deze maand belangrijker dan in welke andere maand ook.",
+        "Reken op regen op de meeste dagen, vaak hevig maar niet aan één stuk. Na een bui zit het bos vol kikkers, en dat is een groot deel van waarom juni de moeite waard is. Neem een goede regenjas mee.",
       rainyDayIntro:
         "Als het giet:",
       rainyDayItems: [
@@ -7185,7 +7185,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in juni',
       verdictHeading: 'Is juni een goede tijd voor een bezoek?',
       verdictParagraph:
-        "Alleen als je het goed vindt dat het veel regent. De dieren en de schildpadden zijn de reden om te komen.",
+        "Ja, als je voor de dieren komt. In juni nestelen schildpadden in Gandoca, en het dorp is rustig en goedkoop.",
       hubLinkText: 'Bekijk de volledige weergids maand voor maand →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -7228,7 +7228,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in July',
       verdictHeading: 'Is July a good time to visit?',
       verdictParagraph:
-        "It can be, if your plans are flexible. Book ahead if your dates fall in the school holidays.",
+        "Yes, if your plans can move with the weather: the beach on the sunny days, the Jaguar Rescue Center or a tour on the wet ones. Book ahead if your dates fall in the school holidays.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -7269,7 +7269,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en julio',
       verdictHeading: '¿Es julio una buena época para visitar?',
       verdictParagraph:
-        "Puede serlo, si tus planes son flexibles. Reserva con tiempo si tus fechas coinciden con las vacaciones escolares.",
+        "Sí, si tus planes se pueden mover según el tiempo: playa en los días de sol, el Jaguar Rescue Center o un tour en los de lluvia. Reserva con tiempo si tus fechas caen en vacaciones escolares.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -7310,7 +7310,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo man im Juli in Puerto Viejo übernachtet',
       verdictHeading: 'Ist der Juli eine gute Reisezeit?',
       verdictParagraph:
-        "Ja, wenn deine Pläne flexibel sind. Fallen deine Reisedaten in die Schulferien, buche früh.",
+        "Ja, wenn sich deine Pläne nach dem Wetter richten können: Strand an den sonnigen Tagen, das Jaguar Rescue Center oder eine Tour an den nassen. Buche früh, wenn deine Daten in die Schulferien fallen.",
       hubLinkText: 'Zum vollständigen Wetterführer Monat für Monat →',
       takeawaysHeading: 'Das Wichtigste in Kürze',
       takeawaysParagraph:
@@ -7351,7 +7351,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en juillet',
       verdictHeading: 'Juillet est-il une bonne période pour visiter ?',
       verdictParagraph:
-        "Ça peut l'être, si vos plans sont flexibles. Réservez tôt si vos dates tombent pendant les vacances scolaires.",
+        "Oui, si vos plans peuvent suivre la météo : la plage les jours de soleil, le Jaguar Rescue Center ou une excursion les jours de pluie. Réservez tôt si vos dates tombent pendant les vacances scolaires.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'À retenir',
       takeawaysParagraph:
@@ -7392,7 +7392,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a luglio',
       verdictHeading: 'Luglio è un buon periodo per visitare?',
       verdictParagraph:
-        "Può esserlo, se i tuoi piani sono flessibili. Prenota in anticipo se le tue date cadono durante le vacanze scolastiche.",
+        "Sì, se i tuoi piani possono seguire il meteo: mare nei giorni di sole, il Jaguar Rescue Center o un tour in quelli di pioggia. Prenota per tempo se le tue date cadono nelle vacanze scolastiche.",
       hubLinkText: 'Guarda la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -7433,7 +7433,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde ficar em Puerto Viejo em julho',
       verdictHeading: 'Julho é uma boa época para visitar?',
       verdictParagraph:
-        "Pode ser, se os seus planos forem flexíveis. Reserve com antecedência se as suas datas caírem nas férias escolares.",
+        "Sim, se os seus planos puderem acompanhar o tempo: praia nos dias de sol, o Jaguar Rescue Center ou um passeio nos dias de chuva. Reserve com antecedência se as suas datas caírem nas férias escolares.",
       hubLinkText: 'Ver o guia completo de clima mês a mês →',
       takeawaysHeading: 'Pontos-chave',
       takeawaysParagraph:
@@ -7474,7 +7474,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'היכן להתארח בפוארטו ויאחו ביולי',
       verdictHeading: 'האם יולי הוא זמן טוב לבקר?',
       verdictParagraph:
-        "יכול להיות, אם התוכניות שלכם גמישות. הזמינו מראש אם התאריכים שלכם נופלים בחופשת בתי הספר.",
+        "כן, אם התוכניות שלכם יכולות לזוז לפי מזג האוויר: חוף בימים השמשיים, ה-Jaguar Rescue Center או סיור בימים הגשומים. הזמינו מראש אם התאריכים שלכם נופלים בחופשת בתי הספר.",
       hubLinkText: 'צפה במדריך מזג האוויר המלא חודש אחר חודש ←',
       takeawaysHeading: 'נקודות עיקריות',
       takeawaysParagraph:
@@ -7515,7 +7515,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'जुलाई में पुएर्तो विएजो में कहाँ ठहरें',
       verdictHeading: 'क्या जुलाई घूमने का अच्छा समय है?',
       verdictParagraph:
-        "हो सकता है, अगर आपकी योजना लचीली है। अगर आपकी तारीखें स्कूली छुट्टियों में पड़ती हैं, तो पहले से बुक करें।",
+        "हाँ, अगर आपकी योजनाएं मौसम के हिसाब से बदल सकती हैं: धूप वाले दिनों में बीच, बारिश वाले दिनों में जगुआर रेस्क्यू सेंटर या कोई टूर। अगर आपकी तारीखें स्कूल की छुट्टियों में पड़ती हैं तो पहले से बुक करें।",
       hubLinkText: 'महीने-दर-महीने पूरा मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -7556,7 +7556,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in juli',
       verdictHeading: 'Is juli een goede tijd om te bezoeken?',
       verdictParagraph:
-        "Dat kan, als je plannen flexibel zijn. Boek op tijd als je data in de schoolvakantie vallen.",
+        "Ja, als je plannen kunnen meebewegen met het weer: strand op de zonnige dagen, het Jaguar Rescue Center of een tour op de natte. Boek vooruit als je data in de schoolvakantie vallen.",
       hubLinkText: 'Bekijk de volledige weergids maand voor maand →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -8698,7 +8698,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'How much does it rain?',
       rainParagraph:
-        "High. Plan for rain and treat sunny days as a bonus.",
+        "High, and it can rain for days. That rain is why the rivers and waterfalls are full and the jungle is at its greenest. Keep the beach for the clearer days and use the wet ones for the Jaguar Rescue Center, a park or a Bribri tour.",
       rainyDayIntro:
         "For the many wet days:",
       rainyDayItems: [
@@ -8712,7 +8712,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in November',
       verdictHeading: 'Is November a good time to visit?',
       verdictParagraph:
-        "Only if you want a quiet, cheap stay and do not mind a lot of rain. For the beach, come in September or October.",
+        "Yes, if you want to see this coast at its greenest, with the beaches mostly to yourself and low prices. Come ready for rain and plan around it.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -8739,7 +8739,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: '¿Cuánto llueve?',
       rainParagraph:
-        "Alta. Cuenta con lluvia y toma los días de sol como un regalo.",
+        "Alta, y puede llover varios días seguidos. Esa lluvia es la razón de que los ríos y las cataratas estén llenos y la selva esté más verde que nunca. Deja la playa para los días más despejados y usa los de lluvia para el Jaguar Rescue Center, un parque o un tour bribri.",
       rainyDayIntro:
         "Para los muchos días de lluvia:",
       rainyDayItems: [
@@ -8753,7 +8753,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en noviembre',
       verdictHeading: '¿Es noviembre una buena época para visitar?',
       verdictParagraph:
-        "Solo si buscas una estancia tranquila y barata y no te molesta mucha lluvia. Para playa, ven en septiembre u octubre.",
+        "Sí, si quieres ver esta costa en su momento más verde, con las playas casi para ti y precios bajos. Ven preparado para la lluvia y organízate alrededor de ella.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -8780,7 +8780,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Wie viel regnet es?',
       rainParagraph:
-        "Hoch. Planen Sie mit Regen und sehen Sie Sonnentage als Bonus.",
+        "Hoch, und es kann tagelang regnen. Genau deshalb sind Flüsse und Wasserfälle voll und der Dschungel so grün wie sonst nie. Heb dir den Strand für die klareren Tage auf und nutze die nassen für das Jaguar Rescue Center, einen Park oder eine Tour zu den Bribri.",
       rainyDayIntro:
         "Für die vielen nassen Tage:",
       rainyDayItems: [
@@ -8794,7 +8794,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo Sie im November in Puerto Viejo übernachten',
       verdictHeading: 'Ist der November eine gute Reisezeit?',
       verdictParagraph:
-        "Nur wenn Sie einen ruhigen, günstigen Aufenthalt suchen und viel Regen Sie nicht stört. Für den Strand kommen Sie besser im September oder Oktober.",
+        "Ja, wenn du diese Küste in ihrem grünsten Zustand sehen willst, mit fast leeren Stränden und niedrigen Preisen. Komm auf Regen eingestellt und plane drumherum.",
       hubLinkText: 'Zum vollständigen Wetterführer Monat für Monat →',
       takeawaysHeading: 'Das Wichtigste in Kürze',
       takeawaysParagraph:
@@ -8821,7 +8821,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Combien pleut-il ?',
       rainParagraph:
-        "Forte. Prévoyez de la pluie et voyez les jours de soleil comme un bonus.",
+        "Forte, et il peut pleuvoir plusieurs jours d'affilée. C'est grâce à cette pluie que les rivières et les cascades sont pleines et que la jungle est à son plus vert. Gardez la plage pour les jours plus dégagés et profitez des jours de pluie pour le Jaguar Rescue Center, un parc ou une excursion chez les Bribri.",
       rainyDayIntro:
         "Pour les nombreux jours de pluie :",
       rainyDayItems: [
@@ -8835,7 +8835,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en novembre',
       verdictHeading: 'Novembre est-il une bonne période pour visiter ?',
       verdictParagraph:
-        "Seulement si vous cherchez un séjour calme et bon marché et que beaucoup de pluie ne vous gêne pas. Pour la plage, venez en septembre ou en octobre.",
+        "Oui, si vous voulez voir cette côte quand elle est la plus verte, avec les plages presque pour vous et des prix bas. Venez prêt pour la pluie et organisez-vous en fonction.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'À retenir',
       takeawaysParagraph:
@@ -8862,7 +8862,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto piove?',
       rainParagraph:
-        "Alta. Mettiti in conto la pioggia e considera i giorni di sole un extra.",
+        "Alta, e può piovere per giorni. È per questa pioggia che i fiumi e le cascate sono pieni e la giungla è più verde che mai. Tieni il mare per i giorni più sereni e usa quelli di pioggia per il Jaguar Rescue Center, un parco o un tour in territorio Bribri.",
       rainyDayIntro:
         "Per i molti giorni di pioggia:",
       rainyDayItems: [
@@ -8876,7 +8876,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a novembre',
       verdictHeading: 'Novembre è un buon periodo per visitare?',
       verdictParagraph:
-        "Solo se vuoi un soggiorno tranquillo ed economico e non ti dispiace molta pioggia. Per la spiaggia, vieni a settembre o a ottobre.",
+        "Sì, se vuoi vedere questa costa quando è più verde, con le spiagge quasi tutte per te e prezzi bassi. Vieni preparato alla pioggia e organizzati in base a lei.",
       hubLinkText: 'Vedi la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -8903,7 +8903,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto chove?',
       rainParagraph:
-        "Alta. Planeje contando com chuva e considere os dias de sol um bônus.",
+        "Alta, e pode chover por dias. É por causa dessa chuva que os rios e as cachoeiras estão cheios e a selva está mais verde do que nunca. Deixe a praia para os dias mais abertos e use os de chuva para o Jaguar Rescue Center, um parque ou um passeio ao território bribri.",
       rainyDayIntro:
         "Para os muitos dias de chuva:",
       rainyDayItems: [
@@ -8917,7 +8917,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde se hospedar em Puerto Viejo em novembro',
       verdictHeading: 'Novembro é uma boa época para visitar?',
       verdictParagraph:
-        "Só se você quer uma estadia tranquila e barata e não se importa com muita chuva. Para praia, venha em setembro ou outubro.",
+        "Sim, se você quer ver esta costa no seu momento mais verde, com as praias quase só para você e preços baixos. Venha preparado para a chuva e planeje em volta dela.",
       hubLinkText: 'Ver o guia completo de clima mês a mês →',
       takeawaysHeading: 'Pontos principais',
       takeawaysParagraph:
@@ -8944,7 +8944,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'כמה יורד גשם?',
       rainParagraph:
-        "גבוה. תכננו לגשם והתייחסו לימי שמש כבונוס.",
+        "גבוה, ויכול לרדת גשם כמה ימים ברצף. בזכות הגשם הזה הנהרות והמפלים מלאים והג'ונגל ירוק יותר מתמיד. השאירו את החוף לימים הבהירים יותר, ובימים הגשומים לכו ל-Jaguar Rescue Center, לאחד הפארקים או לסיור בטריטוריה של הבריברי.",
       rainyDayIntro:
         "לימים הרטובים הרבים:",
       rainyDayItems: [
@@ -8958,7 +8958,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'היכן להתארח בפוארטו ויאחו בנובמבר',
       verdictHeading: 'האם נובמבר הוא זמן טוב לביקור?',
       verdictParagraph:
-        "רק אם אתם רוצים חופשה שקטה וזולה ולא אכפת לכם מהרבה גשם. לחוף, בואו בספטמבר או באוקטובר.",
+        "כן, אם רוצים לראות את החוף הזה בשיא הירוק שלו, עם חופים כמעט ריקים ומחירים נמוכים. בואו מוכנים לגשם ותכננו סביבו.",
       hubLinkText: 'צפו במדריך מזג האוויר המלא חודש אחר חודש →',
       takeawaysHeading: 'עיקרי הדברים',
       takeawaysParagraph:
@@ -8985,7 +8985,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'कितनी बारिश होती है?',
       rainParagraph:
-        "ज़्यादा। बारिश को ध्यान में रखकर योजना बनाएँ और धूप वाले दिनों को बोनस समझें।",
+        "ज़्यादा, और कई दिनों तक बारिश हो सकती है। इसी बारिश की वजह से नदियां और झरने भरे रहते हैं और जंगल सबसे हरा होता है। बीच को साफ़ दिनों के लिए रखें और बारिश वाले दिनों में जगुआर रेस्क्यू सेंटर, किसी पार्क या ब्रिब्री इलाके के टूर पर जाएं।",
       rainyDayIntro:
         "बारिश वाले कई दिनों के लिए:",
       rainyDayItems: [
@@ -8999,7 +8999,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'नवंबर में पुएर्तो वियेखो में कहाँ ठहरें',
       verdictHeading: 'क्या नवंबर घूमने के लिए अच्छा समय है?',
       verdictParagraph:
-        "सिर्फ़ तब, जब आप शांत, सस्ता ठहराव चाहते हैं और बहुत बारिश से आपको परेशानी नहीं है। समुद्र तट के लिए सितंबर या अक्टूबर में आएँ।",
+        "हाँ, अगर आप इस तट को उसके सबसे हरे रूप में देखना चाहते हैं, लगभग खाली बीच और कम दामों के साथ। बारिश के लिए तैयार होकर आएं और उसके हिसाब से योजना बनाएं।",
       hubLinkText: 'महीने-दर-महीने का पूरा मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -9026,7 +9026,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Hoeveel regent het?',
       rainParagraph:
-        "Hoog. Reken op regen en zie zonnige dagen als een meevaller.",
+        "Hoog, en het kan dagen achter elkaar regenen. Door die regen staan de rivieren en watervallen vol en is de jungle op zijn groenst. Bewaar het strand voor de helderdere dagen en gebruik de natte voor het Jaguar Rescue Center, een park of een tour bij de Bribri.",
       rainyDayIntro:
         "Voor de vele natte dagen:",
       rainyDayItems: [
@@ -9040,7 +9040,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in november',
       verdictHeading: 'Is november een goede tijd om te bezoeken?',
       verdictParagraph:
-        "Alleen als je een rustig, goedkoop verblijf wilt en veel regen niet erg vindt. Kom voor het strand in september of oktober.",
+        "Ja, als je deze kust op zijn groenst wilt zien, met de stranden bijna voor jezelf en lage prijzen. Kom voorbereid op regen en plan eromheen.",
       hubLinkText: 'Bekijk de volledige weergids maand voor maand →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -9069,7 +9069,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'How much does it rain?',
       rainParagraph:
-        "High. Expect several wet days a week, sometimes heavy.",
+        "High: several wet days a week, sometimes heavy. Plan the beach for the clearer days and keep the Jaguar Rescue Center or a tour for the wet ones.",
       rainyDayIntro:
         "For the wet days:",
       rainyDayItems: [
@@ -9083,7 +9083,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Where to stay in Puerto Viejo in December',
       verdictHeading: 'Is December a good time to visit?',
       verdictParagraph:
-        "If you want the holiday atmosphere and the surf, yes, but expect rain and book early. For calm beach weather, come in September or October.",
+        "Yes, for the holiday atmosphere and the best surf of the year. Pack a rain jacket, plan a few things for the rainy days and book early.",
       hubLinkText: 'See the full month-by-month weather guide →',
       takeawaysHeading: 'Key takeaways',
       takeawaysParagraph:
@@ -9110,7 +9110,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: '¿Cuánto llueve?',
       rainParagraph:
-        "Alta. Cuenta con varios días de lluvia por semana, a veces fuerte.",
+        "Alta: varios días de lluvia por semana, a veces fuerte. Planea la playa para los días más despejados y guarda el Jaguar Rescue Center o un tour para los de lluvia.",
       rainyDayIntro:
         "Para los días de lluvia:",
       rainyDayItems: [
@@ -9124,7 +9124,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dónde hospedarte en Puerto Viejo en diciembre',
       verdictHeading: '¿Es diciembre una buena época para visitar?',
       verdictParagraph:
-        "Si buscas ambiente de fiestas y surf, sí, pero cuenta con lluvia y reserva pronto. Para playa con el mar en calma, ven en septiembre u octubre.",
+        "Sí, por el ambiente de fiestas y las mejores olas del año. Trae una chaqueta para la lluvia, ten algunos planes para los días lluviosos y reserva pronto.",
       hubLinkText: 'Ver la guía completa del clima mes a mes →',
       takeawaysHeading: 'Puntos clave',
       takeawaysParagraph:
@@ -9151,7 +9151,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Wie viel regnet es?',
       rainParagraph:
-        "Hoch. Rechne mit mehreren nassen Tagen pro Woche, manchmal mit heftigem Regen.",
+        "Hoch: mehrere nasse Tage pro Woche, manchmal heftig. Plane den Strand für die klareren Tage und heb dir das Jaguar Rescue Center oder eine Tour für die nassen auf.",
       rainyDayIntro:
         "Für die nassen Tage:",
       rainyDayItems: [
@@ -9165,7 +9165,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Wo man im Dezember in Puerto Viejo übernachtet',
       verdictHeading: 'Ist der Dezember eine gute Reisezeit?',
       verdictParagraph:
-        "Wenn du Feiertagsstimmung und Surf suchst, ja, aber rechne mit Regen und buche früh. Für ruhiges Strandwetter komm im September oder Oktober.",
+        "Ja, wegen der Feiertagsstimmung und der besten Wellen des Jahres. Pack eine Regenjacke ein, plan ein paar Dinge für die Regentage und buche früh.",
       hubLinkText: 'Zum vollständigen Monat-für-Monat-Wetterguide →',
       takeawaysHeading: 'Das Wichtigste in Kürze',
       takeawaysParagraph:
@@ -9192,7 +9192,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Combien pleut-il ?',
       rainParagraph:
-        "Forte. Attendez-vous à plusieurs jours de pluie par semaine, parfois intense.",
+        "Forte : plusieurs jours de pluie par semaine, parfois intense. Prévoyez la plage pour les jours plus dégagés et gardez le Jaguar Rescue Center ou une excursion pour les jours de pluie.",
       rainyDayIntro:
         "Pour les jours de pluie :",
       rainyDayItems: [
@@ -9206,7 +9206,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Où loger à Puerto Viejo en décembre',
       verdictHeading: 'Décembre est-il une bonne période pour visiter ?',
       verdictParagraph:
-        "Si vous voulez l'ambiance des fêtes et le surf, oui, mais attendez-vous à de la pluie et réservez tôt. Pour une mer calme et du temps de plage, venez en septembre ou en octobre.",
+        "Oui, pour l'ambiance des fêtes et les meilleures vagues de l'année. Prenez une veste de pluie, prévoyez quelques activités pour les jours pluvieux et réservez tôt.",
       hubLinkText: 'Voir le guide météo complet mois par mois →',
       takeawaysHeading: 'Points clés',
       takeawaysParagraph:
@@ -9233,7 +9233,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto piove?',
       rainParagraph:
-        "Alta. Aspettati diversi giorni di pioggia a settimana, a volte forte.",
+        "Alta: diversi giorni di pioggia a settimana, a volte forte. Programma il mare per i giorni più sereni e tieni il Jaguar Rescue Center o un tour per quelli di pioggia.",
       rainyDayIntro:
         "Per i giorni di pioggia:",
       rainyDayItems: [
@@ -9247,7 +9247,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Dove alloggiare a Puerto Viejo a dicembre',
       verdictHeading: 'Dicembre è un buon periodo per visitare?',
       verdictParagraph:
-        "Se cerchi l'atmosfera delle feste e il surf, sì, ma aspettati pioggia e prenota presto. Per un tempo da spiaggia calmo, vieni a settembre o a ottobre.",
+        "Sì, per l'atmosfera delle feste e le onde migliori dell'anno. Porta una giacca antipioggia, tieni pronto qualche programma per i giorni di pioggia e prenota presto.",
       hubLinkText: 'Vedi la guida meteo completa mese per mese →',
       takeawaysHeading: 'Punti chiave',
       takeawaysParagraph:
@@ -9274,7 +9274,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Quanto chove?',
       rainParagraph:
-        "Alta. Conte com vários dias de chuva por semana, às vezes forte.",
+        "Alta: vários dias de chuva por semana, às vezes forte. Deixe a praia para os dias mais abertos e guarde o Jaguar Rescue Center ou um passeio para os de chuva.",
       rainyDayIntro:
         "Para os dias de chuva:",
       rainyDayItems: [
@@ -9288,7 +9288,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Onde se hospedar em Puerto Viejo em dezembro',
       verdictHeading: 'Dezembro é uma boa época para visitar?',
       verdictParagraph:
-        "Se você quer o clima de festas e o surfe, sim, mas conte com chuva e reserve cedo. Para tempo de praia calmo, venha em setembro ou outubro.",
+        "Sim, pelo clima de festas e pelas melhores ondas do ano. Traga uma capa de chuva, tenha alguns planos para os dias chuvosos e reserve cedo.",
       hubLinkText: 'Ver o guia completo de clima mês a mês →',
       takeawaysHeading: 'Principais conclusões',
       takeawaysParagraph:
@@ -9315,7 +9315,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'כמה גשם יורד?',
       rainParagraph:
-        "גבוה. צפו לכמה ימים רטובים בשבוע, לפעמים עם גשם חזק.",
+        "גבוה: כמה ימים גשומים בשבוע, לפעמים חזק. תכננו את החוף לימים הבהירים יותר ושמרו את ה-Jaguar Rescue Center או סיור לימים הגשומים.",
       rainyDayIntro:
         "לימים הרטובים:",
       rainyDayItems: [
@@ -9329,7 +9329,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'איפה להתארח בפוארטו ויאחו בדצמבר',
       verdictHeading: 'האם דצמבר הוא זמן טוב לביקור?',
       verdictParagraph:
-        "אם אתם רוצים את אווירת החגים ואת הגלישה, כן, אבל צפו לגשם והזמינו מוקדם. למזג אוויר רגוע של חוף, בואו בספטמבר או באוקטובר.",
+        "כן, בשביל אווירת החגים והגלים הטובים ביותר של השנה. הביאו מעיל גשם, תכננו כמה דברים לימים הגשומים והזמינו מוקדם.",
       hubLinkText: 'למדריך מזג האוויר המלא חודש אחר חודש →',
       takeawaysHeading: 'נקודות עיקריות',
       takeawaysParagraph:
@@ -9356,7 +9356,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'कितनी बारिश होती है?',
       rainParagraph:
-        "ज़्यादा। हफ़्ते में कई दिन बारिश की उम्मीद रखें, कभी-कभी तेज़।",
+        "ज़्यादा: हफ्ते में कई दिन बारिश, कभी-कभी तेज़। बीच साफ़ दिनों के लिए रखें और बारिश वाले दिनों के लिए जगुआर रेस्क्यू सेंटर या कोई टूर।",
       rainyDayIntro:
         "बारिश वाले दिनों के लिए:",
       rainyDayItems: [
@@ -9370,7 +9370,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'दिसंबर में प्यूर्टो विएखो में कहां ठहरें',
       verdictHeading: 'क्या दिसंबर घूमने का अच्छा समय है?',
       verdictParagraph:
-        "अगर आप छुट्टियों का माहौल और सर्फिंग चाहते हैं, तो हाँ, पर बारिश की उम्मीद रखें और जल्दी बुक करें। शांत समुद्र तट वाले मौसम के लिए सितंबर या अक्टूबर में आएँ।",
+        "हाँ, त्योहारों के माहौल और साल की सबसे अच्छी लहरों के लिए। रेन जैकेट साथ रखें, बारिश वाले दिनों के लिए कुछ योजनाएं बना लें और जल्दी बुक करें।",
       hubLinkText: 'पूरा महीने-दर-महीने मौसम गाइड देखें →',
       takeawaysHeading: 'मुख्य बातें',
       takeawaysParagraph:
@@ -9397,7 +9397,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       ],
       rainHeading: 'Hoeveel regent het?',
       rainParagraph:
-        "Hoog. Reken op meerdere natte dagen per week, soms met hevige regen.",
+        "Hoog: een paar natte dagen per week, soms hevig. Plan het strand op de helderdere dagen en bewaar het Jaguar Rescue Center of een tour voor de natte.",
       rainyDayIntro:
         "Voor de natte dagen:",
       rainyDayItems: [
@@ -9411,7 +9411,7 @@ const monthlyWeather: Partial<Record<MonthKey, Partial<Record<Locale, MonthlyWea
       stayRecommendationTitle: 'Waar te verblijven in Puerto Viejo in december',
       verdictHeading: 'Is december een goede tijd om te bezoeken?',
       verdictParagraph:
-        "Wil je de sfeer van de feestdagen en de golven, dan ja, maar reken op regen en boek vroeg. Voor kalm strandweer kom je in september of oktober.",
+        "Ja, voor de feestsfeer en de beste golven van het jaar. Neem een regenjas mee, bedenk een paar dingen voor de regendagen en boek vroeg.",
       hubLinkText: 'Bekijk de volledige maand-voor-maand weergids →',
       takeawaysHeading: 'Belangrijkste punten',
       takeawaysParagraph:
@@ -9450,6 +9450,134 @@ export const weatherSeptemberContent = (locale: Locale): MonthlyWeatherContent =
 export const weatherOctoberContent = (locale: Locale): MonthlyWeatherContent => monthlyWeatherContent('october', locale);
 export const weatherNovemberContent = (locale: Locale): MonthlyWeatherContent => monthlyWeatherContent('november', locale);
 export const weatherDecemberContent = (locale: Locale): MonthlyWeatherContent => monthlyWeatherContent('december', locale);
+
+/**
+ * "Rain is part of the Caribbean" section, shared by the twelve monthly
+ * weather pages and the weather hub. The copy presents the rain as the reason
+ * the coast is green and full of animals, then gives the two local ways of
+ * guessing the next day: the forecast app the hosts use, and the rule that a
+ * night of heavy rain is usually followed by a better day. The hub already
+ * links forecast apps in its own section, so it renders without appParagraph.
+ */
+export interface RainyCaribbeanContent {
+  heading: string;
+  paragraphs: [string, string];
+  forecastHeading: string;
+  appParagraph: React.ReactNode;
+  patternParagraph: string;
+}
+
+const MSN_WEATHER_EN = 'https://www.msn.com/en-us/weather/forecast/in-Puerto-Viejo,Limon';
+const MSN_WEATHER_ES = 'https://www.msn.com/es-xl/el-tiempo/pronostico/in-Puerto-Viejo,Limon';
+const msnLink = (href: string) => (
+  <a href={href} target="_blank" rel="noopener noreferrer">Microsoft Weather</a>
+);
+
+const rainyCaribbean: Partial<Record<Locale, RainyCaribbeanContent>> = {
+  en: {
+    heading: 'Rain is part of the Caribbean',
+    paragraphs: [
+      "The jungle around Puerto Viejo is this green because it rains here, often and all year. You can't have one without the other. Enjoying the Caribbean properly means enjoying some rainy days too.",
+      "When it rains, animals come out more and the forest is at its best. It may not be a beach day, but it is a good one for the Jaguar Rescue Center or a walk in Cahuita National Park. You can also join a tour in Bribri territory to learn about cacao and traditional medicine.",
+    ],
+    forecastHeading: "Guessing tomorrow's weather",
+    appParagraph: <>We check {msnLink(MSN_WEATHER_EN)} every day. Of the forecasts we have tried, it is the one that gets Puerto Viejo right most often.</>,
+    patternParagraph:
+      "Local patterns help too. If it rained hard during the night, the next day is usually better, so that is the morning to plan the beach. If the forecast shows a wet day, keep it for the rescue center, a park or a tour.",
+  },
+  es: {
+    heading: 'La lluvia es parte del Caribe',
+    paragraphs: [
+      'La selva alrededor de Puerto Viejo es así de verde porque aquí llueve, seguido y todo el año. No se puede tener una cosa sin la otra. Disfrutar del Caribe de verdad también es disfrutar algunos días de lluvia.',
+      'Cuando llueve, los animales salen más y el bosque se ve en su mejor momento. Quizá no sea día de playa, pero sí uno bueno para el Jaguar Rescue Center o para caminar por el Parque Nacional Cahuita. También puedes hacer un tour en territorio bribri para aprender sobre el cacao y la medicina tradicional.',
+    ],
+    forecastHeading: 'Cómo adivinar el tiempo de mañana',
+    appParagraph: <>Nosotros revisamos {msnLink(MSN_WEATHER_ES)} todos los días. De los pronósticos que hemos probado, es el que más acierta con Puerto Viejo.</>,
+    patternParagraph:
+      'Los patrones locales también ayudan. Si llovió fuerte durante la noche, el día siguiente suele ser mejor, así que esa es la mañana para planear la playa. Si el pronóstico marca un día de lluvia, guárdalo para el centro de rescate, un parque o un tour.',
+  },
+  de: {
+    heading: 'Regen gehört zur Karibik',
+    paragraphs: [
+      'Der Dschungel rund um Puerto Viejo ist so grün, weil es hier oft und das ganze Jahr über regnet. Das eine gibt es nicht ohne das andere. Wer die Karibik richtig erleben will, erlebt auch ein paar Regentage.',
+      'Bei Regen kommen mehr Tiere heraus, und der Wald zeigt sich von seiner besten Seite. Vielleicht ist es kein Strandtag, aber ein guter Tag für das Jaguar Rescue Center oder eine Wanderung im Nationalpark Cahuita. Du kannst auch eine Tour ins Gebiet der Bribri machen und mehr über Kakao und traditionelle Medizin erfahren.',
+    ],
+    forecastHeading: 'Wie das Wetter morgen wird',
+    appParagraph: <>Wir schauen jeden Tag auf {msnLink(MSN_WEATHER_EN)}. Von allen Vorhersagen, die wir ausprobiert haben, liegt sie für Puerto Viejo am häufigsten richtig.</>,
+    patternParagraph:
+      'Auch die lokalen Muster helfen. Hat es nachts stark geregnet, wird der nächste Tag meistens besser, also plane an diesem Morgen den Strand. Zeigt die Vorhersage einen nassen Tag, heb ihn dir für die Auffangstation, einen Park oder eine Tour auf.',
+  },
+  fr: {
+    heading: 'La pluie fait partie des Caraïbes',
+    paragraphs: [
+      "Si la jungle autour de Puerto Viejo est aussi verte, c'est parce qu'il pleut ici, souvent et toute l'année. L'un ne va pas sans l'autre. Profiter vraiment des Caraïbes, c'est aussi profiter de quelques jours de pluie.",
+      "Quand il pleut, les animaux sortent davantage et la forêt est à son meilleur. Ce n'est peut-être pas un jour de plage, mais c'est un bon jour pour le Jaguar Rescue Center ou une balade dans le parc national de Cahuita. Vous pouvez aussi faire une excursion en territoire bribri pour découvrir le cacao et la médecine traditionnelle.",
+    ],
+    forecastHeading: 'Deviner le temps du lendemain',
+    appParagraph: <>Nous consultons {msnLink(MSN_WEATHER_EN)} tous les jours. Parmi les prévisions que nous avons essayées, c'est celle qui voit juste le plus souvent pour Puerto Viejo.</>,
+    patternParagraph:
+      "Les tendances locales aident aussi. S'il a beaucoup plu pendant la nuit, le lendemain est en général meilleur : c'est le matin à réserver pour la plage. Si les prévisions annoncent une journée pluvieuse, gardez-la pour le centre de sauvetage, un parc ou une excursion.",
+  },
+  it: {
+    heading: 'La pioggia fa parte del Caribe',
+    paragraphs: [
+      "La giungla intorno a Puerto Viejo è così verde perché qui piove, spesso e tutto l'anno. Non c'è l'una senza l'altra. Per goderti davvero il Caribe devi goderti anche qualche giorno di pioggia.",
+      'Quando piove gli animali escono di più e la foresta dà il meglio di sé. Magari non è una giornata da mare, ma è una buona giornata per il Jaguar Rescue Center o per una camminata nel Parco Nazionale di Cahuita. Puoi anche fare un tour nel territorio Bribri per conoscere il cacao e la medicina tradizionale.',
+    ],
+    forecastHeading: 'Come capire che tempo farà domani',
+    appParagraph: <>Noi guardiamo {msnLink(MSN_WEATHER_EN)} ogni giorno. Tra le previsioni che abbiamo provato, è quella che ci azzecca più spesso su Puerto Viejo.</>,
+    patternParagraph:
+      'Aiutano anche i segnali locali. Se di notte ha piovuto forte, il giorno dopo di solito è migliore, quindi è la mattina giusta per il mare. Se le previsioni danno una giornata di pioggia, tienila per il centro di recupero, un parco o un tour.',
+  },
+  pt: {
+    heading: 'A chuva faz parte do Caribe',
+    paragraphs: [
+      'A selva ao redor de Puerto Viejo é verde assim porque aqui chove, com frequência e o ano todo. Uma coisa não existe sem a outra. Aproveitar o Caribe de verdade também é aproveitar alguns dias de chuva.',
+      'Quando chove, os animais aparecem mais e a floresta fica no seu melhor. Talvez não seja dia de praia, mas é um bom dia para o Jaguar Rescue Center ou para uma caminhada no Parque Nacional Cahuita. Você também pode fazer um passeio ao território bribri para conhecer o cacau e a medicina tradicional.',
+    ],
+    forecastHeading: 'Como adivinhar o tempo de amanhã',
+    appParagraph: <>Nós olhamos o {msnLink(MSN_WEATHER_EN)} todos os dias. Das previsões que já testamos, é a que mais acerta em Puerto Viejo.</>,
+    patternParagraph:
+      'Os padrões locais também ajudam. Se choveu forte durante a noite, o dia seguinte costuma ser melhor, então essa é a manhã para planejar a praia. Se a previsão mostrar um dia de chuva, guarde-o para o centro de resgate, um parque ou um passeio.',
+  },
+  he: {
+    heading: 'הגשם הוא חלק מהקריביים',
+    paragraphs: [
+      'הג\'ונגל סביב פוארטו ויחו ירוק כל כך כי יורד כאן גשם, הרבה ולאורך כל השנה. אין אחד בלי השני. כדי ליהנות באמת מהקריביים צריך ליהנות גם מכמה ימי גשם.',
+      'כשיורד גשם, החיות יוצאות יותר והיער במיטבו. אולי זה לא יום לחוף, אבל זה יום טוב ל-Jaguar Rescue Center או להליכה בפארק הלאומי קאוויטה. אפשר גם לצאת לסיור בטריטוריה של הבריברי וללמוד על קקאו ועל רפואה מסורתית.',
+    ],
+    forecastHeading: 'איך לנחש את מזג האוויר של מחר',
+    appParagraph: <>אנחנו בודקים את {msnLink(MSN_WEATHER_EN)} כל יום. מכל התחזיות שניסינו, היא זו שצודקת הכי הרבה לגבי פוארטו ויחו.</>,
+    patternParagraph:
+      'גם הסימנים המקומיים עוזרים. אם ירד גשם חזק בלילה, היום שאחרי בדרך כלל טוב יותר, אז זה הבוקר לתכנן את החוף. אם התחזית מראה יום גשום, שמרו אותו למרכז ההצלה, לפארק או לסיור.',
+  },
+  hi: {
+    heading: 'बारिश कैरिबियन का हिस्सा है',
+    paragraphs: [
+      'प्वेर्तो वियेहो के आसपास का जंगल इतना हरा इसलिए है क्योंकि यहां बारिश होती है, अक्सर और पूरे साल। एक के बिना दूसरा नहीं मिलता। कैरिबियन का सच में मज़ा लेना है तो कुछ बारिश वाले दिनों का भी मज़ा लेना होगा।',
+      'बारिश में जानवर ज़्यादा बाहर आते हैं और जंगल अपने सबसे अच्छे रूप में होता है। शायद वह बीच का दिन न हो, लेकिन जगुआर रेस्क्यू सेंटर जाने या काहुइटा राष्ट्रीय उद्यान में पैदल घूमने के लिए अच्छा दिन है। आप ब्रिब्री इलाके का टूर भी कर सकते हैं और कोको और पारंपरिक चिकित्सा के बारे में जान सकते हैं।',
+    ],
+    forecastHeading: 'कल का मौसम कैसे भांपें',
+    appParagraph: <>हम हर दिन {msnLink(MSN_WEATHER_EN)} देखते हैं। जितने पूर्वानुमान हमने आज़माए हैं, उनमें प्वेर्तो वियेहो के लिए यही सबसे ज़्यादा बार सही निकलता है।</>,
+    patternParagraph:
+      'स्थानीय संकेत भी काम आते हैं। अगर रात में तेज़ बारिश हुई हो, तो अगला दिन आम तौर पर बेहतर होता है, इसलिए बीच के लिए वही सुबह चुनें। अगर पूर्वानुमान में बारिश वाला दिन दिखे, तो उसे रेस्क्यू सेंटर, किसी पार्क या टूर के लिए रखें।',
+  },
+  nl: {
+    heading: 'Regen hoort bij de Caribische kust',
+    paragraphs: [
+      'De jungle rond Puerto Viejo is zo groen omdat het hier regent, vaak en het hele jaar door. Het een gaat niet zonder het ander. Wie echt van de Caribische kust wil genieten, geniet ook van een paar regendagen.',
+      'Als het regent, komen er meer dieren tevoorschijn en ziet het bos er op zijn best uit. Misschien is het geen stranddag, maar wel een goede dag voor het Jaguar Rescue Center of een wandeling in Nationaal Park Cahuita. Je kunt ook een tour doen in het gebied van de Bribri en meer leren over cacao en traditionele geneeskunde.',
+    ],
+    forecastHeading: 'Hoe wordt het morgen?',
+    appParagraph: <>Wij kijken elke dag op {msnLink(MSN_WEATHER_EN)}. Van alle verwachtingen die we hebben geprobeerd, zit die voor Puerto Viejo het vaakst goed.</>,
+    patternParagraph:
+      "Lokale patronen helpen ook. Heeft het 's nachts hard geregend, dan is de volgende dag meestal beter, dus plan op die ochtend het strand. Geeft de verwachting een natte dag, bewaar die dan voor het opvangcentrum, een park of een tour.",
+  },
+};
+
+export function rainyCaribbeanContent(locale: Locale): RainyCaribbeanContent {
+  return rainyCaribbean[locale] ?? rainyCaribbean.en!;
+}
 
 /* ------------------------------------------------------------------ *
  * San José → Puerto Viejo — transport decision guide
@@ -9526,7 +9654,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Public bus (MEPE)', cost: '~$11-13', time: '~5-6 hrs', comfort: 'Basic', bestFor: 'Budget travellers' },
       { option: 'Shared shuttle', cost: '~$60-95', time: '~5 hrs', comfort: 'Comfortable', bestFor: 'Solo & couples, door-to-door' },
-      { option: 'Private transfer', cost: '$280 / vehicle', time: '~4.5 hrs', comfort: 'High', bestFor: 'Groups, families, luggage' },
+      { option: 'Private transfer', cost: '$300 / vehicle', time: '~4.5 hrs', comfort: 'High', bestFor: 'Groups, families, luggage' },
       { option: 'Flight + transfer', cost: '~$125-250', time: '~2.5-3 hrs', comfort: 'High', bestFor: 'Saving time' },
     ],
     busHeading: 'Option 1: the public bus (cheapest)',
@@ -9542,12 +9670,12 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Option 3: private transfer',
     transferParagraphs: [
-      'A private transfer is your own vehicle and driver, door to door, on your schedule. For a group of four it costs about the same per person as a shared shuttle (US$280 covers up to four people), and it is the most comfortable choice if you have a lot of luggage or want to stop along the way.',
+      'A private transfer is your own vehicle and driver, door to door, on your schedule. For a group of four it costs about the same per person as a shared shuttle (US$300 covers up to four people), and it is the most comfortable choice if you have a lot of luggage or want to stop along the way.',
       'We can arrange a private transfer for your stay with us. Just ask, and we will sort out the route, timing and price so your arrival is stress-free.',
     ],
     flightHeading: 'Option 4: domestic flight (fastest)',
     flightParagraphs: [
-      'If time matters more than money, you can fly. Domestic airlines link San José (SJO) with Limón in about 40 minutes, and from Limón it is a short transfer (around an hour) to Puerto Viejo.',
+      'If time matters more than money, you can fly. Domestic airlines link San José (SJO) with Limón in about 45 minutes, and from Limón it is a short transfer (around an hour) to Puerto Viejo.',
       'It is the quickest way to cross the country, and you get an aerial view of the rainforest on the way. You just add a transfer at the Limón end.',
     ],
     flightLinkText: 'Read our guide to reaching Puerto Viejo by plane →',
@@ -9588,7 +9716,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Bus público (MEPE)', cost: '~$11-13', time: '~5-6 h', comfort: 'Básica', bestFor: 'Viajeros con presupuesto ajustado' },
       { option: 'Shuttle compartido', cost: '~$60-95', time: '~5 h', comfort: 'Cómoda', bestFor: 'Solos y parejas, puerta a puerta' },
-      { option: 'Transfer privado', cost: '$280 / vehículo', time: '~4.5 h', comfort: 'Alta', bestFor: 'Grupos, familias, equipaje' },
+      { option: 'Transfer privado', cost: '$300 / vehículo', time: '~4.5 h', comfort: 'Alta', bestFor: 'Grupos, familias, equipaje' },
       { option: 'Vuelo + transfer', cost: '~$125-250', time: '~2.5-3 h', comfort: 'Alta', bestFor: 'Ahorrar tiempo' },
     ],
     busHeading: 'Opción 1: el bus público (lo más barato)',
@@ -9604,12 +9732,12 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Opción 3: transfer privado',
     transferParagraphs: [
-      'Un transfer privado es tu propio vehículo y chofer, puerta a puerta y a tu horario. Para un grupo de cuatro cuesta por persona más o menos lo mismo que un shuttle compartido (US$280 cubren hasta cuatro personas), y es la opción más cómoda si llevas mucho equipaje o quieres parar por el camino.',
+      'Un transfer privado es tu propio vehículo y chofer, puerta a puerta y a tu horario. Para un grupo de cuatro cuesta por persona más o menos lo mismo que un shuttle compartido (US$300 cubren hasta cuatro personas), y es la opción más cómoda si llevas mucho equipaje o quieres parar por el camino.',
       'Podemos organizar un transfer privado para tu estadía con nosotros. Solo pídelo y nos encargamos de la ruta, el horario y el precio para que tu llegada sea sin estrés.',
     ],
     flightHeading: 'Opción 4: vuelo doméstico (lo más rápido)',
     flightParagraphs: [
-      'Si el tiempo importa más que el dinero, puedes volar. Las aerolíneas domésticas conectan San José (SJO) con Limón en unos 40 minutos, y desde Limón es un transfer corto (alrededor de una hora) hasta Puerto Viejo.',
+      'Si el tiempo importa más que el dinero, puedes volar. Las aerolíneas domésticas conectan San José (SJO) con Limón en unos 45 minutos, y desde Limón es un transfer corto (alrededor de una hora) hasta Puerto Viejo.',
       'Es la forma más rápida de cruzar el país, y de paso ves la selva desde el aire. Solo añades un transfer en Limón.',
     ],
     flightLinkText: 'Lee nuestra guía para llegar a Puerto Viejo en avión →',
@@ -9650,7 +9778,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Öffentlicher Bus (MEPE)', cost: '~$11-13', time: '~5-6 Std.', comfort: 'Einfach', bestFor: 'Budgetreisende' },
       { option: 'Sammelshuttle', cost: '~$60-95', time: '~5 Std.', comfort: 'Komfortabel', bestFor: 'Alleinreisende & Paare, Tür zu Tür' },
-      { option: 'Privattransfer', cost: '$280 / Fahrzeug', time: '~4.5 Std.', comfort: 'Hoch', bestFor: 'Gruppen, Familien, Gepäck' },
+      { option: 'Privattransfer', cost: '$300 / Fahrzeug', time: '~4.5 Std.', comfort: 'Hoch', bestFor: 'Gruppen, Familien, Gepäck' },
       { option: 'Flug + Transfer', cost: '~$125-250', time: '~2.5-3 Std.', comfort: 'Hoch', bestFor: 'Zeit sparen' },
     ],
     busHeading: 'Option 1: Der öffentliche Bus (am günstigsten)',
@@ -9666,12 +9794,12 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Option 3: Privattransfer',
     transferParagraphs: [
-      'Ein Privattransfer ist dein eigenes Fahrzeug mit Fahrer, von Tür zu Tür und nach deinem Zeitplan. Für eine Gruppe von vier Personen kostet er pro Kopf etwa so viel wie ein Sammelshuttle (US$280 gelten für bis zu vier Personen), und er ist die bequemste Option, wenn du viel Gepäck hast oder unterwegs anhalten möchtest.',
+      'Ein Privattransfer ist dein eigenes Fahrzeug mit Fahrer, von Tür zu Tür und nach deinem Zeitplan. Für eine Gruppe von vier Personen kostet er pro Kopf etwa so viel wie ein Sammelshuttle (US$300 gelten für bis zu vier Personen), und er ist die bequemste Option, wenn du viel Gepäck hast oder unterwegs anhalten möchtest.',
       'Wir organisieren gern einen Privattransfer für deinen Aufenthalt bei uns. Frag einfach, und wir kümmern uns um Route, Zeit und Preis, damit deine Ankunft stressfrei verläuft.',
     ],
     flightHeading: 'Option 4: Inlandsflug (am schnellsten)',
     flightParagraphs: [
-      'Wenn Zeit wichtiger ist als Geld, kannst du fliegen. Inlandsfluggesellschaften verbinden San José (SJO) in etwa 40 Minuten mit Limón, und von Limón ist es ein kurzer Transfer (rund eine Stunde) nach Puerto Viejo.',
+      'Wenn Zeit wichtiger ist als Geld, kannst du fliegen. Inlandsfluggesellschaften verbinden San José (SJO) in etwa 45 Minuten mit Limón, und von Limón ist es ein kurzer Transfer (rund eine Stunde) nach Puerto Viejo.',
       'Es ist die schnellste Art, das Land zu durchqueren, und du siehst dabei den Regenwald aus der Luft. Du fügst nur einen Transfer ab Limón hinzu.',
     ],
     flightLinkText: 'Lies unseren Leitfaden, wie du Puerto Viejo mit dem Flugzeug erreichst →',
@@ -9712,7 +9840,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Bus public (MEPE)', cost: '~$11-13', time: '~5-6 h', comfort: 'Basique', bestFor: 'Voyageurs à petit budget' },
       { option: 'Navette partagée', cost: '~$60-95', time: '~5 h', comfort: 'Confortable', bestFor: 'Solos & couples, porte à porte' },
-      { option: 'Transfert privé', cost: '$280 / véhicule', time: '~4.5 h', comfort: 'Élevé', bestFor: 'Groupes, familles, bagages' },
+      { option: 'Transfert privé', cost: '$300 / véhicule', time: '~4.5 h', comfort: 'Élevé', bestFor: 'Groupes, familles, bagages' },
       { option: 'Vol + transfert', cost: '~$125-250', time: '~2.5-3 h', comfort: 'Élevé', bestFor: 'Gagner du temps' },
     ],
     busHeading: 'Option 1 : le bus public (le moins cher)',
@@ -9728,12 +9856,12 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Option 3 : transfert privé',
     transferParagraphs: [
-      'Un transfert privé, c’est votre propre véhicule avec chauffeur, de porte à porte et à votre rythme. Pour un groupe de quatre, il revient à peu près au même prix par personne qu’une navette partagée (US$280 pour quatre personnes maximum), et c’est l’option la plus confortable si vous avez beaucoup de bagages ou voulez vous arrêter en chemin.',
+      'Un transfert privé, c’est votre propre véhicule avec chauffeur, de porte à porte et à votre rythme. Pour un groupe de quatre, il revient à peu près au même prix par personne qu’une navette partagée (US$300 pour quatre personnes maximum), et c’est l’option la plus confortable si vous avez beaucoup de bagages ou voulez vous arrêter en chemin.',
       'Nous pouvons organiser un transfert privé pour votre séjour chez nous. Demandez-nous, et nous nous occupons de l’itinéraire, des horaires et du prix pour que votre arrivée soit sans stress.',
     ],
     flightHeading: 'Option 4 : vol intérieur (le plus rapide)',
     flightParagraphs: [
-      'Si le temps compte plus que l’argent, vous pouvez prendre l’avion. Les compagnies intérieures relient San José (SJO) à Limón en environ 40 minutes, et depuis Limón, un court transfert (environ une heure) vous mène à Puerto Viejo.',
+      'Si le temps compte plus que l’argent, vous pouvez prendre l’avion. Les compagnies intérieures relient San José (SJO) à Limón en environ 45 minutes, et depuis Limón, un court transfert (environ une heure) vous mène à Puerto Viejo.',
       'C’est le moyen le plus rapide de traverser le pays, et vous voyez la forêt tropicale d’en haut au passage. Il suffit d’ajouter un transfert côté Limón.',
     ],
     flightLinkText: 'Lisez notre guide pour rejoindre Puerto Viejo en avion →',
@@ -9774,7 +9902,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Bus pubblico (MEPE)', cost: '~$11-13', time: '~5-6 h', comfort: 'Essenziale', bestFor: 'Viaggiatori con budget ridotto' },
       { option: 'Navetta condivisa', cost: '~$60-95', time: '~5 h', comfort: 'Comodo', bestFor: 'Singoli e coppie, porta a porta' },
-      { option: 'Transfer privato', cost: '$280 / veicolo', time: '~4.5 h', comfort: 'Alto', bestFor: 'Gruppi, famiglie, bagagli' },
+      { option: 'Transfer privato', cost: '$300 / veicolo', time: '~4.5 h', comfort: 'Alto', bestFor: 'Gruppi, famiglie, bagagli' },
       { option: 'Volo + transfer', cost: '~$125-250', time: '~2.5-3 h', comfort: 'Alto', bestFor: 'Risparmiare tempo' },
     ],
     busHeading: 'Opzione 1: il bus pubblico (il più economico)',
@@ -9790,12 +9918,12 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Opzione 3: transfer privato',
     transferParagraphs: [
-      'Un transfer privato è il tuo veicolo con autista, porta a porta e secondo i tuoi orari. Per un gruppo di quattro costa a persona più o meno quanto una navetta condivisa (US$280 valgono fino a quattro persone), ed è l’opzione più comoda se hai molti bagagli o vuoi fermarti lungo il percorso.',
+      'Un transfer privato è il tuo veicolo con autista, porta a porta e secondo i tuoi orari. Per un gruppo di quattro costa a persona più o meno quanto una navetta condivisa (US$300 valgono fino a quattro persone), ed è l’opzione più comoda se hai molti bagagli o vuoi fermarti lungo il percorso.',
       'Possiamo organizzare un transfer privato per il tuo soggiorno con noi. Basta chiederlo e pensiamo noi a percorso, orari e prezzo, così il tuo arrivo è senza stress.',
     ],
     flightHeading: 'Opzione 4: volo interno (il più veloce)',
     flightParagraphs: [
-      'Se il tempo conta più del denaro, puoi volare. Le compagnie interne collegano San José (SJO) con Limón in circa 40 minuti, e da Limón è un breve transfer (circa un’ora) fino a Puerto Viejo.',
+      'Se il tempo conta più del denaro, puoi volare. Le compagnie interne collegano San José (SJO) con Limón in circa 45 minuti, e da Limón è un breve transfer (circa un’ora) fino a Puerto Viejo.',
       'È il modo più rapido per attraversare il paese e ti fa vedere la foresta pluviale dall’alto. Basta aggiungere un transfer dal lato di Limón.',
     ],
     flightLinkText: 'Leggi la nostra guida per raggiungere Puerto Viejo in aereo →',
@@ -9836,7 +9964,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Ônibus público (MEPE)', cost: '~$11-13', time: '~5-6 h', comfort: 'Básico', bestFor: 'Viajantes com orçamento apertado' },
       { option: 'Shuttle compartilhado', cost: '~$60-95', time: '~5 h', comfort: 'Confortável', bestFor: 'Sozinhos e casais, porta a porta' },
-      { option: 'Transfer privado', cost: '$280 / veículo', time: '~4.5 h', comfort: 'Alto', bestFor: 'Grupos, famílias, bagagem' },
+      { option: 'Transfer privado', cost: '$300 / veículo', time: '~4.5 h', comfort: 'Alto', bestFor: 'Grupos, famílias, bagagem' },
       { option: 'Voo + transfer', cost: '~$125-250', time: '~2.5-3 h', comfort: 'Alto', bestFor: 'Economizar tempo' },
     ],
     busHeading: 'Opção 1: o ônibus público (mais barato)',
@@ -9852,12 +9980,12 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Opção 3: transfer privado',
     transferParagraphs: [
-      'Um transfer privado é o seu próprio veículo com motorista, porta a porta e no seu horário. Para um grupo de quatro custa por pessoa mais ou menos o mesmo que um shuttle compartilhado (US$280 cobrem até quatro pessoas), e é a opção mais confortável se você leva muita bagagem ou quer parar pelo caminho.',
+      'Um transfer privado é o seu próprio veículo com motorista, porta a porta e no seu horário. Para um grupo de quatro custa por pessoa mais ou menos o mesmo que um shuttle compartilhado (US$300 cobrem até quatro pessoas), e é a opção mais confortável se você leva muita bagagem ou quer parar pelo caminho.',
       'Podemos organizar um transfer privado para a sua estadia conosco. É só pedir, e cuidamos da rota, do horário e do preço para que a sua chegada seja sem estresse.',
     ],
     flightHeading: 'Opção 4: voo doméstico (mais rápido)',
     flightParagraphs: [
-      'Se o tempo importa mais que o dinheiro, você pode voar. As companhias domésticas ligam San José (SJO) a Limón em cerca de 40 minutos, e de Limón é um transfer curto (por volta de uma hora) até Puerto Viejo.',
+      'Se o tempo importa mais que o dinheiro, você pode voar. As companhias domésticas ligam San José (SJO) a Limón em cerca de 45 minutos, e de Limón é um transfer curto (por volta de uma hora) até Puerto Viejo.',
       'É a forma mais rápida de atravessar o país e você ainda vê a floresta tropical do alto. Você só adiciona um transfer no lado de Limón.',
     ],
     flightLinkText: 'Leia o nosso guia para chegar a Puerto Viejo de avião →',
@@ -9898,7 +10026,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'אוטובוס ציבורי (MEPE)', cost: '~$11-13', time: '~5-6 שעות', comfort: 'בסיסית', bestFor: 'מטיילים בתקציב מצומצם' },
       { option: 'שאטל משותף', cost: '~$60-95', time: '~5 שעות', comfort: 'נוחה', bestFor: 'יחידים וזוגות, מדלת לדלת' },
-      { option: 'הסעה פרטית', cost: '$280 / רכב', time: '~4.5 שעות', comfort: 'גבוהה', bestFor: 'קבוצות, משפחות, מזוודות' },
+      { option: 'הסעה פרטית', cost: '$300 / רכב', time: '~4.5 שעות', comfort: 'גבוהה', bestFor: 'קבוצות, משפחות, מזוודות' },
       { option: 'טיסה + הסעה', cost: '~$125-250', time: '~2.5-3 שעות', comfort: 'גבוהה', bestFor: 'חיסכון בזמן' },
     ],
     busHeading: 'אפשרות 1: האוטובוס הציבורי (הזול ביותר)',
@@ -9914,12 +10042,12 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'אפשרות 3: הסעה פרטית',
     transferParagraphs: [
-      'הסעה פרטית היא רכב ונהג משלכם, מדלת לדלת ולפי הזמנים שלכם. לקבוצה של ארבעה אנשים היא עולה לאדם בערך כמו שאטל משותף (280 דולר לרכב, עד ארבעה אנשים), וזו האפשרות הנוחה ביותר למי שנוסע עם הרבה מזוודות או רוצה לעצור בדרך.',
+      'הסעה פרטית היא רכב ונהג משלכם, מדלת לדלת ולפי הזמנים שלכם. לקבוצה של ארבעה אנשים היא עולה לאדם בערך כמו שאטל משותף (300 דולר לרכב, עד ארבעה אנשים), וזו האפשרות הנוחה ביותר למי שנוסע עם הרבה מזוודות או רוצה לעצור בדרך.',
       'נשמח לארגן לכם הסעה פרטית לשהות אצלנו. רק בקשו, ואנחנו נדאג למסלול, לזמנים ולמחיר כדי שההגעה שלכם תהיה נטולת דאגות.',
     ],
     flightHeading: 'אפשרות 4: טיסה פנימית (המהירה ביותר)',
     flightParagraphs: [
-      'אם הזמן חשוב יותר מהכסף, אפשר לטוס. חברות תעופה פנימיות מקשרות בין San José (SJO) ל-Limón בכ-40 דקות, ומ-Limón זו הסעה קצרה (כשעה) עד Puerto Viejo.',
+      'אם הזמן חשוב יותר מהכסף, אפשר לטוס. חברות תעופה פנימיות מקשרות בין San José (SJO) ל-Limón בכ-45 דקות, ומ-Limón זו הסעה קצרה (כשעה) עד Puerto Viejo.',
       'זו הדרך המהירה ביותר לחצות את המדינה, ובדרך רואים את יער הגשם מלמעלה. רק מוסיפים הסעה בצד של Limón.',
     ],
     flightLinkText: 'קראו את המדריך שלנו להגעה ל-Puerto Viejo במטוס ←',
@@ -9960,7 +10088,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'सार्वजनिक बस (MEPE)', cost: '~$11-13', time: '~5-6 घंटे', comfort: 'सामान्य', bestFor: 'कम बजट वाले यात्री' },
       { option: 'साझा शटल', cost: '~$60-95', time: '~5 घंटे', comfort: 'आरामदेह', bestFor: 'अकेले और जोड़े, दरवाज़े से दरवाज़े तक' },
-      { option: 'निजी ट्रांसफर', cost: '$280 / वाहन', time: '~4.5 घंटे', comfort: 'उच्च', bestFor: 'समूह, परिवार, सामान' },
+      { option: 'निजी ट्रांसफर', cost: '$300 / वाहन', time: '~4.5 घंटे', comfort: 'उच्च', bestFor: 'समूह, परिवार, सामान' },
       { option: 'फ्लाइट + ट्रांसफर', cost: '~$125-250', time: '~2.5-3 घंटे', comfort: 'उच्च', bestFor: 'समय बचाना' },
     ],
     busHeading: 'विकल्प 1: सार्वजनिक बस (सबसे सस्ती)',
@@ -9976,12 +10104,12 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'विकल्प 3: निजी ट्रांसफर',
     transferParagraphs: [
-      'निजी ट्रांसफर आपका अपना वाहन और ड्राइवर है, दरवाज़े से दरवाज़े तक, आपके समय के अनुसार। चार लोगों के समूह के लिए इसका प्रति व्यक्ति खर्च लगभग साझा शटल जितना है (US$280 में अधिकतम चार लोग), और जिनके पास ढेर सारा सामान है या जो रास्ते में रुकना चाहते हैं, उनके लिए यह सबसे आरामदेह विकल्प है।',
+      'निजी ट्रांसफर आपका अपना वाहन और ड्राइवर है, दरवाज़े से दरवाज़े तक, आपके समय के अनुसार। चार लोगों के समूह के लिए इसका प्रति व्यक्ति खर्च लगभग साझा शटल जितना है (US$300 में अधिकतम चार लोग), और जिनके पास ढेर सारा सामान है या जो रास्ते में रुकना चाहते हैं, उनके लिए यह सबसे आरामदेह विकल्प है।',
       'हम आपके हमारे यहाँ ठहरने के लिए निजी ट्रांसफर की व्यवस्था कर सकते हैं। बस कहिए, और हम रास्ता, समय और कीमत संभाल लेंगे ताकि आपका आगमन तनावमुक्त रहे।',
     ],
     flightHeading: 'विकल्प 4: घरेलू फ्लाइट (सबसे तेज़)',
     flightParagraphs: [
-      'अगर समय पैसे से ज़्यादा मायने रखता है, तो आप उड़ान भर सकते हैं। घरेलू एयरलाइंस San José (SJO) को Limón से करीब 40 मिनट में जोड़ती हैं, और Limón से Puerto Viejo तक एक छोटा ट्रांसफर (लगभग एक घंटा) है।',
+      'अगर समय पैसे से ज़्यादा मायने रखता है, तो आप उड़ान भर सकते हैं। घरेलू एयरलाइंस San José (SJO) को Limón से करीब 45 मिनट में जोड़ती हैं, और Limón से Puerto Viejo तक एक छोटा ट्रांसफर (लगभग एक घंटा) है।',
       'यह देश को पार करने का सबसे तेज़ तरीका है और रास्ते में आपको वर्षावन का हवाई नज़ारा भी मिलता है। आपको बस Limón की ओर एक ट्रांसफर जोड़ना है।',
     ],
     flightLinkText: 'हवाई जहाज़ से Puerto Viejo पहुँचने की हमारी गाइड पढ़ें →',
@@ -10022,7 +10150,7 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     rows: [
       { option: 'Openbare bus (MEPE)', cost: '~$11-13', time: '~5-6 u', comfort: 'Basic', bestFor: 'Reizigers met een klein budget' },
       { option: 'Gedeelde shuttle', cost: '~$60-95', time: '~5 u', comfort: 'Comfortabel', bestFor: 'Alleenreizigers & stellen, deur tot deur' },
-      { option: 'Privétransfer', cost: '$280 / voertuig', time: '~4.5 u', comfort: 'Hoog', bestFor: 'Groepen, gezinnen, bagage' },
+      { option: 'Privétransfer', cost: '$300 / voertuig', time: '~4.5 u', comfort: 'Hoog', bestFor: 'Groepen, gezinnen, bagage' },
       { option: 'Vlucht + transfer', cost: '~$125-250', time: '~2.5-3 u', comfort: 'Hoog', bestFor: 'Tijd besparen' },
     ],
     busHeading: 'Optie 1: de openbare bus (goedkoopst)',
@@ -10038,12 +10166,12 @@ const sanJoseOptions: Partial<Record<Locale, SanJoseOptionsContent>> = {
     ],
     transferHeading: 'Optie 3: privétransfer',
     transferParagraphs: [
-      'Een privétransfer is je eigen voertuig met chauffeur, van deur tot deur en op jouw schema. Met vier personen kost het per persoon ongeveer evenveel als een gedeelde shuttle (US$280 geldt voor maximaal vier personen), en het is de comfortabelste optie als je veel bagage hebt of onderweg wilt stoppen.',
+      'Een privétransfer is je eigen voertuig met chauffeur, van deur tot deur en op jouw schema. Met vier personen kost het per persoon ongeveer evenveel als een gedeelde shuttle (US$300 geldt voor maximaal vier personen), en het is de comfortabelste optie als je veel bagage hebt of onderweg wilt stoppen.',
       'We regelen graag een privétransfer voor je verblijf bij ons. Vraag het ons gewoon, en wij zorgen voor de route, de timing en de prijs zodat je aankomst zonder stress verloopt.',
     ],
     flightHeading: 'Optie 4: binnenlandse vlucht (snelst)',
     flightParagraphs: [
-      'Als tijd belangrijker is dan geld, kun je vliegen. Binnenlandse luchtvaartmaatschappijen verbinden San José (SJO) in ongeveer 40 minuten met Limón, en vanaf Limón is het een korte transfer (ongeveer een uur) naar Puerto Viejo.',
+      'Als tijd belangrijker is dan geld, kun je vliegen. Binnenlandse luchtvaartmaatschappijen verbinden San José (SJO) in ongeveer 45 minuten met Limón, en vanaf Limón is het een korte transfer (ongeveer een uur) naar Puerto Viejo.',
       'Het is de snelste manier om het land over te steken en je ziet het regenwoud onderweg vanuit de lucht. Je voegt alleen een transfer toe aan de kant van Limón.',
     ],
     flightLinkText: 'Lees onze gids om Puerto Viejo met het vliegtuig te bereiken →',
@@ -13412,4 +13540,190 @@ const beachSafetyMap: Partial<Record<Locale, BeachSafetyMapContent>> = {
 
 export function beachSafetyMapContent(locale: Locale): BeachSafetyMapContent {
   return beachSafetyMap[locale] ?? beachSafetyMap.en!;
+}
+
+// ---------------------------------------------------------------------------
+// Puerto Viejo → San José by bus
+// ---------------------------------------------------------------------------
+
+export interface PvToSanJoseBusContent {
+  /** Carries a `{{YEAR}}` placeholder, filled with the timetable check year. */
+  seoTitle: string;
+  /** Carries a `{{YEAR}}` placeholder, filled with the timetable check year. */
+  heading: string;
+  seoDescription: string;
+  heroAlt: string;
+  photoCredit: React.ReactNode;
+  /** Label before the month/year the timetable was last checked. */
+  checkedLabel: string;
+  introParagraphs: string[];
+  quickFactsHeading: string;
+  quickFacts: [string, string][];
+  timetableHeading: string;
+  timetableIntro: string;
+  tableRouteHeader: string;
+  tableDepartureHeader: string;
+  dayLabelFriSat: string;
+  dayLabelSatSun: string;
+  timetableNote: string;
+  stopHeading: string;
+  stopParagraphs: string[];
+  stayRecommendationTitle: string;
+  arrivalHeading: string;
+  arrivalParagraphs: string[];
+  flightHeading: string;
+  flightParagraphs: string[];
+  fasterHeading: string;
+  fasterParagraphs: string[];
+  tipsHeading: string;
+  tipsItems: string[];
+  faqHeading: string;
+  faqItems: { q: string; a: string }[];
+  contactHeading: string;
+  contactIntro: string;
+}
+
+const PV_SJ_PHOTO_CREDIT_LINK = 'https://web.archive.org/web/20161028110553/http://www.panoramio.com/user/4645711?with_photo_id=101824520';
+
+const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
+  en: {
+    seoTitle: 'Puerto Viejo to San José Bus {{YEAR}}: MEPE Times, Tickets, Fare',
+    heading: 'Puerto Viejo to San José by Bus ({{YEAR}} Timetable)',
+    seoDescription:
+      'MEPE buses from Puerto Viejo to San José leave at 3:00, 5:30 and 9:00 AM, 12:00 and 4:00 PM, plus 8:00 AM at weekends. Where to buy the ticket, and how to reach SJO airport.',
+    heroAlt: 'MEPE buses parked at the bus station in Sixaola, Limón Province, Costa Rica',
+    photoCredit: <>Photo by <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'Times checked:',
+    introParagraphs: [
+      'The direct MEPE bus is the cheapest way back to San José from Puerto Viejo. It leaves from the centre of town five times a day (six at weekends), stops in Cahuita and takes about 4 to 5 hours to reach the Caribbean bus terminal in San José.',
+      'It does not go to the airport. If you have a flight to catch, read the part about flights before you pick a bus.',
+    ],
+    quickFactsHeading: 'The bus at a glance',
+    quickFacts: [
+      ['Departures from Puerto Viejo', '3:00, 5:30 and 9:00 AM, 12:00 and 4:00 PM. On Saturdays and Sundays there is also an 8:00 AM bus.'],
+      ['Journey time', 'About 4 to 5 hours, longer with traffic or roadwork on Route 32'],
+      ['Fare', 'About US$11 to US$13 one way, paid in colones'],
+      ['Stops', 'Cahuita, then the Gran Terminal del Caribe in San José'],
+      ['Tickets', 'At the MEPE booth next to the bus stop in Puerto Viejo'],
+      ['SJO airport', 'The bus does not go there. From the terminal it is a 30 to 60 minute taxi or Uber ride.'],
+    ],
+    timetableHeading: 'Puerto Viejo ↔ San José timetable',
+    timetableIntro: 'Direct MEPE buses run both ways every day. The 8:00 AM bus from Puerto Viejo only runs at weekends.',
+    tableRouteHeader: 'Route',
+    tableDepartureHeader: 'Departure times',
+    dayLabelFriSat: '(Fri and Sat)',
+    dayLabelSatSun: '(weekends)',
+    timetableNote: 'Times change around public holidays. If your connection is tight, ask MEPE on WhatsApp before you travel (the number is at the bottom of this page).',
+    stopHeading: 'Where to catch the bus and buy your ticket',
+    stopParagraphs: [
+      'The San José bus leaves from the centre of Puerto Viejo, by the basketball court and the Deleite ice cream shop. There are two stops a few steps apart. The larger one is for San José and the smaller one is for Limón.',
+      'Tickets are sold at the MEPE booth next to the stop. At weekends, on public holidays and in high season the San José buses fill up, so buy yours early (the day before, if you can) and get to the stop with time to spare.',
+      'Pay in colones and bring small notes. Big bags go in the hold under the bus. Keep your passport, phone and money with you.',
+    ],
+    stayRecommendationTitle: 'Where to stay before an early bus',
+    arrivalHeading: 'Arriving in San José',
+    arrivalParagraphs: [
+      'The bus ends at the Gran Terminal del Caribe, on the north side of downtown San José. There are taxis outside, and Uber works there too. If you take a street taxi, pick an official red one and ask the driver to turn on the meter, which Costa Ricans call the "maría".',
+    ],
+    flightHeading: 'Catching a flight from SJO',
+    flightParagraphs: [
+      'Juan Santamaría International Airport (SJO) is in Alajuela, about 20 km northwest of the terminal. The taxi or Uber ride takes 30 to 60 minutes, longer in the afternoon rush hour.',
+      'On the 3:00 AM bus you should reach the airport at around 8 or 9 AM, which is fine for flights from about midday. The 5:30 AM bus only really works for a mid-afternoon flight or later. For a morning flight, go to San José the day before and sleep near the airport, or book a private transfer that leaves Puerto Viejo in the small hours and drops you at the terminal.',
+    ],
+    fasterHeading: 'Private transfer or flight',
+    fasterParagraphs: [
+      'A private transfer collects you at your door in Puerto Viejo and takes you anywhere in San José, including the airport. It costs US$300 for the car (up to four people), takes about 4.5 hours, and leaves at whatever time you choose, which is the main reason to take one before an early flight.',
+      'Sansa also flies between Limón, about an hour north of Puerto Viejo, and San José. The flight takes around 45 minutes.',
+    ],
+    tipsHeading: 'Tips for the ride',
+    tipsItems: [
+      'Bring water, a snack and something warm to wear. The road climbs through the mountains of Braulio Carrillo, and it gets cooler up there.',
+      'Keep valuables with you, not in the overhead rack or the hold.',
+      'After heavy rain, landslides sometimes close Route 32 and buses run late or take a detour. Leave extra time on rainy days.',
+      'On Sundays and public holidays, check the times with MEPE before you set off.',
+    ],
+    faqHeading: 'Puerto Viejo to San José bus: common questions',
+    faqItems: [
+      { q: 'What time is the first bus from Puerto Viejo to San José?', a: 'The first direct MEPE bus leaves Puerto Viejo at 3:00 AM. After that come the 5:30 AM, the 8:00 AM (weekends only) and the 9:00 AM.' },
+      { q: 'How long is the bus from Puerto Viejo to San José?', a: 'About 4 to 5 hours. Traffic and roadwork on Route 32 can add to that.' },
+      { q: 'How much is the bus from Puerto Viejo to San José?', a: 'About US$11 to US$13 one way. You pay in colones at the MEPE booth.' },
+      { q: 'Does the bus go to San José airport (SJO)?', a: 'No. It stops at the Caribbean terminal in downtown San José, and the airport is a 30 to 60 minute taxi or Uber ride from there.' },
+      { q: 'Do I need to buy the ticket in advance?', a: 'At weekends, on holidays and in high season, yes: the San José buses fill up. Buy it at the MEPE booth by the stop in Puerto Viejo.' },
+      { q: 'Does the bus stop in Cahuita?', a: 'Yes. It stops in Cahuita about half an hour after leaving Puerto Viejo, so you can get on there too.' },
+    ],
+    contactHeading: 'Checking a time with MEPE',
+    contactIntro: 'MEPE answers questions about times on WhatsApp:',
+  },
+  es: {
+    seoTitle: 'Bus de Puerto Viejo a San José {{YEAR}}: horarios MEPE, boletos y precio',
+    heading: 'Bus de Puerto Viejo a San José (horario {{YEAR}})',
+    seoDescription:
+      'Buses MEPE de Puerto Viejo a San José: 3:00, 5:30 y 9:00 a. m., 12 m. y 4 p. m., y 8 a. m. los fines de semana. Dónde comprar el boleto y cómo llegar al aeropuerto.',
+    heroAlt: 'Buses de MEPE estacionados en la estación de Sixaola, provincia de Limón, Costa Rica',
+    photoCredit: <>Foto de <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'Horarios revisados:',
+    introParagraphs: [
+      'El bus directo de MEPE es la forma más barata de volver de Puerto Viejo a San José. Sale del centro del pueblo cinco veces al día (seis los fines de semana), para en Cahuita y tarda unas 4 a 5 horas en llegar a la terminal del Caribe en San José.',
+      'No llega al aeropuerto. Si tienes que tomar un vuelo, lee la parte sobre vuelos antes de elegir el bus.',
+    ],
+    quickFactsHeading: 'El bus en resumen',
+    quickFacts: [
+      ['Salidas desde Puerto Viejo', '3:00, 5:30 y 9:00 a. m., 12:00 m. y 4:00 p. m. Los sábados y domingos hay además un bus a las 8:00 a. m.'],
+      ['Duración', 'Unas 4 a 5 horas, más si hay presas u obras en la Ruta 32'],
+      ['Precio', 'Unos US$11 a US$13 por trayecto, en colones'],
+      ['Paradas', 'Cahuita y luego la Gran Terminal del Caribe en San José'],
+      ['Boletos', 'En la caseta de MEPE junto a la parada de Puerto Viejo'],
+      ['Aeropuerto SJO', 'El bus no llega. Desde la terminal son 30 a 60 minutos en taxi o Uber.'],
+    ],
+    timetableHeading: 'Horario Puerto Viejo ↔ San José',
+    timetableIntro: 'Hay buses directos de MEPE en los dos sentidos todos los días. El de las 8:00 a. m. desde Puerto Viejo sale solo los fines de semana.',
+    tableRouteHeader: 'Ruta',
+    tableDepartureHeader: 'Horarios de salida',
+    dayLabelFriSat: '(vie y sáb)',
+    dayLabelSatSun: '(fines de semana)',
+    timetableNote: 'Los horarios cambian en feriados. Si tienes una conexión justa, pregúntale a MEPE por WhatsApp antes de viajar (el número está al final de la página).',
+    stopHeading: 'Dónde tomar el bus y comprar el boleto',
+    stopParagraphs: [
+      'El bus a San José sale del centro de Puerto Viejo, junto a la cancha de baloncesto y la heladería Deleite. Hay dos paradas a pocos pasos: la grande es la de San José y la pequeña, la de Limón.',
+      'Los boletos se venden en la caseta de MEPE junto a la parada. Los fines de semana, en feriados y en temporada alta los buses a San José se llenan, así que compra el tuyo con tiempo (el día antes, si puedes) y llega a la parada con margen.',
+      'Paga en colones y lleva billetes pequeños. Las maletas grandes van en la bodega, debajo del bus. El pasaporte, el teléfono y la plata, contigo.',
+    ],
+    stayRecommendationTitle: 'Dónde hospedarte antes de un bus temprano',
+    arrivalHeading: 'La llegada a San José',
+    arrivalParagraphs: [
+      'El bus termina en la Gran Terminal del Caribe, en el lado norte del centro de San José. Afuera hay taxis y también funciona Uber. Si tomas un taxi en la calle, que sea uno rojo oficial, y pídele al chofer que ponga la maría.',
+    ],
+    flightHeading: 'Si tienes un vuelo en el SJO',
+    flightParagraphs: [
+      'El Aeropuerto Internacional Juan Santamaría (SJO) está en Alajuela, a unos 20 km al noroeste de la terminal. En taxi o Uber son de 30 a 60 minutos, más en la hora pico de la tarde.',
+      'Con el bus de las 3:00 a. m. deberías llegar al aeropuerto hacia las 8 o 9 a. m., lo que sirve para vuelos a partir del mediodía. El de las 5:30 a. m. solo sirve para vuelos de media tarde en adelante. Si tu vuelo sale en la mañana, viaja a San José el día antes y duerme cerca del aeropuerto, o reserva un transfer privado que salga de Puerto Viejo de madrugada y te deje en la terminal.',
+    ],
+    fasterHeading: 'Transfer privado o avión',
+    fasterParagraphs: [
+      'Un transfer privado te recoge en la puerta en Puerto Viejo y te lleva a cualquier punto de San José, aeropuerto incluido. Cuesta US$300 por vehículo (hasta cuatro personas), tarda unas 4,5 horas y sale a la hora que tú elijas, que es la razón principal para tomarlo antes de un vuelo temprano.',
+      'Sansa también vuela entre Limón, a una hora al norte de Puerto Viejo, y San José. El vuelo dura unos 45 minutos.',
+    ],
+    tipsHeading: 'Consejos para el viaje',
+    tipsItems: [
+      'Lleva agua, algo de comer y un abrigo. La carretera sube por las montañas de Braulio Carrillo y allá arriba hace más frío.',
+      'Lleva los objetos de valor contigo, no en el portaequipajes ni en la bodega.',
+      'Después de lluvias fuertes, los derrumbes a veces cierran la Ruta 32 y los buses se atrasan o toman un desvío. Los días de lluvia, sal con tiempo.',
+      'Los domingos y feriados, confirma los horarios con MEPE antes de salir.',
+    ],
+    faqHeading: 'Bus de Puerto Viejo a San José: preguntas frecuentes',
+    faqItems: [
+      { q: '¿A qué hora sale el primer bus de Puerto Viejo a San José?', a: 'El primer bus directo de MEPE sale de Puerto Viejo a las 3:00 a. m. Después vienen el de las 5:30 a. m., el de las 8:00 a. m. (solo fines de semana) y el de las 9:00 a. m.' },
+      { q: '¿Cuánto dura el viaje en bus de Puerto Viejo a San José?', a: 'Unas 4 a 5 horas. Las presas y las obras en la Ruta 32 pueden alargarlo.' },
+      { q: '¿Cuánto cuesta el bus de Puerto Viejo a San José?', a: 'Unos US$11 a US$13 por trayecto. Se paga en colones en la caseta de MEPE.' },
+      { q: '¿El bus llega al aeropuerto de San José (SJO)?', a: 'No. Para en la terminal del Caribe, en el centro de San José, y de ahí al aeropuerto son de 30 a 60 minutos en taxi o Uber.' },
+      { q: '¿Hay que comprar el boleto con anticipación?', a: 'Los fines de semana, en feriados y en temporada alta, sí: los buses a San José se llenan. Se compra en la caseta de MEPE junto a la parada de Puerto Viejo.' },
+      { q: '¿El bus para en Cahuita?', a: 'Sí. Para en Cahuita una media hora después de salir de Puerto Viejo, así que también puedes subirte ahí.' },
+    ],
+    contactHeading: 'Confirmar un horario con MEPE',
+    contactIntro: 'MEPE responde preguntas sobre horarios por WhatsApp:',
+  },
+};
+
+export function pvToSanJoseBusContent(locale: Locale): PvToSanJoseBusContent {
+  return pvToSanJoseBus[locale] ?? pvToSanJoseBus.en!;
 }

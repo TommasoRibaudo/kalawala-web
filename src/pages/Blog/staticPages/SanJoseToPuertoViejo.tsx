@@ -17,6 +17,7 @@ import { homePath } from "../../../i18n/paths";
 import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { sanJoseOptionsContent } from "../../../i18n/content/blog";
+import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg";
 
@@ -133,7 +134,7 @@ const SanJoseToPuertoViejo = () => {
 
                         <h2>{content.transferHeading}</h2>
                         {content.transferParagraphs.map((p, i) => <p key={i}>{p}</p>)}
-                        <TransferWhatsAppCta locale={locale} blogSlug="san-jose-to-puerto-viejo" primaryRoute="san_jose" />
+                        <TransferWhatsAppCta locale={locale} blogSlug="san-jose-to-puerto-viejo" from="san_jose" />
                         <br />
 
                         <h2>{content.flightHeading}</h2>
@@ -145,6 +146,9 @@ const SanJoseToPuertoViejo = () => {
 
                         <h2>{content.returnHeading}</h2>
                         <p>{content.returnParagraph}</p>
+                        <p>
+                            <Link to={pathForKey('blogPvToSanJoseBus', locale)}><strong>{internalLinkLabel('blogPvToSanJoseBus', locale)}</strong></Link>
+                        </p>
                         <br />
 
                         {/* Why Stay With Us Component - after main content, before OtherBlogs */}

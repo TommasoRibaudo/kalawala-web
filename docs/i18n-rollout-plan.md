@@ -23,7 +23,7 @@ resume without re-investigating the codebase.
 |---|---|
 | **Current phase** | **Nine languages, one (Dutch/`nl`) not yet shipped.** Eight languages (EN/ES/DE/FR/IT/PT/HE/HI) have been live and independently verified in production since 2026-08-10 (PRs #52, #54, #60, #61). A ninth, Dutch, was found built out in full but uncommitted, verified, and opened as PR #62 (branch `feat/i18n-phase-12-dutch`) — see [Phase 12](#phase-12--dutch-nl-ninth-language). Phase 11's P0 and P1/P2 items are all now done. P1/P2 minus hydration cause #3 opened as PR #63 (branch `fix/i18n-phase-11-p1-p2`, stacked on PR #62). Hydration cause #3 itself fixed and committed (not yet PR'd) on `fix/hydration-cause-3-manual-loader`, stacked on #63 — see the 2026-08-11 "Hydration cause #3 fixed" session log entry. **Phase 10 (GSC submission and monitoring) is done** — sitemap resubmitted and re-read (176 pages), indexing requested on all 8 home pages + 2 listings, Indexing/Enhancements/Crawl-stats reports checked directly against the live property, and 2/6/12-week monitoring reminders scheduled (2026-08-23/09-20/11-01); only the time-gated traffic comparisons themselves remain. Next: merge/deploy #62 → #63 → the hydration branch (open its PR first). |
 | **Last updated** | 2026-12-17 |
-| **Branch(es) in flight** | `feat/blog-transfer-whatsapp` (not i18n: private transfer WhatsApp buttons on the transport guides, see the second 2026-12-16 session log entry), merged via PR #189 and released to `main` via PR #190, deployed 2026-12-17 (run 49974338604). `feat/booking-conversion-tracking` (not i18n: property-page titles/descriptions, `alternateName` in JSON-LD, the date search on 13 more guides and tracked article CTAs, see the 2026-12-16 session log), merged via PR #184 and released to `main` via PR #185, deployed 2026-12-16 (run 49917696805); booking engine side booking-server#34 and #35 merged, prod deploy awaiting approval. `feat/lirio-pet-friendly` (not i18n: Casa Lirio pet-friendly, see the 2026-12-15 session log), merged via PR #181 and released to `main` via PR #182, deployed 2026-12-15 (run 49678733033); booking engine side merged as booking-server#33 and deployed (run 49677743674). `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
+| **Branch(es) in flight** | `content/airport-title-bus-to-san-jose` and `feat/transfer-quote-form` (not i18n: plane guide retitled around the closest airport, new Puerto Viejo → San José bus guide, transfer quote form; see the last 2026-12-17 session log entry), stacked on `content/transfer-san-jose-300` (PR #196), not yet merged. `content/rain-positive-weather` (not i18n: weather posts present the rain as part of the Caribbean, see the last 2026-12-17 session log entry), branched from `dev`, not yet merged. `feat/blog-transfer-whatsapp` (not i18n: private transfer WhatsApp buttons on the transport guides, see the second 2026-12-16 session log entry), merged via PR #189 and released to `main` via PR #190, deployed 2026-12-17 (run 49974338604); duplicate floating icon fixed in PR #192, released via PR #193, deployed 2026-12-17 (run 49978657650). `feat/booking-conversion-tracking` (not i18n: property-page titles/descriptions, `alternateName` in JSON-LD, the date search on 13 more guides and tracked article CTAs, see the 2026-12-16 session log), merged via PR #184 and released to `main` via PR #185, deployed 2026-12-16 (run 49917696805); booking engine side booking-server#34 and #35 merged, prod deploy awaiting approval. `feat/lirio-pet-friendly` (not i18n: Casa Lirio pet-friendly, see the 2026-12-15 session log), merged via PR #181 and released to `main` via PR #182, deployed 2026-12-15 (run 49678733033); booking engine side merged as booking-server#33 and deployed (run 49677743674). `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
 | **Blocked on** | Nothing blocking. PostHog export (organic sessions, EN vs ES, 12 months) is still the one open Phase 0 owner action. A residual set of ~15-18 harmless-but-unexplained hydration console warnings is filed as a follow-up in the 2026-08-11 session log — needs a temporary non-minified dev build to pin down further, not blocking. `PROPERTY_MARKETING_CONFIG`/`locale === 'es'` fallback pattern from the Phase 8 session log still renders English for six locales in ~15 files — graceful, not broken, owner decision on a fast-follow still open. `VacationRental` structured data (flagged 2026-08-09 checking GSC Enhancements) — **fixed**, see PR #78. |
 
 Phase progress:
@@ -3273,3 +3273,72 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
   rendered while prerendering). Local `npm run build` with react-snap:
   `transfer-whatsapp-float` appears 0 times in the four guides' HTML, and
   the card is still prerendered once on each.
+- Released: PR #192 into `dev`, #193 to `main`, deployed (run 49978657650,
+  all jobs green). Checked live: 0 floating icons in the static HTML of the
+  four guides, exactly one visible icon after hydration, cards and prices
+  unchanged.
+
+### 2026-12-17 — San José private transfer price raised to US$300 (not i18n, logged here per CLAUDE.md)
+
+- Owner request: private transfer San José → Puerto Viejo is now US$300 per
+  vehicle (up to four people), was US$280. Limón Airport → Puerto Viejo stays
+  US$100.
+- Changed every `$280` in `src/i18n/content/blog.tsx` (9 locales: by-plane
+  guide, San José guide, bus guide, San José comparison table and its value
+  copy), including the three Hebrew lines that write the number without the
+  dollar sign. No `280` price remains in `src/`. `src/assets/blogs/blogs.ts`
+  carried no price. "About the same per person as a shared shuttle" still
+  holds ($75 each for four vs ~$68-73 with tax), so the wording was left.
+- `tsc` clean. Not yet released.
+
+### 2026-12-17 — Weather posts present the rain as part of the Caribbean (not i18n, logged here per CLAUDE.md)
+
+- Owner request: the weather posts should stop treating rain as a loss
+  ("treat sunny days as a bonus", "only if you are happy with a lot of
+  rain", repeated "come in September or October instead") and present it
+  as the reason the coast is green and full of animals, with rainy-day
+  plans (Jaguar Rescue Center, Cahuita, Bribri tour) and how to guess the
+  next day (Microsoft Weather; heavy rain overnight usually means a better
+  next day).
+- New shared section `rainyCaribbeanContent()` in `content/blog.tsx`,
+  rendered by `RainyCaribbean.tsx` on all 12 monthly pages and on the hub
+  (without the app paragraph there, since the hub already links MSN/Windy).
+  Rewritten in all 9 locales: verdicts for Jan, May, Jun, Jul, Nov, Dec;
+  rain paragraphs for May, Jun, Nov, Dec; the hub's rainy-day intro.
+  Snapshot rain levels were not changed. Copy written against the
+  humanizer rules (no dashes, no invented facts, first-person host voice).
+- Validation: `tsc` clean; full suite 1072/1073 (the pre-existing
+  `amenityLabels` failure, also failing on `dev`); `rainyCaribbean` added
+  to the locale completeness test. Checked in the dev server on
+  `/it/weather-puerto-viejo-november/` and `/en/weather-puerto-viejo/`.
+
+### 2026-12-17 — Traffic review, closest-airport title, Puerto Viejo → San José bus guide, transfer quote form (not i18n, logged here per CLAUDE.md)
+
+- Traffic review (Search Console, GA4, PostHog, last 3 months): search
+  clicks flat at ~190-200 per half-month since mid-August while impressions
+  rise; articles bring search visits but almost no booking searches. GA4
+  sees a fraction of real traffic (consent) and has no key events. The
+  Meta campaign `pilot_Traffic` brought 6.3K sessions and 26 booking
+  searches in 30 days; the owner has passed that to the analyst.
+- Plane guide (`blogByplane`): seoTitle, seoDescription and H1 now lead
+  with the closest airport (Limón, LIO) in all 9 locales; EN/ES intros say
+  it first. The weather hub was left alone (retitled for "clima en Puerto
+  Viejo, Limón" on 2026-12-08, too recent to change again).
+- New EN/ES guide `blogPvToSanJoseBus` at `/puerto-viejo-to-san-jose-bus/`
+  (other locales fall back to English). The San José ↔ Puerto Viejo times
+  moved to `busSchedules.ts`, shared with the bus-hours page. Linked from
+  the bus-hours and San José guides. `blogArticleHeadings` now fills the
+  bus guides' `{{YEAR}}` (the related-guides cards showed it raw).
+- Transfer card on the transport guides is now a quote form: from/to among
+  Puerto Viejo, San José and Limón Airport, date, optional return date. It
+  opens the reservations WhatsApp with one fact per line for the bot.
+  `contact_whatsapp_clicked` gains `transfer_from`, `transfer_to`,
+  `transfer_round_trip`, `transfer_days_ahead`. Card title made
+  direction-neutral in all 9 locales.
+- Copy edited against the humanizer rules after a short read of current
+  anti-slop guides and Google's people-first guidance: no dashes, no
+  invented facts, no recap section. First-hand detail from the owners would
+  still strengthen the bus guide.
+- Validation: `tsc` clean; full suite 1077/1078 (the pre-existing
+  `amenityLabels` failure); form checked in the dev server on
+  `/en/puerto-viejo-to-san-jose-bus/` (hint, min date, WhatsApp text).

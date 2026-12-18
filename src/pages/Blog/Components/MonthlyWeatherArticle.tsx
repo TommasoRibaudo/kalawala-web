@@ -6,6 +6,7 @@ import FixedNavigation from "../../../components/FixedNavigation/FixedNavigation
 import ContactUs from "../../../components/ContactUs/ContactUs.component";
 import { Helmet } from "react-helmet";
 import OtherBlogs from "./OtherBlogs.Component";
+import RainyCaribbean from "./RainyCaribbean";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
@@ -140,6 +141,8 @@ const MonthlyWeatherArticle: FC<IMonthlyWeatherArticle> = ({ month, routeKey, sl
                             <Link to={pathForKey(rainyDayLinkTarget, locale)}><strong>{internalLinkLabel(rainyDayLinkTarget, locale)}</strong></Link>
                         </p>
                         <br />
+
+                        <RainyCaribbean locale={locale} />
 
                         <h2>{content.crowdsHeading}</h2>
                         <p>{content.crowdsParagraph}</p>

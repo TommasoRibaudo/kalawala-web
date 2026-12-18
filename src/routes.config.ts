@@ -56,7 +56,7 @@ export type RouteKey =
   | 'blog' | 'blogTwodays' | 'blogGandoca' | 'blogSanjose' | 'blogByplane' | 'blogTenhours' | 'blogBushours' | 'blogCahuitapark' | 'blogIndigenous' | 'blogBesttime' | 'blogHiddengems' | 'blogWeather'
   | 'blogWeatherJan' | 'blogWeatherFeb' | 'blogWeatherMar' | 'blogWeatherApr' | 'blogWeatherMay' | 'blogWeatherJun' | 'blogWeatherJul' | 'blogWeatherAug'
   | 'blogWeatherSep' | 'blogWeatherOct' | 'blogWeatherNov' | 'blogWeatherDec' | 'blogSanjoseOptions'
-  | 'blogGandocaRefuge' | 'blogBeaches' | 'blogBocas' | 'blogThingsToDo' | 'blogWildlife' | 'blogFood' | 'blogCahuitaLimon' | 'blogBeachSafety'
+  | 'blogGandocaRefuge' | 'blogBeaches' | 'blogBocas' | 'blogThingsToDo' | 'blogWildlife' | 'blogFood' | 'blogCahuitaLimon' | 'blogBeachSafety' | 'blogPvToSanJoseBus'
   | 'blogVacationRentals' | 'blogHousesCentro' | 'blogHousesPuntaUva' | 'blogFamilyHouses' | 'blogCouplesHouses' | 'blogPetFriendlyHouses'
   | 'success' | 'privacy' | 'chatbotPrivacy';
 
@@ -135,6 +135,7 @@ export const LOADERS: Record<RouteKey, () => Promise<{ default: ComponentType<an
   blogFood: () => import(/* webpackChunkName: "route-where-to-eat-puerto-viejo" */ './pages/Blog/staticPages/WhereToEat'),
   blogCahuitaLimon: () => import(/* webpackChunkName: "route-puerto-viejo-to-cahuita-and-limon" */ './pages/Blog/staticPages/CahuitaLimonTransport'),
   blogBeachSafety: () => import(/* webpackChunkName: "route-puerto-viejo-beach-safety-map" */ './pages/Blog/staticPages/BeachSafetyMap'),
+  blogPvToSanJoseBus: () => import(/* webpackChunkName: "route-puerto-viejo-to-san-jose-bus" */ './pages/Blog/staticPages/PvToSanJoseBus'),
   blogVacationRentals: () => import(/* webpackChunkName: "route-vacation-rentals-puerto-viejo" */ './pages/Blog/staticPages/VacationRentalsHub'),
   blogHousesCentro: () => import(/* webpackChunkName: "route-puerto-viejo-centro-houses" */ './pages/Blog/staticPages/HousesCentro'),
   blogHousesPuntaUva: () => import(/* webpackChunkName: "route-punta-uva-vacation-homes" */ './pages/Blog/staticPages/HousesPuntaUva'),

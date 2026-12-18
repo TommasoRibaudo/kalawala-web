@@ -18,6 +18,7 @@ import { pathForKey, RouteKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { weatherHubContent } from "../../../i18n/content/blog";
 import LiveForecast from "../Components/LiveForecast";
+import RainyCaribbean from "../Components/RainyCaribbean";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg/1280px-Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg?20170313071619";
 
@@ -154,6 +155,8 @@ const WeatherPuertoViejo = () => {
                         <p>{content.liveParagraphs[0]}</p>
                         <p>{content.liveParagraphs[1]}</p>
                         <br />
+
+                        <RainyCaribbean locale={locale} showForecastApp={false} />
 
                         <h2>{content.rainyHeading}</h2>
                         <p>{content.rainyIntro}</p>

@@ -7,7 +7,7 @@ import ContactUs from "../../../components/ContactUs/ContactUs.component";
 import { Helmet } from "react-helmet";
 import OtherBlogs from "../Components/OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
-import TransferWhatsAppCta from "../../../components/TransferWhatsAppCta/TransferWhatsAppCta.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import { useLocale, useMessages } from "../../../i18n";
 import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey, type RouteKey } from "../../../routes.config";
@@ -58,7 +58,7 @@ const PrivateTransfers = () => {
                     <div className="description" style={{ maxWidth: 1000 }}>
                         {content.introParagraphs.map((p, i) => <p key={i}>{p}</p>)}
 
-                        <TransferWhatsAppCta locale={locale} blogSlug="private-transfers-puerto-viejo" from="san_jose" />
+                        <PartnerOffers locale={locale} blogSlug="private-transfers-puerto-viejo" offers={["transfer"]} />
                         <br />
 
                         <h2>{content.pricesHeading}</h2>

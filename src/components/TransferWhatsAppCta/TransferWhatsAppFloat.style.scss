@@ -1,0 +1,46 @@
+// Floating icon, stacked above the chat button (its bottom is set inline).
+// Mobile only: on wide screens the inline card is enough.
+.transfer-whatsapp-float {
+  position: fixed;
+  right: 25px; // centred over the 58px chat button at right: 20px
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  &--visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    background: #1ebe5b;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #17703c;
+    outline-offset: 2px;
+  }
+
+  &__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  @media (max-width: 767px) {
+    display: flex;
+  }
+}

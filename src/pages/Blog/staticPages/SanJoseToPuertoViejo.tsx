@@ -7,7 +7,7 @@ import ContactUs from "../../../components/ContactUs/ContactUs.component";
 import { Helmet } from "react-helmet";
 import OtherBlogs from "../Components/OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
-import TransferWhatsAppCta from "../../../components/TransferWhatsAppCta/TransferWhatsAppCta.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
@@ -134,7 +134,7 @@ const SanJoseToPuertoViejo = () => {
 
                         <h2>{content.transferHeading}</h2>
                         {content.transferParagraphs.map((p, i) => <p key={i}>{p}</p>)}
-                        <TransferWhatsAppCta locale={locale} blogSlug="san-jose-to-puerto-viejo" from="san_jose" />
+                        <PartnerOffers locale={locale} blogSlug="san-jose-to-puerto-viejo" offers={["transfer"]} transferFrom="san_jose" />
                         <p>
                             <Link to={pathForKey('blogPrivateTransfers', locale)}><strong>{internalLinkLabel('blogPrivateTransfers', locale)}</strong></Link>
                         </p>

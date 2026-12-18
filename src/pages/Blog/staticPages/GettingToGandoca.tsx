@@ -12,6 +12,7 @@ import BookingSearchWidget from "../../../components/BookingSearchWidget/Booking
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
 import { homePath } from "../../../i18n/paths";
@@ -146,7 +147,8 @@ const GettingToGandoca = () => {
                         <p>{content.scooterParagraph1}</p>
                         <br />
                         <p>{content.scooterParagraph2}</p>
-                        <br />
+                        {/* The rental, and the guided ride that ends at the refuge. */}
+                        <PartnerOffers locale={locale} blogSlug="gettingtogandoca" offers={["rental", "tour"]} />
                         <h4><strong>{content.carHeading}</strong></h4>
                         <p>{content.carParagraph}</p>
                         <br />

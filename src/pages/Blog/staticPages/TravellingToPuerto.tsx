@@ -12,7 +12,7 @@ import StayRecommendation from "../../../components/StayRecommendation/StayRecom
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
-import TransferWhatsAppCta from "../../../components/TransferWhatsAppCta/TransferWhatsAppCta.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
 import { homePath } from "../../../i18n/paths";
@@ -107,7 +107,7 @@ const TravellingToPuerto = () => {
                                 <br />
                             </React.Fragment>
                         ))}
-                        <TransferWhatsAppCta locale={locale} blogSlug="travellingtopuertoviejo" from="san_jose" />
+                        <PartnerOffers locale={locale} blogSlug="travellingtopuertoviejo" offers={["transfer"]} transferFrom="san_jose" />
                         <p>
                             <Link to={pathForKey('blogPrivateTransfers', locale)}><strong>{internalLinkLabel('blogPrivateTransfers', locale)}</strong></Link>
                         </p>

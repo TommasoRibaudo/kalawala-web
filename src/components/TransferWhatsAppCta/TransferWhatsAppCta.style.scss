@@ -67,6 +67,131 @@
   }
 }
 
+// Quote form inside the card: route, dates, then the WhatsApp button.
+.transfer-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__route,
+  &__dates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 180px;
+    min-width: 0;
+    margin: 0;
+
+    select,
+    input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid #cfc8b8;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 1rem;
+      color: inherit;
+
+      &:focus-visible {
+        outline: 2px solid #17703c;
+        outline-offset: 1px;
+      }
+
+      &[aria-invalid='true'] {
+        border-color: #b3261e;
+      }
+    }
+  }
+
+  &__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #5a5348;
+  }
+
+  &__swap {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #cfc8b8;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #17703c;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: #eef6f0;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #17703c;
+      outline-offset: 2px;
+    }
+  }
+
+  &__check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #5a5348;
+    cursor: pointer;
+
+    input {
+      width: 18px;
+      height: 18px;
+      accent-color: #1f8a4c;
+    }
+  }
+
+  &__submit {
+    align-self: flex-start;
+
+    &[aria-disabled='true'] {
+      background: #6f9e80;
+    }
+  }
+
+  &__hint {
+    min-height: 1.2em;
+    margin: 0;
+    font-size: 0.9rem;
+    color: #b3261e;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  @media (max-width: 575px) {
+    &__route {
+      flex-wrap: nowrap;
+    }
+
+    &__swap {
+      align-self: flex-end;
+    }
+
+    &__submit {
+      align-self: stretch;
+    }
+  }
+}
+
 // Floating icon, stacked above the chat button (its bottom is set inline).
 // Mobile only: on wide screens the inline card is enough.
 .transfer-whatsapp-float {

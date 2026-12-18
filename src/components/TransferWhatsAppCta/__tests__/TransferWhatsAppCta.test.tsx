@@ -17,36 +17,116 @@ function decodedText(link: HTMLElement): string {
 describe('TransferWhatsAppCta', () => {
   afterEach(() => jest.clearAllMocks());
 
-  test('opens the reservations WhatsApp with the route already written', () => {
-    render(<TransferWhatsAppCta locale="en" blogSlug="san-jose-to-puerto-viejo" />);
-    const sanJose = screen.getByRole('link', { name: 'From San José' });
-    expect(sanJose.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/50684632276\?text=/);
-    expect(decodedText(sanJose)).toBe("Hi! I'd like to book a private transfer from San José to Puerto Viejo.");
-    expect(sanJose).toHaveAttribute('target', '_blank');
+  const quoteButton = (name = 'Get a quote on WhatsApp') => screen.getByRole('link', { name });
+
+  function pickDate(label: string, value: string) {
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  }
+
+  test('starts on the route the article is about', () => {
+    render(<TransferWhatsAppCta locale="en" blogSlug="puertoviejobyplane" from="limon_airport" />);
+    expect(screen.getByLabelText('From')).toHaveValue('limon_airport');
+    expect(screen.getByLabelText('To')).toHaveValue('puerto_viejo');
   });
 
-  test('puts the route the article is about first', () => {
-    render(<TransferWhatsAppCta locale="en" blogSlug="puertoviejobyplane" primaryRoute="limon_airport" />);
-    const links = screen.getAllByRole('link');
-    expect(links.map((l) => l.textContent)).toEqual(['From Limón Airport', 'From San José']);
+  test('a trip that starts in Puerto Viejo goes to San José by default', () => {
+    render(<TransferWhatsAppCta locale="en" blogSlug="puerto-viejo-to-san-jose-bus" from="puerto_viejo" />);
+    expect(screen.getByLabelText('To')).toHaveValue('san_jose');
+  });
+
+  test('never offers the origin as the destination, and swaps when they collide', () => {
+    render(<TransferWhatsAppCta locale="en" blogSlug="san-jose-to-puerto-viejo" />);
+    const to = screen.getByLabelText('To') as HTMLSelectElement;
+    expect(Array.from(to.options).map((o) => o.value)).toEqual(['puerto_viejo', 'limon_airport']);
+    fireEvent.change(screen.getByLabelText('From'), { target: { value: 'puerto_viejo' } });
+    expect(screen.getByLabelText('To')).toHaveValue('san_jose');
+    fireEvent.click(screen.getByRole('button', { name: 'Swap origin and destination' }));
+    expect(screen.getByLabelText('From')).toHaveValue('san_jose');
+    expect(screen.getByLabelText('To')).toHaveValue('puerto_viejo');
+  });
+
+  test('asks for a date before opening WhatsApp', () => {
+    render(<TransferWhatsAppCta locale="en" blogSlug="san-jose-to-puerto-viejo" />);
+    fireEvent.click(quoteButton());
+    expect(screen.getByRole('status')).toHaveTextContent('Pick a date to get your quote.');
+    expect(screen.getByLabelText('Date')).toHaveFocus();
+    expect(trackContactWhatsappClicked).not.toHaveBeenCalled();
+  });
+
+  test('writes a one-way quote request for the bot', () => {
+    render(<TransferWhatsAppCta locale="en" blogSlug="san-jose-to-puerto-viejo" />);
+    pickDate('Date', '2027-01-08');
+    const link = quoteButton();
+    expect(link.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/50684632276\?text=/);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(decodedText(link)).toBe([
+      "Hi! I'd like a quote for a private transfer.",
+      'From: San José',
+      'To: Puerto Viejo',
+      'Date: Friday, January 8, 2027',
+      'One way',
+    ].join('\n'));
+  });
+
+  test('adds the return date for a round trip, and needs it before sending', () => {
+    render(<TransferWhatsAppCta locale="en" blogSlug="puertoviejobyplane" from="limon_airport" />);
+    pickDate('Date', '2027-01-08');
+    fireEvent.click(screen.getByLabelText('Return trip'));
+    fireEvent.click(quoteButton());
+    expect(screen.getByRole('status')).toHaveTextContent('Pick the date of your return trip too.');
+    pickDate('Return date', '2027-01-15');
+    expect(decodedText(quoteButton())).toBe([
+      "Hi! I'd like a quote for a private transfer.",
+      'From: Limón Airport',
+      'To: Puerto Viejo',
+      'Date: Friday, January 8, 2027',
+      'Return: Friday, January 15, 2027',
+    ].join('\n'));
+  });
+
+  test('clears a return date that falls before the new outbound date', () => {
+    render(<TransferWhatsAppCta locale="en" blogSlug="san-jose-to-puerto-viejo" />);
+    pickDate('Date', '2027-01-08');
+    fireEvent.click(screen.getByLabelText('Return trip'));
+    pickDate('Return date', '2027-01-10');
+    pickDate('Date', '2027-01-12');
+    expect(screen.getByLabelText('Return date')).toHaveValue('');
   });
 
   test('writes the message in the page language', () => {
-    render(<TransferWhatsAppCta locale="es" blogSlug="puertoviejobyplane" primaryRoute="limon_airport" />);
-    expect(screen.getByRole('heading', { name: '¿Necesitas transporte a Puerto Viejo?' })).toBeInTheDocument();
-    const limon = screen.getByRole('link', { name: 'Desde el aeropuerto de Limón' });
-    expect(decodedText(limon)).toBe('¡Hola! Quiero reservar un transfer privado del aeropuerto de Limón a Puerto Viejo.');
+    render(<TransferWhatsAppCta locale="es" blogSlug="puertoviejobyplane" from="limon_airport" />);
+    expect(screen.getByRole('heading', { name: '¿Necesitas un transfer privado?' })).toBeInTheDocument();
+    pickDate('Fecha', '2027-01-08');
+    expect(decodedText(quoteButton('Cotizar por WhatsApp'))).toBe([
+      '¡Hola! Quiero cotizar un transfer privado.',
+      'Desde: Aeropuerto de Limón',
+      'Hasta: Puerto Viejo',
+      'Fecha: viernes, 8 de enero de 2027',
+      'Solo ida',
+    ].join('\n'));
   });
 
-  test('tracks the click with route and guide', () => {
-    render(<TransferWhatsAppCta locale="en" blogSlug="puerto-viejo-to-cahuita-and-limon" primaryRoute="limon_airport" />);
-    fireEvent.click(screen.getByRole('link', { name: 'From Limón Airport' }));
-    expect(trackContactWhatsappClicked).toHaveBeenCalledWith({
-      location: 'blog_transfer',
-      language: 'en',
-      transfer_route: 'limon_airport',
-      blog_slug: 'puerto-viejo-to-cahuita-and-limon',
-    });
+  test('tracks the trip, the guide and how far ahead it is', () => {
+    jest.useFakeTimers().setSystemTime(new Date(2027, 0, 1, 12));
+    try {
+      render(<TransferWhatsAppCta locale="en" blogSlug="puerto-viejo-to-san-jose-bus" from="puerto_viejo" />);
+      pickDate('Date', '2027-01-08');
+      fireEvent.click(screen.getByLabelText('Return trip'));
+      pickDate('Return date', '2027-01-15');
+      fireEvent.click(quoteButton());
+      expect(trackContactWhatsappClicked).toHaveBeenCalledWith({
+        location: 'blog_transfer',
+        language: 'en',
+        transfer_route: 'san_jose',
+        transfer_from: 'puerto_viejo',
+        transfer_to: 'san_jose',
+        transfer_round_trip: true,
+        transfer_days_ahead: 7,
+        blog_slug: 'puerto-viejo-to-san-jose-bus',
+      });
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   describe('floating WhatsApp icon', () => {

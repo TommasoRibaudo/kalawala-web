@@ -6,6 +6,7 @@ import { bookingLanguage } from '../../i18n/paths';
 import { trackContactWhatsappClicked } from '../../services/BookingAnalytics.service';
 import { isPrerender } from '../../utils/isPrerender';
 import { transferWhatsappUrl, WhatsAppGlyph } from './transferWhatsapp';
+import './TransferWhatsAppFloat.style.scss';
 
 /** Scroll depth before the icon shows, so it doesn't cover the article's opening. */
 const SHOW_AFTER_PX = 400;
@@ -16,7 +17,7 @@ const FALLBACK_BOTTOM_PX = 20;
 interface TransferWhatsAppFloatProps {
   locale: Locale;
   blogSlug: string;
-  /** The inline transfer card; the icon steps aside while it is on screen. */
+  /** The offers block on the page; the icon steps aside while it is on screen. */
   cardRef: React.RefObject<HTMLElement>;
 }
 

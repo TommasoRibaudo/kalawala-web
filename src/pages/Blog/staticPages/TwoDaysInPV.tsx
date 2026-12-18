@@ -12,6 +12,7 @@ import { Helmet } from "react-helmet";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import { useLocale, useMessages } from "../../../i18n";
 import { homePath } from "../../../i18n/paths";
 import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
@@ -92,6 +93,8 @@ const TwoDaysInPV = () => {
                         {content.day1Paragraphs.map((paragraph, i) => (
                             <React.Fragment key={i}>
                                 <p>{paragraph}</p>
+                                {/* The quad from Mistery Jungle is in the first paragraph. */}
+                                {i === 0 && <PartnerOffers locale={locale} blogSlug="twodaysinpuertoviejo" offers={["rental"]} />}
                                 <br />
                             </React.Fragment>
                         ))}

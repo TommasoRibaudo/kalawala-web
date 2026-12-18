@@ -9,6 +9,7 @@ import OtherBlogs from "../Components/OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
+import PartnerOffers, { type PartnerOffer } from "../../../components/PartnerOffers/PartnerOffers.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
@@ -25,8 +26,12 @@ const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Pu
 // content/routing split as WeatherPuertoViejo's MONTH_ROUTE_KEYS.
 const ACTIVITY_LINKS: (RouteKey | null)[] = [
     null, 'blogBeaches', 'blogCahuitapark', 'blogGandocaRefuge', null,
-    'blogIndigenous', null, null, null, 'blogWeather',
+    'blogIndigenous', null, null, null, null, 'blogWeather',
 ];
+
+// What we arrange that fits an activity, paired by index the same way: the
+// quad and scooter ride gets the rental and the guided tours.
+const ACTIVITY_OFFERS: Record<number, PartnerOffer[]> = { 9: ['rental', 'tour'] };
 
 const ThingsToDoPuertoViejo = () => {
     const locale = useLocale();
@@ -118,6 +123,9 @@ const ThingsToDoPuertoViejo = () => {
                                     <p>{activity.description}</p>
                                     {key && activity.linkText && (
                                         <p><Link to={pathForKey(key, locale)}><strong>{activity.linkText}</strong></Link></p>
+                                    )}
+                                    {ACTIVITY_OFFERS[i + 4] && (
+                                        <PartnerOffers locale={locale} blogSlug="things-to-do-puerto-viejo" offers={ACTIVITY_OFFERS[i + 4]} />
                                     )}
                                     <br />
                                 </React.Fragment>

@@ -734,7 +734,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'Only have a couple of days in Puerto Viejo? So did we. We had one night on the way down from Tortuguero, and this is how we spent it.',
     stayRecommendationTitle: 'Where to stay if you only have 2 days in Puerto Viejo?',
     day1Paragraphs: [
-      <>We arrived early on a Saturday morning. The house we had booked, <a href="https://www.reservaskalawala.com/en/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, wasn't ready yet, so we rented a quad nearby and rode down to Punta Uva. The water was turquoise and calm. We rented kayaks and paddled along the coast. For lunch we stopped at <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, a local Caribbean restaurant, and had Caribbean chicken with rice and beans.</>,
+      <>We arrived early on a Saturday morning. The house we had booked, <a href="https://www.reservaskalawala.com/en/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, wasn't ready yet, so we rented a quad at <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, a few steps away, and rode down to Punta Uva. The water was turquoise and calm. We rented kayaks and paddled along the coast. For lunch we stopped at <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, a local Caribbean restaurant, and had Caribbean chicken with rice and beans.</>,
       <>Afterwards we checked in, showered and rested for a while. For dinner we tried <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, an Italian restaurant in the centre of town, and ordered the "fritto misto", a mix of fried fish and seafood. It was very good. Later that night we went to <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, a beach bar known for its reggae nights.</>,
     ],
     day2Paragraphs: [
@@ -753,7 +753,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       '¿Solo tienes un par de días en Puerto Viejo? Nosotros también. Teníamos una noche de camino desde Tortuguero, y así la aprovechamos.',
     stayRecommendationTitle: '¿Dónde hospedarte si solo tienes 2 días en Puerto Viejo?',
     day1Paragraphs: [
-      <>Llegamos temprano un sábado por la mañana. La casa que habíamos reservado, <a href="https://www.reservaskalawala.com/es/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, todavía no estaba lista, así que alquilamos un cuadraciclo cerca y fuimos hasta Punta Uva. El agua estaba turquesa y en calma. Alquilamos kayaks y remamos por la costa. Para almorzar paramos en <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un restaurante caribeño local, y comimos pollo caribeño con rice and beans.</>,
+      <>Llegamos temprano un sábado por la mañana. La casa que habíamos reservado, <a href="https://www.reservaskalawala.com/es/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, todavía no estaba lista, así que alquilamos un cuadraciclo en <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, a pocos pasos, y fuimos hasta Punta Uva. El agua estaba turquesa y en calma. Alquilamos kayaks y remamos por la costa. Para almorzar paramos en <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un restaurante caribeño local, y comimos pollo caribeño con rice and beans.</>,
       <>Después hicimos el check-in, nos duchamos y descansamos un rato. Para cenar probamos <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, un restaurante italiano en el centro del pueblo, y pedimos el "fritto misto", una mezcla de pescado y mariscos fritos. Estaba muy bueno. Más tarde fuimos a <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, un bar de playa conocido por sus noches de reggae.</>,
     ],
     day2Paragraphs: [
@@ -772,7 +772,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'Nur ein paar Tage in Puerto Viejo? Bei uns war es genauso. Wir hatten auf dem Weg von Tortuguero nach Süden eine Nacht, und so haben wir sie verbracht.',
     stayRecommendationTitle: 'Wo übernachten, wenn Sie nur 2 Tage in Puerto Viejo haben?',
     day1Paragraphs: [
-      <>Wir kamen früh an einem Samstagmorgen an. Das Haus, das wir gebucht hatten, <a href="https://www.reservaskalawala.com/de/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, war noch nicht fertig. Also mieteten wir in der Nähe ein Quad und fuhren nach Punta Uva. Das Wasser war türkis und ruhig. Wir liehen uns Kajaks und paddelten an der Küste entlang. Zum Mittagessen hielten wir bei <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, einem einheimischen karibischen Restaurant, und aßen karibisches Hähnchen mit Rice and Beans.</>,
+      <>Wir kamen früh an einem Samstagmorgen an. Das Haus, das wir gebucht hatten, <a href="https://www.reservaskalawala.com/de/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, war noch nicht fertig. Also mieteten wir ein paar Schritte entfernt bei <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a> ein Quad und fuhren nach Punta Uva. Das Wasser war türkis und ruhig. Wir liehen uns Kajaks und paddelten an der Küste entlang. Zum Mittagessen hielten wir bei <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, einem einheimischen karibischen Restaurant, und aßen karibisches Hähnchen mit Rice and Beans.</>,
       <>Danach checkten wir ein, duschten und ruhten uns eine Weile aus. Zum Abendessen probierten wir das <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, ein italienisches Restaurant im Ortszentrum, und bestellten das „Fritto Misto“, eine Mischung aus frittiertem Fisch und Meeresfrüchten. Es war sehr gut. Später am Abend gingen wir in die <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, eine Strandbar, die für ihre Reggae-Abende bekannt ist.</>,
     ],
     day2Paragraphs: [
@@ -791,7 +791,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       "Vous n'avez que quelques jours à Puerto Viejo ? Nous aussi. Nous avions une nuit sur la route depuis Tortuguero, et voici comment nous l'avons passée.",
     stayRecommendationTitle: "Où loger si vous n'avez que 2 jours à Puerto Viejo ?",
     day1Paragraphs: [
-      <>Nous sommes arrivés tôt un samedi matin. La maison que nous avions réservée, <a href="https://www.reservaskalawala.com/fr/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, n'était pas encore prête, alors nous avons loué un quad à côté et sommes descendus jusqu'à Punta Uva. L'eau était turquoise et calme. Nous avons loué des kayaks et pagayé le long de la côte. Pour le déjeuner, nous nous sommes arrêtés chez <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un restaurant caribéen local, et avons mangé du poulet caribéen avec du rice and beans.</>,
+      <>Nous sommes arrivés tôt un samedi matin. La maison que nous avions réservée, <a href="https://www.reservaskalawala.com/fr/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, n'était pas encore prête, alors nous avons loué un quad chez <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, à deux pas, et sommes descendus jusqu'à Punta Uva. L'eau était turquoise et calme. Nous avons loué des kayaks et pagayé le long de la côte. Pour le déjeuner, nous nous sommes arrêtés chez <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un restaurant caribéen local, et avons mangé du poulet caribéen avec du rice and beans.</>,
       <>Ensuite, nous avons fait le check-in, pris une douche et nous sommes reposés un moment. Pour le dîner, nous avons essayé le <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, un restaurant italien du centre, et commandé le « fritto misto », un mélange de poissons et de fruits de mer frits. C'était très bon. Plus tard dans la soirée, nous sommes allés au <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, un bar de plage connu pour ses soirées reggae.</>,
     ],
     day2Paragraphs: [
@@ -810,7 +810,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'יש לכם רק יומיים בפוארטו ויחו? גם לנו היו. היה לנו לילה אחד בדרך דרומה מטורטוגרו, וככה בילינו אותו.',
     stayRecommendationTitle: 'היכן להתארח אם יש לכם רק יומיים בפוארטו ויחו?',
     day1Paragraphs: [
-      <>הגענו מוקדם בבוקר של יום שבת. הבית שהזמנו, <a href="https://www.reservaskalawala.com/he/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, עוד לא היה מוכן, אז שכרנו קוואד בקרבת מקום ונסענו לפונטה אובה. המים היו טורקיזים ורגועים. שכרנו קיאקים וחתרנו לאורך החוף. לארוחת צהריים עצרנו ב-<a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, מסעדה קריבית מקומית, ואכלנו עוף קריבי עם רייס אנד בינס.</>,
+      <>הגענו מוקדם בבוקר של יום שבת. הבית שהזמנו, <a href="https://www.reservaskalawala.com/he/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, עוד לא היה מוכן, אז שכרנו קוואד ב-<a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, במרחק כמה צעדים, ונסענו לפונטה אובה. המים היו טורקיזים ורגועים. שכרנו קיאקים וחתרנו לאורך החוף. לארוחת צהריים עצרנו ב-<a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, מסעדה קריבית מקומית, ואכלנו עוף קריבי עם רייס אנד בינס.</>,
       <>אחר כך עשינו צ'ק-אין, התקלחנו ונחנו קצת. לארוחת ערב ניסינו את <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, מסעדה איטלקית במרכז העיירה, והזמנו "פריטו מיסטו", תערובת של דגים ופירות ים מטוגנים. זה היה טוב מאוד. מאוחר יותר באותו לילה הלכנו ל-<a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, בר על החוף שידוע בערבי הרגאיי שלו.</>,
     ],
     day2Paragraphs: [
@@ -829,7 +829,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       "Hai solo un paio di giorni a Puerto Viejo? Anche noi. Avevamo una notte, scendendo da Tortuguero, e l'abbiamo passata così.",
     stayRecommendationTitle: 'Dove alloggiare se hai solo 2 giorni a Puerto Viejo?',
     day1Paragraphs: [
-      <>Siamo arrivati presto un sabato mattina. La casa che avevamo prenotato, <a href="https://www.reservaskalawala.com/it/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, non era ancora pronta, quindi abbiamo noleggiato un quad lì vicino e siamo scesi fino a Punta Uva. L'acqua era turchese e calma. Abbiamo noleggiato dei kayak e pagaiato lungo la costa. Per pranzo ci siamo fermati da <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un ristorante caraibico del posto, e abbiamo mangiato pollo caraibico con rice and beans.</>,
+      <>Siamo arrivati presto un sabato mattina. La casa che avevamo prenotato, <a href="https://www.reservaskalawala.com/it/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, non era ancora pronta, quindi abbiamo noleggiato un quad da <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, a due passi, e siamo scesi fino a Punta Uva. L'acqua era turchese e calma. Abbiamo noleggiato dei kayak e pagaiato lungo la costa. Per pranzo ci siamo fermati da <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un ristorante caraibico del posto, e abbiamo mangiato pollo caraibico con rice and beans.</>,
       <>Poi abbiamo fatto il check-in, ci siamo fatti una doccia e abbiamo riposato un po'. A cena abbiamo provato il <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, un ristorante italiano nel centro del paese, e abbiamo ordinato il "fritto misto", un misto di pesce e frutti di mare fritti. Era molto buono. Più tardi siamo andati al <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, un bar sulla spiaggia noto per le serate reggae.</>,
     ],
     day2Paragraphs: [
@@ -848,7 +848,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'Só tem um par de dias em Puerto Viejo? Nós também. Tínhamos uma noite, vindos de Tortuguero, e foi assim que a passámos.',
     stayRecommendationTitle: 'Onde ficar se só tiver 2 dias em Puerto Viejo?',
     day1Paragraphs: [
-      <>Chegámos cedo, num sábado de manhã. A casa que tínhamos reservado, a <a href="https://www.reservaskalawala.com/pt/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, ainda não estava pronta, por isso alugámos um quad ali perto e fomos até Punta Uva. A água estava turquesa e calma. Alugámos caiaques e remámos ao longo da costa. Para almoçar, parámos no <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, um restaurante caribenho local, e comemos frango caribenho com rice and beans.</>,
+      <>Chegámos cedo, num sábado de manhã. A casa que tínhamos reservado, a <a href="https://www.reservaskalawala.com/pt/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, ainda não estava pronta, por isso alugámos um quad na <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, a dois passos, e fomos até Punta Uva. A água estava turquesa e calma. Alugámos caiaques e remámos ao longo da costa. Para almoçar, parámos no <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, um restaurante caribenho local, e comemos frango caribenho com rice and beans.</>,
       <>Depois fizemos o check-in, tomámos banho e descansámos um pouco. Para jantar, experimentámos o <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, um restaurante italiano no centro da vila, e pedimos o "fritto misto", uma mistura de peixe e marisco frito. Estava muito bom. Mais tarde fomos ao <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, um bar de praia conhecido pelas noites de reggae.</>,
     ],
     day2Paragraphs: [
@@ -867,7 +867,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'प्वेर्तो वियेहो में बस कुछ ही दिन हैं? हमारे पास भी इतने ही थे। टोर्तुगेरो से नीचे आते हुए हमारे पास एक रात थी, और हमने उसे ऐसे बिताया।',
     stayRecommendationTitle: 'अगर आपके पास प्वेर्तो वियेहो में सिर्फ 2 दिन हैं तो कहां ठहरें?',
     day1Paragraphs: [
-      <>हम शनिवार सुबह जल्दी पहुँचे। हमने जो घर बुक किया था, <a href="https://www.reservaskalawala.com/hi/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, वह अभी तैयार नहीं था, इसलिए हमने पास से एक क्वाड किराए पर लिया और पुंटा उवा चले गए। पानी फ़िरोज़ी और शांत था। हमने कयाक किराए पर लिए और तट के साथ-साथ चप्पू चलाए। दोपहर के खाने के लिए हम <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a> पर रुके, जो एक स्थानीय कैरिबियन रेस्तरां है, और वहाँ राइस एंड बीन्स के साथ कैरिबियन चिकन खाया।</>,
+      <>हम शनिवार सुबह जल्दी पहुँचे। हमने जो घर बुक किया था, <a href="https://www.reservaskalawala.com/hi/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, वह अभी तैयार नहीं था, इसलिए हमने पास ही <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a> से एक क्वाड किराए पर लिया और पुंटा उवा चले गए। पानी फ़िरोज़ी और शांत था। हमने कयाक किराए पर लिए और तट के साथ-साथ चप्पू चलाए। दोपहर के खाने के लिए हम <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a> पर रुके, जो एक स्थानीय कैरिबियन रेस्तरां है, और वहाँ राइस एंड बीन्स के साथ कैरिबियन चिकन खाया।</>,
       <>इसके बाद हमने चेक-इन किया, नहाए और कुछ देर आराम किया। रात के खाने के लिए हमने कस्बे के केंद्र में इतालवी रेस्तरां <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a> आज़माया और "fritto misto" मँगवाया, जो तली हुई मछली और सीफ़ूड का मिश्रण है। यह बहुत अच्छा था। रात को बाद में हम <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a> गए, जो अपनी रेगे नाइट्स के लिए जाना जाने वाला एक बीच बार है।</>,
     ],
     day2Paragraphs: [
@@ -886,7 +886,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'Heb je maar een paar dagen in Puerto Viejo? Wij ook. We hadden één nacht op weg vanuit Tortuguero, en zo hebben we die besteed.',
     stayRecommendationTitle: 'Waar overnachten als je maar 2 dagen in Puerto Viejo hebt?',
     day1Paragraphs: [
-      <>We kwamen vroeg op een zaterdagochtend aan. Het huis dat we hadden geboekt, <a href="https://www.reservaskalawala.com/nl/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, was nog niet klaar, dus huurden we in de buurt een quad en reden naar Punta Uva. Het water was turquoise en kalm. We huurden kajaks en peddelden langs de kust. Voor de lunch stopten we bij <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, een lokaal Caribisch restaurant, en aten Caribische kip met rice and beans.</>,
+      <>We kwamen vroeg op een zaterdagochtend aan. Het huis dat we hadden geboekt, <a href="https://www.reservaskalawala.com/nl/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, was nog niet klaar, dus huurden we een paar stappen verderop een quad bij <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a> en reden naar Punta Uva. Het water was turquoise en kalm. We huurden kajaks en peddelden langs de kust. Voor de lunch stopten we bij <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, een lokaal Caribisch restaurant, en aten Caribische kip met rice and beans.</>,
       <>Daarna checkten we in, namen een douche en rustten een tijdje uit. Voor het avondeten probeerden we <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, een Italiaans restaurant in het centrum van het dorp, en bestelden de "fritto misto", een mix van gefrituurde vis en zeevruchten. Die was erg goed. Later die avond gingen we naar <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, een strandbar die bekendstaat om zijn reggae-avonden.</>,
     ],
     day2Paragraphs: [
@@ -11796,6 +11796,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
         description: 'Bikes are the easiest way to move between beaches, restaurants and the town centre — most accommodation in the area either provides them or can arrange a rental. The coastal road is flat and mostly shaded.',
       },
       {
+        title: "Ride a quad or a scooter down the coast",
+        description: "We rented a quad from Mistery Jungle in town and rode it down the coast to Punta Uva, stopping at the beaches on the way. Scooters start at $30 a day and quads at $60, and they bring them to where you're staying. They also run guided quad and buggy tours to waterfalls, Bribri cacao farms and the Manzanillo refuge, from $85 per person. Message us and we'll book either one for you.",
+      },
+      {
         title: 'Have a backup plan for rainy days',
         description: "Even in the dry months a downpour can roll in, and September and October are the only stretch you can really count on. Chocolate tours, the Jaguar Rescue Center and a slow lunch somewhere covered all work well when the weather doesn't.",
         linkText: 'See our month-by-month weather guide →',
@@ -11862,6 +11866,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
       {
         title: 'Muévete en bicicleta',
         description: 'La bicicleta es la forma más fácil de moverte entre playas, restaurantes y el centro del pueblo. La mayoría de los alojamientos de la zona las ofrece o puede conseguirte una. El camino costero es plano y en gran parte con sombra.',
+      },
+      {
+        title: "Recorre la costa en cuadra o en scooter",
+        description: "Nosotros alquilamos una cuadra en Mistery Jungle, en el pueblo, y bajamos por la costa hasta Punta Uva, parando en las playas del camino. Los scooters cuestan desde $30 al día y las cuadras desde $60, y te los llevan a donde te hospedas. También hacen tours guiados en cuadra y buggy a cataratas, fincas de cacao bribri y el refugio de Manzanillo, desde $85 por persona. Escríbenos y te reservamos cualquiera de los dos.",
       },
       {
         title: 'Ten un plan B para los días de lluvia',
@@ -11932,6 +11940,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
         description: 'Das Fahrrad ist die einfachste Art, zwischen Stränden, Restaurants und dem Ortszentrum unterwegs zu sein — die meisten Unterkünfte in der Gegend stellen Fahrräder zur Verfügung oder organisieren gern einen Verleih. Die Küstenstraße ist flach und größtenteils schattig.',
       },
       {
+        title: "Mit Quad oder Roller die Küste entlang",
+        description: "Wir haben bei Mistery Jungle im Ort ein Quad gemietet und sind die Küste hinunter bis Punta Uva gefahren, mit Halt an den Stränden unterwegs. Roller gibt es ab 30 $ pro Tag, Quads ab 60 $, und sie werden zu Ihrer Unterkunft gebracht. Mistery Jungle bietet auch geführte Quad- und Buggytouren zu Wasserfällen, Kakaofarmen der Bribri und zum Refugium von Manzanillo an, ab 85 $ pro Person. Schreiben Sie uns, und wir buchen beides für Sie.",
+      },
+      {
         title: 'Einen Plan B für Regentage haben',
         description: 'Auch in den trockenen Monaten kann ein Regenguss kommen, und wirklich verlassen kann man sich nur auf September und Oktober. Schokoladentouren, das Jaguar Rescue Center oder ein gemütliches Mittagessen unter einem Dach funktionieren gut, wenn das Wetter nicht mitspielt.',
         linkText: 'Unseren Wetter-Guide Monat für Monat ansehen →',
@@ -11998,6 +12010,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
       {
         title: 'Se déplacer à vélo',
         description: 'Le vélo est le moyen le plus simple de circuler entre les plages, les restaurants et le centre-ville — la plupart des hébergements de la région en fournissent ou peuvent organiser une location. La route côtière est plate et en grande partie ombragée.',
+      },
+      {
+        title: "Longer la côte en quad ou en scooter",
+        description: "Nous avons loué un quad chez Mistery Jungle, en ville, et descendu la côte jusqu'à Punta Uva en nous arrêtant aux plages en chemin. Les scooters coûtent à partir de 30 $ par jour et les quads à partir de 60 $, livrés là où vous logez. Ils proposent aussi des excursions guidées en quad et en buggy vers des cascades, des fermes de cacao bribri et le refuge de Manzanillo, à partir de 85 $ par personne. Écrivez-nous et nous réservons l'un ou l'autre pour vous.",
       },
       {
         title: 'Prévoir un plan B pour les jours de pluie',
@@ -12068,6 +12084,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
         description: 'La bicicletta è il modo più semplice per spostarsi tra spiagge, ristoranti e il centro del paese: la maggior parte degli alloggi della zona le mette a disposizione oppure può organizzare un noleggio. La strada costiera è pianeggiante e per lo più ombreggiata.',
       },
       {
+        title: "Percorri la costa in quad o in scooter",
+        description: "Noi abbiamo noleggiato un quad da Mistery Jungle, in paese, e siamo scesi lungo la costa fino a Punta Uva, fermandoci alle spiagge lungo la strada. Gli scooter partono da 30 $ al giorno e i quad da 60 $, e te li consegnano dove alloggi. Organizzano anche tour guidati in quad e buggy verso cascate, fattorie di cacao bribri e il rifugio di Manzanillo, da 85 $ a persona. Scrivici e ti prenotiamo l'uno o l'altro.",
+      },
+      {
         title: 'Prepara un piano B per i giorni di pioggia',
         description: "Anche nei mesi secchi può arrivare un acquazzone, e settembre e ottobre sono l'unico periodo su cui si può davvero contare. I tour del cioccolato, il Jaguar Rescue Center e un pranzo tranquillo al riparo sono tutte buone opzioni quando il tempo non collabora.",
         linkText: 'Consulta la nostra guida meteo mese per mese →',
@@ -12134,6 +12154,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
       {
         title: 'Deslocar-se de bicicleta',
         description: 'As bicicletas são a forma mais fácil de circular entre as praias, os restaurantes e o centro da cidade — a maioria dos alojamentos na zona disponibiliza-as ou consegue tratar de um aluguer. A estrada costeira é plana e maioritariamente sombreada.',
+      },
+      {
+        title: "Percorra a costa de quadriciclo ou scooter",
+        description: "Nós alugámos um quadriciclo na Mistery Jungle, na vila, e descemos a costa até Punta Uva, parando nas praias pelo caminho. As scooters custam a partir de US$ 30 por dia e os quadriciclos a partir de US$ 60, com entrega onde estiver hospedado. Também fazem passeios guiados de quadriciclo e buggy a cachoeiras, fazendas de cacau bribri e ao refúgio de Manzanillo, a partir de US$ 85 por pessoa. Escreva-nos e reservamos qualquer um deles para si.",
       },
       {
         title: 'Ter um plano alternativo para dias de chuva',
@@ -12204,6 +12228,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
         description: 'אופניים הם הדרך הכי נוחה לזוז בין החופים, המסעדות ומרכז העיר — רוב מקומות האירוח באזור מספקים אופניים או יכולים לארגן השכרה. הכביש החופי מישורי ומוצל ברובו.',
       },
       {
+        title: "לאורך החוף בטרקטורון או בקטנוע",
+        description: "שכרנו טרקטורון ב-Mistery Jungle בעיירה ונסענו לאורך החוף עד פונטה אובה, עם עצירות בחופים בדרך. קטנועים עולים החל מ-30$ ליום וטרקטורונים החל מ-60$, והם מביאים אותם עד המקום שבו אתם מתארחים. הם מפעילים גם סיורים מודרכים בטרקטורון ובבאגי למפלים, לחוות קקאו של הבריברי ולשמורת מנסניו, החל מ-85$ לאדם. כתבו לנו ונזמין לכם.",
+      },
+      {
         title: 'לתכנן גיבוי לימים גשומים',
         description: 'גם בחודשים היבשים יכול לרדת גשם זלעפות, וספטמבר ואוקטובר הם התקופה היחידה שבאמת אפשר לסמוך עליה. סיורי שוקולד, ה-Jaguar Rescue Center וארוחת צהריים איטית במקום מקורה עובדים מצוין כשמזג האוויר לא משתף פעולה.',
         linkText: 'ראו את מדריך מזג האוויר החודשי שלנו →',
@@ -12272,6 +12300,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
         description: 'समुद्र तटों, रेस्टोरेंट और कस्बे के बीच आने-जाने का सबसे आसान तरीका साइकिल है — इलाके के ज़्यादातर ठहरने के ठिकाने या तो साइकिल देते हैं या किराए पर दिलवा सकते हैं। तटीय सड़क सपाट है और ज़्यादातर छायादार भी।',
       },
       {
+        title: "क्वाड या स्कूटर से तट की सैर",
+        description: "हमने कस्बे में Mistery Jungle से एक क्वाड किराए पर लिया और तट के साथ-साथ पुंटा उवा तक गए, रास्ते में समुद्र तटों पर रुकते हुए। स्कूटर $30 प्रति दिन से और क्वाड $60 से मिलते हैं, और वे उन्हें आपके ठहरने की जगह तक पहुँचा देते हैं। वे झरनों, ब्रिब्री कोको फ़ार्मों और मंज़ानियो रिफ़्यूज तक क्वाड और बग्गी के गाइडेड टूर भी कराते हैं, $85 प्रति व्यक्ति से। हमें संदेश भेजें, हम आपके लिए बुक कर देंगे।",
+      },
+      {
         title: 'बारिश के दिनों के लिए एक बैकअप योजना रखें',
         description: 'सूखे महीनों में भी अचानक तेज़ बारिश आ सकती है, और सितंबर और अक्टूबर ही ऐसा समय है जिस पर सच में भरोसा किया जा सकता है। जब मौसम साथ न दे, तो चॉकलेट टूर, Jaguar Rescue Center या किसी छत के नीचे इत्मीनान से लंच, ये सब अच्छे विकल्प हैं।',
         linkText: 'हमारी महीने-दर-महीने मौसम गाइड देखें →',
@@ -12338,6 +12370,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
       {
         title: 'Verplaats je per fiets',
         description: 'Fietsen zijn de makkelijkste manier om je tussen stranden, restaurants en het centrum te verplaatsen — de meeste accommodaties in de omgeving stellen ze beschikbaar of kunnen een verhuur regelen. De kustweg is vlak en grotendeels overschaduwd.',
+      },
+      {
+        title: "Met een quad of scooter langs de kust",
+        description: "Wij huurden een quad bij Mistery Jungle in het dorp en reden langs de kust naar Punta Uva, met stops bij de stranden onderweg. Scooters kosten vanaf $30 per dag en quads vanaf $60, en ze worden bezorgd waar je verblijft. Ze doen ook begeleide quad- en buggytours naar watervallen, Bribri-cacaoboerderijen en het reservaat van Manzanillo, vanaf $85 per persoon. Stuur ons een bericht en we boeken het voor je.",
       },
       {
         title: 'Heb een back-upplan voor regenachtige dagen',

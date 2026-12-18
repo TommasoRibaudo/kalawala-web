@@ -9,7 +9,7 @@ import OtherBlogs from "../Components/OtherBlogs.Component";
 import ContactUs from "../../../components/ContactUs/ContactUs.component";
 import { Helmet } from "react-helmet";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
-import TransferWhatsAppCta from "../../../components/TransferWhatsAppCta/TransferWhatsAppCta.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
@@ -127,7 +127,7 @@ const PuertoViejoByPlane = () => {
                                 <br />
                             </React.Fragment>
                         ))}
-                        <TransferWhatsAppCta locale={locale} blogSlug="puertoviejobyplane" from="limon_airport" />
+                        <PartnerOffers locale={locale} blogSlug="puertoviejobyplane" offers={["transfer"]} transferFrom="limon_airport" />
                         <p>
                             <Link to={pathForKey('blogPrivateTransfers', locale)}><strong>{internalLinkLabel('blogPrivateTransfers', locale)}</strong></Link>
                         </p>

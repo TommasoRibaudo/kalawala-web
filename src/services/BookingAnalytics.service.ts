@@ -215,7 +215,9 @@ export type WhatsappClickLocation =
   | 'portal_detail_cancellation_blocked'
   | 'portal_detail_contacts'
   | 'blog_transfer'
-  | 'blog_transfer_float';
+  | 'blog_transfer_float'
+  | 'blog_rental'
+  | 'blog_tour';
 
 /**
  * The private transfer the WhatsApp bot can quote and book, named by its end
@@ -234,7 +236,7 @@ export interface ContactWhatsappClickedProps {
   language: BookingAnalyticsLanguage;
   /** On the blog transfer locations: which transfer the reader asked about. */
   transfer_route?: TransferRoute;
-  /** On the transfer quote form: the trip the reader asked a price for. */
+  /** On a transfer offer tied to a route: the trip the reader asked a price for. */
   transfer_from?: TransferPlace;
   transfer_to?: TransferPlace;
   transfer_round_trip?: boolean;

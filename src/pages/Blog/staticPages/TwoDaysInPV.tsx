@@ -12,15 +12,19 @@ import { Helmet } from "react-helmet";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import { useLocale, useMessages } from "../../../i18n";
 import { homePath } from "../../../i18n/paths";
 import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
-import { pathForKey } from "../../../routes.config";
+import { pathForKey, type RouteKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { twoDaysInPVContent } from "../../../i18n/content/blog";
 
 const HERO_IMAGE =
   'https://lh3.googleusercontent.com/d/13j6FfwVMxVg9lU4SuGST8ljrVkyW7rla=w1000';
+
+/** Rafting, guided tours and the shuttle onward, for a short stay. */
+const TOUR_GUIDE_LINKS: RouteKey[] = ['blogPacuareRafting', 'blogCaribbeanTours', 'blogTourTransfers'];
 
 const TwoDaysInPV = () => {
     const locale = useLocale();
@@ -92,6 +96,8 @@ const TwoDaysInPV = () => {
                         {content.day1Paragraphs.map((paragraph, i) => (
                             <React.Fragment key={i}>
                                 <p>{paragraph}</p>
+                                {/* The quad from Mistery Jungle is in the first paragraph. */}
+                                {i === 0 && <PartnerOffers locale={locale} blogSlug="twodaysinpuertoviejo" offers={["rental"]} />}
                                 <br />
                             </React.Fragment>
                         ))}
@@ -101,6 +107,12 @@ const TwoDaysInPV = () => {
                         <p>
                             <Link to={pathForKey('blogFood', locale)}><strong>{internalLinkLabel('blogFood', locale)}</strong></Link>
                         </p>
+                        {/* Day trips and onward travel: links only, the WhatsApp requests live on the tour guides. */}
+                        {TOUR_GUIDE_LINKS.map((key) => (
+                            <p key={key}>
+                                <Link to={pathForKey(key, locale)}><strong>{internalLinkLabel(key, locale)}</strong></Link>
+                            </p>
+                        ))}
                         <br />
 
                         {/* Why Stay With Us Component - after main content, before OtherBlogs */}

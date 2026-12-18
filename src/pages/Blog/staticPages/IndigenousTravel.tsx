@@ -10,6 +10,7 @@ import BookingSearchWidget from "../../../components/BookingSearchWidget/Booking
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
 import { homePath } from "../../../i18n/paths";
@@ -129,6 +130,8 @@ const IndigenousTravel = () => {
                         <br />
 
                         <p>{content.cacaoParagraphs[1]}</p>
+                        {/* Mistery Jungle's guided ride to a Bribri cacao farm. */}
+                        <PartnerOffers locale={locale} blogSlug="indigenousTravelPV" offers={["tour"]} />
 
                         <br />
 
@@ -150,10 +153,15 @@ const IndigenousTravel = () => {
 
                         <ul>
                             {content.operators.map((op) => (
-                                <li key={op.href}>
-                                    <a href={op.href} target="_blank" rel="noopener noreferrer">
-                                        <strong>{op.name}</strong>
-                                    </a> – {op.description}
+                                <li key={op.name}>
+                                    {op.routeKey ? (
+                                        // Booked through us: our own guide, not the operator's site.
+                                        <Link to={pathForKey(op.routeKey, locale)}><strong>{op.name}</strong></Link>
+                                    ) : (
+                                        <a href={op.href} target="_blank" rel="noopener noreferrer">
+                                            <strong>{op.name}</strong>
+                                        </a>
+                                    )} – {op.description}
                                 </li>
                             ))}
                         </ul>

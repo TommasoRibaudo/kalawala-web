@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Locale } from '../locales';
+import type { RouteKey } from '../../routes.config';
 import { upcomingYearForMonth } from '../../utils/dates';
 
 /**
@@ -734,7 +735,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'Only have a couple of days in Puerto Viejo? So did we. We had one night on the way down from Tortuguero, and this is how we spent it.',
     stayRecommendationTitle: 'Where to stay if you only have 2 days in Puerto Viejo?',
     day1Paragraphs: [
-      <>We arrived early on a Saturday morning. The house we had booked, <a href="https://www.reservaskalawala.com/en/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, wasn't ready yet, so we rented a quad nearby and rode down to Punta Uva. The water was turquoise and calm. We rented kayaks and paddled along the coast. For lunch we stopped at <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, a local Caribbean restaurant, and had Caribbean chicken with rice and beans.</>,
+      <>We arrived early on a Saturday morning. The house we had booked, <a href="https://www.reservaskalawala.com/en/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, wasn't ready yet, so we rented a quad at <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, a few steps away, and rode down to Punta Uva. The water was turquoise and calm. We rented kayaks and paddled along the coast. For lunch we stopped at <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, a local Caribbean restaurant, and had Caribbean chicken with rice and beans.</>,
       <>Afterwards we checked in, showered and rested for a while. For dinner we tried <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, an Italian restaurant in the centre of town, and ordered the "fritto misto", a mix of fried fish and seafood. It was very good. Later that night we went to <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, a beach bar known for its reggae nights.</>,
     ],
     day2Paragraphs: [
@@ -753,7 +754,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       '¿Solo tienes un par de días en Puerto Viejo? Nosotros también. Teníamos una noche de camino desde Tortuguero, y así la aprovechamos.',
     stayRecommendationTitle: '¿Dónde hospedarte si solo tienes 2 días en Puerto Viejo?',
     day1Paragraphs: [
-      <>Llegamos temprano un sábado por la mañana. La casa que habíamos reservado, <a href="https://www.reservaskalawala.com/es/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, todavía no estaba lista, así que alquilamos un cuadraciclo cerca y fuimos hasta Punta Uva. El agua estaba turquesa y en calma. Alquilamos kayaks y remamos por la costa. Para almorzar paramos en <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un restaurante caribeño local, y comimos pollo caribeño con rice and beans.</>,
+      <>Llegamos temprano un sábado por la mañana. La casa que habíamos reservado, <a href="https://www.reservaskalawala.com/es/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, todavía no estaba lista, así que alquilamos un cuadraciclo en <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, a pocos pasos, y fuimos hasta Punta Uva. El agua estaba turquesa y en calma. Alquilamos kayaks y remamos por la costa. Para almorzar paramos en <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un restaurante caribeño local, y comimos pollo caribeño con rice and beans.</>,
       <>Después hicimos el check-in, nos duchamos y descansamos un rato. Para cenar probamos <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, un restaurante italiano en el centro del pueblo, y pedimos el "fritto misto", una mezcla de pescado y mariscos fritos. Estaba muy bueno. Más tarde fuimos a <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, un bar de playa conocido por sus noches de reggae.</>,
     ],
     day2Paragraphs: [
@@ -772,7 +773,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'Nur ein paar Tage in Puerto Viejo? Bei uns war es genauso. Wir hatten auf dem Weg von Tortuguero nach Süden eine Nacht, und so haben wir sie verbracht.',
     stayRecommendationTitle: 'Wo übernachten, wenn Sie nur 2 Tage in Puerto Viejo haben?',
     day1Paragraphs: [
-      <>Wir kamen früh an einem Samstagmorgen an. Das Haus, das wir gebucht hatten, <a href="https://www.reservaskalawala.com/de/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, war noch nicht fertig. Also mieteten wir in der Nähe ein Quad und fuhren nach Punta Uva. Das Wasser war türkis und ruhig. Wir liehen uns Kajaks und paddelten an der Küste entlang. Zum Mittagessen hielten wir bei <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, einem einheimischen karibischen Restaurant, und aßen karibisches Hähnchen mit Rice and Beans.</>,
+      <>Wir kamen früh an einem Samstagmorgen an. Das Haus, das wir gebucht hatten, <a href="https://www.reservaskalawala.com/de/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, war noch nicht fertig. Also mieteten wir ein paar Schritte entfernt bei <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a> ein Quad und fuhren nach Punta Uva. Das Wasser war türkis und ruhig. Wir liehen uns Kajaks und paddelten an der Küste entlang. Zum Mittagessen hielten wir bei <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, einem einheimischen karibischen Restaurant, und aßen karibisches Hähnchen mit Rice and Beans.</>,
       <>Danach checkten wir ein, duschten und ruhten uns eine Weile aus. Zum Abendessen probierten wir das <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, ein italienisches Restaurant im Ortszentrum, und bestellten das „Fritto Misto“, eine Mischung aus frittiertem Fisch und Meeresfrüchten. Es war sehr gut. Später am Abend gingen wir in die <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, eine Strandbar, die für ihre Reggae-Abende bekannt ist.</>,
     ],
     day2Paragraphs: [
@@ -791,7 +792,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       "Vous n'avez que quelques jours à Puerto Viejo ? Nous aussi. Nous avions une nuit sur la route depuis Tortuguero, et voici comment nous l'avons passée.",
     stayRecommendationTitle: "Où loger si vous n'avez que 2 jours à Puerto Viejo ?",
     day1Paragraphs: [
-      <>Nous sommes arrivés tôt un samedi matin. La maison que nous avions réservée, <a href="https://www.reservaskalawala.com/fr/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, n'était pas encore prête, alors nous avons loué un quad à côté et sommes descendus jusqu'à Punta Uva. L'eau était turquoise et calme. Nous avons loué des kayaks et pagayé le long de la côte. Pour le déjeuner, nous nous sommes arrêtés chez <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un restaurant caribéen local, et avons mangé du poulet caribéen avec du rice and beans.</>,
+      <>Nous sommes arrivés tôt un samedi matin. La maison que nous avions réservée, <a href="https://www.reservaskalawala.com/fr/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, n'était pas encore prête, alors nous avons loué un quad chez <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, à deux pas, et sommes descendus jusqu'à Punta Uva. L'eau était turquoise et calme. Nous avons loué des kayaks et pagayé le long de la côte. Pour le déjeuner, nous nous sommes arrêtés chez <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un restaurant caribéen local, et avons mangé du poulet caribéen avec du rice and beans.</>,
       <>Ensuite, nous avons fait le check-in, pris une douche et nous sommes reposés un moment. Pour le dîner, nous avons essayé le <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, un restaurant italien du centre, et commandé le « fritto misto », un mélange de poissons et de fruits de mer frits. C'était très bon. Plus tard dans la soirée, nous sommes allés au <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, un bar de plage connu pour ses soirées reggae.</>,
     ],
     day2Paragraphs: [
@@ -810,7 +811,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'יש לכם רק יומיים בפוארטו ויחו? גם לנו היו. היה לנו לילה אחד בדרך דרומה מטורטוגרו, וככה בילינו אותו.',
     stayRecommendationTitle: 'היכן להתארח אם יש לכם רק יומיים בפוארטו ויחו?',
     day1Paragraphs: [
-      <>הגענו מוקדם בבוקר של יום שבת. הבית שהזמנו, <a href="https://www.reservaskalawala.com/he/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, עוד לא היה מוכן, אז שכרנו קוואד בקרבת מקום ונסענו לפונטה אובה. המים היו טורקיזים ורגועים. שכרנו קיאקים וחתרנו לאורך החוף. לארוחת צהריים עצרנו ב-<a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, מסעדה קריבית מקומית, ואכלנו עוף קריבי עם רייס אנד בינס.</>,
+      <>הגענו מוקדם בבוקר של יום שבת. הבית שהזמנו, <a href="https://www.reservaskalawala.com/he/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, עוד לא היה מוכן, אז שכרנו קוואד ב-<a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, במרחק כמה צעדים, ונסענו לפונטה אובה. המים היו טורקיזים ורגועים. שכרנו קיאקים וחתרנו לאורך החוף. לארוחת צהריים עצרנו ב-<a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, מסעדה קריבית מקומית, ואכלנו עוף קריבי עם רייס אנד בינס.</>,
       <>אחר כך עשינו צ'ק-אין, התקלחנו ונחנו קצת. לארוחת ערב ניסינו את <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, מסעדה איטלקית במרכז העיירה, והזמנו "פריטו מיסטו", תערובת של דגים ופירות ים מטוגנים. זה היה טוב מאוד. מאוחר יותר באותו לילה הלכנו ל-<a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, בר על החוף שידוע בערבי הרגאיי שלו.</>,
     ],
     day2Paragraphs: [
@@ -829,7 +830,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       "Hai solo un paio di giorni a Puerto Viejo? Anche noi. Avevamo una notte, scendendo da Tortuguero, e l'abbiamo passata così.",
     stayRecommendationTitle: 'Dove alloggiare se hai solo 2 giorni a Puerto Viejo?',
     day1Paragraphs: [
-      <>Siamo arrivati presto un sabato mattina. La casa che avevamo prenotato, <a href="https://www.reservaskalawala.com/it/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, non era ancora pronta, quindi abbiamo noleggiato un quad lì vicino e siamo scesi fino a Punta Uva. L'acqua era turchese e calma. Abbiamo noleggiato dei kayak e pagaiato lungo la costa. Per pranzo ci siamo fermati da <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un ristorante caraibico del posto, e abbiamo mangiato pollo caraibico con rice and beans.</>,
+      <>Siamo arrivati presto un sabato mattina. La casa che avevamo prenotato, <a href="https://www.reservaskalawala.com/it/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, non era ancora pronta, quindi abbiamo noleggiato un quad da <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, a due passi, e siamo scesi fino a Punta Uva. L'acqua era turchese e calma. Abbiamo noleggiato dei kayak e pagaiato lungo la costa. Per pranzo ci siamo fermati da <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, un ristorante caraibico del posto, e abbiamo mangiato pollo caraibico con rice and beans.</>,
       <>Poi abbiamo fatto il check-in, ci siamo fatti una doccia e abbiamo riposato un po'. A cena abbiamo provato il <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, un ristorante italiano nel centro del paese, e abbiamo ordinato il "fritto misto", un misto di pesce e frutti di mare fritti. Era molto buono. Più tardi siamo andati al <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, un bar sulla spiaggia noto per le serate reggae.</>,
     ],
     day2Paragraphs: [
@@ -848,7 +849,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'Só tem um par de dias em Puerto Viejo? Nós também. Tínhamos uma noite, vindos de Tortuguero, e foi assim que a passámos.',
     stayRecommendationTitle: 'Onde ficar se só tiver 2 dias em Puerto Viejo?',
     day1Paragraphs: [
-      <>Chegámos cedo, num sábado de manhã. A casa que tínhamos reservado, a <a href="https://www.reservaskalawala.com/pt/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, ainda não estava pronta, por isso alugámos um quad ali perto e fomos até Punta Uva. A água estava turquesa e calma. Alugámos caiaques e remámos ao longo da costa. Para almoçar, parámos no <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, um restaurante caribenho local, e comemos frango caribenho com rice and beans.</>,
+      <>Chegámos cedo, num sábado de manhã. A casa que tínhamos reservado, a <a href="https://www.reservaskalawala.com/pt/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, ainda não estava pronta, por isso alugámos um quad na <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a>, a dois passos, e fomos até Punta Uva. A água estava turquesa e calma. Alugámos caiaques e remámos ao longo da costa. Para almoçar, parámos no <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, um restaurante caribenho local, e comemos frango caribenho com rice and beans.</>,
       <>Depois fizemos o check-in, tomámos banho e descansámos um pouco. Para jantar, experimentámos o <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, um restaurante italiano no centro da vila, e pedimos o "fritto misto", uma mistura de peixe e marisco frito. Estava muito bom. Mais tarde fomos ao <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, um bar de praia conhecido pelas noites de reggae.</>,
     ],
     day2Paragraphs: [
@@ -867,7 +868,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'प्वेर्तो वियेहो में बस कुछ ही दिन हैं? हमारे पास भी इतने ही थे। टोर्तुगेरो से नीचे आते हुए हमारे पास एक रात थी, और हमने उसे ऐसे बिताया।',
     stayRecommendationTitle: 'अगर आपके पास प्वेर्तो वियेहो में सिर्फ 2 दिन हैं तो कहां ठहरें?',
     day1Paragraphs: [
-      <>हम शनिवार सुबह जल्दी पहुँचे। हमने जो घर बुक किया था, <a href="https://www.reservaskalawala.com/hi/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, वह अभी तैयार नहीं था, इसलिए हमने पास से एक क्वाड किराए पर लिया और पुंटा उवा चले गए। पानी फ़िरोज़ी और शांत था। हमने कयाक किराए पर लिए और तट के साथ-साथ चप्पू चलाए। दोपहर के खाने के लिए हम <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a> पर रुके, जो एक स्थानीय कैरिबियन रेस्तरां है, और वहाँ राइस एंड बीन्स के साथ कैरिबियन चिकन खाया।</>,
+      <>हम शनिवार सुबह जल्दी पहुँचे। हमने जो घर बुक किया था, <a href="https://www.reservaskalawala.com/hi/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, वह अभी तैयार नहीं था, इसलिए हमने पास ही <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a> से एक क्वाड किराए पर लिया और पुंटा उवा चले गए। पानी फ़िरोज़ी और शांत था। हमने कयाक किराए पर लिए और तट के साथ-साथ चप्पू चलाए। दोपहर के खाने के लिए हम <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a> पर रुके, जो एक स्थानीय कैरिबियन रेस्तरां है, और वहाँ राइस एंड बीन्स के साथ कैरिबियन चिकन खाया।</>,
       <>इसके बाद हमने चेक-इन किया, नहाए और कुछ देर आराम किया। रात के खाने के लिए हमने कस्बे के केंद्र में इतालवी रेस्तरां <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a> आज़माया और "fritto misto" मँगवाया, जो तली हुई मछली और सीफ़ूड का मिश्रण है। यह बहुत अच्छा था। रात को बाद में हम <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a> गए, जो अपनी रेगे नाइट्स के लिए जाना जाने वाला एक बीच बार है।</>,
     ],
     day2Paragraphs: [
@@ -886,7 +887,7 @@ const twoDaysInPV: Partial<Record<Locale, TwoDaysInPVContent>> = {
       'Heb je maar een paar dagen in Puerto Viejo? Wij ook. We hadden één nacht op weg vanuit Tortuguero, en zo hebben we die besteed.',
     stayRecommendationTitle: 'Waar overnachten als je maar 2 dagen in Puerto Viejo hebt?',
     day1Paragraphs: [
-      <>We kwamen vroeg op een zaterdagochtend aan. Het huis dat we hadden geboekt, <a href="https://www.reservaskalawala.com/nl/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, was nog niet klaar, dus huurden we in de buurt een quad en reden naar Punta Uva. Het water was turquoise en kalm. We huurden kajaks en peddelden langs de kust. Voor de lunch stopten we bij <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, een lokaal Caribisch restaurant, en aten Caribische kip met rice and beans.</>,
+      <>We kwamen vroeg op een zaterdagochtend aan. Het huis dat we hadden geboekt, <a href="https://www.reservaskalawala.com/nl/tucano/" target="_blank" rel="noopener noreferrer">Casa Tucano</a>, was nog niet klaar, dus huurden we een paar stappen verderop een quad bij <a href="https://maps.app.goo.gl/uao7BMUuwFLyRL6dA" target="_blank" rel="noopener noreferrer">Mistery Jungle</a> en reden naar Punta Uva. Het water was turquoise en kalm. We huurden kajaks en peddelden langs de kust. Voor de lunch stopten we bij <a href="https://maps.app.goo.gl/TnyD131GeLKYeARSA" target="_blank" rel="noopener noreferrer">Selvin's</a>, een lokaal Caribisch restaurant, en aten Caribische kip met rice and beans.</>,
       <>Daarna checkten we in, namen een douche en rustten een tijdje uit. Voor het avondeten probeerden we <a href="https://maps.app.goo.gl/2vNghKagTvPVHnip6" target="_blank" rel="noopener noreferrer">Café Viejo</a>, een Italiaans restaurant in het centrum van het dorp, en bestelden de "fritto misto", een mix van gefrituurde vis en zeevruchten. Die was erg goed. Later die avond gingen we naar <a href="https://maps.app.goo.gl/fXnSossA1PqAfkbh9" target="_blank" rel="noopener noreferrer">Salsa Brava</a>, een strandbar die bekendstaat om zijn reggae-avonden.</>,
     ],
     day2Paragraphs: [
@@ -2492,9 +2493,11 @@ export function bestTimeToVisitContent(locale: Locale): BestTimeToVisitContent {
   return bestTimeToVisit[locale] ?? bestTimeToVisit.en!;
 }
 
+/** An outside operator (href), or one we book ourselves, linked to our own guide (routeKey). */
 interface TourOperator {
   name: string;
-  href: string;
+  href?: string;
+  routeKey?: RouteKey;
   description: string;
 }
 
@@ -2563,7 +2566,7 @@ const indigenousTravel: Partial<Record<Locale, IndigenousTravelContent>> = {
     operatorsIntro: 'Several local agencies work directly with Indigenous communities to offer these experiences in a responsible way.',
     operators: [
       { name: 'Life Culture Travel Costa Rica', href: 'https://lifeculturetravelcostarica.com/', description: 'Offers cultural experiences including Bribri shaman and chocolate tours, medicinal plant walks, and local community immersion.' },
-      { name: 'Exploradores Outdoors', href: 'https://exploradoresoutdoors.com/tours/indigenous-experience-chocolate-tour/', description: 'Provides an Indigenous experience and chocolate tour that covers Bribri traditions, medicinal plants, and a visit to a waterfall.' },
+      { name: 'Exploradores Outdoors', routeKey: 'blogCaribbeanTours', description: 'Runs a half-day Indigenous culture and chocolate tour on Bribri traditions and cacao. We book it for you on WhatsApp: see our guide to tours around Puerto Viejo.' },
       { name: 'Bribri Magic Chocolate & Waterfall Experience', href: 'https://www.viator.com/tours/Limon/Chocolate-taste-true/d4513-238841P2', description: 'Small-group tour from Puerto Viejo to learn Bribri culture, make cacao, and swim in a waterfall.' },
     ],
     askAboutTourParagraph: 'When booking, ask if the tour is guided by community members and how the visit supports local families.',
@@ -2614,7 +2617,7 @@ const indigenousTravel: Partial<Record<Locale, IndigenousTravelContent>> = {
     operatorsIntro: 'En Puerto Viejo existen agencias locales que trabajan en conjunto con comunidades indígenas para ofrecer estas experiencias de forma responsable.',
     operators: [
       { name: 'Life Culture Travel Costa Rica', href: 'https://lifeculturetravelcostarica.com/', description: 'Ofrece experiencias culturales que incluyen visitas a comunidades Bribri, tours de cacao, caminatas de plantas medicinales y aprendizaje sobre la vida local.' },
-      { name: 'Exploradores Outdoors', href: 'https://exploradoresoutdoors.com/tours/indigenous-experience-chocolate-tour/', description: 'Brinda tours indígenas enfocados en tradiciones Bribri, cacao ancestral, plantas medicinales y visitas a cascadas dentro del territorio indígena.' },
+      { name: 'Exploradores Outdoors', routeKey: 'blogCaribbeanTours', description: 'Ofrece un tour de medio día de cultura indígena y chocolate sobre las tradiciones bribri y el cacao. Te lo reservamos por WhatsApp: mira nuestra guía de tours en Puerto Viejo.' },
       { name: 'Bribri Magic Chocolate & Waterfall Experience', href: 'https://www.viator.com/tours/Limon/Chocolate-taste-true/d4513-238841P2', description: 'Operador de grupos pequeños que combina la preparación tradicional de cacao, aprendizaje cultural Bribri y una visita a una cascada.' },
     ],
     askAboutTourParagraph: 'Al reservar, es recomendable preguntar si el tour es guiado por miembros de la comunidad y cómo se distribuyen los beneficios.',
@@ -2668,7 +2671,7 @@ const indigenousTravel: Partial<Record<Locale, IndigenousTravelContent>> = {
       "Plusieurs agences locales travaillent directement avec les communautés indigènes pour proposer ces expériences de manière responsable.",
     operators: [
       { name: 'Life Culture Travel Costa Rica', href: 'https://lifeculturetravelcostarica.com/', description: "Propose des expériences culturelles incluant des visites de chamans bribri et des tours du chocolat, des promenades autour des plantes médicinales, ainsi qu'une immersion dans la communauté locale." },
-      { name: 'Exploradores Outdoors', href: 'https://exploradoresoutdoors.com/tours/indigenous-experience-chocolate-tour/', description: "Propose une expérience indigène et un tour du chocolat couvrant les traditions bribri, les plantes médicinales, ainsi qu'une visite d'une cascade." },
+      { name: 'Exploradores Outdoors', routeKey: 'blogCaribbeanTours', description: 'Propose une demi-journée culture indigène et chocolat autour des traditions bribri et du cacao. Nous la réservons pour vous sur WhatsApp : voir notre guide des excursions autour de Puerto Viejo.' },
       { name: 'Bribri Magic Chocolate & Waterfall Experience', href: 'https://www.viator.com/tours/Limon/Chocolate-taste-true/d4513-238841P2', description: "Excursion en petit groupe depuis Puerto Viejo pour découvrir la culture bribri, préparer du cacao et se baigner dans une cascade." },
     ],
     askAboutTourParagraph:
@@ -2721,7 +2724,7 @@ const indigenousTravel: Partial<Record<Locale, IndigenousTravelContent>> = {
     operatorsIntro: 'Mehrere lokale Agenturen arbeiten direkt mit indigenen Gemeinschaften zusammen, um diese Erlebnisse auf verantwortungsvolle Weise anzubieten.',
     operators: [
       { name: 'Life Culture Travel Costa Rica', href: 'https://lifeculturetravelcostarica.com/', description: 'Bietet kulturelle Erlebnisse an, darunter Bribri-Schamanen- und Schokoladentouren, Spaziergänge zu Heilpflanzen und das Eintauchen in die lokale Gemeinschaft.' },
-      { name: 'Exploradores Outdoors', href: 'https://exploradoresoutdoors.com/tours/indigenous-experience-chocolate-tour/', description: 'Bietet ein indigenes Erlebnis und eine Schokoladentour, die Bribri-Traditionen, Heilpflanzen und einen Besuch an einem Wasserfall umfasst.' },
+      { name: 'Exploradores Outdoors', routeKey: 'blogCaribbeanTours', description: 'Bietet eine halbtägige Tour zu indigener Kultur und Schokolade rund um Bribri-Traditionen und Kakao. Wir buchen sie für dich über WhatsApp: siehe unseren Guide zu Touren rund um Puerto Viejo.' },
       { name: 'Bribri Magic Chocolate & Waterfall Experience', href: 'https://www.viator.com/tours/Limon/Chocolate-taste-true/d4513-238841P2', description: 'Kleingruppentour ab Puerto Viejo, um die Bribri-Kultur kennenzulernen, Kakao herzustellen und in einem Wasserfall zu schwimmen.' },
     ],
     askAboutTourParagraph: 'Fragen Sie bei der Buchung, ob die Tour von Mitgliedern der Gemeinschaft geleitet wird und wie der Besuch die lokalen Familien unterstützt.',
@@ -2773,7 +2776,7 @@ const indigenousTravel: Partial<Record<Locale, IndigenousTravelContent>> = {
     operatorsIntro: 'מספר סוכנויות מקומיות עובדות ישירות עם קהילות ילידיות כדי להציע חוויות אלה באופן אחראי.',
     operators: [
       { name: 'Life Culture Travel Costa Rica', href: 'https://lifeculturetravelcostarica.com/', description: 'מציעה חוויות תרבותיות הכוללות סיורי שמאן וקקאו של הברי-ברי, הליכות צמחי מרפא, והתערות בקהילה המקומית.' },
-      { name: 'Exploradores Outdoors', href: 'https://exploradoresoutdoors.com/tours/indigenous-experience-chocolate-tour/', description: 'מספקת חוויה ילידית וסיור שוקולד המקיף את מסורות הברי-ברי, צמחי מרפא, וביקור במפל.' },
+      { name: 'Exploradores Outdoors', routeKey: 'blogCaribbeanTours', description: 'מציעה סיור של חצי יום על תרבות ילידית ושוקולד, מסורות הברי-ברי והקקאו. אנחנו מזמינים אותו עבורכם בוואטסאפ: ראו את המדריך שלנו לסיורים סביב פוארטו ויאחו.' },
       { name: 'Bribri Magic Chocolate & Waterfall Experience', href: 'https://www.viator.com/tours/Limon/Chocolate-taste-true/d4513-238841P2', description: 'סיור קבוצות קטנות מפוארטו ויחו ללמוד על תרבות הברי-ברי, להכין קקאו, ולשחות במפל.' },
     ],
     askAboutTourParagraph: 'בעת ההזמנה, שאלו אם הסיור מונחה על ידי בני הקהילה וכיצד הביקור תומך במשפחות המקומיות.',
@@ -2824,7 +2827,7 @@ const indigenousTravel: Partial<Record<Locale, IndigenousTravelContent>> = {
     operatorsIntro: "Diverse agenzie locali lavorano direttamente con le comunità indigene per offrire queste esperienze in modo responsabile.",
     operators: [
       { name: 'Life Culture Travel Costa Rica', href: 'https://lifeculturetravelcostarica.com/', description: "Offre esperienze culturali che includono tour dello sciamano Bribri e del cioccolato, passeggiate tra le piante medicinali e l'immersione nella comunità locale." },
-      { name: 'Exploradores Outdoors', href: 'https://exploradoresoutdoors.com/tours/indigenous-experience-chocolate-tour/', description: "Offre un'esperienza indigena e un tour del cioccolato che comprende le tradizioni Bribri, le piante medicinali e la visita a una cascata." },
+      { name: 'Exploradores Outdoors', routeKey: 'blogCaribbeanTours', description: 'Organizza una mezza giornata di cultura indigena e cioccolato sulle tradizioni Bribri e il cacao. La prenotiamo noi per te su WhatsApp: vedi la nostra guida ai tour intorno a Puerto Viejo.' },
       { name: 'Bribri Magic Chocolate & Waterfall Experience', href: 'https://www.viator.com/tours/Limon/Chocolate-taste-true/d4513-238841P2', description: "Tour in piccoli gruppi da Puerto Viejo per conoscere la cultura Bribri, preparare il cacao e fare il bagno in una cascata." },
     ],
     askAboutTourParagraph: "Al momento della prenotazione, chiedi se il tour è guidato da membri della comunità e in che modo la visita sostiene le famiglie locali.",
@@ -2877,7 +2880,7 @@ const indigenousTravel: Partial<Record<Locale, IndigenousTravelContent>> = {
       "Várias agências locais trabalham diretamente com comunidades indígenas para oferecer estas experiências de forma responsável.",
     operators: [
       { name: 'Life Culture Travel Costa Rica', href: 'https://lifeculturetravelcostarica.com/', description: 'Oferece experiências culturais que incluem tours com xamãs bribri e de chocolate, caminhadas de plantas medicinais e imersão na comunidade local.' },
-      { name: 'Exploradores Outdoors', href: 'https://exploradoresoutdoors.com/tours/indigenous-experience-chocolate-tour/', description: 'Proporciona uma experiência indígena e tour de chocolate que abrange tradições bribri, plantas medicinais e uma visita a uma cascata.' },
+      { name: 'Exploradores Outdoors', routeKey: 'blogCaribbeanTours', description: 'Oferece um passeio de meio dia de cultura indígena e chocolate sobre as tradições bribri e o cacau. Reservamos para você pelo WhatsApp: veja o nosso guia de passeios em Puerto Viejo.' },
       { name: 'Bribri Magic Chocolate & Waterfall Experience', href: 'https://www.viator.com/tours/Limon/Chocolate-taste-true/d4513-238841P2', description: 'Tour em pequeno grupo, a partir de Puerto Viejo, para conhecer a cultura bribri, preparar cacau e nadar numa cascata.' },
     ],
     askAboutTourParagraph: 'Ao reservar, pergunte se o passeio é conduzido por membros da comunidade e de que forma a visita apoia as famílias locais.',
@@ -2929,7 +2932,7 @@ const indigenousTravel: Partial<Record<Locale, IndigenousTravelContent>> = {
     operatorsIntro: 'कई स्थानीय एजेंसियां इन अनुभवों को ज़िम्मेदार तरीके से प्रदान करने के लिए सीधे आदिवासी समुदायों के साथ काम करती हैं।',
     operators: [
       { name: 'Life Culture Travel Costa Rica', href: 'https://lifeculturetravelcostarica.com/', description: 'ब्रिब्री शमन और चॉकलेट टूर, औषधीय पौधों की सैर, और स्थानीय समुदाय में विसर्जन सहित सांस्कृतिक अनुभव प्रदान करता है।' },
-      { name: 'Exploradores Outdoors', href: 'https://exploradoresoutdoors.com/tours/indigenous-experience-chocolate-tour/', description: 'एक आदिवासी अनुभव और चॉकलेट टूर प्रदान करता है जिसमें ब्रिब्री परंपराएं, औषधीय पौधे, और एक झरने की यात्रा शामिल है।' },
+      { name: 'Exploradores Outdoors', routeKey: 'blogCaribbeanTours', description: 'ब्रिब्री परंपराओं और कोको पर आधा दिन का आदिवासी संस्कृति और चॉकलेट टूर कराता है। हम इसे आपके लिए WhatsApp पर बुक करते हैं: प्वेर्तो विएखो के आसपास के टूर की हमारी गाइड देखें।' },
       { name: 'Bribri Magic Chocolate & Waterfall Experience', href: 'https://www.viator.com/tours/Limon/Chocolate-taste-true/d4513-238841P2', description: 'प्वेर्तो वियेहो से एक छोटे समूह का टूर, जिसमें ब्रिब्री संस्कृति सीखना, काकाओ बनाना, और झरने में तैरना शामिल है।' },
     ],
     askAboutTourParagraph: 'बुकिंग करते समय, पूछें कि क्या टूर का संचालन समुदाय के सदस्य करते हैं और यह यात्रा स्थानीय परिवारों की किस तरह मदद करती है।',
@@ -2981,7 +2984,7 @@ const indigenousTravel: Partial<Record<Locale, IndigenousTravelContent>> = {
     operatorsIntro: 'Verschillende lokale bureaus werken rechtstreeks samen met inheemse gemeenschappen om deze ervaringen op een verantwoorde manier aan te bieden.',
     operators: [
       { name: 'Life Culture Travel Costa Rica', href: 'https://lifeculturetravelcostarica.com/', description: 'Biedt culturele ervaringen aan, waaronder Bribri-sjamaan- en chocoladetours, wandelingen langs geneeskrachtige planten en onderdompeling in de lokale gemeenschap.' },
-      { name: 'Exploradores Outdoors', href: 'https://exploradoresoutdoors.com/tours/indigenous-experience-chocolate-tour/', description: 'Biedt een inheemse ervaring en chocoladetour die Bribri-tradities, geneeskrachtige planten en een bezoek aan een waterval omvat.' },
+      { name: 'Exploradores Outdoors', routeKey: 'blogCaribbeanTours', description: 'Organiseert een halve dag inheemse cultuur en chocolade rond Bribri-tradities en cacao. Wij boeken het voor je via WhatsApp: zie onze gids met tours rond Puerto Viejo.' },
       { name: 'Bribri Magic Chocolate & Waterfall Experience', href: 'https://www.viator.com/tours/Limon/Chocolate-taste-true/d4513-238841P2', description: 'Kleinschalige tour vanuit Puerto Viejo om over de Bribri-cultuur te leren, cacao te bereiden en te zwemmen bij een waterval.' },
     ],
     askAboutTourParagraph: 'Vraag bij het boeken of de tour wordt geleid door leden van de gemeenschap en hoe het bezoek de lokale families ondersteunt.',
@@ -11796,6 +11799,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
         description: 'Bikes are the easiest way to move between beaches, restaurants and the town centre — most accommodation in the area either provides them or can arrange a rental. The coastal road is flat and mostly shaded.',
       },
       {
+        title: "Ride a quad or a scooter down the coast",
+        description: "We rented a quad from Mistery Jungle in town and rode it down the coast to Punta Uva, stopping at the beaches on the way. Scooters start at $30 a day and quads at $60, and they bring them to where you're staying. They also run guided quad and buggy tours to waterfalls, Bribri cacao farms and the Manzanillo refuge, from $85 per person. Message us and we'll book either one for you.",
+      },
+      {
         title: 'Have a backup plan for rainy days',
         description: "Even in the dry months a downpour can roll in, and September and October are the only stretch you can really count on. Chocolate tours, the Jaguar Rescue Center and a slow lunch somewhere covered all work well when the weather doesn't.",
         linkText: 'See our month-by-month weather guide →',
@@ -11862,6 +11869,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
       {
         title: 'Muévete en bicicleta',
         description: 'La bicicleta es la forma más fácil de moverte entre playas, restaurantes y el centro del pueblo. La mayoría de los alojamientos de la zona las ofrece o puede conseguirte una. El camino costero es plano y en gran parte con sombra.',
+      },
+      {
+        title: "Recorre la costa en cuadra o en scooter",
+        description: "Nosotros alquilamos una cuadra en Mistery Jungle, en el pueblo, y bajamos por la costa hasta Punta Uva, parando en las playas del camino. Los scooters cuestan desde $30 al día y las cuadras desde $60, y te los llevan a donde te hospedas. También hacen tours guiados en cuadra y buggy a cataratas, fincas de cacao bribri y el refugio de Manzanillo, desde $85 por persona. Escríbenos y te reservamos cualquiera de los dos.",
       },
       {
         title: 'Ten un plan B para los días de lluvia',
@@ -11932,6 +11943,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
         description: 'Das Fahrrad ist die einfachste Art, zwischen Stränden, Restaurants und dem Ortszentrum unterwegs zu sein — die meisten Unterkünfte in der Gegend stellen Fahrräder zur Verfügung oder organisieren gern einen Verleih. Die Küstenstraße ist flach und größtenteils schattig.',
       },
       {
+        title: "Mit Quad oder Roller die Küste entlang",
+        description: "Wir haben bei Mistery Jungle im Ort ein Quad gemietet und sind die Küste hinunter bis Punta Uva gefahren, mit Halt an den Stränden unterwegs. Roller gibt es ab 30 $ pro Tag, Quads ab 60 $, und sie werden zu Ihrer Unterkunft gebracht. Mistery Jungle bietet auch geführte Quad- und Buggytouren zu Wasserfällen, Kakaofarmen der Bribri und zum Refugium von Manzanillo an, ab 85 $ pro Person. Schreiben Sie uns, und wir buchen beides für Sie.",
+      },
+      {
         title: 'Einen Plan B für Regentage haben',
         description: 'Auch in den trockenen Monaten kann ein Regenguss kommen, und wirklich verlassen kann man sich nur auf September und Oktober. Schokoladentouren, das Jaguar Rescue Center oder ein gemütliches Mittagessen unter einem Dach funktionieren gut, wenn das Wetter nicht mitspielt.',
         linkText: 'Unseren Wetter-Guide Monat für Monat ansehen →',
@@ -11998,6 +12013,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
       {
         title: 'Se déplacer à vélo',
         description: 'Le vélo est le moyen le plus simple de circuler entre les plages, les restaurants et le centre-ville — la plupart des hébergements de la région en fournissent ou peuvent organiser une location. La route côtière est plate et en grande partie ombragée.',
+      },
+      {
+        title: "Longer la côte en quad ou en scooter",
+        description: "Nous avons loué un quad chez Mistery Jungle, en ville, et descendu la côte jusqu'à Punta Uva en nous arrêtant aux plages en chemin. Les scooters coûtent à partir de 30 $ par jour et les quads à partir de 60 $, livrés là où vous logez. Ils proposent aussi des excursions guidées en quad et en buggy vers des cascades, des fermes de cacao bribri et le refuge de Manzanillo, à partir de 85 $ par personne. Écrivez-nous et nous réservons l'un ou l'autre pour vous.",
       },
       {
         title: 'Prévoir un plan B pour les jours de pluie',
@@ -12068,6 +12087,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
         description: 'La bicicletta è il modo più semplice per spostarsi tra spiagge, ristoranti e il centro del paese: la maggior parte degli alloggi della zona le mette a disposizione oppure può organizzare un noleggio. La strada costiera è pianeggiante e per lo più ombreggiata.',
       },
       {
+        title: "Percorri la costa in quad o in scooter",
+        description: "Noi abbiamo noleggiato un quad da Mistery Jungle, in paese, e siamo scesi lungo la costa fino a Punta Uva, fermandoci alle spiagge lungo la strada. Gli scooter partono da 30 $ al giorno e i quad da 60 $, e te li consegnano dove alloggi. Organizzano anche tour guidati in quad e buggy verso cascate, fattorie di cacao bribri e il rifugio di Manzanillo, da 85 $ a persona. Scrivici e ti prenotiamo l'uno o l'altro.",
+      },
+      {
         title: 'Prepara un piano B per i giorni di pioggia',
         description: "Anche nei mesi secchi può arrivare un acquazzone, e settembre e ottobre sono l'unico periodo su cui si può davvero contare. I tour del cioccolato, il Jaguar Rescue Center e un pranzo tranquillo al riparo sono tutte buone opzioni quando il tempo non collabora.",
         linkText: 'Consulta la nostra guida meteo mese per mese →',
@@ -12134,6 +12157,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
       {
         title: 'Deslocar-se de bicicleta',
         description: 'As bicicletas são a forma mais fácil de circular entre as praias, os restaurantes e o centro da cidade — a maioria dos alojamentos na zona disponibiliza-as ou consegue tratar de um aluguer. A estrada costeira é plana e maioritariamente sombreada.',
+      },
+      {
+        title: "Percorra a costa de quadriciclo ou scooter",
+        description: "Nós alugámos um quadriciclo na Mistery Jungle, na vila, e descemos a costa até Punta Uva, parando nas praias pelo caminho. As scooters custam a partir de US$ 30 por dia e os quadriciclos a partir de US$ 60, com entrega onde estiver hospedado. Também fazem passeios guiados de quadriciclo e buggy a cachoeiras, fazendas de cacau bribri e ao refúgio de Manzanillo, a partir de US$ 85 por pessoa. Escreva-nos e reservamos qualquer um deles para si.",
       },
       {
         title: 'Ter um plano alternativo para dias de chuva',
@@ -12204,6 +12231,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
         description: 'אופניים הם הדרך הכי נוחה לזוז בין החופים, המסעדות ומרכז העיר — רוב מקומות האירוח באזור מספקים אופניים או יכולים לארגן השכרה. הכביש החופי מישורי ומוצל ברובו.',
       },
       {
+        title: "לאורך החוף בטרקטורון או בקטנוע",
+        description: "שכרנו טרקטורון ב-Mistery Jungle בעיירה ונסענו לאורך החוף עד פונטה אובה, עם עצירות בחופים בדרך. קטנועים עולים החל מ-30$ ליום וטרקטורונים החל מ-60$, והם מביאים אותם עד המקום שבו אתם מתארחים. הם מפעילים גם סיורים מודרכים בטרקטורון ובבאגי למפלים, לחוות קקאו של הבריברי ולשמורת מנסניו, החל מ-85$ לאדם. כתבו לנו ונזמין לכם.",
+      },
+      {
         title: 'לתכנן גיבוי לימים גשומים',
         description: 'גם בחודשים היבשים יכול לרדת גשם זלעפות, וספטמבר ואוקטובר הם התקופה היחידה שבאמת אפשר לסמוך עליה. סיורי שוקולד, ה-Jaguar Rescue Center וארוחת צהריים איטית במקום מקורה עובדים מצוין כשמזג האוויר לא משתף פעולה.',
         linkText: 'ראו את מדריך מזג האוויר החודשי שלנו →',
@@ -12272,6 +12303,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
         description: 'समुद्र तटों, रेस्टोरेंट और कस्बे के बीच आने-जाने का सबसे आसान तरीका साइकिल है — इलाके के ज़्यादातर ठहरने के ठिकाने या तो साइकिल देते हैं या किराए पर दिलवा सकते हैं। तटीय सड़क सपाट है और ज़्यादातर छायादार भी।',
       },
       {
+        title: "क्वाड या स्कूटर से तट की सैर",
+        description: "हमने कस्बे में Mistery Jungle से एक क्वाड किराए पर लिया और तट के साथ-साथ पुंटा उवा तक गए, रास्ते में समुद्र तटों पर रुकते हुए। स्कूटर $30 प्रति दिन से और क्वाड $60 से मिलते हैं, और वे उन्हें आपके ठहरने की जगह तक पहुँचा देते हैं। वे झरनों, ब्रिब्री कोको फ़ार्मों और मंज़ानियो रिफ़्यूज तक क्वाड और बग्गी के गाइडेड टूर भी कराते हैं, $85 प्रति व्यक्ति से। हमें संदेश भेजें, हम आपके लिए बुक कर देंगे।",
+      },
+      {
         title: 'बारिश के दिनों के लिए एक बैकअप योजना रखें',
         description: 'सूखे महीनों में भी अचानक तेज़ बारिश आ सकती है, और सितंबर और अक्टूबर ही ऐसा समय है जिस पर सच में भरोसा किया जा सकता है। जब मौसम साथ न दे, तो चॉकलेट टूर, Jaguar Rescue Center या किसी छत के नीचे इत्मीनान से लंच, ये सब अच्छे विकल्प हैं।',
         linkText: 'हमारी महीने-दर-महीने मौसम गाइड देखें →',
@@ -12338,6 +12373,10 @@ const thingsToDo: Partial<Record<Locale, ThingsToDoContent>> = {
       {
         title: 'Verplaats je per fiets',
         description: 'Fietsen zijn de makkelijkste manier om je tussen stranden, restaurants en het centrum te verplaatsen — de meeste accommodaties in de omgeving stellen ze beschikbaar of kunnen een verhuur regelen. De kustweg is vlak en grotendeels overschaduwd.',
+      },
+      {
+        title: "Met een quad of scooter langs de kust",
+        description: "Wij huurden een quad bij Mistery Jungle in het dorp en reden langs de kust naar Punta Uva, met stops bij de stranden onderweg. Scooters kosten vanaf $30 per dag en quads vanaf $60, en ze worden bezorgd waar je verblijft. Ze doen ook begeleide quad- en buggytours naar watervallen, Bribri-cacaoboerderijen en het reservaat van Manzanillo, vanaf $85 per persoon. Stuur ons een bericht en we boeken het voor je.",
       },
       {
         title: 'Heb een back-upplan voor regenachtige dagen',
@@ -13844,4 +13883,648 @@ const privateTransfers: Partial<Record<Locale, PrivateTransfersContent>> = {
 
 export function privateTransfersContent(locale: Locale): PrivateTransfersContent {
   return privateTransfers[locale] ?? privateTransfers.en!;
+}
+
+// ---------------------------------------------------------------------------
+// Tour guides: Exploradores Outdoors day trips and transfers, booked through
+// us on WhatsApp. Day trips only, nothing with a night in it, and no home
+// booking anywhere on these pages: the WhatsApp bot routes them to tours or
+// transport, never to a stay. Prices are the 2027 rack rates before the 13%
+// IVA. Two facts are still unconfirmed and stay unstated: the Pacuare's
+// rapid count and the Reventazón's minimum age per section.
+// ---------------------------------------------------------------------------
+
+export interface TourGuideSection {
+  heading: string;
+  paragraphs?: string[];
+  items?: string[];
+  /** The first column of each row is its header cell. */
+  table?: { headers: string[]; rows: string[][] };
+  /** Paragraphs after the list or table. */
+  after?: string[];
+}
+
+export interface TourGuideTrip {
+  name: string;
+  description: string;
+  /** USD per person, before IVA. */
+  price: number;
+}
+
+export interface TourGuideContent {
+  seoTitle: string;
+  seoDescription: string;
+  heading: string;
+  heroAlt: string;
+  introParagraphs: string[];
+  sections: TourGuideSection[];
+  bookingHeading: string;
+  bookingItems: string[];
+  faqHeading: string;
+  faqItems: { q: string; a: string }[];
+  guidesHeading: string;
+  /** For the TouristTrip JSON-LD. */
+  trips: TourGuideTrip[];
+}
+
+const TOUR_PICKUP_TABLE_EN = {
+  headers: ['Where you are staying', 'Pick-up'],
+  rows: [
+    ['Manzanillo', '5:20 a.m.'],
+    ['Cocles', '5:50 a.m.'],
+    ['Puerto Viejo', '6:00 a.m.'],
+    ['Cahuita', '6:30 a.m.'],
+  ],
+};
+
+const TOUR_PICKUP_TABLE_ES = {
+  headers: ['Dónde te hospedas', 'Recogida'],
+  rows: [
+    ['Manzanillo', '5:20 a. m.'],
+    ['Cocles', '5:50 a. m.'],
+    ['Puerto Viejo', '6:00 a. m.'],
+    ['Cahuita', '6:30 a. m.'],
+  ],
+};
+
+const TOUR_BOOKING_EN = [
+  'Tap the button for your tour. WhatsApp opens with the tour already written and blank lines for the date, how many of you are going and where to pick you up. Fill them in and send.',
+  'We check the date with Exploradores Outdoors and confirm the pick-up time and place in the chat.',
+  "You prepay through the operator's secure payment link. It charges in colones, so your bank converts the dollar price at its own rate.",
+  "Prices are per person and Costa Rica's 13% IVA is added on top.",
+  'You can cancel up to 12 hours before the tour. The 4.5% bank and booking fee is not refunded.',
+];
+
+const TOUR_BOOKING_ES = [
+  'Toca el botón de tu tour. Se abre WhatsApp con el tour ya escrito y líneas en blanco para la fecha, cuántos van y dónde recogerlos. Complétalas y envía.',
+  'Revisamos la fecha con Exploradores Outdoors y te confirmamos en el chat la hora y el lugar de recogida.',
+  'Pagas por adelantado con el enlace de pago seguro del operador. Cobra en colones, así que tu banco convierte el precio en dólares a su propio tipo de cambio.',
+  'Los precios son por persona, más el 13 % de IVA.',
+  'Puedes cancelar hasta 12 horas antes del tour. La comisión bancaria y de reserva del 4,5 % no se reembolsa.',
+];
+
+const pacuareRafting: Partial<Record<Locale, TourGuideContent>> = {
+  en: {
+    seoTitle: 'Pacuare River Rafting from Puerto Viejo: 1-Day Trip, $99 + IVA',
+    seoDescription:
+      'Raft the Pacuare River on a day trip from Puerto Viejo, Cocles, Manzanillo or Cahuita. Class III-IV, ages 12 and up, breakfast and lunch included. Book on WhatsApp.',
+    heading: 'Pacuare River rafting from Puerto Viejo, in one day',
+    heroAlt: 'The Pacuare River running between forested banks in Costa Rica',
+    introParagraphs: [
+      'The Pacuare runs through a steep, forested canyon on the Caribbean side of the Talamanca mountains, and it is the river most people mean when they talk about rafting in Costa Rica. You can raft it in a single day from the South Caribbean: Exploradores Outdoors collects you before sunrise, takes you down the river and brings you back the same day.',
+      'We book it for you on WhatsApp. Send us the date, how many of you are going and where you are staying, and we arrange the rest with the operator.',
+    ],
+    sections: [
+      {
+        heading: 'Pick-up times on the coast',
+        table: TOUR_PICKUP_TABLE_EN,
+        after: ['Staying in Playa Chiquita or Punta Uva, between Cocles and Manzanillo? Write it in the pick-up line and we confirm your time and spot when we confirm the booking.'],
+      },
+      {
+        heading: 'How the day goes',
+        items: [
+          'An early pick-up on the coast, then the drive inland to Siquirres.',
+          'Breakfast at the Exploradores Outdoors Exploration Center, a safety briefing, and a helmet, life jacket and paddle for everyone.',
+          'The river: a long run of class III and IV rapids through the canyon, with calmer stretches in between where you can look up at the forest.',
+          'Lunch, a hot shower and the dry clothes you left in your locker, then the drive back to the coast.',
+        ],
+        after: ['It takes the whole day. Plan nothing else for it except dinner.'],
+      },
+      {
+        heading: 'How wild is the Pacuare?',
+        paragraphs: [
+          'Class III and IV means big waves, tight turns and drops the guide has to line the raft up for. Everyone paddles, and everyone gets soaked. People do fall out now and then, which is what the safety briefing prepares you for.',
+          'You do not need to have rafted before. You do need to be at least 12, reasonably fit, comfortable in the water and ready to paddle hard when the guide calls it. If that sounds like more than your group wants, the Reventazón is the gentler river.',
+        ],
+      },
+      {
+        heading: 'When the river is too high',
+        paragraphs: [
+          'After heavy rain the Pacuare can rise beyond what is safe to raft. On those days Exploradores moves the trip to the Reventazón, the next river over, at the same price. The operator makes that call for safety, based on the water level, so if the Pacuare matters a lot to you, keep a spare day in your plans.',
+        ],
+      },
+      {
+        heading: 'Price and what is included',
+        items: [
+          '$99 per person, plus 13% IVA.',
+          'Transport from the pick-up points above and back.',
+          'Breakfast and lunch.',
+          'Guides and all the rafting gear.',
+          'Showers and lockers at the Exploration Center in Siquirres.',
+        ],
+      },
+      {
+        heading: 'What to bring',
+        items: [
+          'Swimwear under clothes that dry quickly.',
+          'Shoes that stay on in water: sport sandals with a heel strap or old trainers. No flip-flops.',
+          'Sunscreen, and a strap for your glasses if you wear them.',
+          'A full change of clothes and a towel for after the shower.',
+          'Leave your phone and valuables in the locker unless you have a waterproof case.',
+        ],
+      },
+    ],
+    bookingHeading: 'How booking works',
+    bookingItems: TOUR_BOOKING_EN,
+    faqHeading: 'Pacuare rafting questions',
+    faqItems: [
+      { q: 'Can I raft the Pacuare as a day trip from Puerto Viejo?', a: 'Yes. Exploradores Outdoors picks you up in Puerto Viejo at about 6:00 a.m. (Manzanillo 5:20, Cocles 5:50, Cahuita 6:30) and brings you back the same day, with breakfast and lunch included.' },
+      { q: 'How much does Pacuare rafting cost?', a: "$99 per person plus 13% IVA. You prepay through the operator's secure link, which charges in colones." },
+      { q: 'What is the minimum age?', a: '12. With younger children, the Reventazón is the gentler option; tell us their ages and we check which section they can join.' },
+      { q: 'Do I need rafting experience?', a: 'No. The rapids are class III and IV, so you should be fit and at ease in the water, but the guides teach you everything you need on the day.' },
+      { q: 'What happens if the river is too high?', a: 'The operator moves the trip to the Reventazón River, at the same price. Rain on its own does not cancel the trip; you get wet either way.' },
+      { q: 'Can I cancel?', a: 'Yes, up to 12 hours before the tour. The 4.5% bank and booking fee is not refunded.' },
+    ],
+    guidesHeading: 'Keep planning',
+    trips: [
+      { name: 'Pacuare River rafting day trip from Puerto Viejo', description: 'Class III-IV rafting on the Pacuare River with pick-up on the South Caribbean coast, breakfast, lunch, showers and lockers. Minimum age 12.', price: 99 },
+    ],
+  },
+  es: {
+    seoTitle: 'Rafting en el río Pacuare desde Puerto Viejo: 1 día, $99 + IVA',
+    seoDescription:
+      'Rafting en el río Pacuare en un día desde Puerto Viejo, Cocles, Manzanillo o Cahuita. Clase III-IV, desde 12 años, con desayuno y almuerzo. Reserva por WhatsApp.',
+    heading: 'Rafting en el río Pacuare desde Puerto Viejo, en un día',
+    heroAlt: 'El río Pacuare entre orillas cubiertas de bosque en Costa Rica',
+    introParagraphs: [
+      'El Pacuare corre por un cañón empinado y lleno de bosque en la vertiente caribe de la cordillera de Talamanca, y es el río en el que piensa casi todo el mundo cuando se habla de rafting en Costa Rica. Se puede hacer en un solo día desde el Caribe Sur: Exploradores Outdoors te recoge antes del amanecer, bajas el río con sus guías y vuelves el mismo día.',
+      'Te lo reservamos por WhatsApp. Envíanos la fecha, cuántos van y dónde se hospedan, y nosotros coordinamos el resto con el operador.',
+    ],
+    sections: [
+      {
+        heading: 'Horarios de recogida en la costa',
+        table: TOUR_PICKUP_TABLE_ES,
+        after: ['¿Te hospedas en Playa Chiquita o Punta Uva, entre Cocles y Manzanillo? Escríbelo en la línea de recogida y te confirmamos la hora y el punto al confirmar la reserva.'],
+      },
+      {
+        heading: 'Cómo es el día',
+        items: [
+          'Recogida temprano en la costa y viaje hacia el interior, hasta Siquirres.',
+          'Desayuno en el Exploration Center de Exploradores Outdoors, charla de seguridad, y casco, chaleco salvavidas y remo para cada uno.',
+          'El río: una larga serie de rápidos clase III y IV dentro del cañón, con tramos tranquilos en medio para mirar el bosque.',
+          'Almuerzo, ducha caliente y la ropa seca que dejaste en el casillero, y luego el regreso a la costa.',
+        ],
+        after: ['Ocupa el día entero. No planees nada más que la cena.'],
+      },
+      {
+        heading: '¿Qué tan fuerte es el Pacuare?',
+        paragraphs: [
+          'Clase III y IV significa olas grandes, curvas cerradas y caídas para las que el guía tiene que alinear la balsa. Todos reman y todos terminan empapados. De vez en cuando alguien cae al agua, y para eso es la charla de seguridad.',
+          'No necesitas experiencia previa. Sí necesitas tener al menos 12 años, estar en buena forma, sentirte cómodo en el agua y remar fuerte cuando el guía lo pida. Si a tu grupo le parece demasiado, el Reventazón es el río más suave.',
+        ],
+      },
+      {
+        heading: 'Cuando el río viene muy crecido',
+        paragraphs: [
+          'Después de lluvias fuertes el Pacuare puede subir más de lo seguro para hacer rafting. Esos días Exploradores pasa el tour al Reventazón, el río vecino, al mismo precio. El operador lo decide por seguridad según el nivel del agua, así que si el Pacuare te importa mucho, deja un día libre de reserva en tu plan.',
+        ],
+      },
+      {
+        heading: 'Precio y qué incluye',
+        items: [
+          '$99 por persona, más el 13 % de IVA.',
+          'Transporte desde los puntos de recogida de arriba, ida y vuelta.',
+          'Desayuno y almuerzo.',
+          'Guías y todo el equipo de rafting.',
+          'Duchas y casilleros en el Exploration Center de Siquirres.',
+        ],
+      },
+      {
+        heading: 'Qué llevar',
+        items: [
+          'Traje de baño debajo de ropa que se seque rápido.',
+          'Zapatos que no se salgan en el agua: sandalias deportivas con tira en el talón o tenis viejas. Nada de chancletas.',
+          'Bloqueador solar, y una cinta para los anteojos si los usas.',
+          'Una muda completa de ropa y un paño para después de la ducha.',
+          'Deja el celular y los objetos de valor en el casillero, salvo que tengas un estuche impermeable.',
+        ],
+      },
+    ],
+    bookingHeading: 'Cómo se reserva',
+    bookingItems: TOUR_BOOKING_ES,
+    faqHeading: 'Preguntas sobre el rafting en el Pacuare',
+    faqItems: [
+      { q: '¿Se puede hacer rafting en el Pacuare en un día desde Puerto Viejo?', a: 'Sí. Exploradores Outdoors te recoge en Puerto Viejo hacia las 6:00 a. m. (Manzanillo 5:20, Cocles 5:50, Cahuita 6:30) y te trae de vuelta el mismo día, con desayuno y almuerzo incluidos.' },
+      { q: '¿Cuánto cuesta el rafting en el Pacuare?', a: '$99 por persona más el 13 % de IVA. Pagas por adelantado con el enlace seguro del operador, que cobra en colones.' },
+      { q: '¿Cuál es la edad mínima?', a: '12 años. Con niños más pequeños, el Reventazón es la opción más suave; dinos sus edades y revisamos a qué tramo pueden ir.' },
+      { q: '¿Necesito experiencia en rafting?', a: 'No. Los rápidos son clase III y IV, así que conviene estar en forma y a gusto en el agua, pero los guías te enseñan todo lo necesario ese mismo día.' },
+      { q: '¿Qué pasa si el río viene muy crecido?', a: 'El operador pasa el tour al río Reventazón, al mismo precio. La lluvia por sí sola no cancela el tour; te vas a mojar igual.' },
+      { q: '¿Puedo cancelar?', a: 'Sí, hasta 12 horas antes del tour. La comisión bancaria y de reserva del 4,5 % no se reembolsa.' },
+    ],
+    guidesHeading: 'Sigue planeando',
+    trips: [
+      { name: 'Rafting de un día en el río Pacuare desde Puerto Viejo', description: 'Rafting clase III-IV en el río Pacuare con recogida en el Caribe Sur, desayuno, almuerzo, duchas y casilleros. Edad mínima 12 años.', price: 99 },
+    ],
+  },
+};
+
+export function pacuareRaftingContent(locale: Locale): TourGuideContent {
+  return pacuareRafting[locale] ?? pacuareRafting.en!;
+}
+
+const raftingCompare: Partial<Record<Locale, TourGuideContent>> = {
+  en: {
+    seoTitle: 'Reventazón vs Pacuare Rafting: Which River from Puerto Viejo?',
+    seoDescription:
+      'Pacuare (class III-IV, ages 12 and up) or Reventazón (class II-III, for beginners and families)? Both are $99 + IVA as a day trip from Puerto Viejo. Compare and book.',
+    heading: 'Reventazón or Pacuare? Choosing your rafting day from Puerto Viejo',
+    heroAlt: 'The Reventazón River in Costa Rica',
+    introParagraphs: [
+      'Two rivers come down from the mountains near Siquirres, and Exploradores Outdoors runs day trips on both from the South Caribbean coast. They cost the same and both leave the coast early in the morning. What changes is how hard the water hits and who in your group can come.',
+      'The short version: the Pacuare is the bigger adventure, and the Reventazón is the one you can bring the kids on.',
+    ],
+    sections: [
+      {
+        heading: 'Side by side',
+        table: {
+          headers: ['', 'Pacuare', 'Reventazón (El Carmen)'],
+          rows: [
+            ['Rapids', 'Class III-IV', 'Class II-III'],
+            ['Minimum age', '12', 'Lower, and it depends on the section: tell us the ages'],
+            ['Best for', 'Fit adults and teenagers who want a real whitewater day', 'First-timers, families and anyone who wants fun more than fear'],
+            ['Price', '$99 + IVA per person', '$99 + IVA per person'],
+          ],
+        },
+      },
+      {
+        heading: 'Choose the Pacuare if…',
+        paragraphs: [
+          'Everyone in the group is 12 or older and up for a hard paddle. The canyon is the draw: steep walls covered in forest, side streams falling into the river, and long stretches where you see no road at all. The rapids come one after another and the guides keep you busy.',
+          'The day includes breakfast and lunch, with showers and lockers at the Exploration Center in Siquirres for when you come off the water.',
+        ],
+      },
+      {
+        heading: 'Choose the Reventazón if…',
+        paragraphs: [
+          'You are rafting with children, it is your first time in a raft, or someone in the group is nervous about the water. The El Carmen section is class II-III: enough splash to be fun, with more breathing space between the rapids.',
+          "The minimum age is lower than on the Pacuare and depends on which section you run, so put the children's ages in your message and we match them to the right run.",
+        ],
+      },
+      {
+        heading: 'When the river decides for you',
+        paragraphs: [
+          'After heavy rain the Pacuare can run too high to raft safely. Exploradores then moves those trips to the Reventazón, so a Pacuare booking can end up on the gentler river. If you have your heart set on the Pacuare, leave a spare day in your plans.',
+        ],
+      },
+      {
+        heading: 'Pick-up times',
+        paragraphs: ['Rafting days start early on the coast. These are the pick-up times; we confirm yours when we confirm the booking.'],
+        table: TOUR_PICKUP_TABLE_EN,
+      },
+    ],
+    bookingHeading: 'How booking works',
+    bookingItems: TOUR_BOOKING_EN,
+    faqHeading: 'Pacuare or Reventazón: questions',
+    faqItems: [
+      { q: 'Which is better, the Pacuare or the Reventazón?', a: 'Neither: they suit different groups. The Pacuare (class III-IV, 12 and up) is wilder and goes through a deep canyon. The Reventazón (class II-III) is gentler and takes younger children.' },
+      { q: 'Is the Reventazón good for kids?', a: "Yes, it is the river we suggest for families. The minimum age depends on the section, so send us the children's ages and we confirm which run they can join." },
+      { q: 'Do they cost the same?', a: 'Yes. Both are $99 per person plus 13% IVA.' },
+      { q: 'Can a Pacuare trip be moved to the Reventazón?', a: 'Yes. When the Pacuare is too high to raft safely, the operator moves the trip to the Reventazón.' },
+      { q: 'How do I book?', a: 'Tap the button for the river you want. WhatsApp opens with the tour already written; add the date, how many of you are going and where to pick you up.' },
+    ],
+    guidesHeading: 'Keep planning',
+    trips: [
+      { name: 'Pacuare River rafting day trip from Puerto Viejo', description: 'Class III-IV rafting through the Pacuare canyon, with breakfast and lunch. Minimum age 12.', price: 99 },
+      { name: 'Reventazón River rafting day trip from Puerto Viejo', description: 'Class II-III rafting on the El Carmen section of the Reventazón, for beginners and families.', price: 99 },
+    ],
+  },
+  es: {
+    seoTitle: 'Rafting Reventazón vs Pacuare: ¿qué río elegir desde Puerto Viejo?',
+    seoDescription:
+      '¿Pacuare (clase III-IV, desde 12 años) o Reventazón (clase II-III, para principiantes y familias)? Ambos cuestan $99 + IVA en un día desde Puerto Viejo. Compara y reserva.',
+    heading: '¿Reventazón o Pacuare? Cómo elegir tu día de rafting desde Puerto Viejo',
+    heroAlt: 'El río Reventazón en Costa Rica',
+    introParagraphs: [
+      'Dos ríos bajan de las montañas cerca de Siquirres, y Exploradores Outdoors hace tours de un día en los dos desde el Caribe Sur. Cuestan lo mismo y en ambos se sale de la costa temprano. Lo que cambia es la fuerza del agua y quién de tu grupo puede ir.',
+      'En pocas palabras: el Pacuare es la aventura más grande y el Reventazón es al que puedes llevar a los niños.',
+    ],
+    sections: [
+      {
+        heading: 'Uno al lado del otro',
+        table: {
+          headers: ['', 'Pacuare', 'Reventazón (El Carmen)'],
+          rows: [
+            ['Rápidos', 'Clase III-IV', 'Clase II-III'],
+            ['Edad mínima', '12 años', 'Menor, y depende del tramo: dinos las edades'],
+            ['Ideal para', 'Adultos y adolescentes en forma que quieren un día de aguas bravas de verdad', 'Debutantes, familias y quien busca diversión más que adrenalina'],
+            ['Precio', '$99 + IVA por persona', '$99 + IVA por persona'],
+          ],
+        },
+      },
+      {
+        heading: 'Elige el Pacuare si…',
+        paragraphs: [
+          'Todos en el grupo tienen 12 años o más y ganas de remar duro. El atractivo es el cañón: paredes empinadas cubiertas de bosque, quebradas que caen al río y tramos largos sin ver una sola carretera. Los rápidos llegan uno tras otro y los guías los mantienen ocupados.',
+          'El día incluye desayuno y almuerzo, con duchas y casilleros en el Exploration Center de Siquirres para cuando salgas del agua.',
+        ],
+      },
+      {
+        heading: 'Elige el Reventazón si…',
+        paragraphs: [
+          'Vas con niños, es tu primera vez en una balsa o alguien del grupo le tiene respeto al agua. El tramo de El Carmen es clase II-III: suficiente agua para divertirse, con más respiro entre rápido y rápido.',
+          'La edad mínima es menor que en el Pacuare y depende del tramo, así que pon las edades de los niños en tu mensaje y los asignamos al tramo correcto.',
+        ],
+      },
+      {
+        heading: 'Cuando el río decide por ti',
+        paragraphs: [
+          'Después de lluvias fuertes el Pacuare puede venir demasiado crecido para bajarlo con seguridad. Entonces Exploradores pasa esos tours al Reventazón, así que una reserva en el Pacuare puede terminar en el río más suave. Si quieres el Pacuare sí o sí, deja un día libre de reserva en tu plan.',
+        ],
+      },
+      {
+        heading: 'Horarios de recogida',
+        paragraphs: ['Los días de rafting empiezan temprano en la costa. Estos son los horarios de recogida; te confirmamos el tuyo al confirmar la reserva.'],
+        table: TOUR_PICKUP_TABLE_ES,
+      },
+    ],
+    bookingHeading: 'Cómo se reserva',
+    bookingItems: TOUR_BOOKING_ES,
+    faqHeading: 'Pacuare o Reventazón: preguntas',
+    faqItems: [
+      { q: '¿Qué es mejor, el Pacuare o el Reventazón?', a: 'Ninguno: sirven a grupos distintos. El Pacuare (clase III-IV, desde 12 años) es más bravo y pasa por un cañón profundo. El Reventazón (clase II-III) es más suave y admite niños más pequeños.' },
+      { q: '¿El Reventazón es bueno para niños?', a: 'Sí, es el río que recomendamos a las familias. La edad mínima depende del tramo, así que envíanos las edades de los niños y te confirmamos a cuál pueden ir.' },
+      { q: '¿Cuestan lo mismo?', a: 'Sí. Los dos cuestan $99 por persona más el 13 % de IVA.' },
+      { q: '¿Un tour en el Pacuare se puede pasar al Reventazón?', a: 'Sí. Cuando el Pacuare viene demasiado crecido para bajarlo con seguridad, el operador pasa el tour al Reventazón.' },
+      { q: '¿Cómo reservo?', a: 'Toca el botón del río que quieres. Se abre WhatsApp con el tour ya escrito; agrega la fecha, cuántos van y dónde recogerlos.' },
+    ],
+    guidesHeading: 'Sigue planeando',
+    trips: [
+      { name: 'Rafting de un día en el río Pacuare desde Puerto Viejo', description: 'Rafting clase III-IV por el cañón del Pacuare, con desayuno y almuerzo. Edad mínima 12 años.', price: 99 },
+      { name: 'Rafting de un día en el río Reventazón desde Puerto Viejo', description: 'Rafting clase II-III en el tramo El Carmen del Reventazón, para principiantes y familias.', price: 99 },
+    ],
+  },
+};
+
+export function raftingCompareContent(locale: Locale): TourGuideContent {
+  return raftingCompare[locale] ?? raftingCompare.en!;
+}
+
+const caribbeanTours: Partial<Record<Locale, TourGuideContent>> = {
+  en: {
+    seoTitle: 'Puerto Viejo Tours: Kayak at Punta Uva, Snorkel in Cahuita, Chocolate',
+    seoDescription:
+      'Guided half-day and full-day tours from Puerto Viejo: kayak at Punta Uva, snorkel and hike in Cahuita, Bribri chocolate, Gandoca-Manzanillo. From $65 + IVA, ages 5 and up.',
+    heading: 'Tours around Puerto Viejo: kayak, snorkel, Cahuita and chocolate',
+    heroAlt: 'The beach and calm water at Punta Uva, south of Puerto Viejo',
+    introParagraphs: [
+      'Plenty of the South Caribbean is easy to see on your own, but some of it is better with a guide: the reef off Cahuita, the forest on the Punta Uva point, a cacao farm on Bribri land. Exploradores Outdoors runs guided half days and full days along the coast, and we book them for you on WhatsApp.',
+      'Children can join from age 5, so all of these work for families.',
+    ],
+    sections: [
+      {
+        heading: 'Half days, $65 + IVA',
+        paragraphs: ['Each half day covers one corner of the coast with a guide. There are four to choose from:'],
+        items: [
+          'Punta Uva kayak and hike: paddle the sheltered water off Punta Uva, one of the calmest beaches on the coast, and walk the forest trail on the point.',
+          'Cahuita snorkel and hike: a guided walk in Cahuita National Park, where the guide finds the sloths and monkeys you would walk straight past, and time snorkeling on the reef.',
+          'Indigenous culture and chocolate: a visit with a Bribri family who grow cacao, from the pod on the tree to the drink in your cup.',
+          'Gandoca-Manzanillo: the wildlife refuge at the end of the coast road, with its trail through the forest along the sea.',
+        ],
+        after: ['Snorkeling depends on the sea. The water is calmest and clearest most often in September and October, when much of the rest of Costa Rica is in its rainy season.'],
+      },
+      {
+        heading: 'The 3-in-1, $99 + IVA',
+        paragraphs: [
+          "If you cannot pick one, the 3-in-1 fits three activities into a single day for far less than three half days would cost. Tell us what interests you most when you write, and we confirm the day's plan with you.",
+        ],
+      },
+      {
+        heading: 'Full days with a rescue centre, $129 + IVA',
+        items: [
+          'Punta Uva and the Jaguar Rescue Center: the kayak and hike, plus a guided visit to the rescue centre, which takes in injured and orphaned wildlife and returns animals to the forest where it can.',
+          'Cahuita and the Sloth Sanctuary: the snorkel and hike in Cahuita, plus a visit to the Sloth Sanctuary near Cahuita, which has cared for rescued sloths since the 1990s.',
+        ],
+      },
+      {
+        heading: 'Who can come and what to wear',
+        paragraphs: [
+          'Every tour on this page takes children from age 5. Wear clothes that can get wet and shoes you can walk a muddy trail in, and bring sunscreen, insect repellent and water.',
+          'Put where you are staying in the pick-up line of your message. We confirm the time and the meeting point when we confirm the booking.',
+        ],
+      },
+    ],
+    bookingHeading: 'How booking works',
+    bookingItems: TOUR_BOOKING_EN,
+    faqHeading: 'Tour questions',
+    faqItems: [
+      { q: 'What tours can I do from Puerto Viejo?', a: 'Half days of kayaking at Punta Uva, snorkeling and hiking in Cahuita, a Bribri chocolate visit or Gandoca-Manzanillo ($65 + IVA); the 3-in-1 ($99 + IVA); and full days that add the Jaguar Rescue Center or the Sloth Sanctuary ($129 + IVA).' },
+      { q: 'Can children join?', a: 'Yes, from age 5, on every tour on this page.' },
+      { q: 'Do I need a guide for Cahuita National Park?', a: 'You can walk the trail on your own. A guide spots far more wildlife and explains what you are seeing, and snorkeling on the Cahuita reef is only allowed with a guide.' },
+      { q: 'How do I pay?', a: "You prepay through the operator's secure link, which charges in colones. Prices are per person, plus 13% IVA." },
+      { q: 'What is the cancellation policy?', a: 'Cancel up to 12 hours before the tour. The 4.5% bank and booking fee is not refunded.' },
+    ],
+    guidesHeading: 'Keep planning',
+    trips: [
+      { name: 'Caribbean half-day tour from Puerto Viejo', description: 'A guided half day: Punta Uva kayak and hike, Cahuita snorkel and hike, Bribri chocolate, or Gandoca-Manzanillo. Ages 5 and up.', price: 65 },
+      { name: 'Caribbean 3-in-1 tour from Puerto Viejo', description: 'Three guided activities on the South Caribbean coast in one day. Ages 5 and up.', price: 99 },
+      { name: 'Caribbean full day with a wildlife rescue centre', description: 'Punta Uva with the Jaguar Rescue Center, or Cahuita with the Sloth Sanctuary. Ages 5 and up.', price: 129 },
+    ],
+  },
+  es: {
+    seoTitle: 'Tours en Puerto Viejo: kayak en Punta Uva, snorkel en Cahuita, chocolate',
+    seoDescription:
+      'Tours guiados de medio día y día completo desde Puerto Viejo: kayak en Punta Uva, snorkel y caminata en Cahuita, chocolate bribri, Gandoca-Manzanillo. Desde $65 + IVA, desde 5 años.',
+    heading: 'Tours en Puerto Viejo: kayak, snorkel, Cahuita y chocolate',
+    heroAlt: 'La playa y el agua tranquila de Punta Uva, al sur de Puerto Viejo',
+    introParagraphs: [
+      'Buena parte del Caribe Sur se recorre fácil por tu cuenta, pero algunas cosas se disfrutan más con guía: el arrecife de Cahuita, el bosque de la punta de Punta Uva, una finca de cacao en territorio bribri. Exploradores Outdoors ofrece medios días y días completos guiados por la costa, y te los reservamos por WhatsApp.',
+      'Los niños pueden ir desde los 5 años, así que todos sirven para familias.',
+    ],
+    sections: [
+      {
+        heading: 'Medios días, $65 + IVA',
+        paragraphs: ['Cada medio día recorre un rincón de la costa con guía. Hay cuatro para elegir:'],
+        items: [
+          'Kayak y caminata en Punta Uva: remas en el agua protegida de Punta Uva, una de las playas más tranquilas de la costa, y caminas el sendero del bosque en la punta.',
+          'Snorkel y caminata en Cahuita: una caminata guiada en el Parque Nacional Cahuita, donde el guía encuentra los perezosos y monos que pasarías de largo, y tiempo para hacer snorkel en el arrecife.',
+          'Cultura indígena y chocolate: una visita a una familia bribri que cultiva cacao, desde la mazorca en el árbol hasta la bebida en tu taza.',
+          'Gandoca-Manzanillo: el refugio de vida silvestre al final de la carretera costera, con su sendero por el bosque junto al mar.',
+        ],
+        after: ['El snorkel depende del mar. El agua suele estar más calma y clara en septiembre y octubre, cuando gran parte del resto de Costa Rica está en época lluviosa.'],
+      },
+      {
+        heading: 'El 3 en 1, $99 + IVA',
+        paragraphs: [
+          'Si no logras elegir uno, el 3 en 1 junta tres actividades en un solo día por mucho menos de lo que costarían tres medios días. Cuéntanos qué te interesa más cuando escribas y te confirmamos el plan del día.',
+        ],
+      },
+      {
+        heading: 'Días completos con centro de rescate, $129 + IVA',
+        items: [
+          'Punta Uva y el Jaguar Rescue Center: el kayak y la caminata, más una visita guiada al centro de rescate, que recibe fauna herida o huérfana y la devuelve al bosque cuando se puede.',
+          'Cahuita y el Sloth Sanctuary: el snorkel y la caminata en Cahuita, más una visita al Sloth Sanctuary cerca de Cahuita, que cuida perezosos rescatados desde los años noventa.',
+        ],
+      },
+      {
+        heading: 'Quién puede ir y qué ponerse',
+        paragraphs: [
+          'Todos los tours de esta página aceptan niños desde los 5 años. Usa ropa que se pueda mojar y zapatos para caminar en un sendero con barro, y lleva bloqueador, repelente y agua.',
+          'Pon dónde te hospedas en la línea de recogida de tu mensaje. Te confirmamos la hora y el punto de encuentro al confirmar la reserva.',
+        ],
+      },
+    ],
+    bookingHeading: 'Cómo se reserva',
+    bookingItems: TOUR_BOOKING_ES,
+    faqHeading: 'Preguntas sobre los tours',
+    faqItems: [
+      { q: '¿Qué tours puedo hacer desde Puerto Viejo?', a: 'Medios días de kayak en Punta Uva, snorkel y caminata en Cahuita, una visita de chocolate bribri o Gandoca-Manzanillo ($65 + IVA); el 3 en 1 ($99 + IVA); y días completos que suman el Jaguar Rescue Center o el Sloth Sanctuary ($129 + IVA).' },
+      { q: '¿Pueden ir niños?', a: 'Sí, desde los 5 años, en todos los tours de esta página.' },
+      { q: '¿Necesito guía para el Parque Nacional Cahuita?', a: 'Puedes caminar el sendero por tu cuenta. Un guía encuentra mucha más fauna y te explica lo que ves, y el snorkel en el arrecife de Cahuita solo se permite con guía.' },
+      { q: '¿Cómo pago?', a: 'Pagas por adelantado con el enlace seguro del operador, que cobra en colones. Los precios son por persona, más el 13 % de IVA.' },
+      { q: '¿Cuál es la política de cancelación?', a: 'Puedes cancelar hasta 12 horas antes del tour. La comisión bancaria y de reserva del 4,5 % no se reembolsa.' },
+    ],
+    guidesHeading: 'Sigue planeando',
+    trips: [
+      { name: 'Tour de medio día en el Caribe desde Puerto Viejo', description: 'Medio día guiado: kayak y caminata en Punta Uva, snorkel y caminata en Cahuita, chocolate bribri o Gandoca-Manzanillo. Desde 5 años.', price: 65 },
+      { name: 'Tour Caribe 3 en 1 desde Puerto Viejo', description: 'Tres actividades guiadas en el Caribe Sur en un solo día. Desde 5 años.', price: 99 },
+      { name: 'Día completo en el Caribe con centro de rescate', description: 'Punta Uva con el Jaguar Rescue Center, o Cahuita con el Sloth Sanctuary. Desde 5 años.', price: 129 },
+    ],
+  },
+};
+
+export function caribbeanToursContent(locale: Locale): TourGuideContent {
+  return caribbeanTours[locale] ?? caribbeanTours.en!;
+}
+
+const tourTransfers: Partial<Record<Locale, TourGuideContent>> = {
+  en: {
+    seoTitle: 'Puerto Viejo to Arenal, Tortuguero & San José: Shuttle or Private?',
+    seoDescription:
+      'Shared shuttle from Puerto Viejo to San José, Arenal or Tortuguero for $65 + IVA per person, or a private transfer door to door. How they compare and how to book.',
+    heading: 'Leaving Puerto Viejo: shared shuttle or private transfer?',
+    heroAlt: 'A boat on a canal in Tortuguero, Costa Rica',
+    introParagraphs: [
+      'When it is time to move on to La Fortuna and the Arenal volcano, to the canals of Tortuguero or back to San José, you have two comfortable options besides the public bus. The shared shuttle is the budget one: a set departure, a price per person and other travellers on board. The private transfer is just for your group and leaves when you say.',
+      'We book both on WhatsApp.',
+    ],
+    sections: [
+      {
+        heading: 'How they compare',
+        table: {
+          headers: ['', 'Shared shuttle', 'Private transfer'],
+          rows: [
+            ['Who is on board', 'Other travellers going the same way', 'Only your group'],
+            ['When it leaves', 'Early: pick-up between about 5:20 and 6:30 a.m.', 'At the time you choose'],
+            ['Pick-up', 'Set points along the coast', 'Your door'],
+            ['Stops', "On the shuttle's own schedule", 'Wherever you ask'],
+            ['Price', '$65 + IVA per person', 'Per vehicle, quoted for your route'],
+            ['Goes to', 'San José, Arenal, Tortuguero', 'Wherever you are going next'],
+          ],
+        },
+      },
+      {
+        heading: 'The shared shuttle',
+        paragraphs: [
+          'Exploradores Outdoors runs a shuttle from the South Caribbean to San José, Arenal and Tortuguero for $65 per person plus 13% IVA. It starts early: pick-up runs from about 5:20 a.m. in Manzanillo to 6:30 a.m. in Cahuita, and we confirm your exact time when you book.',
+          'For one or two people it is usually the cheapest way to travel with someone else handling the road, and the early start means you arrive with most of the day still ahead of you.',
+          'Tortuguero has no road. Every trip there ends with a boat along the canals, so ask us how the shuttle connects with the boat when you book.',
+        ],
+      },
+      {
+        heading: 'The private transfer',
+        paragraphs: [
+          'A private transfer picks you up at the door of wherever you are staying, at the hour you pick, and drops you at your next hotel. The vehicle carries only your group, and the driver stops when you ask: for lunch, for a viewpoint, for a sloth by the road.',
+          'It is priced per vehicle, so it gets better value the more of you there are. To San José, for example, a private car for up to four people is $300, while four shuttle seats come to $260 before IVA.',
+        ],
+      },
+      {
+        heading: 'Which one to book',
+        items: [
+          'The shuttle, if you are one or two people, travel light and do not mind the early start.',
+          'A private transfer, if you are three or more, travelling with small children or a lot of luggage, have a flight to catch, or want to choose when you leave.',
+        ],
+      },
+    ],
+    bookingHeading: 'How booking works',
+    bookingItems: [
+      'Tap the shuttle or the private transfer above. WhatsApp opens with your choice and blank lines for where you are going, the date, how many of you are travelling and where to pick you up.',
+      'We confirm the seats or the car, the price and the pick-up time in the chat.',
+      "The shuttle is prepaid through the operator's secure link, which charges in colones, at $65 per person plus 13% IVA. You can cancel up to 12 hours before; the 4.5% bank and booking fee is not refunded.",
+      'For a private transfer, we send you the price for your route and group before you commit to anything.',
+    ],
+    faqHeading: 'Shuttle and transfer questions',
+    faqItems: [
+      { q: 'Is there a shuttle from Puerto Viejo to Arenal?', a: 'Yes. The shared shuttle runs from the South Caribbean coast to Arenal (La Fortuna) for $65 per person plus 13% IVA, with an early-morning pick-up.' },
+      { q: 'How do I get from Puerto Viejo to Tortuguero?', a: 'The shared shuttle goes to Tortuguero for $65 per person plus IVA. Every trip to Tortuguero finishes by boat, and we confirm how the connection works when you book.' },
+      { q: 'What time does the shuttle leave?', a: 'Pick-up runs from about 5:20 a.m. in Manzanillo to about 6:30 a.m. in Cahuita, with Cocles and Puerto Viejo in between.' },
+      { q: 'How much is a private transfer?', a: 'It is priced per vehicle and depends on the route. Puerto Viejo to San José is $300 for up to four people; for other routes we quote in the chat.' },
+      { q: 'Can I cancel the shuttle?', a: 'Yes, up to 12 hours before. The 4.5% bank and booking fee is not refunded.' },
+    ],
+    guidesHeading: 'More on getting around',
+    trips: [
+      { name: 'Shared shuttle from Puerto Viejo to San José, Arenal or Tortuguero', description: 'Shared shuttle from the South Caribbean coast with an early-morning pick-up between Manzanillo and Cahuita.', price: 65 },
+    ],
+  },
+  es: {
+    seoTitle: 'De Puerto Viejo a Arenal, Tortuguero y San José: ¿shuttle o privado?',
+    seoDescription:
+      'Shuttle compartido de Puerto Viejo a San José, Arenal o Tortuguero por $65 + IVA por persona, o transfer privado puerta a puerta. Cómo se comparan y cómo reservar.',
+    heading: 'Salir de Puerto Viejo: ¿shuttle compartido o transfer privado?',
+    heroAlt: 'Un bote en un canal de Tortuguero, Costa Rica',
+    introParagraphs: [
+      'Cuando llega la hora de seguir hacia La Fortuna y el volcán Arenal, a los canales de Tortuguero o de vuelta a San José, tienes dos opciones cómodas además del bus público. El shuttle compartido es la económica: salida fija, precio por persona y otros viajeros a bordo. El transfer privado es solo para tu grupo y sale cuando tú digas.',
+      'Reservamos los dos por WhatsApp.',
+    ],
+    sections: [
+      {
+        heading: 'Cómo se comparan',
+        table: {
+          headers: ['', 'Shuttle compartido', 'Transfer privado'],
+          rows: [
+            ['Quién va a bordo', 'Otros viajeros que van al mismo destino', 'Solo tu grupo'],
+            ['A qué hora sale', 'Temprano: recogida entre las 5:20 y las 6:30 a. m. aprox.', 'A la hora que elijas'],
+            ['Recogida', 'Puntos fijos en la costa', 'En tu puerta'],
+            ['Paradas', 'Según el horario del shuttle', 'Donde pidas'],
+            ['Precio', '$65 + IVA por persona', 'Por vehículo, cotizado para tu ruta'],
+            ['Destinos', 'San José, Arenal, Tortuguero', 'A donde vayas después'],
+          ],
+        },
+      },
+      {
+        heading: 'El shuttle compartido',
+        paragraphs: [
+          'Exploradores Outdoors tiene un shuttle del Caribe Sur a San José, Arenal y Tortuguero por $65 por persona más el 13 % de IVA. Sale temprano: la recogida va desde las 5:20 a. m. en Manzanillo hasta las 6:30 a. m. en Cahuita, y te confirmamos la hora exacta al reservar.',
+          'Para una o dos personas suele ser la forma más barata de viajar sin manejar, y como sale temprano llegas con casi todo el día por delante.',
+          'A Tortuguero no llega ninguna carretera. Todo viaje termina en bote por los canales, así que pregúntanos al reservar cómo conecta el shuttle con el bote.',
+        ],
+      },
+      {
+        heading: 'El transfer privado',
+        paragraphs: [
+          'Un transfer privado te recoge en la puerta de donde te hospedas, a la hora que elijas, y te deja en tu siguiente hotel. El vehículo lleva solo a tu grupo y el chofer para cuando se lo pides: para almorzar, en un mirador, por un perezoso junto a la carretera.',
+          'Se cobra por vehículo, así que conviene más cuantos más sean. A San José, por ejemplo, un carro privado para hasta cuatro personas cuesta $300, y cuatro asientos de shuttle suman $260 antes de IVA.',
+        ],
+      },
+      {
+        heading: 'Cuál reservar',
+        items: [
+          'El shuttle, si son una o dos personas, viajan livianos y no les molesta madrugar.',
+          'Un transfer privado, si son tres o más, viajan con niños pequeños o mucho equipaje, tienen un vuelo que tomar o quieren elegir cuándo salir.',
+        ],
+      },
+    ],
+    bookingHeading: 'Cómo se reserva',
+    bookingItems: [
+      'Toca el shuttle o el transfer privado de arriba. Se abre WhatsApp con tu opción y líneas en blanco para el destino, la fecha, cuántos viajan y dónde recogerlos.',
+      'Te confirmamos en el chat los asientos o el carro, el precio y la hora de recogida.',
+      'El shuttle se paga por adelantado con el enlace seguro del operador, que cobra en colones, a $65 por persona más el 13 % de IVA. Puedes cancelar hasta 12 horas antes; la comisión bancaria y de reserva del 4,5 % no se reembolsa.',
+      'Para el transfer privado, te enviamos el precio para tu ruta y tu grupo antes de que te comprometas a nada.',
+    ],
+    faqHeading: 'Preguntas sobre el shuttle y el transfer',
+    faqItems: [
+      { q: '¿Hay shuttle de Puerto Viejo a Arenal?', a: 'Sí. El shuttle compartido va del Caribe Sur a Arenal (La Fortuna) por $65 por persona más el 13 % de IVA, con recogida temprano en la mañana.' },
+      { q: '¿Cómo llego de Puerto Viejo a Tortuguero?', a: 'El shuttle compartido va a Tortuguero por $65 por persona más IVA. Todo viaje a Tortuguero termina en bote, y te confirmamos cómo funciona la conexión al reservar.' },
+      { q: '¿A qué hora sale el shuttle?', a: 'La recogida va desde las 5:20 a. m. en Manzanillo hasta las 6:30 a. m. en Cahuita, con Cocles y Puerto Viejo en medio.' },
+      { q: '¿Cuánto cuesta un transfer privado?', a: 'Se cobra por vehículo y depende de la ruta. De Puerto Viejo a San José cuesta $300 para hasta cuatro personas; para otras rutas te cotizamos en el chat.' },
+      { q: '¿Puedo cancelar el shuttle?', a: 'Sí, hasta 12 horas antes. La comisión bancaria y de reserva del 4,5 % no se reembolsa.' },
+    ],
+    guidesHeading: 'Más sobre cómo moverse',
+    trips: [
+      { name: 'Shuttle compartido de Puerto Viejo a San José, Arenal o Tortuguero', description: 'Shuttle compartido desde el Caribe Sur con recogida temprano entre Manzanillo y Cahuita.', price: 65 },
+    ],
+  },
+};
+
+export function tourTransfersContent(locale: Locale): TourGuideContent {
+  return tourTransfers[locale] ?? tourTransfers.en!;
 }

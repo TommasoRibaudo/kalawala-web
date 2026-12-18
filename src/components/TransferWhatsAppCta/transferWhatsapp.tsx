@@ -1,60 +1,11 @@
 import React from 'react';
-import type { TransferPlace } from '../../services/BookingAnalytics.service';
 
-/** The reservations line, where the WhatsApp bot quotes and books transfers. */
+/** The reservations line, where the WhatsApp bot quotes and books transfers, rentals and tours. */
 export const TRANSFER_WHATSAPP_NUMBER = '50684632276';
 
 /** A wa.me link that opens the chat with the reader's request already typed. */
 export function transferWhatsappUrl(prefill: string): string {
   return `https://wa.me/${TRANSFER_WHATSAPP_NUMBER}?text=${encodeURIComponent(prefill)}`;
-}
-
-export interface TransferQuote {
-  from: TransferPlace;
-  to: TransferPlace;
-  /** yyyy-mm-dd, as a date input gives it. */
-  date: string;
-  /** yyyy-mm-dd; absent for a one-way trip. */
-  returnDate?: string;
-  /** How many people travel; MAX_PASSENGERS stands for that many or more. */
-  passengers: number;
-}
-
-/** The last choice in the passengers list, shown and sent as "9+". */
-export const MAX_PASSENGERS = 9;
-
-export function passengersLabel(passengers: number): string {
-  return passengers >= MAX_PASSENGERS ? `${MAX_PASSENGERS}+` : String(passengers);
-}
-
-/** Wording the message needs, from the page's transferCta messages. */
-export interface TransferQuoteWords {
-  places: Record<TransferPlace, string>;
-  message: { intro: string; from: string; to: string; date: string; passengers: string; returnDate: string; oneWay: string };
-}
-
-/** "Friday, 9 January 2027" in the page language, read as a calendar date (no timezone shift). */
-export function formatTransferDate(isoDate: string, locale: string): string {
-  const [y, m, d] = isoDate.split('-').map(Number);
-  return new Intl.DateTimeFormat(locale, {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-  }).format(new Date(Date.UTC(y, m - 1, d)));
-}
-
-/**
- * The quote request the WhatsApp bot receives, one fact per line so it reads
- * the trip without asking again. The return leg runs the same route backwards.
- */
-export function transferQuoteMessage(quote: TransferQuote, words: TransferQuoteWords, locale: string): string {
-  const { places, message } = words;
-  return [
-    message.intro,
-    `${message.from}: ${places[quote.from]}`,
-    `${message.to}: ${places[quote.to]}`,
-    `${message.date}: ${formatTransferDate(quote.date, locale)}`,
-    quote.returnDate ? `${message.returnDate}: ${formatTransferDate(quote.returnDate, locale)}` : message.oneWay,
-    `${message.passengers}: ${passengersLabel(quote.passengers)}`,
-  ].join('\n');
 }
 
 export const WhatsAppGlyph: React.FC<{ className?: string }> = ({ className }) => (

@@ -10,6 +10,7 @@ import BookingSearchWidget from "../../../components/BookingSearchWidget/Booking
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
 import { homePath } from "../../../i18n/paths";
@@ -104,6 +105,8 @@ const GandocaManzanilloRefuge = () => {
                         <h2>{content.gettingThereHeading}</h2>
                         <p>{content.gettingThereParagraph}</p>
                         <p><Link to={pathForKey('blogGandoca', locale)}><strong>{content.gettingThereLinkText}</strong></Link></p>
+                        {/* Getting here on your own wheels, or on the guided ride that ends here. */}
+                        <PartnerOffers locale={locale} blogSlug="gandoca-manzanillo-refuge" offers={["tour", "rental"]} />
                         <br />
 
                         <h2>{content.takeawaysHeading}</h2>

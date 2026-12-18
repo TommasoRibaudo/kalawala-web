@@ -13787,8 +13787,8 @@ export interface PrivateTransfersContent {
   /** [route, price, time] */
   prices: [string, string, string][];
   pricesNote: string;
-  howHeading: string;
-  howItems: string[];
+  howHeading?: string;
+  howItems?: string[];
   doorHeading: string;
   doorParagraphs: string[];
   guidesHeading: string;
@@ -13816,13 +13816,6 @@ const privateTransfers: Partial<Record<Locale, PrivateTransfersContent>> = {
       ['Limón Airport ↔ San José', 'Ask for a quote', 'Ask for a quote'],
     ],
     pricesNote: 'More than four people? Pick the number in the form, and we will quote the trip for your group.',
-    howHeading: 'How booking works',
-    howItems: [
-      'Choose where you start, where you are going and the date. Tick "Return trip" if you need the ride back too.',
-      'Say how many people are travelling.',
-      'Tap "Get a quote on WhatsApp". The message is already written; send it as it is.',
-      'You get the price in the chat and can book it there.',
-    ],
     doorHeading: 'Door to door, at your time',
     doorParagraphs: [
       'From San José, the driver collects you at your hotel or at the airport and drops you at your door in Puerto Viejo. Going back, you choose when to leave, which is the main reason people take a transfer before an early flight from SJO instead of the 3:00 AM bus.',

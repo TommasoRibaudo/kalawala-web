@@ -80,7 +80,8 @@ const CahuitaLimonTransport = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <BlogSummary locale={locale} blogSlug="puerto-viejo-to-cahuita-and-limon" title={content.heading} facts={pickLocale(summary, locale)} />
+                        {/* No WhatsApp button: readers would write to us about MEPE buses. */}
+                        <BlogSummary locale={locale} blogSlug="puerto-viejo-to-cahuita-and-limon" title={content.heading} facts={pickLocale(summary, locale)} contact={false} />
                         <ProseList items={content.introParagraphs} />
                         <BlogToc locale={locale} headings={[content.compareHeading, content.busHeading, content.cahuitaHeading, content.limonHeading, content.taxiHeading, content.bikeHeading, content.tipsHeading, content.takeawaysHeading]} />
 

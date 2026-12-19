@@ -91,7 +91,8 @@ const PvToSanJoseBus = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <BlogSummary locale={locale} blogSlug="puerto-viejo-to-san-jose-bus" title={content.heading} facts={pickLocale(summary, locale)} />
+                        {/* No WhatsApp button: readers would write to us about MEPE buses. */}
+                        <BlogSummary locale={locale} blogSlug="puerto-viejo-to-san-jose-bus" title={content.heading} facts={pickLocale(summary, locale)} contact={false} />
                         <ProseList items={content.introParagraphs} />
                         <BlogToc locale={locale} headings={[content.quickFactsHeading, content.timetableHeading, content.stopHeading, content.arrivalHeading, content.flightHeading, content.fasterHeading, content.tipsHeading, content.faqHeading, content.contactHeading]} />
 

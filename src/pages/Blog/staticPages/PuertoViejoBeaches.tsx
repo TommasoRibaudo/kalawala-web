@@ -17,6 +17,11 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { beachesContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { beachPhotos, summary } from "../../../i18n/content/blogExtras/PuertoViejoBeaches";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg/1280px-Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg?20170313071619";
 
@@ -24,6 +29,12 @@ const PuertoViejoBeaches = () => {
     const locale = useLocale();
     const m = useMessages();
     const content = beachesContent(locale);
+    const headings = [
+        content.beachesHeading,
+        content.bestForHeading,
+        content.safetyHeading,
+        content.takeawaysHeading,
+    ];
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -62,14 +73,19 @@ const PuertoViejoBeaches = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <p>{content.introParagraphs[0]}</p>
-                        <br />
-                        <p>{content.introParagraphs[1]}</p>
+                        <BlogSummary locale={locale} blogSlug="puerto-viejo-beaches" title={content.heading} facts={pickLocale(summary, locale)} />
+
+                        <ProseList items={content.introParagraphs} />
+
+                        <BlogToc locale={locale} headings={headings} />
                         <br />
 
-                        <h2>{content.beachesHeading}</h2>
-                        {content.beaches.map((b) => (
-                            <p key={b.name}><strong>{b.name}.</strong> {b.description}</p>
+                        <h2 id={headingId(content.beachesHeading)}>{content.beachesHeading}</h2>
+                        {content.beaches.map((b, i) => (
+                            <React.Fragment key={b.name}>
+                                <p><strong>{b.name}.</strong> {b.description}</p>
+                                {beachPhotos[i] && <BlogFigure locale={locale} photo={beachPhotos[i]} />}
+                            </React.Fragment>
                         ))}
                         <p>
                             <Link to={pathForKey('blogGandocaRefuge', locale)}><strong>{internalLinkLabel('blogGandocaRefuge', locale)}</strong></Link>
@@ -80,9 +96,9 @@ const PuertoViejoBeaches = () => {
                         <StayRecommendation title={content.stayRecommendationTitle} properties={generalPuertoViejoRecommendations(locale)} />
                         <br />
 
-                        <h2>{content.bestForHeading}</h2>
-                        <p>{content.bestForIntro}</p>
-                        <ul>{content.bestForItems.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                        <h2 id={headingId(content.bestForHeading)}>{content.bestForHeading}</h2>
+                        <Prose text={content.bestForIntro} />
+                        <ul>{content.bestForItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}</ul>
                         <br />
 
                         <div style={{ maxWidth: 1000 }}>
@@ -90,15 +106,15 @@ const PuertoViejoBeaches = () => {
                         </div>
                         <br />
 
-                        <h2>{content.safetyHeading}</h2>
-                        <p>{content.safetyParagraph}</p>
+                        <h2 id={headingId(content.safetyHeading)}>{content.safetyHeading}</h2>
+                        <TipBox locale={locale}><Prose text={content.safetyParagraph} /></TipBox>
                         <p>
                             <Link to={pathForKey('blogBeachSafety', locale)}><strong>{internalLinkLabel('blogBeachSafety', locale)}</strong></Link>
                         </p>
                         <br />
 
-                        <h2>{content.takeawaysHeading}</h2>
-                        <p>{content.takeawaysParagraph}</p>
+                        <h2 id={headingId(content.takeawaysHeading)}>{content.takeawaysHeading}</h2>
+                        <Prose text={content.takeawaysParagraph} />
                     </div>
 
                     <div className="blog-smoobu-container" style={{ maxWidth: 1000, marginTop: '2rem', marginBottom: '2rem' }}>

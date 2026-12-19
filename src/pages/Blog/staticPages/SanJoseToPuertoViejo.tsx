@@ -18,6 +18,11 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { sanJoseOptionsContent } from "../../../i18n/content/blog";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
+import { leadIn } from "../Components/leadIn";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/SanJoseToPuertoViejo";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg";
 
@@ -78,14 +83,13 @@ const SanJoseToPuertoViejo = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <p>{content.introParagraphs[0]}</p>
-                        <br />
-                        <p>{content.introParagraphs[1]}</p>
-                        <br />
+                        <BlogSummary locale={locale} blogSlug="san-jose-to-puerto-viejo" title={content.heading} facts={pickLocale(summary, locale)} />
+                        <ProseList items={content.introParagraphs} />
+                        <BlogToc locale={locale} headings={[content.tableHeading, content.busHeading, content.shuttleHeading, content.transferHeading, content.flightHeading, content.returnHeading, content.chooseHeading, content.takeawaysHeading]} />
 
                         {/* Comparison table */}
-                        <h2>{content.tableHeading}</h2>
-                        <p>{content.tableIntro}</p>
+                        <h2 id={headingId(content.tableHeading)}>{content.tableHeading}</h2>
+                        <TipBox locale={locale}>{content.tableIntro}</TipBox>
                         <br />
                         <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
@@ -113,8 +117,9 @@ const SanJoseToPuertoViejo = () => {
                         </div>
                         <br />
 
-                        <h2>{content.busHeading}</h2>
-                        {content.busParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <BlogFigure locale={locale} photo={photos.route32} />
+                        <h2 id={headingId(content.busHeading)}>{content.busHeading}</h2>
+                        <ProseList items={content.busParagraphs} />
                         <p>
                             <Link to={pathForKey('blogBushours', locale)}><strong>{content.busLinkText}</strong></Link>
                         </p>
@@ -128,27 +133,28 @@ const SanJoseToPuertoViejo = () => {
                         />
                         <br />
 
-                        <h2>{content.shuttleHeading}</h2>
-                        {content.shuttleParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.shuttleHeading)}>{content.shuttleHeading}</h2>
+                        <ProseList items={content.shuttleParagraphs} />
                         <br />
 
-                        <h2>{content.transferHeading}</h2>
-                        {content.transferParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.transferHeading)}>{content.transferHeading}</h2>
+                        <ProseList items={content.transferParagraphs} />
                         <PartnerOffers locale={locale} blogSlug="san-jose-to-puerto-viejo" offers={["transfer"]} transferFrom="san_jose" />
                         <p>
                             <Link to={pathForKey('blogPrivateTransfers', locale)}><strong>{internalLinkLabel('blogPrivateTransfers', locale)}</strong></Link>
                         </p>
                         <br />
 
-                        <h2>{content.flightHeading}</h2>
-                        {content.flightParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <BlogFigure locale={locale} photo={photos.limonAirport} />
+                        <h2 id={headingId(content.flightHeading)}>{content.flightHeading}</h2>
+                        <ProseList items={content.flightParagraphs} />
                         <p>
                             <Link to={pathForKey('blogByplane', locale)}><strong>{content.flightLinkText}</strong></Link>
                         </p>
                         <br />
 
-                        <h2>{content.returnHeading}</h2>
-                        <p>{content.returnParagraph}</p>
+                        <h2 id={headingId(content.returnHeading)}>{content.returnHeading}</h2>
+                        <Prose text={content.returnParagraph} />
                         <p>
                             <Link to={pathForKey('blogPvToSanJoseBus', locale)}><strong>{internalLinkLabel('blogPvToSanJoseBus', locale)}</strong></Link>
                         </p>
@@ -160,15 +166,15 @@ const SanJoseToPuertoViejo = () => {
                         </div>
                         <br />
 
-                        <h2>{content.chooseHeading}</h2>
-                        <p>{content.chooseIntro}</p>
+                        <h2 id={headingId(content.chooseHeading)}>{content.chooseHeading}</h2>
+                        <Prose text={content.chooseIntro} />
                         <ul>
-                            {content.chooseListItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.chooseListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
 
-                        <h2>{content.takeawaysHeading}</h2>
-                        <p>{content.takeawaysParagraph}</p>
+                        <h2 id={headingId(content.takeawaysHeading)}>{content.takeawaysHeading}</h2>
+                        <Prose text={content.takeawaysParagraph} />
                     </div>
 
                     {/* Smoobu Booking Component */}

@@ -21,6 +21,11 @@ import {
     LIMON_PUERTO_VIEJO_SCHEDULE, SCHEDULES_CHECKED, PUERTO_VIEJO_TO_SAN_JOSE, SAN_JOSE_TO_PUERTO_VIEJO,
     departureLabels, withScheduleYear,
 } from "../busSchedules";
+import { leadIn } from "../Components/leadIn";
+import { Prose } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/BusHours";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg";
 
@@ -118,10 +123,12 @@ const BusHours = () => {
                         <p>{content.introParagraph}</p>
                     </div>
                     <div className="description" style={{ maxWidth: 1000, }}>
-                        <h2><strong>{content.schedulesHeading}</strong></h2>
+                        <BlogSummary locale={locale} blogSlug="bushours" title={content.heading} facts={pickLocale(summary, locale)} />
+                        <BlogToc locale={locale} headings={[content.schedulesHeading, content.routesHeading, content.ticketsHeading, content.tipsHeading, content.contactHeading]} />
+                        <h2 id={headingId(content.schedulesHeading)}><strong>{content.schedulesHeading}</strong></h2>
                         <br />
                         <h3><strong>{content.sanJoseHeading}</strong></h3>
-                        <p>{content.sanJoseIntro}</p>
+                        <Prose text={content.sanJoseIntro} />
                         <SimpleScheduleTable content={content} rows={[
                             ["San José → Puerto Viejo", departureLabels(SAN_JOSE_TO_PUERTO_VIEJO, dayLabels)],
                             ["Puerto Viejo → San José", departureLabels(PUERTO_VIEJO_TO_SAN_JOSE, dayLabels)],
@@ -134,9 +141,10 @@ const BusHours = () => {
                         </p>
                         <br />
                         <BlogBookingPrompt locale={locale} topic="bus" />
+                        <BlogFigure locale={locale} photo={photos.limon} />
 
                         <h3><strong>{content.limonHeading}</strong></h3>
-                        <p>{content.limonIntro}</p>
+                        <Prose text={content.limonIntro} />
                         <SplitScheduleTable content={content} rows={LIMON_PUERTO_VIEJO_SCHEDULE} />
                         <p>
                             <Link to={pathForKey("blogCahuitaLimon", locale)}><strong>{internalLinkLabel("blogCahuitaLimon", locale)}</strong></Link>
@@ -150,7 +158,7 @@ const BusHours = () => {
                         <br />
 
                         <h3><strong>{content.manzanilloHeading}</strong></h3>
-                        <p>{content.manzanilloIntro}</p>
+                        <Prose text={content.manzanilloIntro} />
                         <SimpleScheduleTable content={content} rows={[
                             ["Puerto Viejo → Manzanillo", ["7:40 AM", "8:10 AM", "9:40 AM", "11:40 AM", "1:40 PM", "4:40 PM", "6:40 PM"]],
                             ["Manzanillo → Puerto Viejo", ["5:00 AM", "6:30 AM", "8:00 AM", "10:00 AM", "10:30 AM", "12:30 PM", "1:30 PM", "3:30 PM", "4:00 PM", "5:00 PM"]],
@@ -158,9 +166,9 @@ const BusHours = () => {
                         <p>
                             <Link to={pathForKey("blogGandocaRefuge", locale)}><strong>{internalLinkLabel("blogGandocaRefuge", locale)}</strong></Link>
                         </p>
-                        <br />
+                        <BlogFigure locale={locale} photo={photos.sixaola} />
                         <h3><strong>{content.sixaolaHeading}</strong></h3>
-                        <p>{content.sixaolaIntro}</p>
+                        <Prose text={content.sixaolaIntro} />
                         <SplitScheduleTable content={content} rows={[
                             ["Sixaola → Puerto Viejo",
                                 ["5:30 AM", "6:30 AM", "7:30 AM", "8:30 AM", "9:30 AM", "10:30 AM", "11:30 AM", "12:30 PM", "1:30 PM", "2:30 PM", "3:30 PM", "4:30 PM", "5:30 PM", "7:00 PM"],
@@ -172,9 +180,9 @@ const BusHours = () => {
                         <p>
                             <Link to={pathForKey("blogBocas", locale)}><strong>{internalLinkLabel("blogBocas", locale)}</strong></Link>
                         </p>
-                        <br />
-                        <h2><strong>{content.routesHeading}</strong></h2>
-                        <p>{content.routesIntro}</p>
+                        <BlogFigure locale={locale} photo={photos.route32} />
+                        <h2 id={headingId(content.routesHeading)}><strong>{content.routesHeading}</strong></h2>
+                        <Prose text={content.routesIntro} />
                         <ul>
                             {content.destinations.map((d) => <li key={d}><strong>{d.split(" - ")[0]}</strong> - {d.split(" - ")[1]}</li>)}
                         </ul>
@@ -182,22 +190,19 @@ const BusHours = () => {
                             <Link to={pathForKey("blogCahuitapark", locale)}><strong>{internalLinkLabel("blogCahuitapark", locale)}</strong></Link>
                         </p>
                         <br />
-                        <h2><strong>{content.ticketsHeading}</strong></h2>
-                        <p>{content.ticketsParagraph}</p>
+                        <h2 id={headingId(content.ticketsHeading)}><strong>{content.ticketsHeading}</strong></h2>
+                        <Prose text={content.ticketsParagraph} />
                         <br />
-                        <h2><strong>{content.tipsHeading}</strong></h2>
+                        <h2 id={headingId(content.tipsHeading)}><strong>{content.tipsHeading}</strong></h2>
                         <ul>
-                            {content.tipsListItems.map((item, i) => {
-                                const [label, ...rest] = item.split(": ");
-                                return <li key={i}><strong>{label}:</strong> {rest.join(": ")}</li>;
-                            })}
+                            {content.tipsListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
-                        <h2><strong>{content.contactHeading}</strong></h2>
-                        <p>{content.contactIntro}</p>
+                        <h2 id={headingId(content.contactHeading)}><strong>{content.contactHeading}</strong></h2>
+                        <Prose text={content.contactIntro} />
                         <p><strong>WhatsApp: <a href="https://wa.me/50672852592" target="_blank" rel="noopener noreferrer">+(506) 7285-2592</a></strong></p>
                         <br />
-                        <p>{content.closingParagraph}</p>
+                        <Prose text={content.closingParagraph} />
                     </div>
 
                     <div style={{ maxWidth: 1000 }}>

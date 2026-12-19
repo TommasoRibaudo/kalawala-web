@@ -19,6 +19,11 @@ import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { weatherHubContent } from "../../../i18n/content/blog";
 import LiveForecast from "../Components/LiveForecast";
 import RainyCaribbean from "../Components/RainyCaribbean";
+import { leadIn } from "../Components/leadIn";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/WeatherPuertoViejo";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg/1280px-Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg?20170313071619";
 
@@ -91,19 +96,26 @@ const WeatherPuertoViejo = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <p>{content.introParagraphs[0]}</p>
-                        <br />
-                        <p>{content.introParagraphs[1]}</p>
-                        <br />
+                        <BlogSummary locale={locale} blogSlug="weather-puerto-viejo" title={content.heading} facts={pickLocale(summary, locale)} />
+                        <ProseList items={content.introParagraphs} />
 
-                        <p style={{ background: '#f7f6f3', border: '1px solid #e6e2d8', padding: '10px 14px', fontStyle: 'italic', borderRadius: '6px', color: '#5a5348' }}>
-                            {m.blog.weatherVariabilityNote}
-                        </p>
-                        <br />
+                        <TipBox locale={locale}>{m.blog.weatherVariabilityNote}</TipBox>
+
+                        <BlogToc
+                            locale={locale}
+                            headings={[
+                                content.tableHeading,
+                                content.windowsHeading,
+                                content.liveHeading,
+                                content.rainyHeading,
+                                content.packHeading,
+                                content.takeawaysHeading,
+                            ]}
+                        />
 
                         {/* Month-by-month table — the hub of the weather cluster */}
-                        <h2>{content.tableHeading}</h2>
-                        <p>{content.tableIntro}</p>
+                        <h2 id={headingId(content.tableHeading)}>{content.tableHeading}</h2>
+                        <Prose text={content.tableIntro} />
                         <br />
                         <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
@@ -145,23 +157,26 @@ const WeatherPuertoViejo = () => {
                         />
                         <br />
 
-                        <h2>{content.windowsHeading}</h2>
-                        <p>{content.windowsParagraphs[0]}</p>
-                        <p>{content.windowsParagraphs[1]}</p>
-                        <p>{content.windowsParagraphs[2]}</p>
+                        {/* The dry windows: a flat, clear sea. */}
+                        <BlogFigure locale={locale} photo={photos.calmSea} />
+                        <h2 id={headingId(content.windowsHeading)}>{content.windowsHeading}</h2>
+                        <ProseList items={content.windowsParagraphs} />
                         <br />
 
-                        <h2>{content.liveHeading}</h2>
-                        <p>{content.liveParagraphs[0]}</p>
-                        <p>{content.liveParagraphs[1]}</p>
+                        <h2 id={headingId(content.liveHeading)}>{content.liveHeading}</h2>
+                        <Prose text={content.liveParagraphs[0]} />
+                        {/* "Look at the waves as much as the rain." */}
+                        <TipBox locale={locale}>{content.liveParagraphs[1]}</TipBox>
                         <br />
 
                         <RainyCaribbean locale={locale} showForecastApp={false} />
 
-                        <h2>{content.rainyHeading}</h2>
-                        <p>{content.rainyIntro}</p>
+                        {/* A rainy afternoon on the beach in town. */}
+                        <BlogFigure locale={locale} photo={photos.rain} />
+                        <h2 id={headingId(content.rainyHeading)}>{content.rainyHeading}</h2>
+                        <Prose text={content.rainyIntro} />
                         <ul>
-                            {content.rainyListItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.rainyListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <p>
                             <Link to={pathForKey('blogIndigenous', locale)}><strong>{internalLinkLabel('blogIndigenous', locale)}</strong></Link>
@@ -177,14 +192,14 @@ const WeatherPuertoViejo = () => {
                         </div>
                         <br />
 
-                        <h2>{content.packHeading}</h2>
+                        <h2 id={headingId(content.packHeading)}>{content.packHeading}</h2>
                         <ul>
-                            {content.packListItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.packListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
 
-                        <h2>{content.takeawaysHeading}</h2>
-                        <p>{content.takeawaysParagraph}</p>
+                        <h2 id={headingId(content.takeawaysHeading)}>{content.takeawaysHeading}</h2>
+                        <Prose text={content.takeawaysParagraph} />
                     </div>
 
                     {/* Smoobu Booking Component */}

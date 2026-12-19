@@ -218,7 +218,8 @@ export type WhatsappClickLocation =
   | 'blog_transfer_float'
   | 'blog_rental'
   | 'blog_tour'
-  | 'blog_tour_float';
+  | 'blog_tour_float'
+  | 'blog_summary';
 
 /**
  * The Exploradores Outdoors day trips and transfers the tour guides offer,

@@ -13197,8 +13197,7 @@ export function foodContent(locale: Locale): FoodContent {
  * Fares: MEPE does not publish a current fare list and third-party sources
  * disagree, so only the Limón fare is given (as an approximation) and the
  * reader is pointed at the ticket window. The Limón airport transfer price
- * matches the by-plane guide. EN/ES only for now; other locales fall back
- * to English until translated.
+ * matches the by-plane guide.
  * ------------------------------------------------------------------ */
 
 export interface CahuitaLimonTransportRow {
@@ -13394,6 +13393,517 @@ const cahuitaLimonTransport: Partial<Record<Locale, CahuitaLimonTransportContent
     takeawaysParagraph:
       'Para Cahuita, el bus es barato, frecuente y tarda una media hora; el taxi te ahorra tiempo si van varias personas. Para Limón, el bus MEPE que sale cada hora es lo más simple, y el transfer privado tiene más sentido si llegas en avión con equipaje. Elijas lo que elijas, sal temprano y lleva algo de efectivo en colones.',
   },
+  de: {
+    seoTitle: 'Puerto Viejo nach Cahuita & Limón: Busfahrplan, Taxi, Fahrrad',
+    seoDescription:
+      'So kommst du von Puerto Viejo nach Cahuita und Limón (und zurück): MEPE-Buszeiten, Preise, Taxi, Fahrrad und Fahrzeiten, erklärt von Gastgebern vor Ort.',
+    heading: 'Von Puerto Viejo nach Cahuita und Limón: Bus, Taxi und Fahrrad',
+    heroAlt: 'MEPE-Bus auf der Straße an der südlichen Karibikküste Costa Ricas',
+    photoCredit: <>Foto von <a href="https://web.archive.org/web/20161028110553/http://www.panoramio.com/user/4645711?with_photo_id=101824520" target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    introParagraphs: [
+      'Cahuita und Limón sind die beiden Ziele, zu denen man von Puerto Viejo aus am häufigsten fährt: Cahuita wegen des Nationalparks und der ruhigen Strände, Limón, um einen Anschluss, einen Flug oder ein Kreuzfahrtschiff zu erreichen. Beide liegen an derselben Küstenstraße und an derselben Buslinie, die Fahrt ist also einfach, sobald du weißt, wie es läuft.',
+      'Hier findest du alle Möglichkeiten für die Fahrt, den kompletten Busfahrplan, was es kostet und wie lange es dauert, dazu ein paar Dinge, die wir auch unseren eigenen Gästen vor der Abfahrt sagen.',
+    ],
+    compareHeading: 'Deine Optionen auf einen Blick',
+    compareIntro: 'Cahuita liegt etwa 14 km nördlich von Puerto Viejo, Limón ungefähr eine Stunde weiter die Küste hinauf. So schneiden die Optionen im Vergleich ab:',
+    colOption: 'Option',
+    colCost: 'Preis',
+    colTime: 'Dauer',
+    colBestFor: 'Ideal für',
+    rows: [
+      { option: 'MEPE-Bus nach Cahuita', cost: 'Die günstigste Option, bar in Colones bezahlt', time: 'Etwa 30 Minuten', bestFor: 'Tagesausflüge in den Cahuita-Nationalpark mit kleinem Budget' },
+      { option: 'MEPE-Bus nach Limón', cost: 'Etwa ₡2.300 pro Strecke', time: 'Etwa 1 Stunde', bestFor: 'Anschlussverbindungen, Flughafen Limón, Kreuzfahrthafen' },
+      { option: 'Taxi nach Cahuita', cost: 'Etwa US$25–30, Preis vorher vereinbaren', time: 'Etwa 20 Minuten', bestFor: 'Gruppen, früh im Park sein, der Hitze zuvorkommen' },
+      { option: 'Privattransfer ab Limón', cost: 'Etwa US$100', time: 'Etwa 1 Stunde', bestFor: 'Anreise per Flugzeug mit Gepäck' },
+      { option: 'Fahrrad nach Cahuita', cost: 'Ein Tag Fahrradmiete', time: 'Etwa eine Stunde bei gemütlichem Tempo', bestFor: 'Sichere Radfahrer, die früh losfahren' },
+    ],
+    compareFootnote: 'Die Preise sind ungefähr und ändern sich von Saison zu Saison. Die Busfahrpreise legt das Unternehmen fest, sie hängen am Ticketschalter aus. Schau dort nach, bevor du fährst.',
+    busHeading: 'Mit dem Bus',
+    busParagraphs: [
+      'Die meisten Einheimischen machen diese Fahrt mit dem Bus. MEPE fährt die Strecke Limón–Puerto Viejo den ganzen Tag, und jeder Bus hält unterwegs in Cahuita. Derselbe Fahrplan gilt also für beide Ziele.',
+      'In Puerto Viejo fahren die Busse von der Haupthaltestelle beim Basketballplatz im Ortszentrum ab. Bezahlt wird bar in Colones; kleine Scheine machen es leichter. Größere Taschen kommen in den Gepäckraum unter dem Bus.',
+      'Für die Rückfahrt nimmst du einfach einen Bus Richtung Süden ab dem Busbahnhof in Cahuita oder ab Limón. Auch die Busse von San José nach Puerto Viejo halten in Cahuita, das gibt dir tagsüber ein paar Optionen mehr.',
+    ],
+    tableRouteHeader: 'Strecke',
+    tableWeekdayHeader: 'Montag – Samstag',
+    tableSundayHeader: 'Sonn- und Feiertage',
+    busScheduleNote: 'Die Zeiten gelten ab der ersten Haltestelle. Rechne etwa 30 Minuten, bis der Bus von Puerto Viejo aus in Cahuita ist. An Sonn- und Feiertagen gibt es weniger Abfahrten, plane also rund um den letzten Bus.',
+    busLinkText: 'Den kompletten MEPE-Fahrplan ansehen, mit San José, Manzanillo und Sixaola →',
+    cahuitaHeading: 'Cahuita als Tagesausflug',
+    cahuitaParagraphs: [
+      'Cahuita ist ein einfacher Tagesausflug von Puerto Viejo aus. Der Bus lässt dich am Busbahnhof im Ort aussteigen, ein kurzer Fußweg vom Eingang Playa Blanca des Cahuita-Nationalparks. An diesem Eingang zahlst du eine freiwillige Spende, der Park ist von 8 bis 16 Uhr geöffnet.',
+      'Nimm einen Bus am Morgen, damit du früh auf dem Weg bist, wenn es kühler ist und die Tiere aktiver sind. Nach dem Park isst du im Ort zu Mittag, bevor es zurückgeht. Karibisches Rice and Beans oder ein Pati aus einer der Bäckereien ist das, was die Leute hier essen.',
+      'Für die Rückfahrt nimm lieber einen Bus am späten Nachmittag als den letzten des Tages. Am Wochenende und in der Hochsaison können die Busse voll werden, und im Dunkeln willst du nicht am Straßenrand warten.',
+    ],
+    stayRecommendationTitle: 'Wo du für Ausflüge nach Cahuita und Limón gut wohnst',
+    limonHeading: 'Nach Limón und zurück',
+    limonParagraphs: [
+      'Limón ist die wichtigste Stadt an der Karibikküste und der Verkehrsknotenpunkt der Region. Die meisten fahren hin, um umzusteigen: in Busse ins Landesinnere, zum Inlandsflughafen oder zurück zu einem Kreuzfahrtschiff im Hafen.',
+      'Der Bus braucht etwa eine Stunde und fährt von frühmorgens bis abends, montags bis samstags ungefähr stündlich. Wenn du mit dem Flugzeug ankommst, kostet ein Privattransfer vom Flughafen Limón nach Puerto Viejo etwa US$100 und ist mit Gepäck die einfachste Lösung.',
+      'Wenn du von einem Kreuzfahrtschiff kommst, lassen sich Puerto Viejo und Cahuita beide als Tagesausflug mit Bus oder Taxi machen. Plane für die Rückfahrt zum Hafen großzügig Zeit ein: Die Straße hat nur eine Spur pro Richtung, und der Verkehr kann langsam sein.',
+    ],
+    byPlaneLinkText: 'Mit dem Flugzeug über Limón nach Puerto Viejo →',
+    sanJoseLinkText: 'Alle Wege von San José nach Puerto Viejo im Vergleich →',
+    taxiHeading: 'Taxis',
+    taxiParagraphs: [
+      'Offizielle Taxis in Costa Rica sind rot und haben ein gelbes Dreieck an der Tür. Dir werden auch Fahrten von inoffiziellen Fahrern angeboten, hier „piratas“ genannt. Egal, welches du nimmst: Vereinbare den Preis, bevor du einsteigst.',
+      'Ein Taxi nach Cahuita kostet meist etwa US$25–30 und braucht ungefähr 20 Minuten. Das lohnt sich für eine Gruppe oder wenn du zur Öffnung am Parkeingang sein willst. Für Limón frag vorher nach einem Preis; die Fahrt ist länger und die Preise schwanken stärker.',
+    ],
+    bikeHeading: 'Mit dem Fahrrad nach Cahuita',
+    bikeParagraphs: [
+      'Viele Leute in Puerto Viejo sind mit dem Fahrrad unterwegs, und die Straße nach Cahuita ist größtenteils flach. Bei gemütlichem Tempo dauert die Fahrt etwa eine Stunde pro Richtung.',
+      'Es ist allerdings die Hauptstraße entlang der Küste, und du teilst sie mit Bussen und Lastwagen. Fahr früh los, nimm Wasser und Licht mit und halte dich weit rechts. Wenn du lieber ohne Verkehr radelst, ist die ruhigere Straße nach Süden Richtung Cocles, Playa Chiquita und Punta Uva die bessere Strecke.',
+    ],
+    tipsHeading: 'Tipps, bevor du losfährst',
+    tipsItems: [
+      'Hab Colones in kleinen Scheinen für den Bus dabei; die Fahrer können große Scheine oft nicht wechseln.',
+      'Prüf den Sonntagsfahrplan: An Sonn- und Feiertagen fahren weniger Busse, vor allem früh am Morgen.',
+      'Fahr früh nach Cahuita: Park und Wanderweg sind morgens am schönsten.',
+      'Verlass dich nicht auf den letzten Bus des Tages: Halte dir eine spätere Option offen, falls ein Bus voll ist.',
+      'Behalte Wertsachen im Bus bei dir und lass sie am Strand oder auf dem Weg nie unbeaufsichtigt.',
+    ],
+    takeawaysHeading: 'Kurz gesagt',
+    takeawaysParagraph:
+      'Nach Cahuita ist der Bus günstig, fährt oft und braucht etwa eine halbe Stunde; ein Taxi spart Zeit, wenn ihr zu mehreren seid. Nach Limón ist der stündliche MEPE-Bus die einfachste Option, und ein Privattransfer lohnt sich eher, wenn du mit Gepäck ankommst. Egal, wofür du dich entscheidest: Fahr früh los und hab etwas Bargeld in Colones dabei.',
+  },
+  fr: {
+    seoTitle: 'Puerto Viejo à Cahuita et Limón : horaires de bus, taxi, vélo',
+    seoDescription:
+      'Aller de Puerto Viejo à Cahuita et Limón (et revenir) : horaires des bus MEPE, tarifs, taxis, vélo et durée de chaque trajet, par des hôtes de Puerto Viejo.',
+    heading: 'De Puerto Viejo à Cahuita et Limón : bus, taxis et vélo',
+    heroAlt: 'Bus MEPE sur la route de la côte caraïbe sud du Costa Rica',
+    photoCredit: <>Photo de <a href="https://web.archive.org/web/20161028110553/http://www.panoramio.com/user/4645711?with_photo_id=101824520" target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    introParagraphs: [
+      'Cahuita et Limón sont les deux trajets que l’on fait le plus souvent depuis Puerto Viejo : Cahuita pour son parc national et ses plages tranquilles, Limón pour prendre une correspondance, un vol ou retrouver un bateau de croisière. Les deux sont sur la même route côtière et la même ligne de bus, donc le trajet est simple une fois que vous savez comment ça marche.',
+      'Ce guide présente toutes les façons de faire le trajet, l’horaire complet des bus, les prix et les durées, ainsi que quelques conseils que nous donnons à nos propres hôtes avant leur départ.',
+    ],
+    compareHeading: 'Vos options en un coup d’œil',
+    compareIntro: 'Cahuita se trouve à environ 14 km au nord de Puerto Viejo, et Limón à environ une heure de plus en remontant la côte. Voici comment les options se comparent :',
+    colOption: 'Option',
+    colCost: 'Prix',
+    colTime: 'Durée',
+    colBestFor: 'Idéal pour',
+    rows: [
+      { option: 'Bus MEPE pour Cahuita', cost: 'L’option la moins chère, payée en espèces en colones', time: 'Environ 30 minutes', bestFor: 'Une journée au parc national de Cahuita à petit budget' },
+      { option: 'Bus MEPE pour Limón', cost: 'Environ ₡2 300 l’aller simple', time: 'Environ 1 heure', bestFor: 'Correspondances, aéroport de Limón, port de croisière' },
+      { option: 'Taxi pour Cahuita', cost: 'Environ 25–30 US$, prix à fixer avant', time: 'Environ 20 minutes', bestFor: 'Groupes, arriver tôt au parc, éviter la chaleur' },
+      { option: 'Transfert privé depuis Limón', cost: 'Environ 100 US$', time: 'Environ 1 heure', bestFor: 'Arrivée en avion avec des bagages' },
+      { option: 'Vélo jusqu’à Cahuita', cost: 'Une journée de location de vélo', time: 'Environ une heure à allure tranquille', bestFor: 'Cyclistes à l’aise qui partent tôt' },
+    ],
+    compareFootnote: 'Les prix sont approximatifs et changent d’une saison à l’autre. Les tarifs du bus sont fixés par la compagnie et affichés au guichet : vérifiez-les sur place avant de partir.',
+    busHeading: 'En bus',
+    busParagraphs: [
+      'La plupart des gens d’ici font ce trajet en bus. MEPE assure la ligne Limón–Puerto Viejo toute la journée, et chaque bus s’arrête à Cahuita en chemin : le même horaire vaut donc pour les deux destinations.',
+      'À Puerto Viejo, les bus partent de l’arrêt principal près du terrain de basket, au centre du village. On paie en espèces, en colones ; les petites coupures facilitent les choses. Les gros sacs vont dans la soute sous le bus.',
+      'Pour le retour, prenez n’importe quel bus vers le sud depuis le terminal de Cahuita ou depuis Limón. Les bus de San José à Puerto Viejo s’arrêtent aussi à Cahuita, ce qui vous donne quelques options de plus dans la journée.',
+    ],
+    tableRouteHeader: 'Trajet',
+    tableWeekdayHeader: 'Lundi – samedi',
+    tableSundayHeader: 'Dimanches et jours fériés',
+    busScheduleNote: 'Les horaires sont ceux du départ au premier arrêt. Comptez environ 30 minutes pour que le bus arrive à Cahuita depuis Puerto Viejo. Les dimanches et jours fériés, il y a moins de départs : organisez-vous en fonction du dernier bus.',
+    busLinkText: 'Voir l’horaire complet des bus MEPE, avec San José, Manzanillo et Sixaola →',
+    cahuitaHeading: 'Cahuita à la journée',
+    cahuitaParagraphs: [
+      'Cahuita est une excursion facile à la journée depuis Puerto Viejo. Le bus vous dépose au terminal du village, à quelques minutes à pied de l’entrée Playa Blanca du parc national de Cahuita. À cette entrée, on donne ce qu’on veut, et le parc est ouvert de 8 h à 16 h.',
+      'Prenez un bus le matin pour être tôt sur le sentier, quand il fait plus frais et que les animaux sont plus actifs. Après le parc, déjeunez au village avant de rentrer. Un rice and beans caribéen, ou un pati d’une des boulangeries, c’est le choix des gens d’ici.',
+      'Pour le retour, visez un bus en fin d’après-midi plutôt que le dernier de la journée. Les bus peuvent être pleins le week-end et en haute saison, et vous n’avez pas envie d’attendre au bord de la route une fois la nuit tombée.',
+    ],
+    stayRecommendationTitle: 'Où loger pour aller facilement à Cahuita et Limón',
+    limonHeading: 'Aller à Limón et en revenir',
+    limonParagraphs: [
+      'Limón est la principale ville de la côte caraïbe et le nœud de transport de la région. La plupart des gens y vont pour une correspondance : les bus vers l’intérieur du pays, l’aéroport national, ou un bateau de croisière amarré au port.',
+      'Le bus met environ une heure et circule du petit matin jusqu’au soir, à peu près toutes les heures du lundi au samedi. Si vous arrivez en avion, un transfert privé de l’aéroport de Limón à Puerto Viejo coûte environ 100 US$ et c’est le plus simple avec des bagages.',
+      'Si vous venez d’un bateau de croisière, Puerto Viejo et Cahuita se visitent tous les deux à la journée en bus ou en taxi. Gardez une bonne marge pour le retour au port : la route n’a qu’une voie dans chaque sens et la circulation peut être lente.',
+    ],
+    byPlaneLinkText: 'Comment rejoindre Puerto Viejo en avion via Limón →',
+    sanJoseLinkText: 'Toutes les façons d’aller de San José à Puerto Viejo, comparées →',
+    taxiHeading: 'Taxis',
+    taxiParagraphs: [
+      'Au Costa Rica, les taxis officiels sont rouges avec un triangle jaune sur la portière. On vous proposera aussi des trajets avec des chauffeurs informels, appelés ici « piratas ». Quel que soit votre choix, fixez le prix avant de monter.',
+      'Un taxi pour Cahuita coûte en général autour de 25–30 US$ et met environ 20 minutes. Ça vaut le coup en groupe, ou si vous voulez être à l’entrée du parc à l’ouverture. Pour Limón, demandez un prix à l’avance : le trajet est plus long et les prix varient davantage.',
+    ],
+    bikeHeading: 'À vélo jusqu’à Cahuita',
+    bikeParagraphs: [
+      'Beaucoup de gens à Puerto Viejo se déplacent à vélo, et la route de Cahuita est presque entièrement plate. À allure tranquille, comptez environ une heure dans chaque sens.',
+      'C’est toutefois la route principale de la côte, et vous la partagerez avec des bus et des camions. Partez tôt, prenez de l’eau et des lumières, et restez bien sur le côté. Si vous préférez pédaler sans circulation, la route plus calme vers le sud, vers Cocles, Playa Chiquita et Punta Uva, est plus agréable.',
+    ],
+    tipsHeading: 'Conseils avant de partir',
+    tipsItems: [
+      'Ayez des colones en petites coupures pour le bus ; les chauffeurs ne peuvent souvent pas rendre la monnaie sur les gros billets.',
+      'Vérifiez l’horaire du dimanche : il y a moins de bus les dimanches et jours fériés, surtout tôt le matin.',
+      'Partez tôt pour Cahuita : le parc et le sentier sont au mieux le matin.',
+      'Ne comptez pas sur le dernier bus de la journée : gardez une option plus tardive au cas où un bus serait plein.',
+      'Gardez vos objets de valeur sur vous dans le bus et ne les laissez jamais sans surveillance à la plage ou sur le sentier.',
+    ],
+    takeawaysHeading: 'En bref',
+    takeawaysParagraph:
+      'Pour Cahuita, le bus est bon marché, fréquent et met environ une demi-heure ; le taxi fait gagner du temps si vous êtes plusieurs. Pour Limón, le bus MEPE qui passe toutes les heures est le plus simple, et un transfert privé a plus de sens si vous arrivez en avion avec des bagages. Quel que soit votre choix, partez tôt et gardez un peu d’argent liquide en colones sur vous.',
+  },
+  it: {
+    seoTitle: 'Da Puerto Viejo a Cahuita e Limón: orari bus, taxi e bici',
+    seoDescription:
+      'Come andare da Puerto Viejo a Cahuita e Limón (e tornare): orari dei bus MEPE, prezzi, taxi, bici e quanto ci vuole, raccontato da host locali di Puerto Viejo.',
+    heading: 'Da Puerto Viejo a Cahuita e Limón: bus, taxi e bici',
+    heroAlt: 'Bus MEPE sulla strada lungo la costa caraibica meridionale della Costa Rica',
+    photoCredit: <>Foto di <a href="https://web.archive.org/web/20161028110553/http://www.panoramio.com/user/4645711?with_photo_id=101824520" target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    introParagraphs: [
+      'Cahuita e Limón sono i due spostamenti più comuni da Puerto Viejo: Cahuita per il parco nazionale e le spiagge tranquille, Limón per prendere una coincidenza, un volo o tornare a una nave da crociera. Sono sulla stessa strada costiera e sulla stessa linea di bus, quindi arrivarci è facile una volta capito come funziona.',
+      'In questa guida trovi tutti i modi per fare il viaggio, l’orario completo dei bus, quanto costa e quanto ci vuole, più qualche consiglio che diamo anche ai nostri ospiti prima di partire.',
+    ],
+    compareHeading: 'Le opzioni a colpo d’occhio',
+    compareIntro: 'Cahuita è a circa 14 km a nord di Puerto Viejo, e Limón circa un’ora più su lungo la costa. Ecco come si confrontano le opzioni:',
+    colOption: 'Opzione',
+    colCost: 'Costo',
+    colTime: 'Tempo',
+    colBestFor: 'Ideale per',
+    rows: [
+      { option: 'Bus MEPE per Cahuita', cost: 'L’opzione più economica, si paga in contanti in colones', time: 'Circa 30 minuti', bestFor: 'Gite al Parco Nazionale di Cahuita con poco budget' },
+      { option: 'Bus MEPE per Limón', cost: 'Circa ₡2.300 a tratta', time: 'Circa 1 ora', bestFor: 'Coincidenze, aeroporto di Limón, porto crocieristico' },
+      { option: 'Taxi per Cahuita', cost: 'Circa US$25–30, prezzo da concordare prima', time: 'Circa 20 minuti', bestFor: 'Gruppi, arrivare presto al parco, evitare il caldo' },
+      { option: 'Transfer privato da Limón', cost: 'Circa US$100', time: 'Circa 1 ora', bestFor: 'Chi arriva in aereo con i bagagli' },
+      { option: 'Bici fino a Cahuita', cost: 'Un giorno di noleggio bici', time: 'Circa un’ora a ritmo tranquillo', bestFor: 'Ciclisti sicuri che partono presto' },
+    ],
+    compareFootnote: 'I prezzi sono indicativi e cambiano da una stagione all’altra. Le tariffe del bus le stabilisce la compagnia e sono esposte alla biglietteria, quindi controlla lì prima di partire.',
+    busHeading: 'In bus',
+    busParagraphs: [
+      'Il bus è il modo in cui la maggior parte della gente del posto fa questo viaggio. MEPE copre la linea Limón–Puerto Viejo tutto il giorno, e ogni bus ferma a Cahuita lungo la strada, quindi lo stesso orario vale per entrambe le destinazioni.',
+      'A Puerto Viejo i bus partono dalla fermata principale vicino al campo da basket, in centro paese. Si paga in contanti, in colones; con banconote piccole è più facile. Le borse grandi vanno nel bagagliaio sotto il bus.',
+      'Per il ritorno, prendi un qualsiasi bus diretto a sud dal terminal di Cahuita o da Limón. Anche i bus da San José a Puerto Viejo fermano a Cahuita, il che ti dà qualche opzione in più durante il giorno.',
+    ],
+    tableRouteHeader: 'Tratta',
+    tableWeekdayHeader: 'Lunedì – sabato',
+    tableSundayHeader: 'Domenica e festivi',
+    busScheduleNote: 'Gli orari sono di partenza dalla prima fermata. Calcola circa 30 minuti perché il bus arrivi a Cahuita da Puerto Viejo. La domenica e nei giorni festivi le partenze sono meno, quindi organizzati in base all’ultimo bus.',
+    busLinkText: 'Vedi l’orario completo dei bus MEPE, con San José, Manzanillo e Sixaola →',
+    cahuitaHeading: 'Cahuita in giornata',
+    cahuitaParagraphs: [
+      'Cahuita è una gita in giornata facile da Puerto Viejo. Il bus ti lascia al terminal del paese, a pochi passi dall’ingresso di Playa Blanca del Parco Nazionale di Cahuita. A quell’ingresso si lascia un’offerta libera, e il parco è aperto dalle 8:00 alle 16:00.',
+      'Prendi un bus al mattino per essere presto sul sentiero, quando fa più fresco e gli animali sono più attivi. Dopo il parco pranza in paese prima di tornare. Un rice and beans caraibico, o un pati da una delle panetterie, è la scelta della gente del posto.',
+      'Per il ritorno punta a un bus nel tardo pomeriggio invece che all’ultimo della giornata. Nel fine settimana e in alta stagione i bus possono riempirsi, e non vuoi ritrovarti ad aspettare a bordo strada col buio.',
+    ],
+    stayRecommendationTitle: 'Dove dormire per spostarti facilmente a Cahuita e Limón',
+    limonHeading: 'Andare e tornare da Limón',
+    limonParagraphs: [
+      'Limón è la città principale della costa caraibica e il nodo dei trasporti della zona. Quasi tutti ci vanno per una coincidenza: i bus verso l’interno, l’aeroporto nazionale o una nave da crociera ormeggiata al porto.',
+      'Il bus impiega circa un’ora e passa dal primo mattino fino a sera, più o meno ogni ora dal lunedì al sabato. Se arrivi in aereo, un transfer privato dall’aeroporto di Limón a Puerto Viejo costa circa US$100 ed è la soluzione più semplice se hai bagagli.',
+      'Se arrivi con una nave da crociera, Puerto Viejo e Cahuita si possono visitare entrambe in giornata in bus o in taxi. Tieni un buon margine per il ritorno al porto: la strada ha una sola corsia per senso di marcia e il traffico può essere lento.',
+    ],
+    byPlaneLinkText: 'Come arrivare a Puerto Viejo in aereo via Limón →',
+    sanJoseLinkText: 'Tutti i modi per andare da San José a Puerto Viejo, a confronto →',
+    taxiHeading: 'Taxi',
+    taxiParagraphs: [
+      'I taxi ufficiali in Costa Rica sono rossi con un triangolo giallo sulla portiera. Ti offriranno passaggi anche autisti informali, che qui chiamano «piratas». Qualunque prendi, concorda il prezzo prima di salire.',
+      'Un taxi per Cahuita costa di solito intorno ai US$25–30 e ci mette circa 20 minuti. Conviene se siete in gruppo, o se vuoi essere all’ingresso del parco all’apertura. Per Limón chiedi un preventivo in anticipo: il viaggio è più lungo e i prezzi variano di più.',
+    ],
+    bikeHeading: 'In bici fino a Cahuita',
+    bikeParagraphs: [
+      'A Puerto Viejo in tanti si muovono in bici, e la strada per Cahuita è quasi tutta pianeggiante. A ritmo tranquillo ci vuole circa un’ora per tratta.',
+      'È però la strada principale della costa, e la dividerai con bus e camion. Parti presto, porta acqua e luci e tieniti bene sul bordo. Se preferisci pedalare senza traffico, la strada più tranquilla verso sud, verso Cocles, Playa Chiquita e Punta Uva, è un giro migliore.',
+    ],
+    tipsHeading: 'Consigli prima di partire',
+    tipsItems: [
+      'Porta colones in banconote piccole per il bus; spesso gli autisti non hanno il resto per le banconote grandi.',
+      'Controlla l’orario della domenica: la domenica e nei festivi ci sono meno bus, soprattutto la mattina presto.',
+      'Parti presto per Cahuita: il parco e il sentiero danno il meglio al mattino.',
+      'Non contare sull’ultimo bus della giornata: tieniti un’opzione più tardi nel caso un bus sia pieno.',
+      'Tieni gli oggetti di valore con te sul bus e non lasciarli mai incustoditi in spiaggia o sul sentiero.',
+    ],
+    takeawaysHeading: 'In breve',
+    takeawaysParagraph:
+      'Per Cahuita il bus è economico, frequente e ci mette circa mezz’ora; il taxi fa risparmiare tempo se siete in più persone. Per Limón il bus MEPE ogni ora è la soluzione più semplice, mentre il transfer privato ha più senso se arrivi in aereo con i bagagli. Qualunque cosa scegli, parti presto e tieni un po’ di contanti in colones.',
+  },
+  pt: {
+    seoTitle: 'De Puerto Viejo a Cahuita e Limón: ônibus, táxi e bicicleta',
+    seoDescription:
+      'Como ir de Puerto Viejo a Cahuita e Limón (e voltar): horários dos ônibus MEPE, tarifas, táxis, bicicleta e quanto tempo leva, por anfitriões de Puerto Viejo.',
+    heading: 'De Puerto Viejo a Cahuita e Limón: ônibus, táxis e bicicleta',
+    heroAlt: 'Ônibus da MEPE na estrada da costa sul do Caribe da Costa Rica',
+    photoCredit: <>Foto de <a href="https://web.archive.org/web/20161028110553/http://www.panoramio.com/user/4645711?with_photo_id=101824520" target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    introParagraphs: [
+      'Cahuita e Limón são as duas viagens que mais se fazem a partir de Puerto Viejo: Cahuita pelo parque nacional e pelas praias tranquilas, Limón para pegar uma conexão, um voo ou voltar a um navio de cruzeiro. As duas ficam na mesma estrada costeira e na mesma linha de ônibus, então chegar lá é fácil depois que você entende como funciona.',
+      'Este guia mostra todas as formas de fazer a viagem, o horário completo dos ônibus, quanto custa e quanto tempo leva, além de algumas dicas que damos aos nossos próprios hóspedes antes de saírem.',
+    ],
+    compareHeading: 'Suas opções num relance',
+    compareIntro: 'Cahuita fica a cerca de 14 km ao norte de Puerto Viejo, e Limón cerca de uma hora mais acima pela costa. Veja como as opções se comparam:',
+    colOption: 'Opção',
+    colCost: 'Custo',
+    colTime: 'Tempo',
+    colBestFor: 'Ideal para',
+    rows: [
+      { option: 'Ônibus MEPE para Cahuita', cost: 'A opção mais barata, paga em dinheiro em colones', time: 'Cerca de 30 minutos', bestFor: 'Passeios de um dia ao Parque Nacional Cahuita gastando pouco' },
+      { option: 'Ônibus MEPE para Limón', cost: 'Cerca de ₡2.300 por trecho', time: 'Cerca de 1 hora', bestFor: 'Conexões, aeroporto de Limón, porto de cruzeiros' },
+      { option: 'Táxi para Cahuita', cost: 'Aprox. US$25–30, combine o preço antes', time: 'Cerca de 20 minutos', bestFor: 'Grupos, chegar cedo ao parque, fugir do calor' },
+      { option: 'Transfer privado de Limón', cost: 'Cerca de US$100', time: 'Cerca de 1 hora', bestFor: 'Quem chega de avião com bagagem' },
+      { option: 'Bicicleta até Cahuita', cost: 'Um dia de aluguel de bike', time: 'Cerca de uma hora em ritmo tranquilo', bestFor: 'Ciclistas confiantes que saem cedo' },
+    ],
+    compareFootnote: 'Os preços são aproximados e mudam de uma temporada para outra. As tarifas do ônibus são definidas pela empresa e ficam afixadas no guichê, então confira lá antes de viajar.',
+    busHeading: 'De ônibus',
+    busParagraphs: [
+      'O ônibus é como a maioria dos moradores faz essa viagem. A MEPE opera a linha Limón–Puerto Viejo o dia todo, e todo ônibus para em Cahuita no caminho, então o mesmo horário serve para os dois destinos.',
+      'Em Puerto Viejo, os ônibus saem do ponto principal perto da quadra de basquete, no centro da vila. Paga-se em dinheiro, em colones; notas pequenas facilitam. Malas grandes vão no bagageiro embaixo do ônibus.',
+      'Na volta, pegue qualquer ônibus sentido sul no terminal de Cahuita ou em Limón. Os ônibus de San José para Puerto Viejo também param em Cahuita, o que dá a você mais algumas opções ao longo do dia.',
+    ],
+    tableRouteHeader: 'Trajeto',
+    tableWeekdayHeader: 'Segunda a sábado',
+    tableSundayHeader: 'Domingos e feriados',
+    busScheduleNote: 'Os horários são de saída do primeiro ponto. Conte cerca de 30 minutos para o ônibus chegar a Cahuita saindo de Puerto Viejo. Aos domingos e feriados há menos saídas, então se organize pensando no último ônibus.',
+    busLinkText: 'Veja o horário completo dos ônibus MEPE, incluindo San José, Manzanillo e Sixaola →',
+    cahuitaHeading: 'Cahuita em um dia',
+    cahuitaParagraphs: [
+      'Cahuita é um passeio de um dia fácil a partir de Puerto Viejo. O ônibus deixa você no terminal da vila, a uma curta caminhada da entrada de Playa Blanca do Parque Nacional Cahuita. Nessa entrada se paga com uma doação voluntária, e o parque abre das 8h às 16h.',
+      'Pegue um ônibus de manhã para estar cedo na trilha, quando está mais fresco e os animais estão mais ativos. Depois do parque, almoce na vila antes de voltar. Um rice and beans caribenho, ou um pati de uma das padarias, é a escolha dos moradores.',
+      'Para a volta, mire num ônibus no fim da tarde em vez do último do dia. Nos fins de semana e na alta temporada os ônibus podem lotar, e você não vai querer ficar esperando na beira da estrada depois que escurecer.',
+    ],
+    stayRecommendationTitle: 'Onde ficar para ir fácil a Cahuita e Limón',
+    limonHeading: 'Ida e volta de Limón',
+    limonParagraphs: [
+      'Limón é a principal cidade da costa caribenha e o centro de transporte da região. A maioria vai lá para fazer conexão: com ônibus para o interior, com o aeroporto doméstico ou de volta a um navio de cruzeiro atracado no porto.',
+      'O ônibus leva cerca de uma hora e circula do início da manhã até a noite, mais ou menos de hora em hora de segunda a sábado. Se você chega de avião, um transfer privado do aeroporto de Limón até Puerto Viejo custa cerca de US$100 e é o mais simples para quem tem bagagem.',
+      'Se você está num cruzeiro, dá para visitar Puerto Viejo e Cahuita num dia, de ônibus ou táxi. Deixe uma boa margem de tempo para voltar ao porto: a estrada tem uma só faixa em cada sentido e o trânsito pode ser lento.',
+    ],
+    byPlaneLinkText: 'Como chegar a Puerto Viejo de avião via Limón →',
+    sanJoseLinkText: 'Todas as formas de ir de San José a Puerto Viejo, comparadas →',
+    taxiHeading: 'Táxis',
+    taxiParagraphs: [
+      'Os táxis oficiais na Costa Rica são vermelhos com um triângulo amarelo na porta. Também vão oferecer corridas de motoristas informais, chamados aqui de "piratas". Seja qual for, combine o preço antes de entrar.',
+      'Um táxi para Cahuita costuma custar por volta de US$25–30 e leva uns 20 minutos. Vale a pena para um grupo, ou se você quer estar na entrada do parque quando abrir. Para Limón, peça um orçamento antes: a viagem é mais longa e os preços variam mais.',
+    ],
+    bikeHeading: 'De bicicleta até Cahuita',
+    bikeParagraphs: [
+      'Muita gente em Puerto Viejo anda de bicicleta, e a estrada para Cahuita é quase toda plana. Em ritmo tranquilo, a pedalada leva cerca de uma hora em cada sentido.',
+      'Mas é a estrada principal da costa, e você vai dividi-la com ônibus e caminhões. Saia cedo, leve água e luzes e fique bem no acostamento. Se prefere pedalar sem trânsito, a estrada mais tranquila para o sul, rumo a Cocles, Playa Chiquita e Punta Uva, é um passeio melhor.',
+    ],
+    tipsHeading: 'Dicas antes de sair',
+    tipsItems: [
+      'Leve colones em notas pequenas para o ônibus; muitas vezes os motoristas não têm troco para notas grandes.',
+      'Confira o horário de domingo: aos domingos e feriados há menos ônibus, principalmente de manhã cedo.',
+      'Saia cedo para Cahuita: o parque e a trilha estão no seu melhor de manhã.',
+      'Não conte com o último ônibus do dia: deixe uma opção mais tarde caso algum ônibus venha lotado.',
+      'Mantenha os objetos de valor perto de você no ônibus e nunca os deixe sozinhos na praia ou na trilha.',
+    ],
+    takeawaysHeading: 'Resumindo',
+    takeawaysParagraph:
+      'Para Cahuita, o ônibus é barato, frequente e leva cerca de meia hora; o táxi economiza tempo se vocês forem vários. Para Limón, o ônibus MEPE de hora em hora é o mais simples, e o transfer privado faz mais sentido se você chega de avião com bagagem. Seja qual for a escolha, saia cedo e leve algum dinheiro em colones.',
+  },
+  he: {
+    seoTitle: 'מ-Puerto Viejo ל-Cahuita ול-Limón: אוטובוס, מונית ואופניים',
+    seoDescription:
+      'איך להגיע מ-Puerto Viejo ל-Cahuita ול-Limón (ובחזרה): שעות אוטובוסי MEPE, מחירים, מוניות, אופניים וכמה זמן כל דרך לוקחת, ממארחים מקומיים.',
+    heading: 'מ-Puerto Viejo ל-Cahuita ול-Limón: אוטובוסים, מוניות ואופניים',
+    heroAlt: 'אוטובוס MEPE על הכביש לאורך החוף הקריבי הדרומי של קוסטה ריקה',
+    photoCredit: <>צילום: <a href="https://web.archive.org/web/20161028110553/http://www.panoramio.com/user/4645711?with_photo_id=101824520" target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    introParagraphs: [
+      'Cahuita ו-Limón הן שתי הנסיעות הנפוצות ביותר מ-Puerto Viejo: Cahuita בשביל הפארק הלאומי והחופים השקטים, ו-Limón כדי לתפוס חיבור, טיסה או לחזור לאוניית קרוזים. שתיהן על אותו כביש חוף ועל אותו קו אוטובוס, כך שההגעה פשוטה ברגע שמבינים איך זה עובד.',
+      'במדריך הזה תמצאו את כל הדרכים לעשות את הנסיעה, את לוח הזמנים המלא של האוטובוס, כמה זה עולה וכמה זמן זה לוקח, ועוד כמה דברים שאנחנו אומרים לאורחים שלנו לפני שהם יוצאים לדרך.',
+    ],
+    compareHeading: 'האפשרויות במבט חטוף',
+    compareIntro: 'Cahuita נמצאת כ-14 ק"מ צפונית ל-Puerto Viejo, ו-Limón בערך שעה נוספת צפונה לאורך החוף. כך האפשרויות משתוות:',
+    colOption: 'אפשרות',
+    colCost: 'מחיר',
+    colTime: 'זמן',
+    colBestFor: 'מתאים במיוחד ל',
+    rows: [
+      { option: 'אוטובוס MEPE ל-Cahuita', cost: 'האפשרות הזולה ביותר, תשלום במזומן בקולונים', time: 'כ-30 דקות', bestFor: 'טיול יום לפארק הלאומי Cahuita בתקציב נמוך' },
+      { option: 'אוטובוס MEPE ל-Limón', cost: 'כ-₡2,300 לכיוון', time: 'כשעה', bestFor: 'חיבורים להמשך, שדה התעופה של Limón, נמל הקרוזים' },
+      { option: 'מונית ל-Cahuita', cost: 'בערך US$25–30, סכמו את המחיר מראש', time: 'כ-20 דקות', bestFor: 'קבוצות, הגעה מוקדמת לפארק, להקדים את החום' },
+      { option: 'הסעה פרטית מ-Limón', cost: 'כ-US$100', time: 'כשעה', bestFor: 'הגעה בטיסה עם מזוודות' },
+      { option: 'אופניים ל-Cahuita', cost: 'יום של השכרת אופניים', time: 'כשעה בקצב נוח', bestFor: 'רוכבים בטוחים שיוצאים מוקדם' },
+    ],
+    compareFootnote: 'המחירים משוערים ומשתנים מעונה לעונה. את מחיר האוטובוס קובעת החברה והוא מוצג בקופה, אז כדאי לבדוק שם לפני הנסיעה.',
+    busHeading: 'באוטובוס',
+    busParagraphs: [
+      'רוב המקומיים עושים את הנסיעה הזו באוטובוס. MEPE מפעילה את הקו Limón–Puerto Viejo לאורך כל היום, וכל אוטובוס עוצר ב-Cahuita בדרך, כך שאותו לוח זמנים מתאים לשני היעדים.',
+      'ב-Puerto Viejo האוטובוסים יוצאים מהתחנה הראשית ליד מגרש הכדורסל במרכז העיירה. משלמים במזומן, בקולונים; שטרות קטנים מקלים על העניין. תיקים גדולים נכנסים לתא המטען מתחת לאוטובוס.',
+      'בדרך חזרה, עלו על כל אוטובוס דרומה מהתחנה המרכזית של Cahuita או מ-Limón. גם האוטובוסים מ-San José ל-Puerto Viejo עוצרים ב-Cahuita, מה שנותן לכם עוד כמה אפשרויות במהלך היום.',
+    ],
+    tableRouteHeader: 'קו',
+    tableWeekdayHeader: 'שני – שבת',
+    tableSundayHeader: 'ראשון וחגים',
+    busScheduleNote: 'השעות הן שעות היציאה מהתחנה הראשונה. הוסיפו כ-30 דקות עד שהאוטובוס מגיע מ-Puerto Viejo ל-Cahuita. בימי ראשון ובחגים יש פחות יציאות, אז תכננו לפי האוטובוס האחרון.',
+    busLinkText: 'ללוח הזמנים המלא של MEPE, כולל San José, Manzanillo ו-Sixaola ←',
+    cahuitaHeading: 'Cahuita כטיול יום',
+    cahuitaParagraphs: [
+      'Cahuita היא טיול יום קל מ-Puerto Viejo. האוטובוס מוריד אתכם בתחנה בעיירה, הליכה קצרה מכניסת Playa Blanca של הפארק הלאומי Cahuita. בכניסה הזו משלמים בתרומה לפי בחירתכם, והפארק פתוח מ-8:00 עד 16:00.',
+      'קחו אוטובוס של בוקר כדי להיות על השביל מוקדם, כשקריר יותר והחיות פעילות יותר. אחרי הפארק, אכלו צהריים בעיירה לפני החזרה. אורז ושעועית קריבי (rice and beans), או pati מאחת המאפיות, זו הבחירה של המקומיים.',
+      'לחזרה, כוונו לאוטובוס של אחר הצהריים המאוחרים ולא לאחרון של היום. בסופי שבוע ובעונה הגבוהה האוטובוסים יכולים להתמלא, ואתם לא רוצים לחכות בצד הכביש אחרי שהחשיך.',
+    ],
+    stayRecommendationTitle: 'איפה לישון כדי להגיע בקלות ל-Cahuita ול-Limón',
+    limonHeading: 'הלוך וחזור מ-Limón',
+    limonParagraphs: [
+      'Limón היא העיר המרכזית בחוף הקריבי ומרכז התחבורה של האזור. רוב האנשים נוסעים אליה כדי להתחבר: לאוטובוסים פנימה אל תוך הארץ, לשדה התעופה הפנימי, או חזרה לאוניית קרוזים שעוגנת בנמל.',
+      'האוטובוס לוקח כשעה ויוצא מהבוקר המוקדם ועד הערב, בערך כל שעה מימי שני עד שבת. אם אתם מגיעים בטיסה, הסעה פרטית משדה התעופה של Limón ל-Puerto Viejo עולה כ-US$100, וזו האפשרות הפשוטה ביותר כשיש מזוודות.',
+      'אם אתם מגיעים מאוניית קרוזים, אפשר לבקר גם ב-Puerto Viejo וגם ב-Cahuita כטיול יום באוטובוס או במונית. השאירו מרווח זמן נדיב לחזרה לנמל: לכביש יש נתיב אחד לכל כיוון והתנועה יכולה להיות איטית.',
+    ],
+    byPlaneLinkText: 'איך לטוס ל-Puerto Viejo דרך Limón ←',
+    sanJoseLinkText: 'כל הדרכים להגיע מ-San José ל-Puerto Viejo, בהשוואה ←',
+    taxiHeading: 'מוניות',
+    taxiParagraphs: [
+      'המוניות הרשמיות בקוסטה ריקה אדומות, עם משולש צהוב על הדלת. יציעו לכם גם נסיעות עם נהגים לא רשמיים, שנקראים כאן "piratas". מה שלא תבחרו, סכמו את המחיר לפני שאתם עולים.',
+      'מונית ל-Cahuita עולה בדרך כלל בסביבות US$25–30 ולוקחת כ-20 דקות. זה משתלם לקבוצה, או אם אתם רוצים להיות בשער הפארק כשהוא נפתח. ל-Limón בקשו הצעת מחיר מראש; זו נסיעה ארוכה יותר והמחירים משתנים יותר.',
+    ],
+    bikeHeading: 'באופניים ל-Cahuita',
+    bikeParagraphs: [
+      'הרבה אנשים ב-Puerto Viejo מתניידים באופניים, והכביש ל-Cahuita שטוח ברובו. בקצב נוח הרכיבה לוקחת כשעה לכל כיוון.',
+      'עם זאת, זה כביש החוף הראשי, ותחלקו אותו עם אוטובוסים ומשאיות. צאו מוקדם, קחו מים ופנסים, והישארו קרוב לשוליים. אם אתם מעדיפים לרכוב בלי תנועה, הכביש השקט יותר דרומה, לכיוון Cocles, Playa Chiquita ו-Punta Uva, הוא רכיבה טובה יותר.',
+    ],
+    tipsHeading: 'טיפים לפני שיוצאים',
+    tipsItems: [
+      'החזיקו קולונים בשטרות קטנים לאוטובוס; הנהגים לרוב לא יכולים לפרוט שטרות גדולים.',
+      'בדקו את לוח הזמנים של יום ראשון: בימי ראשון ובחגים יש פחות אוטובוסים, במיוחד מוקדם בבוקר.',
+      'צאו מוקדם ל-Cahuita: הפארק והשביל במיטבם בבוקר.',
+      'אל תסמכו על האוטובוס האחרון של היום: השאירו לעצמכם אפשרות מאוחרת יותר למקרה שאוטובוס מלא.',
+      'שמרו חפצי ערך קרוב אליכם באוטובוס ואל תשאירו אותם אף פעם בלי השגחה בחוף או על השביל.',
+    ],
+    takeawaysHeading: 'בקיצור',
+    takeawaysParagraph:
+      'ל-Cahuita, האוטובוס זול, תדיר ולוקח כחצי שעה; מונית חוסכת זמן אם אתם כמה אנשים. ל-Limón, אוטובוס MEPE שיוצא כל שעה הוא האפשרות הפשוטה ביותר, והסעה פרטית הגיונית יותר אם אתם נוחתים עם מזוודות. מה שלא תבחרו, צאו מוקדם והחזיקו קצת מזומן בקולונים.',
+  },
+  hi: {
+    seoTitle: 'Puerto Viejo से Cahuita और Limón: बस टाइमटेबल, टैक्सी, साइकिल',
+    seoDescription:
+      'Puerto Viejo से Cahuita और Limón कैसे जाएँ (और वापस आएँ): MEPE बस का समय, किराया, टैक्सी, साइकिल और हर तरीके में लगने वाला समय, स्थानीय मेज़बानों से।',
+    heading: 'Puerto Viejo से Cahuita और Limón: बस, टैक्सी और साइकिल',
+    heroAlt: 'कोस्टा रिका के दक्षिणी कैरिबियन तट की सड़क पर MEPE बस',
+    photoCredit: <>फ़ोटो: <a href="https://web.archive.org/web/20161028110553/http://www.panoramio.com/user/4645711?with_photo_id=101824520" target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    introParagraphs: [
+      'Puerto Viejo से लोग सबसे ज़्यादा दो जगह जाते हैं: Cahuita, उसके नेशनल पार्क और शांत बीचों के लिए, और Limón, आगे की बस, फ्लाइट या क्रूज़ जहाज़ पकड़ने के लिए। दोनों एक ही तटीय सड़क और एक ही बस लाइन पर हैं, इसलिए एक बार समझ आ जाए कि यह कैसे चलता है, तो पहुँचना आसान है।',
+      'इस गाइड में यह यात्रा करने के सभी तरीके, बस का पूरा टाइमटेबल, खर्च और समय दिया गया है, साथ ही कुछ बातें जो हम अपने मेहमानों को निकलने से पहले बताते हैं।',
+    ],
+    compareHeading: 'एक नज़र में आपके विकल्प',
+    compareIntro: 'Cahuita, Puerto Viejo से लगभग 14 किमी उत्तर में है, और Limón तट पर लगभग एक घंटा और आगे। विकल्पों की तुलना कुछ ऐसी है:',
+    colOption: 'विकल्प',
+    colCost: 'खर्च',
+    colTime: 'समय',
+    colBestFor: 'किसके लिए सबसे अच्छा',
+    rows: [
+      { option: 'Cahuita के लिए MEPE बस', cost: 'सबसे सस्ता विकल्प, किराया कोलोन में नकद', time: 'लगभग 30 मिनट', bestFor: 'कम बजट में Cahuita नेशनल पार्क की दिन भर की सैर' },
+      { option: 'Limón के लिए MEPE बस', cost: 'एक तरफ़ लगभग ₡2,300', time: 'लगभग 1 घंटा', bestFor: 'आगे की यात्रा, Limón एयरपोर्ट, क्रूज़ पोर्ट' },
+      { option: 'Cahuita के लिए टैक्सी', cost: 'लगभग US$25–30, किराया पहले तय करें', time: 'लगभग 20 मिनट', bestFor: 'ग्रुप, पार्क जल्दी पहुँचना, गर्मी से पहले निकलना' },
+      { option: 'Limón से निजी ट्रांसफर', cost: 'लगभग US$100', time: 'लगभग 1 घंटा', bestFor: 'सामान के साथ फ्लाइट से पहुँचने वाले' },
+      { option: 'Cahuita तक साइकिल', cost: 'एक दिन का साइकिल किराया', time: 'आराम की रफ़्तार से लगभग एक घंटा', bestFor: 'अनुभवी साइकिल चालक जो जल्दी निकलते हैं' },
+    ],
+    compareFootnote: 'कीमतें अनुमानित हैं और मौसम के साथ बदलती रहती हैं। बस का किराया कंपनी तय करती है और टिकट खिड़की पर लिखा होता है, इसलिए निकलने से पहले वहीं देख लें।',
+    busHeading: 'बस से',
+    busParagraphs: [
+      'ज़्यादातर स्थानीय लोग यह सफ़र बस से करते हैं। MEPE पूरे दिन Limón–Puerto Viejo रूट चलाती है, और हर बस रास्ते में Cahuita रुकती है, इसलिए एक ही टाइमटेबल दोनों जगहों के लिए काम आता है।',
+      'Puerto Viejo में बसें गाँव के बीच बास्केटबॉल कोर्ट के पास वाले मुख्य स्टॉप से निकलती हैं। किराया नकद, कोलोन में दें; छोटे नोट हों तो आसानी रहती है। बड़े बैग बस के नीचे सामान वाले हिस्से में जाते हैं।',
+      'वापसी में, Cahuita टर्मिनल या Limón से दक्षिण की ओर जाने वाली कोई भी बस ले लें। San José से Puerto Viejo आने वाली बसें भी Cahuita रुकती हैं, जिससे दिन में आपको कुछ और विकल्प मिल जाते हैं।',
+    ],
+    tableRouteHeader: 'रूट',
+    tableWeekdayHeader: 'सोमवार – शनिवार',
+    tableSundayHeader: 'रविवार और छुट्टियाँ',
+    busScheduleNote: 'समय पहले स्टॉप से निकलने के हैं। Puerto Viejo से Cahuita पहुँचने में बस को लगभग 30 मिनट और जोड़ें। रविवार और सरकारी छुट्टियों पर कम बसें चलती हैं, इसलिए आख़िरी बस को ध्यान में रखकर योजना बनाएँ।',
+    busLinkText: 'MEPE का पूरा बस टाइमटेबल देखें, San José, Manzanillo और Sixaola सहित →',
+    cahuitaHeading: 'Cahuita की एक दिन की सैर',
+    cahuitaParagraphs: [
+      'Puerto Viejo से Cahuita एक दिन की आसान सैर है। बस आपको गाँव के टर्मिनल पर उतारती है, जहाँ से Cahuita नेशनल पार्क का Playa Blanca प्रवेश द्वार थोड़ी ही दूर पैदल है। इस प्रवेश द्वार पर आप अपनी मर्ज़ी से दान देते हैं, और पार्क सुबह 8 से शाम 4 बजे तक खुला रहता है।',
+      'सुबह की बस लें ताकि आप जल्दी ट्रेल पर हों, जब मौसम ठंडा होता है और जानवर ज़्यादा सक्रिय होते हैं। पार्क के बाद, लौटने से पहले गाँव में दोपहर का खाना खाएँ। कैरिबियन rice and beans, या किसी बेकरी से pati, यहाँ के लोगों की पसंद है।',
+      'वापसी के लिए, दिन की आख़िरी बस के बजाय देर दोपहर की बस पकड़ने की कोशिश करें। सप्ताहांत और हाई सीज़न में बसें भर सकती हैं, और अँधेरा होने के बाद सड़क किनारे इंतज़ार करना ठीक नहीं।',
+    ],
+    stayRecommendationTitle: 'Cahuita और Limón आसानी से जाने के लिए कहाँ ठहरें',
+    limonHeading: 'Limón आना-जाना',
+    limonParagraphs: [
+      'Limón कैरिबियन तट का मुख्य शहर और इस इलाक़े का परिवहन केंद्र है। ज़्यादातर लोग वहाँ आगे की यात्रा के लिए जाते हैं: देश के अंदर जाने वाली बसें, घरेलू एयरपोर्ट, या पोर्ट पर खड़ा क्रूज़ जहाज़।',
+      'बस में लगभग एक घंटा लगता है और यह सुबह जल्दी से शाम तक, सोमवार से शनिवार लगभग हर घंटे चलती है। अगर आप फ्लाइट से आ रहे हैं, तो Limón एयरपोर्ट से Puerto Viejo तक निजी ट्रांसफर लगभग US$100 का है और सामान के साथ यह सबसे आसान विकल्प है।',
+      'अगर आप क्रूज़ जहाज़ से आ रहे हैं, तो Puerto Viejo और Cahuita दोनों बस या टैक्सी से एक दिन में घूमे जा सकते हैं। पोर्ट लौटने के लिए काफ़ी समय हाथ में रखें: सड़क पर हर दिशा में एक ही लेन है और ट्रैफ़िक धीमा हो सकता है।',
+    ],
+    byPlaneLinkText: 'Limón होकर फ्लाइट से Puerto Viejo कैसे पहुँचें →',
+    sanJoseLinkText: 'San José से Puerto Viejo पहुँचने के सभी तरीकों की तुलना →',
+    taxiHeading: 'टैक्सी',
+    taxiParagraphs: [
+      'कोस्टा रिका में आधिकारिक टैक्सियाँ लाल होती हैं और दरवाज़े पर पीला त्रिकोण बना होता है। अनौपचारिक ड्राइवर भी आपको सवारी ऑफ़र करेंगे, जिन्हें यहाँ "piratas" कहते हैं। जो भी लें, बैठने से पहले किराया तय कर लें।',
+      'Cahuita की टैक्सी आम तौर पर लगभग US$25–30 की होती है और करीब 20 मिनट लेती है। ग्रुप के लिए, या अगर आप पार्क खुलते ही गेट पर होना चाहते हैं, तो यह फ़ायदेमंद है। Limón के लिए पहले से किराया पूछ लें; सफ़र लंबा है और कीमतें ज़्यादा ऊपर-नीचे होती हैं।',
+    ],
+    bikeHeading: 'साइकिल से Cahuita',
+    bikeParagraphs: [
+      'Puerto Viejo में बहुत लोग साइकिल से घूमते हैं, और Cahuita की सड़क ज़्यादातर समतल है। आराम की रफ़्तार से हर तरफ़ लगभग एक घंटा लगता है।',
+      'लेकिन यह तट की मुख्य सड़क है, और आपको इसे बसों और ट्रकों के साथ साझा करना होगा। जल्दी निकलें, पानी और लाइटें साथ रखें, और सड़क के किनारे पर ही चलें। अगर आप बिना ट्रैफ़िक के साइकिल चलाना चाहते हैं, तो दक्षिण की ओर Cocles, Playa Chiquita और Punta Uva की तरफ़ जाने वाली शांत सड़क बेहतर है।',
+    ],
+    tipsHeading: 'निकलने से पहले कुछ सुझाव',
+    tipsItems: [
+      'बस के लिए छोटे नोटों में कोलोन रखें; ड्राइवरों के पास अक्सर बड़े नोटों का छुट्टा नहीं होता।',
+      'रविवार का टाइमटेबल देख लें: रविवार और सरकारी छुट्टियों पर कम बसें चलती हैं, ख़ासकर सुबह जल्दी।',
+      'Cahuita के लिए जल्दी निकलें: पार्क और ट्रेल सुबह सबसे अच्छे होते हैं।',
+      'दिन की आख़िरी बस पर भरोसा न करें: अगर कोई बस भरी हो, तो उसके बाद का एक विकल्प रखें।',
+      'बस में कीमती सामान अपने पास रखें और बीच या ट्रेल पर उसे कभी अकेला न छोड़ें।',
+    ],
+    takeawaysHeading: 'संक्षेप में',
+    takeawaysParagraph:
+      'Cahuita के लिए बस सस्ती है, बार-बार चलती है और लगभग आधा घंटा लेती है; अगर आप कई लोग हैं तो टैक्सी से समय बचता है। Limón के लिए हर घंटे चलने वाली MEPE बस सबसे आसान है, और अगर आप सामान के साथ फ्लाइट से आ रहे हैं तो निजी ट्रांसफर ज़्यादा सही है। जो भी चुनें, जल्दी निकलें और कुछ नकद कोलोन साथ रखें।',
+  },
+  nl: {
+    seoTitle: 'Puerto Viejo naar Cahuita & Limón: busschema, taxi en fiets',
+    seoDescription:
+      'Van Puerto Viejo naar Cahuita en Limón (en terug): MEPE-bustijden, prijzen, taxi’s, fiets en hoe lang elke optie duurt, van lokale gastheren in Puerto Viejo.',
+    heading: 'Van Puerto Viejo naar Cahuita en Limón: bus, taxi en fiets',
+    heroAlt: 'MEPE-bus op de weg langs de zuidelijke Caribische kust van Costa Rica',
+    photoCredit: <>Foto van <a href="https://web.archive.org/web/20161028110553/http://www.panoramio.com/user/4645711?with_photo_id=101824520" target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    introParagraphs: [
+      'Cahuita en Limón zijn de twee ritten die mensen vanuit Puerto Viejo het vaakst maken: Cahuita voor het nationale park en de rustige stranden, Limón voor een aansluiting, een vlucht of een cruiseschip. Ze liggen aan dezelfde kustweg en dezelfde buslijn, dus de reis is makkelijk zodra je weet hoe het werkt.',
+      'In deze gids vind je alle manieren om de reis te maken, de volledige busdienstregeling, wat het kost en hoe lang het duurt, plus een paar dingen die we onze eigen gasten vertellen voordat ze vertrekken.',
+    ],
+    compareHeading: 'Je opties in één oogopslag',
+    compareIntro: 'Cahuita ligt zo’n 14 km ten noorden van Puerto Viejo, en Limón ongeveer een uur verder langs de kust. Zo verhouden de opties zich tot elkaar:',
+    colOption: 'Optie',
+    colCost: 'Kosten',
+    colTime: 'Tijd',
+    colBestFor: 'Ideaal voor',
+    rows: [
+      { option: 'MEPE-bus naar Cahuita', cost: 'De goedkoopste optie, contant betalen in colones', time: 'Ongeveer 30 minuten', bestFor: 'Dagtochten naar Nationaal Park Cahuita met een klein budget' },
+      { option: 'MEPE-bus naar Limón', cost: 'Ongeveer ₡2.300 enkele reis', time: 'Ongeveer 1 uur', bestFor: 'Aansluitingen, de luchthaven van Limón, de cruisehaven' },
+      { option: 'Taxi naar Cahuita', cost: 'Ongeveer US$25–30, spreek de prijs vooraf af', time: 'Ongeveer 20 minuten', bestFor: 'Groepen, vroeg bij het park zijn, de hitte voor zijn' },
+      { option: 'Privétransfer vanaf Limón', cost: 'Ongeveer US$100', time: 'Ongeveer 1 uur', bestFor: 'Aankomst per vliegtuig met bagage' },
+      { option: 'Fiets naar Cahuita', cost: 'Een dag fietshuur', time: 'Ongeveer een uur in een rustig tempo', bestFor: 'Zelfverzekerde fietsers die vroeg vertrekken' },
+    ],
+    compareFootnote: 'Prijzen zijn bij benadering en veranderen per seizoen. De busprijzen worden door de maatschappij vastgesteld en hangen bij het loket, dus check ze daar voordat je reist.',
+    busHeading: 'Met de bus',
+    busParagraphs: [
+      'De meeste locals maken deze rit met de bus. MEPE rijdt de hele dag de lijn Limón–Puerto Viejo, en elke bus stopt onderweg in Cahuita, dus dezelfde dienstregeling werkt voor beide bestemmingen.',
+      'In Puerto Viejo vertrekken de bussen vanaf de hoofdhalte bij het basketbalveld in het centrum van het dorp. Je betaalt contant, in colones; kleine biljetten maken het makkelijker. Grotere tassen gaan in het bagageruim onder de bus.',
+      'Voor de terugweg pak je gewoon een bus richting zuiden vanaf de terminal in Cahuita of vanuit Limón. De bussen van San José naar Puerto Viejo stoppen ook in Cahuita, wat je overdag nog een paar extra opties geeft.',
+    ],
+    tableRouteHeader: 'Route',
+    tableWeekdayHeader: 'Maandag – zaterdag',
+    tableSundayHeader: 'Zon- en feestdagen',
+    busScheduleNote: 'De tijden zijn vertrektijden vanaf de eerste halte. Reken op zo’n 30 minuten voordat de bus vanuit Puerto Viejo in Cahuita is. Op zon- en feestdagen zijn er minder vertrekken, dus plan rond de laatste bus.',
+    busLinkText: 'Bekijk de volledige MEPE-busdienstregeling, inclusief San José, Manzanillo en Sixaola →',
+    cahuitaHeading: 'Cahuita als dagtocht',
+    cahuitaParagraphs: [
+      'Cahuita is een makkelijke dagtocht vanuit Puerto Viejo. De bus zet je af bij de terminal in het dorp, op loopafstand van de ingang Playa Blanca van Nationaal Park Cahuita. Bij die ingang geef je een vrijwillige bijdrage, en het park is open van 8:00 tot 16:00 uur.',
+      'Neem een ochtendbus zodat je vroeg op het pad bent, als het koeler is en de dieren actiever zijn. Ga na het park lunchen in het dorp voordat je teruggaat. Caribische rice and beans, of een pati van een van de bakkerijen, is wat de locals kiezen.',
+      'Mik voor de terugweg op een bus laat in de middag in plaats van de laatste van de dag. In het weekend en in het hoogseizoen kunnen de bussen vol zitten, en je wilt niet in het donker langs de weg staan wachten.',
+    ],
+    stayRecommendationTitle: 'Waar je verblijft voor makkelijke uitstapjes naar Cahuita en Limón',
+    limonHeading: 'Van en naar Limón',
+    limonParagraphs: [
+      'Limón is de belangrijkste stad aan de Caribische kust en het vervoersknooppunt van de regio. De meeste mensen gaan erheen om over te stappen: op bussen landinwaarts, naar de binnenlandse luchthaven of terug naar een cruiseschip in de haven.',
+      'De bus doet er ongeveer een uur over en rijdt van vroeg in de ochtend tot de avond, van maandag tot zaterdag ongeveer elk uur. Kom je met het vliegtuig, dan kost een privétransfer van de luchthaven van Limón naar Puerto Viejo ongeveer US$100, en met bagage is dat de makkelijkste optie.',
+      'Kom je van een cruiseschip, dan zijn Puerto Viejo en Cahuita allebei te doen als dagtocht per bus of taxi. Neem ruim de tijd voor de terugweg naar de haven: de weg heeft maar één rijstrook per richting en het verkeer kan traag zijn.',
+    ],
+    byPlaneLinkText: 'Zo vlieg je via Limón naar Puerto Viejo →',
+    sanJoseLinkText: 'Alle manieren om van San José naar Puerto Viejo te reizen, vergeleken →',
+    taxiHeading: 'Taxi’s',
+    taxiParagraphs: [
+      'Officiële taxi’s in Costa Rica zijn rood met een gele driehoek op de deur. Je krijgt ook ritten aangeboden van informele chauffeurs, hier "piratas" genoemd. Welke je ook neemt, spreek de prijs af voordat je instapt.',
+      'Een taxi naar Cahuita kost meestal zo’n US$25–30 en doet er ongeveer 20 minuten over. Dat is de moeite waard met een groep, of als je bij de parkingang wilt staan wanneer die opengaat. Vraag voor Limón vooraf een prijs; het is een langere rit en de prijzen lopen meer uiteen.',
+    ],
+    bikeHeading: 'Op de fiets naar Cahuita',
+    bikeParagraphs: [
+      'Veel mensen in Puerto Viejo gaan overal op de fiets heen, en de weg naar Cahuita is grotendeels vlak. In een rustig tempo duurt de rit ongeveer een uur per richting.',
+      'Het is wel de hoofdweg langs de kust, en die deel je met bussen en vrachtwagens. Vertrek vroeg, neem water en lampjes mee en blijf goed aan de kant. Fiets je liever zonder verkeer, dan is de rustigere weg naar het zuiden, richting Cocles, Playa Chiquita en Punta Uva, een betere rit.',
+    ],
+    tipsHeading: 'Tips voordat je vertrekt',
+    tipsItems: [
+      'Neem colones in kleine biljetten mee voor de bus; chauffeurs kunnen grote biljetten vaak niet wisselen.',
+      'Check de zondagsdienstregeling: op zon- en feestdagen rijden er minder bussen, vooral vroeg in de ochtend.',
+      'Ga vroeg naar Cahuita: het park en het pad zijn ’s ochtends op hun mooist.',
+      'Reken niet op de laatste bus van de dag: houd een latere optie achter de hand voor het geval een bus vol is.',
+      'Houd waardevolle spullen dicht bij je in de bus en laat ze nooit onbeheerd achter op het strand of op het pad.',
+    ],
+    takeawaysHeading: 'Kort gezegd',
+    takeawaysParagraph:
+      'Naar Cahuita is de bus goedkoop, rijdt hij vaak en duurt de rit ongeveer een half uur; een taxi scheelt tijd als je met een paar mensen bent. Naar Limón is de MEPE-bus die elk uur rijdt de simpelste optie, en een privétransfer is logischer als je met bagage aankomt per vliegtuig. Wat je ook kiest, vertrek vroeg en heb wat contant geld in colones bij je.',
+  },
 };
 
 export function cahuitaLimonTransportContent(locale: Locale): CahuitaLimonTransportContent {
@@ -13411,8 +13921,6 @@ export function cahuitaLimonTransportContent(locale: Locale): CahuitaLimonTransp
  * per-beach baselines, not live readings, and the copy says so. Beach
  * links use the map's own zone ids (?z=...); Playa Grande and Manzanillo
  * have no zone yet, so they link to the whole map.
- *
- * EN/ES only for now; other locales fall back to English until translated.
  * ------------------------------------------------------------------ */
 
 export const CARIBBEAN_GUARD_MAP_URL = 'https://www.caribbeanguard.org/mapa';
@@ -13574,6 +14082,419 @@ const beachSafetyMap: Partial<Record<Locale, BeachSafetyMapContent>> = {
       'El mapa es gratis, y también el entrenamiento de rescate de los sábados por la mañana, abierto a la comunidad. Si el mapa te sirvió, reciben donaciones.',
     ],
     donateLinkText: 'Apoya a Caribbean Guard →',
+  },
+  de: {
+    seoTitle: 'Ist Schwimmen in Puerto Viejo sicher? Strandkarte & Strömungen',
+    seoDescription:
+      'Rippströmungen, Riff und Rettungsschwimmer-Zeiten an Playa Negra, Cocles, Playa Chiquita und Punta Uva, und wie du die kostenlose Strandkarte von Caribbean Guard liest.',
+    heading: 'Ist Schwimmen in Puerto Viejo sicher? So nutzt du die Strandkarte von Caribbean Guard',
+    heroAlt: 'Kleine Wellen am Sandstrand von Punta Uva, gesäumt von Palmen, bei Puerto Viejo, Costa Rica',
+    photoCredit: <>Punta Uva. Foto von <a href="https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Uva,_Costa_Rica.jpg" target="_blank" rel="noopener noreferrer">Jaimedelamata</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></>,
+    introParagraphs: [
+      'Manchmal. Es hängt vom Strand ab, von den Gezeiten und vom Wellengang an dem Tag. Zwischen Puerto Viejo und Manzanillo liegen geschützte Becken, scharfes Riff und Rippströmungen nur wenige Kilometer voneinander entfernt, und der Strand, der gestern ruhig war, kann dich heute aufs Meer hinausziehen.',
+      'Caribbean Guard, der Verein für Wassersicherheit an dieser Küste, veröffentlicht eine kostenlose Sicherheitskarte für die Strände der Südkaribik. Sie deckt jeden Strand von Playa Negra bis Manzanillo ab und zeigt die Rippströmungen, das Riff, die Zeiten der Rettungsschwimmer und wo die Rettungsausrüstung liegt. Wir verlinken sie neben jedem Strand im Guide, den wir unseren Gästen schicken, weil sich die Antwort auf „Kann ich hier schwimmen?“ von Strand zu Strand so stark ändert.',
+    ],
+    mapButtonText: 'Strandkarte von Caribbean Guard öffnen →',
+    readHeading: 'So liest du die Karte',
+    readParagraphs: [
+      'Jeder Strand hat eine Gefahrenstufe von 1 bis 5, wobei 5 die gefährlichste ist. Diese Zahl ist der übliche Grundwert des Strandes, keine Messung des heutigen Meeres. Darunter steht eine Anweisung in einer Zeile, und an diese Zeile solltest du dich halten. Der Stadtstrand von Puerto Viejo hat zum Beispiel nur eine 2, aber die Anweisung sagt, dass du nicht ins Wasser gehen sollst, weil das Riff dort weniger als einen Meter unter der Oberfläche liegt.',
+      'Farbige Streifen entlang des Ufers zeigen, wie riskant jeder Abschnitt ist, und Pfeile zeigen, wo Rippströmungen aufs Meer hinauslaufen. Ring-Symbole markieren Rettungsausrüstung. Außerdem gibt es Markierungen für Sanitätsstationen, Strandwege, Unterkünfte und Restaurants. Das Feld links zeigt Wellenhöhe, Wind und Böen, mit einer Küstenvorhersage für 24 Stunden.',
+      'Die Karte lässt sich auf Spanisch oder Englisch anzeigen, und oben in der Ecke gibt es einen roten 911-Knopf.',
+    ],
+    beachesHeading: 'Strand für Strand: wo du schwimmen kannst und wo nicht',
+    beachesIntro: 'Das stand auf der Karte zu jedem Strand, als wir sie im Dezember 2026 geprüft haben. Tippe auf einen Strand, um ihn auf der Karte zu öffnen.',
+    colBeach: 'Strand',
+    colLevel: 'Gefahrenstufe',
+    colNote: 'Was die Karte sagt',
+    rows: [
+      { name: 'Playa Negra', zone: 'playa-negra', level: '3/5', note: 'Sandboden, flach abfallend und wenig Strömung, kein Riff in Ufernähe. Die Karte rät trotzdem zur Vorsicht.' },
+      { name: 'Puerto Viejo (Salsa Brava)', zone: 'salsa-brava', level: '2/5', note: 'Lebende Korallen weniger als 1 m unter der Oberfläche. Sie schneiden, auch wenn das Meer ruhig aussieht. Die Karte sagt, du sollst nicht ins Wasser gehen.' },
+      { name: 'Playa Cocles', zone: 'cocles', level: '4/5', note: 'Der Strand mit den meisten Rettungseinsätzen an dieser Küste. Wandernde Sandbänke erzeugen Strömungen, die ohne Vorwarnung direkt hinausziehen. Rettungsschwimmer sind von 9:00 bis 17:00 im Dienst, außerhalb dieser Zeiten sagt die Karte, du sollst nicht hineingehen.' },
+      { name: 'Playa Chiquita', zone: 'chiquita', level: '5/5', note: 'Bei Flut vom Riff geschützte Becken. Bei Ebbe liegt die Koralle frei, der Boden ist scharf und rutschig, und die Karte sagt, du sollst nicht hineingehen.' },
+      { name: 'Punta Uva', zone: 'punta-uva', level: '2/5', note: 'Das äußere Riff bricht die Wellen, darum ist das Wasser ruhig und der Einstieg sandig. Ausnahme ist der Kanal am östlichen Ende, wo eine Strömung aufs Meer hinausläuft. Dort nicht schwimmen.' },
+      { name: 'Playa Grande', level: '4/5', note: 'Auf der Karte gibt es noch keine vor Ort geprüften Hinweise.' },
+      { name: 'Manzanillo', level: '3/5', note: 'Auf der Karte gibt es noch keine vor Ort geprüften Hinweise.' },
+    ],
+    beachesAfter: [
+      'Wenn du ruhiges Wasser zum entspannten Schwimmen suchst, schickt dich die Karte nach Punta Uva (weg vom Kanal im Osten) und an ruhigen Tagen an die Playa Negra. Cocles ist ein Surfstrand. Wenn du dort schwimmst, dann nur, solange die Rettungsschwimmer da sind.',
+      'Unsere Villen liegen in Playa Chiquita, ein paar Schritte von diesen Becken entfernt. Bei Flut kann man darin gut treiben. Bei Ebbe schaust du sie dir besser vom Sand aus an.',
+    ],
+    limitsHeading: 'Was die Karte dir nicht sagen kann',
+    limitsParagraphs: [
+      'Die Karte sagt selbst klar, wo ihre Grenzen liegen: Sie kann das heutige Meer nicht sehen. Wenn am Strand ein Rettungsschwimmer oder eine Warnflagge ist, gilt das zuerst. Die Gefahrenstufen sind Grundwerte, die Streifen sind ungefähr, und die Vorhersage (von Open-Meteo) gibt Wellen und Wind an, misst aber keine Rippströmungen. An einem Tag mit großem Wellengang kann auch ein Strand mit Stufe 2 Strömung haben.',
+      'Nutze die Karte, um einen Strand auszusuchen, bevor du losgehst. Wenn du ankommst, beobachte das Wasser ein paar Minuten, bevor du hineingehst.',
+    ],
+    ripHeading: 'Wenn dich eine Strömung hinauszieht',
+    ripParagraphs: [
+      'Schwimm nicht dagegen an. Lass dich treiben, bleib ruhig und schwimm parallel zum Strand, bis du aus dem Sog heraus bist. Dann schwimm zurück ans Ufer.',
+      'Wenn du jemanden in Not siehst, ruf die 911 an. Der 911-Knopf auf der Karte wählt die Nummer für dich.',
+    ],
+    phoneHeading: 'Speichere die Karte auf deinem Handy',
+    phoneParagraphs: [
+      'Du kannst die Karte zu deinem Home-Bildschirm hinzufügen. Einmal gespeichert, öffnet sie sich auch ohne Empfang, so hast du sie auch an einem Strand ohne Netz.',
+      'Öffne caribbeanguard.org/mapa im Browser deines Handys und wähle im Teilen- oder Browsermenü „Zum Home-Bildschirm“. Am besten machst du das gleich am ersten Tag, bevor du sie brauchst.',
+    ],
+    stayRecommendationTitle: 'Wohne in der Nähe der ruhigeren Strände',
+    guardHeading: 'Wer Caribbean Guard ist',
+    guardParagraphs: [
+      'Caribbean Guard ist ein Verein für Wassersicherheit an der Küste der Südkaribik. Er hat drei Clubs, für Rettungsschwimmen, Schwimmen und Freitauchen, und bietet Kurse für Rettungsschwimmer, Wiederbelebung und Junior-Rettungsschwimmer für die Menschen hier an. Sonntags, am Tag mit den meisten Ertrinkungsfällen im ganzen Land, patrouillieren seine Rettungsschwimmer an der Playa Grande und der Playa Chiquita. Wenn jemand im Wasser in Not gerät, wird eine Notfallgruppe aus mehr als 70 Einheimischen alarmiert (Rettungsschwimmer, Surfer, Schwimmer, Fischer und Taucher), und wer am nächsten ist, hilft.',
+      'Die Karte ist kostenlos, genau wie das Rettungstraining am Samstagmorgen, das sie für die Gemeinde anbieten. Wenn dir die Karte geholfen hat: Sie freuen sich über Spenden.',
+    ],
+    donateLinkText: 'Caribbean Guard unterstützen →',
+  },
+  fr: {
+    seoTitle: 'Peut-on se baigner à Puerto Viejo ? Carte des plages et courants',
+    seoDescription:
+      'Courants d’arrachement, récif et horaires des sauveteurs à Playa Negra, Cocles, Playa Chiquita et Punta Uva, et comment lire la carte gratuite de Caribbean Guard.',
+    heading: 'Peut-on se baigner sans danger à Puerto Viejo ? Comment utiliser la carte des plages de Caribbean Guard',
+    heroAlt: 'Petites vagues sur le sable de la plage de Punta Uva, bordée de palmiers, près de Puerto Viejo, Costa Rica',
+    photoCredit: <>Punta Uva. Photo de <a href="https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Uva,_Costa_Rica.jpg" target="_blank" rel="noopener noreferrer">Jaimedelamata</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></>,
+    introParagraphs: [
+      'Parfois. Cela dépend de la plage, de la marée et de la houle du jour. Entre Puerto Viejo et Manzanillo, on trouve des bassins abrités, un récif coupant et des courants d’arrachement à quelques kilomètres les uns des autres, et la plage qui était calme hier peut vous entraîner au large aujourd’hui.',
+      'Caribbean Guard, l’association de sécurité aquatique de cette côte, publie une carte gratuite de sécurité des plages du Caribe Sur. Elle couvre toutes les plages de Playa Negra à Manzanillo et indique les courants d’arrachement, le récif, les horaires des sauveteurs et l’emplacement du matériel de secours. Nous la mettons en lien à côté de chaque plage dans le guide que nous envoyons à nos hôtes, parce que la réponse à « Est-ce que je peux me baigner ici ? » change beaucoup d’une plage à l’autre.',
+    ],
+    mapButtonText: 'Ouvrir la carte de sécurité des plages de Caribbean Guard →',
+    readHeading: 'Comment lire la carte',
+    readParagraphs: [
+      'Chaque plage a un niveau de danger de 1 à 5, 5 étant le plus dangereux. Ce chiffre est le niveau habituel de la plage, pas une mesure de la mer du jour. En dessous, il y a une consigne d’une ligne, et c’est cette ligne qu’il faut suivre. La plage du centre de Puerto Viejo n’a qu’un 2, par exemple, mais la consigne dit de ne pas entrer dans l’eau, car le récif se trouve à moins d’un mètre sous la surface.',
+      'Des bandes de couleur le long du rivage indiquent le niveau de risque de chaque portion d’eau, et des flèches montrent où les courants d’arrachement partent vers le large. Des icônes de bouée signalent le matériel de secours. Il y a aussi des repères pour les postes de secours médicaux, les sentiers d’accès, les hébergements et les restaurants. Le panneau de gauche donne la hauteur de la houle, le vent et les rafales, avec une prévision côtière sur 24 heures.',
+      'La carte s’affiche en espagnol ou en anglais, et il y a un bouton rouge 911 dans le coin supérieur.',
+    ],
+    beachesHeading: 'Plage par plage : où se baigner et où rester au sec',
+    beachesIntro: 'Voici ce que la carte indiquait pour chaque plage quand nous l’avons consultée en décembre 2026. Touchez une plage pour l’ouvrir sur la carte.',
+    colBeach: 'Plage',
+    colLevel: 'Niveau de danger',
+    colNote: 'Ce que dit la carte',
+    rows: [
+      { name: 'Playa Negra', zone: 'playa-negra', level: '3/5', note: 'Fond de sable, pente douce et peu de courant, sans récif près du bord. La carte conseille quand même la prudence.' },
+      { name: 'Puerto Viejo (Salsa Brava)', zone: 'salsa-brava', level: '2/5', note: 'Corail vivant à moins de 1 m sous la surface. Il coupe, même quand la mer paraît calme. La carte dit de ne pas entrer dans l’eau.' },
+      { name: 'Playa Cocles', zone: 'cocles', level: '4/5', note: 'La plage avec le plus de sauvetages de cette côte. Les bancs de sable bougent et créent des courants qui tirent droit vers le large, sans prévenir. Les sauveteurs sont présents de 9:00 à 17:00 ; en dehors de ces horaires, la carte dit de ne pas y aller.' },
+      { name: 'Playa Chiquita', zone: 'chiquita', level: '5/5', note: 'Bassins abrités par le récif à marée haute. À marée basse, le corail est à découvert, le fond est coupant et glissant, et la carte dit de ne pas y aller.' },
+      { name: 'Punta Uva', zone: 'punta-uva', level: '2/5', note: 'Le récif extérieur casse la houle, l’eau est donc calme et l’entrée se fait sur le sable. L’exception est le chenal à l’extrémité est, où un courant part vers le large. Ne vous y baignez pas.' },
+      { name: 'Playa Grande', level: '4/5', note: 'Pas encore de consignes vérifiées localement sur la carte.' },
+      { name: 'Manzanillo', level: '3/5', note: 'Pas encore de consignes vérifiées localement sur la carte.' },
+    ],
+    beachesAfter: [
+      'Si vous cherchez une eau calme pour une baignade tranquille, la carte vous oriente vers Punta Uva (loin du chenal est), et vers Playa Negra un jour calme. Cocles est une plage de surf. Si vous vous y baignez, faites-le pendant les heures de surveillance.',
+      'Nos villas sont à Playa Chiquita, à quelques pas de ces bassins. À marée haute, on peut y flotter tranquillement. À marée basse, mieux vaut les regarder depuis le sable.',
+    ],
+    limitsHeading: 'Ce que la carte ne peut pas vous dire',
+    limitsParagraphs: [
+      'La carte est claire sur ses propres limites : elle ne voit pas la mer du jour. S’il y a un sauveteur ou un drapeau sur la plage, c’est lui qui compte. Les niveaux de danger sont des valeurs habituelles, les bandes sont approximatives, et la prévision (d’Open-Meteo) donne la houle et le vent mais ne mesure pas les courants d’arrachement. Un jour de grosse houle, une plage classée 2 peut quand même avoir du courant.',
+      'Servez-vous de la carte pour choisir une plage avant de partir. Une fois sur place, observez l’eau quelques minutes avant d’y entrer.',
+    ],
+    ripHeading: 'Si un courant vous entraîne',
+    ripParagraphs: [
+      'Ne nagez pas contre lui. Laissez-vous flotter, restez calme et nagez parallèlement à la plage jusqu’à sortir du courant, puis revenez vers le bord.',
+      'Si vous voyez quelqu’un en difficulté, appelez le 911. Le bouton 911 de la carte compose le numéro pour vous.',
+    ],
+    phoneHeading: 'Enregistrez la carte sur votre téléphone',
+    phoneParagraphs: [
+      'Vous pouvez ajouter la carte à votre écran d’accueil. Une fois enregistrée, elle s’ouvre sans réseau, vous l’avez donc aussi sur une plage où votre téléphone ne capte pas.',
+      'Ouvrez caribbeanguard.org/mapa dans le navigateur de votre téléphone, puis choisissez « Sur l’écran d’accueil » dans le menu de partage ou du navigateur. Faites-le dès le premier jour, avant d’en avoir besoin.',
+    ],
+    stayRecommendationTitle: 'Logez près des plages les plus calmes',
+    guardHeading: 'Qui est Caribbean Guard',
+    guardParagraphs: [
+      'Caribbean Guard est une association de sécurité aquatique basée sur la côte du Caribe Sur. Elle compte trois clubs, de sauvetage, de natation et d’apnée, et organise des formations de sauveteur, de RCP et de sauveteur junior pour les habitants. Le dimanche, jour où il y a le plus de noyades dans le pays, ses sauveteurs surveillent Playa Grande et Playa Chiquita. Quand quelqu’un est en difficulté dans l’eau, un groupe d’urgence de plus de 70 habitants (sauveteurs, surfeurs, nageurs, pêcheurs et plongeurs) est alerté, et le plus proche va aider.',
+      'La carte est gratuite, tout comme l’entraînement au sauvetage du samedi matin qu’ils organisent pour la communauté. Si la carte vous a été utile, ils acceptent les dons.',
+    ],
+    donateLinkText: 'Soutenir Caribbean Guard →',
+  },
+  it: {
+    seoTitle: 'Fare il bagno a Puerto Viejo è sicuro? Mappa spiagge e correnti',
+    seoDescription:
+      'Correnti di risacca, reef e orari dei bagnini a Playa Negra, Cocles, Playa Chiquita e Punta Uva, e come leggere la mappa gratuita di sicurezza di Caribbean Guard.',
+    heading: 'Fare il bagno a Puerto Viejo è sicuro? Come usare la mappa delle spiagge di Caribbean Guard',
+    heroAlt: 'Piccole onde sulla sabbia della spiaggia di Punta Uva, circondata da palme, vicino a Puerto Viejo, Costa Rica',
+    photoCredit: <>Punta Uva. Foto di <a href="https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Uva,_Costa_Rica.jpg" target="_blank" rel="noopener noreferrer">Jaimedelamata</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></>,
+    introParagraphs: [
+      'A volte. Dipende dalla spiaggia, dalla marea e dal moto ondoso di quel giorno. Tra Puerto Viejo e Manzanillo trovi piscine naturali riparate, reef taglienti e correnti di risacca a pochi chilometri gli uni dagli altri, e la spiaggia che ieri era piatta oggi può trascinarti al largo.',
+      'Caribbean Guard, l’associazione per la sicurezza in acqua di questa costa, pubblica una mappa gratuita della sicurezza delle spiagge del Caribe Sur. Copre ogni spiaggia da Playa Negra a Manzanillo e segna le correnti di risacca, il reef, gli orari dei bagnini e dove si trova l’attrezzatura di soccorso. La mettiamo come link accanto a ogni spiaggia nella guida che mandiamo ai nostri ospiti, perché la risposta a “Posso fare il bagno qui?” cambia tantissimo da una spiaggia all’altra.',
+    ],
+    mapButtonText: 'Apri la mappa di sicurezza delle spiagge di Caribbean Guard →',
+    readHeading: 'Come leggere la mappa',
+    readParagraphs: [
+      'Ogni spiaggia ha un livello di pericolo da 1 a 5, dove 5 è il più pericoloso. Quel numero è il livello abituale della spiaggia, non una misura del mare di oggi. Sotto c’è un’indicazione di una riga, ed è quella riga da seguire. La spiaggia del paese di Puerto Viejo, per esempio, ha solo un 2, ma l’indicazione dice di non entrare in acqua, perché lì il reef è a meno di un metro sotto la superficie.',
+      'Fasce colorate lungo la riva mostrano quanto è rischioso ogni tratto d’acqua, e delle frecce indicano dove le correnti di risacca escono verso il largo. Le icone a salvagente segnano l’attrezzatura di soccorso. Ci sono anche segnaposti per i punti di primo soccorso, i sentieri per la spiaggia, gli alloggi e i posti dove mangiare. Il pannello a sinistra riporta altezza delle onde, vento e raffiche, con una previsione costiera a 24 ore.',
+      'La mappa si può vedere in spagnolo o in inglese, e in alto nell’angolo c’è un pulsante rosso del 911.',
+    ],
+    beachesHeading: 'Spiaggia per spiaggia: dove fare il bagno e dove no',
+    beachesIntro: 'Ecco cosa diceva la mappa per ogni spiaggia quando l’abbiamo controllata a dicembre 2026. Tocca una spiaggia per aprirla sulla mappa.',
+    colBeach: 'Spiaggia',
+    colLevel: 'Livello di pericolo',
+    colNote: 'Cosa dice la mappa',
+    rows: [
+      { name: 'Playa Negra', zone: 'playa-negra', level: '3/5', note: 'Fondo sabbioso, pendenza dolce e poca corrente, senza reef vicino alla riva. La mappa dice comunque di fare attenzione.' },
+      { name: 'Puerto Viejo (Salsa Brava)', zone: 'salsa-brava', level: '2/5', note: 'Corallo vivo a meno di 1 m dalla superficie. Taglia, anche quando il mare sembra calmo. La mappa dice di non entrare in acqua.' },
+      { name: 'Playa Cocles', zone: 'cocles', level: '4/5', note: 'La spiaggia con più salvataggi di questa costa. I banchi di sabbia si spostano e creano correnti che tirano dritto verso il largo, senza preavviso. I bagnini sono in servizio dalle 9:00 alle 17:00; fuori da quell’orario la mappa dice di non entrare.' },
+      { name: 'Playa Chiquita', zone: 'chiquita', level: '5/5', note: 'Piscine naturali riparate dal reef con l’alta marea. Con la bassa marea il corallo resta scoperto, il fondo è tagliente e scivoloso, e la mappa dice di non entrare.' },
+      { name: 'Punta Uva', zone: 'punta-uva', level: '2/5', note: 'Il reef esterno rompe le onde, quindi l’acqua è calma e si entra dalla sabbia. L’eccezione è il canale all’estremità est, dove una corrente esce verso il largo. Lì non fare il bagno.' },
+      { name: 'Playa Grande', level: '4/5', note: 'Sulla mappa non ci sono ancora indicazioni verificate sul posto.' },
+      { name: 'Manzanillo', level: '3/5', note: 'Sulla mappa non ci sono ancora indicazioni verificate sul posto.' },
+    ],
+    beachesAfter: [
+      'Se cerchi acqua calma per una nuotata tranquilla, la mappa ti porta a Punta Uva (lontano dal canale a est) e a Playa Negra nelle giornate tranquille. Cocles è una spiaggia da surf. Se fai il bagno lì, fallo quando ci sono i bagnini.',
+      'Le nostre ville sono a Playa Chiquita, a pochi passi da queste piscine naturali. Con l’alta marea sono perfette per galleggiare un po’. Con la bassa marea, meglio guardarle dalla sabbia.',
+    ],
+    limitsHeading: 'Cosa la mappa non può dirti',
+    limitsParagraphs: [
+      'La mappa è chiara sui propri limiti: non può vedere il mare di oggi. Se sulla spiaggia c’è un bagnino o una bandiera di avviso, valgono prima loro. I livelli di pericolo sono valori abituali, le fasce sono approssimative, e la previsione (di Open-Meteo) dà onde e vento ma non misura le correnti di risacca. In un giorno di mare grosso, anche una spiaggia con livello 2 può avere corrente.',
+      'Usa la mappa per scegliere la spiaggia prima di uscire di casa. Quando arrivi, guarda l’acqua per qualche minuto prima di entrare.',
+    ],
+    ripHeading: 'Se una corrente ti porta al largo',
+    ripParagraphs: [
+      'Non nuotare contro. Galleggia, mantieni la calma e nuota parallelo alla spiaggia finché non sei fuori dalla corrente, poi torna verso riva.',
+      'Se vedi qualcuno in difficoltà, chiama il 911. Il pulsante 911 della mappa compone il numero per te.',
+    ],
+    phoneHeading: 'Salva la mappa sul telefono',
+    phoneParagraphs: [
+      'Puoi aggiungere la mappa alla schermata Home. Una volta salvata, si apre anche senza segnale, così ce l’hai anche su una spiaggia dove il telefono non prende.',
+      'Apri caribbeanguard.org/mapa nel browser del telefono e scegli “Aggiungi a schermata Home” dal menu di condivisione o del browser. Conviene farlo il primo giorno, prima che ti serva.',
+    ],
+    stayRecommendationTitle: 'Alloggia vicino alle spiagge più tranquille',
+    guardHeading: 'Chi è Caribbean Guard',
+    guardParagraphs: [
+      'Caribbean Guard è un’associazione per la sicurezza in acqua con sede sulla costa del Caribe Sur. Ha tre club, di salvamento, nuoto e apnea, e organizza corsi da bagnino, di RCP e da bagnino junior per chi vive qui. La domenica, il giorno con più annegamenti in tutto il paese, i suoi bagnini pattugliano Playa Grande e Playa Chiquita. Quando qualcuno è in difficoltà in acqua, viene allertato un gruppo di emergenza di oltre 70 persone del posto (bagnini, surfisti, nuotatori, pescatori e sub), e chi è più vicino va ad aiutare.',
+      'La mappa è gratuita, e lo è anche l’allenamento di salvataggio del sabato mattina che organizzano per la comunità. Se la mappa ti è stata utile, accettano donazioni.',
+    ],
+    donateLinkText: 'Sostieni Caribbean Guard →',
+  },
+  pt: {
+    seoTitle: 'É seguro nadar em Puerto Viejo? Mapa das praias e correntes',
+    seoDescription:
+      'Correntes de retorno, recife e horário dos salva-vidas em Playa Negra, Cocles, Playa Chiquita e Punta Uva, e como ler o mapa gratuito de segurança da Caribbean Guard.',
+    heading: 'É seguro nadar em Puerto Viejo? Como usar o mapa de praias da Caribbean Guard',
+    heroAlt: 'Ondas pequenas na areia da praia de Punta Uva, com coqueiros, perto de Puerto Viejo, Costa Rica',
+    photoCredit: <>Punta Uva. Foto de <a href="https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Uva,_Costa_Rica.jpg" target="_blank" rel="noopener noreferrer">Jaimedelamata</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></>,
+    introParagraphs: [
+      'Às vezes. Depende da praia, da maré e das ondas daquele dia. Entre Puerto Viejo e Manzanillo há piscinas naturais protegidas, recife que corta e correntes de retorno a poucos quilômetros umas das outras, e a praia que ontem estava calma hoje pode puxar você para o mar aberto.',
+      'A Caribbean Guard, associação de segurança aquática desta costa, publica um mapa gratuito de segurança das praias do Caribe Sul. Ele cobre todas as praias de Playa Negra a Manzanillo e marca as correntes de retorno, o recife, o horário dos salva-vidas e onde fica o equipamento de resgate. Colocamos o link ao lado de cada praia no guia que enviamos aos nossos hóspedes, porque a resposta para “dá para nadar aqui?” muda muito de uma praia para outra.',
+    ],
+    mapButtonText: 'Abrir o mapa de segurança das praias da Caribbean Guard →',
+    readHeading: 'Como ler o mapa',
+    readParagraphs: [
+      'Cada praia tem um nível de perigo de 1 a 5, sendo 5 o mais perigoso. Esse número é o nível habitual da praia, não uma medição do mar de hoje. Embaixo dele há uma instrução de uma linha, e é essa linha que você deve seguir. A praia do centro de Puerto Viejo tem só um 2, por exemplo, mas a instrução diz para não entrar na água, porque ali o recife fica a menos de um metro da superfície.',
+      'Faixas coloridas ao longo da orla mostram o risco de cada trecho, e setas mostram onde as correntes de retorno saem para o mar aberto. Ícones de boia marcam o equipamento de resgate. Também há marcadores para postos médicos, trilhas de acesso, hospedagens e lugares para comer. O painel da esquerda mostra a altura das ondas, o vento e as rajadas, com uma previsão costeira de 24 horas.',
+      'O mapa pode ser visto em espanhol ou inglês, e há um botão vermelho de 911 no canto superior.',
+    ],
+    beachesHeading: 'Praia por praia: onde nadar e onde ficar fora da água',
+    beachesIntro: 'Isto é o que o mapa dizia de cada praia quando o consultamos em dezembro de 2026. Toque em uma praia para abri-la no mapa.',
+    colBeach: 'Praia',
+    colLevel: 'Nível de perigo',
+    colNote: 'O que o mapa diz',
+    rows: [
+      { name: 'Playa Negra', zone: 'playa-negra', level: '3/5', note: 'Fundo de areia, declive suave e pouca corrente, sem recife perto da orla. Mesmo assim, o mapa pede cuidado.' },
+      { name: 'Puerto Viejo (Salsa Brava)', zone: 'salsa-brava', level: '2/5', note: 'Coral vivo a menos de 1 m da superfície. Ele corta, mesmo quando o mar parece calmo. O mapa diz para não entrar na água.' },
+      { name: 'Playa Cocles', zone: 'cocles', level: '4/5', note: 'A praia com mais resgates desta costa. Os bancos de areia se movem e formam correntes que puxam direto para fora, sem aviso. Há salva-vidas das 9:00 às 17:00; fora desse horário, o mapa diz para não entrar.' },
+      { name: 'Playa Chiquita', zone: 'chiquita', level: '5/5', note: 'Piscinas protegidas pelo recife na maré alta. Na maré baixa o coral fica exposto, o fundo corta e escorrega, e o mapa diz para não entrar.' },
+      { name: 'Punta Uva', zone: 'punta-uva', level: '2/5', note: 'O recife de fora quebra as ondas, então a água é calma e a entrada é pela areia. A exceção é o canal no extremo leste, onde uma corrente sai para o mar aberto. Não nade ali.' },
+      { name: 'Playa Grande', level: '4/5', note: 'O mapa ainda não tem orientação revisada localmente.' },
+      { name: 'Manzanillo', level: '3/5', note: 'O mapa ainda não tem orientação revisada localmente.' },
+    ],
+    beachesAfter: [
+      'Se você quer água calma para nadar sem complicação, o mapa indica Punta Uva (longe do canal leste) e Playa Negra em um dia tranquilo. Cocles é praia de surfe. Se for nadar lá, faça isso enquanto os salva-vidas estiverem de plantão.',
+      'Nossas villas ficam em Playa Chiquita, a poucos passos dessas piscinas. Na maré alta, elas são ótimas para boiar um pouco. Na maré baixa, melhor olhar da areia.',
+    ],
+    limitsHeading: 'O que o mapa não consegue dizer',
+    limitsParagraphs: [
+      'O mapa é claro sobre os próprios limites: ele não vê o mar de hoje. Se houver um salva-vidas ou uma bandeira de aviso na praia, eles vêm primeiro. Os níveis de perigo são valores habituais, as faixas são aproximadas, e a previsão (do Open-Meteo) dá ondas e vento, mas não mede correntes de retorno. Num dia de mar grande, uma praia de nível 2 também pode ter correnteza.',
+      'Use o mapa para escolher a praia antes de sair de casa. Ao chegar, observe a água por alguns minutos antes de entrar.',
+    ],
+    ripHeading: 'Se uma corrente puxar você',
+    ripParagraphs: [
+      'Não nade contra ela. Boie, mantenha a calma e nade paralelo à praia até sair da corrente; depois volte para a areia.',
+      'Se você vir alguém em apuros, ligue para o 911. O botão 911 do mapa faz a ligação por você.',
+    ],
+    phoneHeading: 'Salve o mapa no seu celular',
+    phoneParagraphs: [
+      'Você pode adicionar o mapa à tela de início. Depois de salvo, ele abre sem sinal, então você o tem também numa praia onde o celular não pega.',
+      'Abra caribbeanguard.org/mapa no navegador do celular e escolha “Adicionar à tela de início” no menu de compartilhar ou do navegador. Vale fazer isso no primeiro dia, antes de precisar.',
+    ],
+    stayRecommendationTitle: 'Hospede-se perto das praias mais calmas',
+    guardHeading: 'Quem é a Caribbean Guard',
+    guardParagraphs: [
+      'A Caribbean Guard é uma associação de segurança aquática da costa do Caribe Sul. Ela tem três clubes, de salvamento, natação e apneia, e oferece cursos de salva-vidas, RCP e salva-vidas júnior para quem mora aqui. Aos domingos, o dia com mais afogamentos em todo o país, seus salva-vidas patrulham Playa Grande e Playa Chiquita. Quando alguém tem problemas na água, um grupo de emergência com mais de 70 moradores (salva-vidas, surfistas, nadadores, pescadores e mergulhadores) é avisado, e quem estiver mais perto vai ajudar.',
+      'O mapa é gratuito, assim como o treino de resgate de sábado de manhã que eles fazem para a comunidade. Se o mapa ajudou você, eles aceitam doações.',
+    ],
+    donateLinkText: 'Apoie a Caribbean Guard →',
+  },
+  he: {
+    seoTitle: 'האם בטוח לשחות ב-Puerto Viejo? מפת בטיחות חופים וזרמים',
+    seoDescription:
+      'זרמי סחף, שונית ושעות מצילים ב-Playa Negra, ב-Cocles, ב-Playa Chiquita וב-Punta Uva, ואיך לקרוא את מפת בטיחות החופים החינמית של Caribbean Guard.',
+    heading: 'האם בטוח לשחות ב-Puerto Viejo? איך להשתמש במפת החופים של Caribbean Guard',
+    heroAlt: 'גלים קטנים על החול בחוף Punta Uva, עם עצי דקל, ליד Puerto Viejo, קוסטה ריקה',
+    photoCredit: <>Punta Uva. צילום: <a href="https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Uva,_Costa_Rica.jpg" target="_blank" rel="noopener noreferrer">Jaimedelamata</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></>,
+    introParagraphs: [
+      'לפעמים. זה תלוי בחוף, בגאות ובגלים של אותו יום. בין Puerto Viejo ל-Manzanillo יש בריכות מוגנות, שונית חדה וזרמי סחף במרחק של כמה קילומטרים זה מזה, והחוף שהיה שקט אתמול יכול למשוך אתכם היום אל הים הפתוח.',
+      'Caribbean Guard, עמותת הבטיחות במים של החוף הזה, מפרסמת מפה חינמית של בטיחות החופים בקריביים הדרומיים. היא מכסה כל חוף מ-Playa Negra ועד Manzanillo ומסמנת את זרמי הסחף, את השונית, את שעות המצילים ואת המקומות שבהם נמצא ציוד ההצלה. אנחנו מקשרים אליה ליד כל חוף במדריך שאנחנו שולחים לאורחים שלנו, כי התשובה לשאלה "אפשר לשחות כאן?" משתנה מאוד מחוף לחוף.',
+    ],
+    mapButtonText: 'לפתיחת מפת בטיחות החופים של Caribbean Guard ←',
+    readHeading: 'איך לקרוא את המפה',
+    readParagraphs: [
+      'לכל חוף יש רמת סכנה מ-1 עד 5, כש-5 היא המסוכנת ביותר. המספר הזה הוא הרמה הרגילה של החוף, לא מדידה של הים היום. מתחתיו יש הנחיה של שורה אחת, ולפי השורה הזו צריך לפעול. לחוף העיר של Puerto Viejo, למשל, יש רק 2, אבל ההנחיה אומרת לא להיכנס למים, כי השונית שם נמצאת פחות ממטר מתחת לפני המים.',
+      'פסים צבעוניים לאורך החוף מראים עד כמה מסוכן כל קטע מים, וחצים מראים איפה זרמי הסחף יוצאים אל הים. סמלי גלגל הצלה מסמנים ציוד הצלה. יש גם סימונים לתחנות עזרה ראשונה, לשבילי גישה לחוף, למקומות לינה ולמקומות לאכול. הלוח בצד שמאל מציג את גובה הגלים, הרוח והמשבים, עם תחזית חופית ל-24 שעות.',
+      'אפשר להציג את המפה בספרדית או באנגלית, ויש בה כפתור 911 אדום בפינה העליונה.',
+    ],
+    beachesHeading: 'חוף אחרי חוף: איפה לשחות ואיפה להישאר בחוץ',
+    beachesIntro: 'זה מה שהמפה אמרה על כל חוף כשבדקנו אותה בדצמבר 2026. הקישו על חוף כדי לפתוח אותו במפה.',
+    colBeach: 'חוף',
+    colLevel: 'רמת סכנה',
+    colNote: 'מה המפה אומרת',
+    rows: [
+      { name: 'Playa Negra', zone: 'playa-negra', level: '3/5', note: 'קרקעית חול, שיפוע מתון ומעט זרם, בלי שונית ליד קו המים. ובכל זאת, המפה ממליצה להיזהר.' },
+      { name: 'Puerto Viejo (Salsa Brava)', zone: 'salsa-brava', level: '2/5', note: 'אלמוגים חיים פחות ממטר מתחת לפני המים. הם חותכים, גם כשהים נראה רגוע. המפה אומרת לא להיכנס למים.' },
+      { name: 'Playa Cocles', zone: 'cocles', level: '4/5', note: 'החוף עם הכי הרבה חילוצים בחוף הזה. שרטונות חול זזים ויוצרים זרמים שמושכים ישר החוצה, בלי אזהרה. יש מצילים מ-9:00 עד 17:00, ומחוץ לשעות האלה המפה אומרת לא להיכנס.' },
+      { name: 'Playa Chiquita', zone: 'chiquita', level: '5/5', note: 'בריכות מוגנות על ידי השונית בזמן גאות. בשפל האלמוגים חשופים, הקרקעית חדה וחלקלקה, והמפה אומרת לא להיכנס.' },
+      { name: 'Punta Uva', zone: 'punta-uva', level: '2/5', note: 'השונית החיצונית שוברת את הגלים, אז המים רגועים והכניסה היא מהחול. היוצא מן הכלל הוא התעלה בקצה המזרחי, שבה זרם יוצא אל הים. אל תשחו שם.' },
+      { name: 'Playa Grande', level: '4/5', note: 'עדיין אין במפה הנחיות שנבדקו במקום.' },
+      { name: 'Manzanillo', level: '3/5', note: 'עדיין אין במפה הנחיות שנבדקו במקום.' },
+    ],
+    beachesAfter: [
+      'אם אתם מחפשים מים רגועים לשחייה קלה, המפה מכוונת אתכם ל-Punta Uva (רחוק מהתעלה המזרחית), ול-Playa Negra ביום שקט. Cocles הוא חוף גלישה. אם אתם שוחים שם, עשו את זה בשעות שהמצילים בתפקיד.',
+      'הווילות שלנו נמצאות ב-Playa Chiquita, במרחק הליכה קצר מהבריכות האלה. בגאות הבריכות מצוינות לצוף בהן קצת. בשפל, עדיף להסתכל עליהן מהחול.',
+    ],
+    limitsHeading: 'מה המפה לא יכולה להגיד לכם',
+    limitsParagraphs: [
+      'המפה ברורה לגבי המגבלות שלה: היא לא רואה את הים של היום. אם יש בחוף מציל או דגל אזהרה, הם קודמים לכל. רמות הסכנה הן ערכים רגילים, הפסים משוערים, והתחזית (של Open-Meteo) נותנת גלים ורוח אבל לא מודדת זרמי סחף. ביום של גלים גבוהים, גם בחוף עם רמה 2 יכול להיות זרם.',
+      'השתמשו במפה כדי לבחור חוף לפני שאתם יוצאים מהבית. כשאתם מגיעים, הסתכלו על המים כמה דקות לפני שאתם נכנסים.',
+    ],
+    ripHeading: 'אם זרם מושך אתכם החוצה',
+    ripParagraphs: [
+      'אל תשחו נגדו. צופו, שמרו על רוגע ושחו במקביל לחוף עד שתצאו מהמשיכה, ואז שחו בחזרה פנימה.',
+      'אם אתם רואים מישהו במצוקה, התקשרו ל-911. כפתור ה-911 במפה מחייג בשבילכם.',
+    ],
+    phoneHeading: 'שמרו את המפה בטלפון',
+    phoneParagraphs: [
+      'אפשר להוסיף את המפה למסך הבית. אחרי שהיא נשמרת, היא נפתחת גם בלי קליטה, כך שהיא איתכם גם בחוף שבו לטלפון אין כיסוי.',
+      'פתחו את caribbeanguard.org/mapa בדפדפן של הטלפון, ואז בחרו "הוספה למסך הבית" מתפריט השיתוף או מתפריט הדפדפן. כדאי לעשות את זה כבר ביום הראשון, לפני שתצטרכו אותה.',
+    ],
+    stayRecommendationTitle: 'להתארח ליד החופים הרגועים יותר',
+    guardHeading: 'מי הם Caribbean Guard',
+    guardParagraphs: [
+      'Caribbean Guard היא עמותה לבטיחות במים שפועלת בחוף הקריביים הדרומיים. יש לה שלושה מועדונים, להצלה, לשחייה ולצלילה חופשית, והיא מעבירה קורסי מצילים, החייאה ומצילים צעירים לתושבי האזור. בימי ראשון, היום עם הכי הרבה מקרי טביעה במדינה, המצילים שלה מסיירים ב-Playa Grande וב-Playa Chiquita. כשמישהו נקלע לצרה במים, קבוצת חירום של יותר מ-70 תושבים מקומיים (מצילים, גולשים, שחיינים, דייגים וצוללנים) מקבלת התראה, ומי שהכי קרוב יוצא לעזור.',
+      'המפה חינמית, וגם אימון ההצלה בשבת בבוקר שהם מקיימים לקהילה. אם המפה עזרה לכם, הם מקבלים תרומות.',
+    ],
+    donateLinkText: 'לתמיכה ב-Caribbean Guard ←',
+  },
+  hi: {
+    seoTitle: 'क्या Puerto Viejo में तैरना सुरक्षित है? बीच सेफ्टी मैप और करंट',
+    seoDescription:
+      'Playa Negra, Cocles, Playa Chiquita और Punta Uva में रिप करंट, रीफ और लाइफगार्ड का समय, और Caribbean Guard का मुफ्त बीच सेफ्टी मैप कैसे पढ़ें।',
+    heading: 'क्या Puerto Viejo में तैरना सुरक्षित है? Caribbean Guard का बीच मैप कैसे इस्तेमाल करें',
+    heroAlt: 'Puerto Viejo, कोस्टा रिका के पास, ताड़ के पेड़ों से घिरे Punta Uva बीच की रेत पर छोटी लहरें',
+    photoCredit: <>Punta Uva. फ़ोटो: <a href="https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Uva,_Costa_Rica.jpg" target="_blank" rel="noopener noreferrer">Jaimedelamata</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></>,
+    introParagraphs: [
+      'कभी-कभी। यह इस पर निर्भर करता है कि कौन-सा बीच है, ज्वार कैसा है और उस दिन लहरें कितनी हैं। Puerto Viejo और Manzanillo के बीच कुछ ही किलोमीटर के दायरे में आपको सुरक्षित पूल, धारदार रीफ और रिप करंट सब मिल जाएँगे, और जो बीच कल शांत था, वह आज आपको समुद्र में बाहर खींच सकता है।',
+      'इस तट की जल-सुरक्षा संस्था Caribbean Guard, दक्षिणी कैरिबियन के बीचों का एक मुफ्त सेफ्टी मैप प्रकाशित करती है। इसमें Playa Negra से Manzanillo तक हर बीच शामिल है, और यह रिप करंट, रीफ, लाइफगार्ड का समय और बचाव उपकरण की जगहें दिखाता है। हम अपने मेहमानों को भेजी जाने वाली गाइड में हर बीच के साथ इसका लिंक देते हैं, क्योंकि "क्या मैं यहाँ तैर सकता हूँ?" का जवाब एक बीच से दूसरे बीच पर बहुत बदल जाता है।',
+    ],
+    mapButtonText: 'Caribbean Guard का बीच सेफ्टी मैप खोलें →',
+    readHeading: 'मैप कैसे पढ़ें',
+    readParagraphs: [
+      'हर बीच का 1 से 5 तक एक खतरे का स्तर है, जिसमें 5 सबसे खतरनाक है। यह संख्या बीच का सामान्य स्तर है, आज के समुद्र का माप नहीं। इसके नीचे एक लाइन का निर्देश होता है, और उसी लाइन का पालन करना है। उदाहरण के लिए, Puerto Viejo के शहर वाले बीच का स्तर सिर्फ 2 है, लेकिन निर्देश कहता है कि पानी में न जाएँ, क्योंकि वहाँ रीफ सतह से एक मीटर से भी कम नीचे है।',
+      'किनारे के साथ रंगीन पट्टियाँ दिखाती हैं कि पानी का हर हिस्सा कितना जोखिम भरा है, और तीर दिखाते हैं कि रिप करंट कहाँ से समुद्र की ओर जाते हैं। रिंग वाले आइकन बचाव उपकरण की जगह बताते हैं। मेडिकल स्टेशन, बीच तक जाने वाले रास्ते, ठहरने और खाने की जगहों के लिए भी पिन हैं। बाईं ओर का पैनल लहरों की ऊँचाई, हवा और झोंके दिखाता है, साथ में 24 घंटे का तटीय पूर्वानुमान भी।',
+      'मैप को स्पेनिश या अंग्रेज़ी में देखा जा सकता है, और ऊपर कोने में एक लाल 911 बटन है।',
+    ],
+    beachesHeading: 'एक-एक बीच: कहाँ तैरें और कहाँ पानी से दूर रहें',
+    beachesIntro: 'दिसंबर 2026 में जब हमने मैप देखा, तब उसमें हर बीच के बारे में यह लिखा था। किसी बीच पर टैप करके उसे मैप पर खोलें।',
+    colBeach: 'बीच',
+    colLevel: 'खतरे का स्तर',
+    colNote: 'मैप क्या कहता है',
+    rows: [
+      { name: 'Playa Negra', zone: 'playa-negra', level: '3/5', note: 'रेतीला तल, हल्की ढलान और कम करंट, किनारे के पास कोई रीफ नहीं। फिर भी मैप सावधानी बरतने को कहता है।' },
+      { name: 'Puerto Viejo (Salsa Brava)', zone: 'salsa-brava', level: '2/5', note: 'सतह से 1 मीटर से भी कम नीचे जीवित कोरल। समुद्र शांत दिखे तब भी यह काट देता है। मैप कहता है कि पानी में न जाएँ।' },
+      { name: 'Playa Cocles', zone: 'cocles', level: '4/5', note: 'इस तट पर सबसे ज़्यादा बचाव इसी बीच पर होते हैं। खिसकते रेत के टीले ऐसे करंट बनाते हैं जो बिना चेतावनी सीधे बाहर खींचते हैं। लाइफगार्ड 9:00 से 17:00 तक ड्यूटी पर रहते हैं, और इस समय के बाहर मैप पानी में न जाने को कहता है।' },
+      { name: 'Playa Chiquita', zone: 'chiquita', level: '5/5', note: 'ज्वार के समय रीफ से सुरक्षित पूल। भाटे के समय कोरल बाहर दिखने लगता है, तल धारदार और फिसलन भरा होता है, और मैप पानी में न जाने को कहता है।' },
+      { name: 'Punta Uva', zone: 'punta-uva', level: '2/5', note: 'बाहरी रीफ लहरों को तोड़ देता है, इसलिए पानी शांत रहता है और अंदर रेत से जाते हैं। अपवाद पूर्वी छोर का चैनल है, जहाँ एक करंट समुद्र की ओर जाता है। वहाँ न तैरें।' },
+      { name: 'Playa Grande', level: '4/5', note: 'मैप पर अभी तक स्थानीय रूप से जाँची गई जानकारी नहीं है।' },
+      { name: 'Manzanillo', level: '3/5', note: 'मैप पर अभी तक स्थानीय रूप से जाँची गई जानकारी नहीं है।' },
+    ],
+    beachesAfter: [
+      'अगर आप आराम से तैरने के लिए शांत पानी चाहते हैं, तो मैप आपको Punta Uva (पूर्वी चैनल से दूर) और शांत दिन में Playa Negra की ओर ले जाता है। Cocles सर्फ़ बीच है। अगर वहाँ तैरें, तो लाइफगार्ड की ड्यूटी के समय ही तैरें।',
+      'हमारे विला Playa Chiquita में हैं, इन पूलों से थोड़ी ही दूरी पर। ज्वार के समय ये पूल पानी में तैरते रहने के लिए अच्छे हैं। भाटे के समय इन्हें रेत से ही देखना बेहतर है।',
+    ],
+    limitsHeading: 'मैप आपको क्या नहीं बता सकता',
+    limitsParagraphs: [
+      'मैप अपनी सीमाओं के बारे में साफ़ है: वह आज का समुद्र नहीं देख सकता। अगर बीच पर लाइफगार्ड या चेतावनी झंडा है, तो पहले उनकी बात मानें। खतरे के स्तर सामान्य स्तर हैं, पट्टियाँ अनुमानित हैं, और पूर्वानुमान (Open-Meteo से) लहरें और हवा बताता है, लेकिन रिप करंट नहीं मापता। बड़ी लहरों वाले दिन, स्तर 2 वाले बीच पर भी करंट हो सकता है।',
+      'घर से निकलने से पहले बीच चुनने के लिए मैप का इस्तेमाल करें। वहाँ पहुँचकर, पानी में जाने से पहले कुछ मिनट पानी को देखें।',
+    ],
+    ripHeading: 'अगर करंट आपको बाहर खींचे',
+    ripParagraphs: [
+      'उसके खिलाफ़ न तैरें। पानी पर तैरते रहें, शांत रहें और बीच के समानांतर तैरें जब तक आप खिंचाव से बाहर न आ जाएँ, फिर किनारे की ओर वापस तैरें।',
+      'अगर कोई मुश्किल में दिखे, तो 911 पर कॉल करें। मैप का 911 बटन आपके लिए नंबर मिला देता है।',
+    ],
+    phoneHeading: 'मैप को अपने फ़ोन में सेव करें',
+    phoneParagraphs: [
+      'आप मैप को अपनी होम स्क्रीन पर जोड़ सकते हैं। सेव होने के बाद यह बिना सिग्नल के भी खुलता है, इसलिए यह उस बीच पर भी आपके पास रहता है जहाँ फ़ोन में नेटवर्क नहीं आता।',
+      'अपने फ़ोन के ब्राउज़र में caribbeanguard.org/mapa खोलें, फिर शेयर या ब्राउज़र मेन्यू से "होम स्क्रीन में जोड़ें" चुनें। यह पहले ही दिन कर लेना अच्छा है, ज़रूरत पड़ने से पहले।',
+    ],
+    stayRecommendationTitle: 'शांत बीचों के पास ठहरें',
+    guardHeading: 'Caribbean Guard कौन हैं',
+    guardParagraphs: [
+      'Caribbean Guard दक्षिणी कैरिबियन तट पर स्थित एक जल-सुरक्षा संस्था है। इसके तीन क्लब हैं, जीवन-रक्षा, तैराकी और फ्रीडाइविंग के लिए, और यह यहाँ रहने वाले लोगों के लिए लाइफगार्ड, CPR और जूनियर लाइफगार्ड कोर्स चलाती है। रविवार को, जिस दिन पूरे देश में सबसे ज़्यादा लोग डूबते हैं, इसके लाइफगार्ड Playa Grande और Playa Chiquita पर गश्त करते हैं। जब कोई पानी में मुश्किल में पड़ता है, तो 70 से ज़्यादा स्थानीय लोगों (लाइफगार्ड, सर्फ़र, तैराक, मछुआरे और गोताखोर) के एक आपातकालीन समूह को सूचना दी जाती है, और जो सबसे पास होता है, वह मदद के लिए जाता है।',
+      'मैप मुफ्त है, और समुदाय के लिए शनिवार सुबह होने वाली बचाव ट्रेनिंग भी। अगर मैप से आपको मदद मिली, तो वे दान स्वीकार करते हैं।',
+    ],
+    donateLinkText: 'Caribbean Guard को सहयोग दें →',
+  },
+  nl: {
+    seoTitle: 'Is zwemmen in Puerto Viejo veilig? Strandkaart en muistromen',
+    seoDescription:
+      'Muistromen, rif en strandwachttijden bij Playa Negra, Cocles, Playa Chiquita en Punta Uva, en hoe je de gratis strandveiligheidskaart van Caribbean Guard leest.',
+    heading: 'Is zwemmen in Puerto Viejo veilig? Zo gebruik je de strandkaart van Caribbean Guard',
+    heroAlt: 'Kleine golven op het zand van het strand van Punta Uva, omzoomd door palmen, bij Puerto Viejo, Costa Rica',
+    photoCredit: <>Punta Uva. Foto van <a href="https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Uva,_Costa_Rica.jpg" target="_blank" rel="noopener noreferrer">Jaimedelamata</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></>,
+    introParagraphs: [
+      'Soms. Het hangt af van het strand, het getij en de deining die dag. Tussen Puerto Viejo en Manzanillo vind je beschutte poelen, scherp rif en muistromen op een paar kilometer van elkaar, en het strand dat gisteren vlak was, kan je vandaag de zee in trekken.',
+      'Caribbean Guard, de waterveiligheidsvereniging van deze kust, publiceert een gratis strandveiligheidskaart van de Zuid-Caraïben. De kaart beslaat elk strand van Playa Negra tot Manzanillo en toont de muistromen, het rif, de tijden van de strandwacht en waar het reddingsmateriaal ligt. We linken ernaar bij elk strand in de gids die we onze gasten sturen, omdat het antwoord op ‘kan ik hier zwemmen?’ zo sterk verschilt van strand tot strand.',
+    ],
+    mapButtonText: 'Open de strandveiligheidskaart van Caribbean Guard →',
+    readHeading: 'Zo lees je de kaart',
+    readParagraphs: [
+      'Elk strand heeft een gevarenniveau van 1 tot 5, waarbij 5 het gevaarlijkst is. Dat getal is het gebruikelijke niveau van het strand, geen meting van de zee van vandaag. Eronder staat een instructie van één regel, en die regel moet je volgen. Het dorpsstrand van Puerto Viejo heeft bijvoorbeeld maar een 2, maar de instructie zegt dat je niet het water in moet, omdat het rif daar minder dan een meter onder het oppervlak ligt.',
+      'Gekleurde banden langs de kust laten zien hoe riskant elk stuk water is, en pijlen tonen waar muistromen de zee in lopen. Ringpictogrammen geven reddingsmateriaal aan. Er zijn ook markeringen voor EHBO-posten, strandpaden, plekken om te overnachten en plekken om te eten. Het paneel links geeft de golfhoogte, wind en windstoten, met een kustverwachting voor 24 uur.',
+      'Je kunt de kaart in het Spaans of Engels bekijken, en er zit een rode 911-knop in de bovenhoek.',
+    ],
+    beachesHeading: 'Strand voor strand: waar je kunt zwemmen en waar niet',
+    beachesIntro: 'Dit zei de kaart over elk strand toen we hem in december 2026 bekeken. Tik op een strand om het op de kaart te openen.',
+    colBeach: 'Strand',
+    colLevel: 'Gevarenniveau',
+    colNote: 'Wat de kaart zegt',
+    rows: [
+      { name: 'Playa Negra', zone: 'playa-negra', level: '3/5', note: 'Zandbodem, een zachte helling en weinig stroming, zonder rif dicht bij de kust. De kaart zegt toch voorzichtig te zijn.' },
+      { name: 'Puerto Viejo (Salsa Brava)', zone: 'salsa-brava', level: '2/5', note: 'Levend koraal minder dan 1 m onder het oppervlak. Het snijdt, ook als de zee kalm lijkt. De kaart zegt niet het water in te gaan.' },
+      { name: 'Playa Cocles', zone: 'cocles', level: '4/5', note: 'Het strand met de meeste reddingen aan deze kust. Verschuivende zandbanken maken stromingen die zonder waarschuwing recht naar buiten trekken. De strandwacht is er van 9:00 tot 17:00, en buiten die tijden zegt de kaart niet het water in te gaan.' },
+      { name: 'Playa Chiquita', zone: 'chiquita', level: '5/5', note: 'Door het rif beschutte poelen bij vloed. Bij eb ligt het koraal bloot, is de bodem scherp en glad, en zegt de kaart niet het water in te gaan.' },
+      { name: 'Punta Uva', zone: 'punta-uva', level: '2/5', note: 'Het buitenste rif breekt de deining, dus het water is kalm en je gaat er via zand in. De uitzondering is de geul aan het oostelijke uiteinde, waar een stroming de zee in loopt. Zwem daar niet.' },
+      { name: 'Playa Grande', level: '4/5', note: 'Nog geen lokaal gecontroleerde informatie op de kaart.' },
+      { name: 'Manzanillo', level: '3/5', note: 'Nog geen lokaal gecontroleerde informatie op de kaart.' },
+    ],
+    beachesAfter: [
+      'Wil je kalm water om rustig te zwemmen, dan stuurt de kaart je naar Punta Uva (weg van de oostelijke geul) en op een rustige dag naar Playa Negra. Cocles is een surfstrand. Zwem je daar, doe het dan als de strandwacht er is.',
+      'Onze villa’s liggen in Playa Chiquita, op een paar minuten lopen van deze poelen. Bij vloed zijn de poelen fijn om in te dobberen. Bij eb kun je ze beter vanaf het zand bekijken.',
+    ],
+    limitsHeading: 'Wat de kaart je niet kan vertellen',
+    limitsParagraphs: [
+      'De kaart is duidelijk over haar eigen grenzen: ze kan de zee van vandaag niet zien. Staat er een strandwacht of een waarschuwingsvlag op het strand, dan gaan die voor. De gevarenniveaus zijn gebruikelijke waarden, de banden zijn bij benadering, en de verwachting (van Open-Meteo) geeft deining en wind maar meet geen muistromen. Op een dag met flinke deining kan ook een strand met niveau 2 stroming hebben.',
+      'Gebruik de kaart om een strand te kiezen voordat je de deur uit gaat. Kijk als je er bent een paar minuten naar het water voordat je erin gaat.',
+    ],
+    ripHeading: 'Als een stroming je meetrekt',
+    ripParagraphs: [
+      'Zwem er niet tegenin. Blijf drijven, blijf kalm en zwem evenwijdig aan het strand tot je uit de stroming bent, en zwem dan terug naar de kant.',
+      'Zie je iemand in nood, bel dan 911. De 911-knop op de kaart belt het nummer voor je.',
+    ],
+    phoneHeading: 'Bewaar de kaart op je telefoon',
+    phoneParagraphs: [
+      'Je kunt de kaart aan je beginscherm toevoegen. Eenmaal opgeslagen opent hij ook zonder bereik, zodat je hem ook hebt op een strand waar je telefoon geen dekking heeft.',
+      'Open caribbeanguard.org/mapa in de browser van je telefoon en kies ‘Zet op beginscherm’ in het deel- of browsermenu. Doe het het liefst op de eerste dag, voordat je hem nodig hebt.',
+    ],
+    stayRecommendationTitle: 'Verblijf vlak bij de rustigere stranden',
+    guardHeading: 'Wie Caribbean Guard is',
+    guardParagraphs: [
+      'Caribbean Guard is een waterveiligheidsvereniging aan de kust van de Zuid-Caraïben. Ze heeft drie clubs, voor reddingszwemmen, zwemmen en freediving, en geeft cursussen voor strandwacht, reanimatie en junior strandwacht aan mensen die hier wonen. Op zondag, de dag met de meeste verdrinkingen van het land, patrouilleren haar strandwachten op Playa Grande en Playa Chiquita. Als iemand in het water in de problemen komt, wordt een noodgroep van meer dan 70 lokale mensen (strandwachten, surfers, zwemmers, vissers en duikers) gealarmeerd, en wie het dichtstbij is gaat helpen.',
+      'De kaart is gratis, net als de reddingstraining op zaterdagochtend die ze voor de gemeenschap geven. Heb je iets aan de kaart gehad? Ze nemen graag donaties aan.',
+    ],
+    donateLinkText: 'Steun Caribbean Guard →',
   },
 };
 
@@ -13763,6 +14684,489 @@ const pvToSanJoseBus: Partial<Record<Locale, PvToSanJoseBusContent>> = {
     contactHeading: 'Confirmar un horario con MEPE',
     contactIntro: 'MEPE responde preguntas sobre horarios por WhatsApp:',
   },
+  de: {
+    seoTitle: 'Bus Puerto Viejo–San José {{YEAR}}: MEPE-Zeiten, Tickets, Preis',
+    heading: 'Mit dem Bus von Puerto Viejo nach San José (Fahrplan {{YEAR}})',
+    seoDescription:
+      'MEPE-Busse von Puerto Viejo nach San José: 3:00, 5:30, 9:00, 12:00 und 16:00 Uhr, am Wochenende auch 8:00. Wo es Tickets gibt und wie du zum Flughafen SJO kommst.',
+    heroAlt: 'MEPE-Busse am Busbahnhof in Sixaola, Provinz Limón, Costa Rica',
+    photoCredit: <>Foto von <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'Zeiten geprüft:',
+    introParagraphs: [
+      'Der direkte MEPE-Bus ist der günstigste Weg von Puerto Viejo zurück nach San José. Er fährt fünfmal am Tag (am Wochenende sechsmal) vom Ortszentrum ab, hält in Cahuita und braucht etwa 4 bis 5 Stunden bis zum Karibik-Busbahnhof in San José.',
+      'Zum Flughafen fährt er nicht. Wenn du einen Flug erreichen musst, lies den Abschnitt über Flüge, bevor du einen Bus auswählst.',
+    ],
+    quickFactsHeading: 'Der Bus auf einen Blick',
+    quickFacts: [
+      ['Abfahrten ab Puerto Viejo', '3:00, 5:30, 9:00, 12:00 und 16:00 Uhr. Samstags und sonntags fährt zusätzlich ein Bus um 8:00 Uhr.'],
+      ['Fahrzeit', 'Etwa 4 bis 5 Stunden, länger bei Verkehr oder Baustellen auf der Route 32'],
+      ['Preis', 'Etwa US$11 bis US$13 pro Strecke, bezahlt in Colones'],
+      ['Halte', 'Cahuita, dann die Gran Terminal del Caribe in San José'],
+      ['Tickets', 'Am MEPE-Schalter neben der Bushaltestelle in Puerto Viejo'],
+      ['Flughafen SJO', 'Der Bus fährt nicht hin. Vom Busbahnhof sind es 30 bis 60 Minuten mit Taxi oder Uber.'],
+    ],
+    timetableHeading: 'Fahrplan Puerto Viejo ↔ San José',
+    timetableIntro: 'Direkte MEPE-Busse fahren jeden Tag in beide Richtungen. Der 8:00-Uhr-Bus ab Puerto Viejo fährt nur am Wochenende.',
+    tableRouteHeader: 'Strecke',
+    tableDepartureHeader: 'Abfahrtszeiten',
+    dayLabelFriSat: '(Fr und Sa)',
+    dayLabelSatSun: '(Wochenende)',
+    timetableNote: 'Rund um Feiertage ändern sich die Zeiten. Wenn dein Anschluss knapp ist, frag vor der Fahrt bei MEPE per WhatsApp nach (die Nummer steht unten auf dieser Seite).',
+    stopHeading: 'Wo der Bus abfährt und wo du das Ticket kaufst',
+    stopParagraphs: [
+      'Der Bus nach San José fährt im Zentrum von Puerto Viejo ab, beim Basketballplatz und der Eisdiele Deleite. Dort gibt es zwei Haltestellen, nur ein paar Schritte voneinander entfernt. Die größere ist für San José, die kleinere für Limón.',
+      'Tickets gibt es am MEPE-Schalter neben der Haltestelle. Am Wochenende, an Feiertagen und in der Hochsaison sind die Busse nach San José voll, kauf dein Ticket also früh (wenn möglich am Vortag) und sei rechtzeitig an der Haltestelle.',
+      'Bezahl in Colones und nimm kleine Scheine mit. Große Taschen kommen in den Gepäckraum unter dem Bus. Pass, Handy und Geld behältst du bei dir.',
+    ],
+    stayRecommendationTitle: 'Wo du vor einem frühen Bus übernachtest',
+    arrivalHeading: 'Ankunft in San José',
+    arrivalParagraphs: [
+      'Der Bus endet an der Gran Terminal del Caribe, im Norden der Innenstadt von San José. Draußen stehen Taxis, und Uber funktioniert dort auch. Wenn du ein Taxi auf der Straße nimmst, wähle ein offizielles rotes und bitte den Fahrer, das Taxameter einzuschalten, das die Costa Ricaner „maría“ nennen.',
+    ],
+    flightHeading: 'Einen Flug ab SJO erreichen',
+    flightParagraphs: [
+      'Der internationale Flughafen Juan Santamaría (SJO) liegt in Alajuela, etwa 20 km nordwestlich des Busbahnhofs. Mit Taxi oder Uber dauert die Fahrt 30 bis 60 Minuten, im Berufsverkehr am Nachmittag länger.',
+      'Mit dem 3:00-Uhr-Bus solltest du gegen 8 oder 9 Uhr am Flughafen sein, das passt für Flüge ab etwa Mittag. Der 5:30-Uhr-Bus taugt eigentlich nur für einen Flug ab dem Nachmittag. Für einen Flug am Vormittag fahr am Vortag nach San José und übernachte in Flughafennähe, oder buch einen Privattransfer, der mitten in der Nacht in Puerto Viejo losfährt und dich am Terminal absetzt.',
+    ],
+    fasterHeading: 'Privattransfer oder Flug',
+    fasterParagraphs: [
+      'Ein Privattransfer holt dich an deiner Tür in Puerto Viejo ab und bringt dich überallhin in San José, auch zum Flughafen. Er kostet US$300 pro Fahrzeug (bis zu vier Personen), dauert etwa 4,5 Stunden und fährt zu der Uhrzeit los, die du wählst. Das ist vor einem frühen Flug der Hauptgrund dafür.',
+      'Sansa fliegt außerdem zwischen Limón, etwa eine Stunde nördlich von Puerto Viejo, und San José. Der Flug dauert rund 45 Minuten.',
+    ],
+    tipsHeading: 'Tipps für die Fahrt',
+    tipsItems: [
+      'Nimm Wasser, einen Snack und etwas Warmes zum Anziehen mit. Die Straße führt durch die Berge des Braulio Carrillo, und dort oben wird es kühler.',
+      'Für den 3:00-Uhr-Bus warte direkt an der Haltestelle. So machen wir es auch, und um diese Uhrzeit warten dort immer noch andere Leute. Geh möglichst nicht allein hin.',
+      'Behalte Wertsachen bei dir, nicht in der Gepäckablage oder im Gepäckraum.',
+      'Nach starkem Regen sperren Erdrutsche manchmal die Route 32, und die Busse verspäten sich oder fahren einen Umweg. Plane an Regentagen mehr Zeit ein.',
+      'An Sonn- und Feiertagen prüf die Zeiten bei MEPE, bevor du losgehst.',
+    ],
+    faqHeading: 'Bus von Puerto Viejo nach San José: häufige Fragen',
+    faqItems: [
+      { q: 'Wann fährt der erste Bus von Puerto Viejo nach San José?', a: 'Der erste direkte MEPE-Bus fährt um 3:00 Uhr in Puerto Viejo ab. Danach kommen die Busse um 5:30, um 8:00 (nur am Wochenende) und um 9:00 Uhr.' },
+      { q: 'Wie lange dauert die Busfahrt von Puerto Viejo nach San José?', a: 'Etwa 4 bis 5 Stunden. Verkehr und Baustellen auf der Route 32 können sie verlängern.' },
+      { q: 'Was kostet der Bus von Puerto Viejo nach San José?', a: 'Etwa US$11 bis US$13 pro Strecke. Du zahlst in Colones am MEPE-Schalter.' },
+      { q: 'Fährt der Bus zum Flughafen von San José (SJO)?', a: 'Nein. Er hält am Karibik-Busbahnhof in der Innenstadt von San José, und von dort sind es 30 bis 60 Minuten mit Taxi oder Uber zum Flughafen.' },
+      { q: 'Muss ich das Ticket vorher kaufen?', a: 'Am Wochenende, an Feiertagen und in der Hochsaison ja: Die Busse nach San José sind voll. Kauf es am MEPE-Schalter an der Haltestelle in Puerto Viejo.' },
+      { q: 'Hält der Bus in Cahuita?', a: 'Ja. Er hält etwa eine halbe Stunde nach der Abfahrt in Puerto Viejo in Cahuita, du kannst also auch dort einsteigen.' },
+    ],
+    contactHeading: 'Eine Uhrzeit bei MEPE nachfragen',
+    contactIntro: 'MEPE beantwortet Fragen zu den Zeiten per WhatsApp:',
+  },
+  fr: {
+    seoTitle: 'Bus Puerto Viejo–San José {{YEAR}} : horaires MEPE, billets, prix',
+    heading: 'De Puerto Viejo à San José en bus (horaires {{YEAR}})',
+    seoDescription:
+      'Bus MEPE de Puerto Viejo à San José : départs à 3 h, 5 h 30, 9 h, 12 h et 16 h, plus 8 h le week-end. Où acheter le billet et comment rejoindre l’aéroport SJO.',
+    heroAlt: 'Bus MEPE garés à la gare routière de Sixaola, province de Limón, Costa Rica',
+    photoCredit: <>Photo de <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'Horaires vérifiés :',
+    introParagraphs: [
+      'Le bus direct MEPE est la façon la moins chère de rentrer de Puerto Viejo à San José. Il part du centre du village cinq fois par jour (six le week-end), s’arrête à Cahuita et met environ 4 à 5 heures pour arriver au terminal des Caraïbes à San José.',
+      'Il ne va pas à l’aéroport. Si vous avez un vol à prendre, lisez la partie sur les vols avant de choisir votre bus.',
+    ],
+    quickFactsHeading: 'Le bus en bref',
+    quickFacts: [
+      ['Départs de Puerto Viejo', '3 h, 5 h 30, 9 h, 12 h et 16 h. Le samedi et le dimanche, il y a aussi un bus à 8 h.'],
+      ['Durée du trajet', 'Environ 4 à 5 heures, plus avec la circulation ou des travaux sur la Route 32'],
+      ['Prix', 'Environ 11 à 13 US$ l’aller simple, payé en colones'],
+      ['Arrêts', 'Cahuita, puis la Gran Terminal del Caribe à San José'],
+      ['Billets', 'Au guichet MEPE à côté de l’arrêt de bus de Puerto Viejo'],
+      ['Aéroport SJO', 'Le bus n’y va pas. Depuis le terminal, comptez 30 à 60 minutes en taxi ou en Uber.'],
+    ],
+    timetableHeading: 'Horaires Puerto Viejo ↔ San José',
+    timetableIntro: 'Des bus directs MEPE circulent tous les jours dans les deux sens. Le bus de 8 h au départ de Puerto Viejo ne circule que le week-end.',
+    tableRouteHeader: 'Trajet',
+    tableDepartureHeader: 'Heures de départ',
+    dayLabelFriSat: '(ven et sam)',
+    dayLabelSatSun: '(week-end)',
+    timetableNote: 'Les horaires changent autour des jours fériés. Si votre correspondance est serrée, demandez à MEPE sur WhatsApp avant de partir (le numéro est en bas de cette page).',
+    stopHeading: 'Où prendre le bus et acheter votre billet',
+    stopParagraphs: [
+      'Le bus pour San José part du centre de Puerto Viejo, près du terrain de basket et du glacier Deleite. Il y a deux arrêts à quelques pas l’un de l’autre : le plus grand est celui de San José, le plus petit celui de Limón.',
+      'Les billets se vendent au guichet MEPE à côté de l’arrêt. Le week-end, les jours fériés et en haute saison, les bus pour San José sont pleins : achetez le vôtre tôt (la veille si possible) et arrivez à l’arrêt en avance.',
+      'Payez en colones et prévoyez des petites coupures. Les gros bagages vont dans la soute sous le bus. Gardez votre passeport, votre téléphone et votre argent sur vous.',
+    ],
+    stayRecommendationTitle: 'Où dormir avant un bus matinal',
+    arrivalHeading: 'L’arrivée à San José',
+    arrivalParagraphs: [
+      'Le bus termine son trajet à la Gran Terminal del Caribe, au nord du centre de San José. Il y a des taxis devant, et Uber fonctionne aussi. Si vous prenez un taxi dans la rue, choisissez un taxi rouge officiel et demandez au chauffeur d’allumer le compteur, que les Costaricains appellent la « maría ».',
+    ],
+    flightHeading: 'Prendre un vol à SJO',
+    flightParagraphs: [
+      'L’aéroport international Juan Santamaría (SJO) se trouve à Alajuela, à environ 20 km au nord-ouest du terminal. En taxi ou en Uber, comptez 30 à 60 minutes, davantage à l’heure de pointe de l’après-midi.',
+      'Avec le bus de 3 h, vous devriez arriver à l’aéroport vers 8 h ou 9 h, ce qui convient pour des vols à partir de midi environ. Le bus de 5 h 30 ne marche vraiment que pour un vol en milieu d’après-midi ou plus tard. Pour un vol le matin, allez à San José la veille et dormez près de l’aéroport, ou réservez un transfert privé qui part de Puerto Viejo en pleine nuit et vous dépose au terminal.',
+    ],
+    fasterHeading: 'Transfert privé ou avion',
+    fasterParagraphs: [
+      'Un transfert privé vient vous chercher à votre porte à Puerto Viejo et vous emmène n’importe où à San José, aéroport compris. Il coûte 300 US$ par véhicule (jusqu’à quatre personnes), met environ 4 h 30 et part à l’heure que vous choisissez, ce qui est la principale raison d’en prendre un avant un vol matinal.',
+      'Sansa vole aussi entre Limón, à environ une heure au nord de Puerto Viejo, et San José. Le vol dure environ 45 minutes.',
+    ],
+    tipsHeading: 'Conseils pour le trajet',
+    tipsItems: [
+      'Prenez de l’eau, un en-cas et quelque chose de chaud. La route monte dans les montagnes du Braulio Carrillo, et il fait plus frais là-haut.',
+      'Pour le bus de 3 h, attendez juste à l’arrêt. C’est ce que nous faisons, et il y a toujours d’autres personnes qui attendent à cette heure-là. Évitez d’y aller seul.',
+      'Gardez vos objets de valeur sur vous, pas dans le porte-bagages ni dans la soute.',
+      'Après de fortes pluies, des glissements de terrain ferment parfois la Route 32 et les bus prennent du retard ou font un détour. Prévoyez plus de temps les jours de pluie.',
+      'Les dimanches et jours fériés, vérifiez les horaires auprès de MEPE avant de partir.',
+    ],
+    faqHeading: 'Bus de Puerto Viejo à San José : questions fréquentes',
+    faqItems: [
+      { q: 'À quelle heure part le premier bus de Puerto Viejo pour San José ?', a: 'Le premier bus direct MEPE part de Puerto Viejo à 3 h. Viennent ensuite ceux de 5 h 30, de 8 h (le week-end seulement) et de 9 h.' },
+      { q: 'Combien de temps dure le trajet en bus de Puerto Viejo à San José ?', a: 'Environ 4 à 5 heures. La circulation et les travaux sur la Route 32 peuvent l’allonger.' },
+      { q: 'Combien coûte le bus de Puerto Viejo à San José ?', a: 'Environ 11 à 13 US$ l’aller simple. Vous payez en colones au guichet MEPE.' },
+      { q: 'Le bus va-t-il à l’aéroport de San José (SJO) ?', a: 'Non. Il s’arrête au terminal des Caraïbes, dans le centre de San José, et l’aéroport est à 30 à 60 minutes de là en taxi ou en Uber.' },
+      { q: 'Faut-il acheter le billet à l’avance ?', a: 'Le week-end, les jours fériés et en haute saison, oui : les bus pour San José sont pleins. Achetez-le au guichet MEPE près de l’arrêt à Puerto Viejo.' },
+      { q: 'Le bus s’arrête-t-il à Cahuita ?', a: 'Oui. Il s’arrête à Cahuita environ une demi-heure après avoir quitté Puerto Viejo, vous pouvez donc aussi monter là.' },
+    ],
+    contactHeading: 'Vérifier un horaire auprès de MEPE',
+    contactIntro: 'MEPE répond aux questions sur les horaires par WhatsApp :',
+  },
+  it: {
+    seoTitle: 'Bus Puerto Viejo–San José {{YEAR}}: orari MEPE, biglietti, prezzo',
+    heading: 'Da Puerto Viejo a San José in bus (orari {{YEAR}})',
+    seoDescription:
+      'Bus MEPE da Puerto Viejo a San José alle 3:00, 5:30, 9:00, 12:00 e 16:00, più le 8:00 nel weekend. Dove comprare il biglietto e come arrivare all’aeroporto SJO.',
+    heroAlt: 'Bus MEPE parcheggiati alla stazione degli autobus di Sixaola, provincia di Limón, Costa Rica',
+    photoCredit: <>Foto di <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'Orari verificati:',
+    introParagraphs: [
+      'Il bus diretto MEPE è il modo più economico per tornare a San José da Puerto Viejo. Parte dal centro del paese cinque volte al giorno (sei nel weekend), ferma a Cahuita e impiega circa 4-5 ore per arrivare al terminal dei Caraibi a San José.',
+      'Non va all’aeroporto. Se devi prendere un volo, leggi la parte sui voli prima di scegliere il bus.',
+    ],
+    quickFactsHeading: 'Il bus in breve',
+    quickFacts: [
+      ['Partenze da Puerto Viejo', '3:00, 5:30, 9:00, 12:00 e 16:00. Il sabato e la domenica c’è anche un bus alle 8:00.'],
+      ['Durata', 'Circa 4-5 ore, di più con traffico o lavori sulla Ruta 32'],
+      ['Prezzo', 'Circa US$11-13 a tratta, da pagare in colones'],
+      ['Fermate', 'Cahuita, poi la Gran Terminal del Caribe a San José'],
+      ['Biglietti', 'Alla biglietteria MEPE accanto alla fermata di Puerto Viejo'],
+      ['Aeroporto SJO', 'Il bus non ci arriva. Dal terminal sono 30-60 minuti in taxi o Uber.'],
+    ],
+    timetableHeading: 'Orari Puerto Viejo ↔ San José',
+    timetableIntro: 'I bus diretti MEPE viaggiano ogni giorno in entrambe le direzioni. Il bus delle 8:00 da Puerto Viejo parte solo nel weekend.',
+    tableRouteHeader: 'Tratta',
+    tableDepartureHeader: 'Orari di partenza',
+    dayLabelFriSat: '(ven e sab)',
+    dayLabelSatSun: '(weekend)',
+    timetableNote: 'Gli orari cambiano in prossimità dei giorni festivi. Se hai una coincidenza stretta, chiedi a MEPE su WhatsApp prima di partire (il numero è in fondo a questa pagina).',
+    stopHeading: 'Dove prendere il bus e comprare il biglietto',
+    stopParagraphs: [
+      'Il bus per San José parte dal centro di Puerto Viejo, accanto al campo da basket e alla gelateria Deleite. Ci sono due fermate a pochi passi l’una dall’altra: la più grande è quella per San José, la più piccola quella per Limón.',
+      'I biglietti si comprano alla biglietteria MEPE accanto alla fermata. Nel weekend, nei giorni festivi e in alta stagione i bus per San José si riempiono, quindi compra il tuo per tempo (il giorno prima, se puoi) e arriva alla fermata con un po’ di anticipo.',
+      'Paga in colones e porta banconote piccole. Le borse grandi vanno nel bagagliaio sotto il bus. Passaporto, telefono e soldi tienili con te.',
+    ],
+    stayRecommendationTitle: 'Dove dormire prima di un bus all’alba',
+    arrivalHeading: 'L’arrivo a San José',
+    arrivalParagraphs: [
+      'Il bus arriva alla Gran Terminal del Caribe, nella parte nord del centro di San José. Fuori ci sono i taxi, e funziona anche Uber. Se prendi un taxi per strada, scegline uno rosso ufficiale e chiedi all’autista di accendere il tassametro, che in Costa Rica chiamano «maría».',
+    ],
+    flightHeading: 'Se hai un volo da SJO',
+    flightParagraphs: [
+      'L’aeroporto internazionale Juan Santamaría (SJO) è ad Alajuela, circa 20 km a nord-ovest del terminal. In taxi o Uber ci vogliono 30-60 minuti, di più nell’ora di punta del pomeriggio.',
+      'Con il bus delle 3:00 dovresti arrivare in aeroporto verso le 8 o le 9, il che va bene per voli da circa mezzogiorno in poi. Quello delle 5:30 funziona solo per un volo dal primo pomeriggio in avanti. Per un volo di mattina, vai a San José il giorno prima e dormi vicino all’aeroporto, oppure prenota un transfer privato che parta da Puerto Viejo nel cuore della notte e ti lasci al terminal.',
+    ],
+    fasterHeading: 'Transfer privato o volo',
+    fasterParagraphs: [
+      'Un transfer privato ti viene a prendere alla porta a Puerto Viejo e ti porta ovunque a San José, aeroporto compreso. Costa US$300 a veicolo (fino a quattro persone), impiega circa 4 ore e mezza e parte all’ora che scegli tu, che è il motivo principale per prenderlo prima di un volo presto.',
+      'Sansa vola anche tra Limón, circa un’ora a nord di Puerto Viejo, e San José. Il volo dura circa 45 minuti.',
+    ],
+    tipsHeading: 'Consigli per il viaggio',
+    tipsItems: [
+      'Porta acqua, uno spuntino e qualcosa di caldo da mettere. La strada sale tra le montagne del Braulio Carrillo, e lassù fa più fresco.',
+      'Per il bus delle 3:00, aspetta proprio alla fermata. Lo facciamo anche noi, e a quell’ora c’è sempre altra gente che aspetta. Cerca di non andarci da solo.',
+      'Tieni gli oggetti di valore con te, non nella cappelliera o nel bagagliaio.',
+      'Dopo piogge forti, a volte le frane chiudono la Ruta 32 e i bus arrivano in ritardo o fanno una deviazione. Nei giorni di pioggia tieniti del tempo in più.',
+      'La domenica e nei giorni festivi, controlla gli orari con MEPE prima di partire.',
+    ],
+    faqHeading: 'Bus da Puerto Viejo a San José: domande frequenti',
+    faqItems: [
+      { q: 'A che ora parte il primo bus da Puerto Viejo per San José?', a: 'Il primo bus diretto MEPE parte da Puerto Viejo alle 3:00. Poi ci sono quelli delle 5:30, delle 8:00 (solo nel weekend) e delle 9:00.' },
+      { q: 'Quanto dura il viaggio in bus da Puerto Viejo a San José?', a: 'Circa 4-5 ore. Traffico e lavori sulla Ruta 32 possono allungarlo.' },
+      { q: 'Quanto costa il bus da Puerto Viejo a San José?', a: 'Circa US$11-13 a tratta. Si paga in colones alla biglietteria MEPE.' },
+      { q: 'Il bus arriva all’aeroporto di San José (SJO)?', a: 'No. Ferma al terminal dei Caraibi, nel centro di San José, e da lì l’aeroporto è a 30-60 minuti in taxi o Uber.' },
+      { q: 'Bisogna comprare il biglietto in anticipo?', a: 'Nel weekend, nei festivi e in alta stagione sì: i bus per San José si riempiono. Si compra alla biglietteria MEPE vicino alla fermata di Puerto Viejo.' },
+      { q: 'Il bus ferma a Cahuita?', a: 'Sì. Ferma a Cahuita circa mezz’ora dopo la partenza da Puerto Viejo, quindi puoi salire anche lì.' },
+    ],
+    contactHeading: 'Verificare un orario con MEPE',
+    contactIntro: 'MEPE risponde alle domande sugli orari su WhatsApp:',
+  },
+  pt: {
+    seoTitle: 'Ônibus Puerto Viejo–San José {{YEAR}}: horários MEPE e preço',
+    heading: 'De Puerto Viejo a San José de ônibus (horários {{YEAR}})',
+    seoDescription:
+      'Ônibus MEPE de Puerto Viejo a San José saem às 3h, 5h30, 9h, 12h e 16h, e às 8h nos fins de semana. Onde comprar a passagem e como chegar ao aeroporto SJO.',
+    heroAlt: 'Ônibus da MEPE estacionados na rodoviária de Sixaola, província de Limón, Costa Rica',
+    photoCredit: <>Foto de <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'Horários conferidos:',
+    introParagraphs: [
+      'O ônibus direto da MEPE é a forma mais barata de voltar de Puerto Viejo a San José. Ele sai do centro da vila cinco vezes por dia (seis nos fins de semana), para em Cahuita e leva cerca de 4 a 5 horas até o terminal do Caribe em San José.',
+      'Ele não vai ao aeroporto. Se você tem um voo para pegar, leia a parte sobre voos antes de escolher o ônibus.',
+    ],
+    quickFactsHeading: 'O ônibus em resumo',
+    quickFacts: [
+      ['Saídas de Puerto Viejo', '3h, 5h30, 9h, 12h e 16h. Aos sábados e domingos há também um ônibus às 8h.'],
+      ['Duração', 'Cerca de 4 a 5 horas, mais com trânsito ou obras na Rota 32'],
+      ['Preço', 'Cerca de US$11 a US$13 por trecho, pago em colones'],
+      ['Paradas', 'Cahuita, depois a Gran Terminal del Caribe em San José'],
+      ['Passagens', 'No guichê da MEPE ao lado do ponto de ônibus em Puerto Viejo'],
+      ['Aeroporto SJO', 'O ônibus não vai até lá. Do terminal são 30 a 60 minutos de táxi ou Uber.'],
+    ],
+    timetableHeading: 'Horários Puerto Viejo ↔ San José',
+    timetableIntro: 'Ônibus diretos da MEPE circulam nos dois sentidos todos os dias. O ônibus das 8h saindo de Puerto Viejo só circula nos fins de semana.',
+    tableRouteHeader: 'Trajeto',
+    tableDepartureHeader: 'Horários de saída',
+    dayLabelFriSat: '(sex e sáb)',
+    dayLabelSatSun: '(fins de semana)',
+    timetableNote: 'Os horários mudam perto de feriados. Se a sua conexão estiver apertada, pergunte à MEPE pelo WhatsApp antes de viajar (o número está no fim desta página).',
+    stopHeading: 'Onde pegar o ônibus e comprar a passagem',
+    stopParagraphs: [
+      'O ônibus para San José sai do centro de Puerto Viejo, ao lado da quadra de basquete e da sorveteria Deleite. Há dois pontos a poucos passos um do outro. O maior é o de San José e o menor, o de Limón.',
+      'As passagens são vendidas no guichê da MEPE ao lado do ponto. Nos fins de semana, feriados e na alta temporada os ônibus para San José lotam, então compre a sua cedo (na véspera, se puder) e chegue ao ponto com folga.',
+      'Pague em colones e leve notas pequenas. Malas grandes vão no bagageiro embaixo do ônibus. Passaporte, celular e dinheiro ficam com você.',
+    ],
+    stayRecommendationTitle: 'Onde ficar antes de um ônibus cedo',
+    arrivalHeading: 'Chegando a San José',
+    arrivalParagraphs: [
+      'O ônibus termina na Gran Terminal del Caribe, no lado norte do centro de San José. Há táxis do lado de fora, e o Uber também funciona ali. Se pegar um táxi na rua, escolha um vermelho oficial e peça ao motorista para ligar o taxímetro, que os costarriquenhos chamam de "maría".',
+    ],
+    flightHeading: 'Pegando um voo no SJO',
+    flightParagraphs: [
+      'O Aeroporto Internacional Juan Santamaría (SJO) fica em Alajuela, a cerca de 20 km a noroeste do terminal. De táxi ou Uber são 30 a 60 minutos, mais no horário de pico da tarde.',
+      'Com o ônibus das 3h você deve chegar ao aeroporto por volta das 8h ou 9h, o que serve para voos a partir do meio-dia, mais ou menos. O ônibus das 5h30 só funciona de verdade para um voo do meio da tarde em diante. Para um voo de manhã, vá para San José na véspera e durma perto do aeroporto, ou reserve um transfer privado que saia de Puerto Viejo de madrugada e deixe você no terminal.',
+    ],
+    fasterHeading: 'Transfer privado ou avião',
+    fasterParagraphs: [
+      'Um transfer privado busca você na porta em Puerto Viejo e leva a qualquer lugar de San José, inclusive o aeroporto. Custa US$300 por veículo (até quatro pessoas), leva cerca de 4,5 horas e sai no horário que você escolher, que é o principal motivo para pegá-lo antes de um voo cedo.',
+      'A Sansa também voa entre Limón, a cerca de uma hora ao norte de Puerto Viejo, e San José. O voo dura uns 45 minutos.',
+    ],
+    tipsHeading: 'Dicas para a viagem',
+    tipsItems: [
+      'Leve água, um lanche e um agasalho. A estrada sobe pelas montanhas do Braulio Carrillo, e lá em cima esfria.',
+      'Para o ônibus das 3h, espere bem no ponto. Nós fazemos assim, e nesse horário sempre tem mais gente esperando. Tente não ir sozinho.',
+      'Mantenha os objetos de valor com você, não no bagageiro de cima nem no de baixo.',
+      'Depois de chuvas fortes, deslizamentos às vezes fecham a Rota 32 e os ônibus atrasam ou fazem um desvio. Em dias de chuva, saia com mais tempo.',
+      'Aos domingos e feriados, confirme os horários com a MEPE antes de sair.',
+    ],
+    faqHeading: 'Ônibus de Puerto Viejo a San José: perguntas frequentes',
+    faqItems: [
+      { q: 'Que horas sai o primeiro ônibus de Puerto Viejo para San José?', a: 'O primeiro ônibus direto da MEPE sai de Puerto Viejo às 3h. Depois vêm o das 5h30, o das 8h (só nos fins de semana) e o das 9h.' },
+      { q: 'Quanto tempo dura a viagem de ônibus de Puerto Viejo a San José?', a: 'Cerca de 4 a 5 horas. Trânsito e obras na Rota 32 podem aumentar esse tempo.' },
+      { q: 'Quanto custa o ônibus de Puerto Viejo a San José?', a: 'Cerca de US$11 a US$13 por trecho. Você paga em colones no guichê da MEPE.' },
+      { q: 'O ônibus vai até o aeroporto de San José (SJO)?', a: 'Não. Ele para no terminal do Caribe, no centro de San José, e de lá o aeroporto fica a 30 a 60 minutos de táxi ou Uber.' },
+      { q: 'Preciso comprar a passagem com antecedência?', a: 'Nos fins de semana, feriados e na alta temporada, sim: os ônibus para San José lotam. Compre no guichê da MEPE ao lado do ponto em Puerto Viejo.' },
+      { q: 'O ônibus para em Cahuita?', a: 'Sim. Ele para em Cahuita cerca de meia hora depois de sair de Puerto Viejo, então você também pode embarcar lá.' },
+    ],
+    contactHeading: 'Confirmando um horário com a MEPE',
+    contactIntro: 'A MEPE responde dúvidas sobre horários pelo WhatsApp:',
+  },
+  he: {
+    seoTitle: 'אוטובוס מ-Puerto Viejo ל-San José {{YEAR}}: שעות MEPE ומחיר',
+    heading: 'מ-Puerto Viejo ל-San José באוטובוס (לוח זמנים {{YEAR}})',
+    seoDescription:
+      'אוטובוסי MEPE מ-Puerto Viejo ל-San José יוצאים ב-3:00, 5:30, 9:00, 12:00 ו-16:00, ובסופי שבוע גם ב-8:00. איפה קונים כרטיס ואיך מגיעים לשדה התעופה SJO.',
+    heroAlt: 'אוטובוסי MEPE חונים בתחנה המרכזית של Sixaola, מחוז Limón, קוסטה ריקה',
+    photoCredit: <>צילום: <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'השעות נבדקו:',
+    introParagraphs: [
+      'האוטובוס הישיר של MEPE הוא הדרך הזולה ביותר לחזור מ-Puerto Viejo ל-San José. הוא יוצא ממרכז העיירה חמש פעמים ביום (שש בסופי שבוע), עוצר ב-Cahuita ולוקח כ-4 עד 5 שעות עד תחנת האוטובוסים הקריבית ב-San José.',
+      'הוא לא מגיע לשדה התעופה. אם יש לכם טיסה, קראו את החלק על טיסות לפני שאתם בוחרים אוטובוס.',
+    ],
+    quickFactsHeading: 'האוטובוס במבט חטוף',
+    quickFacts: [
+      ['יציאות מ-Puerto Viejo', '3:00, 5:30, 9:00, 12:00 ו-16:00. בשבת ובראשון יש גם אוטובוס ב-8:00.'],
+      ['משך הנסיעה', 'כ-4 עד 5 שעות, יותר כשיש פקקים או עבודות בכביש 32'],
+      ['מחיר', 'כ-US$11 עד US$13 לכיוון, תשלום בקולונים'],
+      ['עצירות', 'Cahuita, ואחר כך Gran Terminal del Caribe ב-San José'],
+      ['כרטיסים', 'בקופה של MEPE ליד תחנת האוטובוס ב-Puerto Viejo'],
+      ['שדה התעופה SJO', 'האוטובוס לא מגיע לשם. מהתחנה זה 30 עד 60 דקות במונית או ב-Uber.'],
+    ],
+    timetableHeading: 'לוח זמנים Puerto Viejo ↔ San José',
+    timetableIntro: 'אוטובוסים ישירים של MEPE נוסעים בשני הכיוונים כל יום. האוטובוס של 8:00 מ-Puerto Viejo יוצא רק בסופי שבוע.',
+    tableRouteHeader: 'קו',
+    tableDepartureHeader: 'שעות יציאה',
+    dayLabelFriSat: '(שישי ושבת)',
+    dayLabelSatSun: '(סופי שבוע)',
+    timetableNote: 'השעות משתנות סביב חגים. אם החיבור שלכם צפוף, שאלו את MEPE בוואטסאפ לפני הנסיעה (המספר נמצא בתחתית העמוד).',
+    stopHeading: 'איפה עולים לאוטובוס וקונים כרטיס',
+    stopParagraphs: [
+      'האוטובוס ל-San José יוצא ממרכז Puerto Viejo, ליד מגרש הכדורסל וגלידריית Deleite. יש שם שתי תחנות במרחק כמה צעדים זו מזו: הגדולה היא של San José והקטנה של Limón.',
+      'הכרטיסים נמכרים בקופה של MEPE ליד התחנה. בסופי שבוע, בחגים ובעונה הגבוהה האוטובוסים ל-San José מתמלאים, אז קנו כרטיס מוקדם (יום קודם, אם אפשר) והגיעו לתחנה עם מרווח זמן.',
+      'שלמו בקולונים והביאו שטרות קטנים. תיקים גדולים נכנסים לתא המטען מתחת לאוטובוס. דרכון, טלפון וכסף נשארים אצלכם.',
+    ],
+    stayRecommendationTitle: 'איפה לישון לפני אוטובוס מוקדם',
+    arrivalHeading: 'ההגעה ל-San José',
+    arrivalParagraphs: [
+      'האוטובוס מסיים את דרכו ב-Gran Terminal del Caribe, בצד הצפוני של מרכז San José. בחוץ יש מוניות, וגם Uber עובד שם. אם אתם לוקחים מונית מהרחוב, בחרו מונית אדומה רשמית ובקשו מהנהג להפעיל את המונה, שהקוסטה ריקנים קוראים לו "maría".',
+    ],
+    flightHeading: 'להספיק טיסה מ-SJO',
+    flightParagraphs: [
+      'נמל התעופה הבינלאומי Juan Santamaría (SJO) נמצא ב-Alajuela, כ-20 ק"מ צפון-מערבית לתחנה. במונית או ב-Uber זה 30 עד 60 דקות, יותר בשעת העומס של אחר הצהריים.',
+      'עם האוטובוס של 3:00 אמורים להגיע לשדה בסביבות 8:00 או 9:00, וזה מתאים לטיסות מסביבות הצהריים. האוטובוס של 5:30 מתאים באמת רק לטיסה מאמצע אחר הצהריים ואילך. לטיסת בוקר, נסעו ל-San José יום קודם וישנו ליד שדה התעופה, או הזמינו הסעה פרטית שיוצאת מ-Puerto Viejo באמצע הלילה ומורידה אתכם בטרמינל.',
+    ],
+    fasterHeading: 'הסעה פרטית או טיסה',
+    fasterParagraphs: [
+      'הסעה פרטית אוספת אתכם מהדלת ב-Puerto Viejo ולוקחת לכל מקום ב-San José, כולל שדה התעופה. היא עולה US$300 לרכב (עד ארבעה אנשים), לוקחת כ-4.5 שעות ויוצאת בשעה שתבחרו, וזו הסיבה העיקרית לקחת אותה לפני טיסה מוקדמת.',
+      'Sansa טסה גם בין Limón, כשעה צפונית ל-Puerto Viejo, ל-San José. הטיסה לוקחת כ-45 דקות.',
+    ],
+    tipsHeading: 'טיפים לנסיעה',
+    tipsItems: [
+      'קחו מים, משהו לנשנש ומשהו חם ללבוש. הכביש מטפס בהרי Braulio Carrillo, ושם למעלה נהיה קריר יותר.',
+      'לאוטובוס של 3:00, חכו ממש בתחנה. אנחנו עושים את זה, ובשעה הזו תמיד יש עוד אנשים שמחכים שם. השתדלו לא ללכת לבד.',
+      'שמרו חפצי ערך אצלכם, לא בתא שמעל המושבים ולא בתא המטען.',
+      'אחרי גשמים כבדים, מפולות סוגרות לפעמים את כביש 32 והאוטובוסים מתעכבים או עוברים בדרך עוקפת. בימים גשומים צאו עם זמן נוסף.',
+      'בימי ראשון ובחגים, בדקו את השעות מול MEPE לפני שאתם יוצאים.',
+    ],
+    faqHeading: 'אוטובוס מ-Puerto Viejo ל-San José: שאלות נפוצות',
+    faqItems: [
+      { q: 'מתי יוצא האוטובוס הראשון מ-Puerto Viejo ל-San José?', a: 'האוטובוס הישיר הראשון של MEPE יוצא מ-Puerto Viejo ב-3:00. אחריו יוצאים האוטובוסים של 5:30, של 8:00 (רק בסופי שבוע) ושל 9:00.' },
+      { q: 'כמה זמן לוקחת הנסיעה באוטובוס מ-Puerto Viejo ל-San José?', a: 'כ-4 עד 5 שעות. פקקים ועבודות בכביש 32 יכולים להאריך אותה.' },
+      { q: 'כמה עולה האוטובוס מ-Puerto Viejo ל-San José?', a: 'כ-US$11 עד US$13 לכיוון. משלמים בקולונים בקופה של MEPE.' },
+      { q: 'האם האוטובוס מגיע לשדה התעופה של San José (SJO)?', a: 'לא. הוא עוצר בתחנה הקריבית במרכז San José, ומשם לשדה התעופה זה 30 עד 60 דקות במונית או ב-Uber.' },
+      { q: 'צריך לקנות כרטיס מראש?', a: 'בסופי שבוע, בחגים ובעונה הגבוהה, כן: האוטובוסים ל-San José מתמלאים. קונים אותו בקופה של MEPE ליד התחנה ב-Puerto Viejo.' },
+      { q: 'האם האוטובוס עוצר ב-Cahuita?', a: 'כן. הוא עוצר ב-Cahuita כחצי שעה אחרי היציאה מ-Puerto Viejo, כך שאפשר לעלות גם שם.' },
+    ],
+    contactHeading: 'לבדוק שעה מול MEPE',
+    contactIntro: 'MEPE עונים על שאלות לגבי שעות בוואטסאפ:',
+  },
+  hi: {
+    seoTitle: 'Puerto Viejo से San José बस {{YEAR}}: MEPE समय, टिकट, किराया',
+    heading: 'Puerto Viejo से San José बस से ({{YEAR}} टाइमटेबल)',
+    seoDescription:
+      'Puerto Viejo से San José की MEPE बसें सुबह 3, 5:30 और 9, दोपहर 12 और शाम 4 बजे चलती हैं, वीकेंड पर सुबह 8 बजे भी। टिकट कहाँ लें और SJO एयरपोर्ट कैसे पहुँचें।',
+    heroAlt: 'Sixaola, Limón प्रांत, कोस्टा रिका के बस स्टेशन पर खड़ी MEPE बसें',
+    photoCredit: <>फ़ोटो: <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'समय की जाँच:',
+    introParagraphs: [
+      'Puerto Viejo से San José लौटने का सबसे सस्ता तरीका MEPE की सीधी बस है। यह गाँव के बीच से दिन में पाँच बार (वीकेंड पर छह बार) निकलती है, Cahuita रुकती है और San José के कैरिबियन बस टर्मिनल तक पहुँचने में लगभग 4 से 5 घंटे लेती है।',
+      'यह एयरपोर्ट नहीं जाती। अगर आपको फ्लाइट पकड़नी है, तो बस चुनने से पहले फ्लाइट वाला हिस्सा पढ़ लें।',
+    ],
+    quickFactsHeading: 'एक नज़र में बस',
+    quickFacts: [
+      ['Puerto Viejo से रवानगी', 'सुबह 3:00, 5:30 और 9:00 बजे, दोपहर 12:00 और शाम 4:00 बजे। शनिवार और रविवार को सुबह 8:00 बजे भी एक बस चलती है।'],
+      ['सफ़र का समय', 'लगभग 4 से 5 घंटे, Route 32 पर ट्रैफ़िक या काम चल रहा हो तो ज़्यादा'],
+      ['किराया', 'एक तरफ़ लगभग US$11 से US$13, कोलोन में भुगतान'],
+      ['स्टॉप', 'Cahuita, फिर San José में Gran Terminal del Caribe'],
+      ['टिकट', 'Puerto Viejo में बस स्टॉप के पास MEPE बूथ पर'],
+      ['SJO एयरपोर्ट', 'बस वहाँ नहीं जाती। टर्मिनल से टैक्सी या Uber से 30 से 60 मिनट लगते हैं।'],
+    ],
+    timetableHeading: 'Puerto Viejo ↔ San José टाइमटेबल',
+    timetableIntro: 'MEPE की सीधी बसें हर दिन दोनों तरफ़ चलती हैं। Puerto Viejo से सुबह 8:00 बजे की बस सिर्फ़ वीकेंड पर चलती है।',
+    tableRouteHeader: 'रूट',
+    tableDepartureHeader: 'रवानगी का समय',
+    dayLabelFriSat: '(शुक्र और शनि)',
+    dayLabelSatSun: '(वीकेंड)',
+    timetableNote: 'सरकारी छुट्टियों के आसपास समय बदल जाते हैं। अगर आपका कनेक्शन तंग है, तो निकलने से पहले MEPE से WhatsApp पर पूछ लें (नंबर इस पेज के नीचे है)।',
+    stopHeading: 'बस कहाँ से पकड़ें और टिकट कहाँ खरीदें',
+    stopParagraphs: [
+      'San José की बस Puerto Viejo के बीच से, बास्केटबॉल कोर्ट और Deleite आइसक्रीम की दुकान के पास से निकलती है। वहाँ कुछ ही कदम की दूरी पर दो स्टॉप हैं। बड़ा वाला San José का है और छोटा वाला Limón का।',
+      'टिकट स्टॉप के पास MEPE बूथ पर मिलते हैं। वीकेंड, छुट्टियों और हाई सीज़न में San José की बसें भर जाती हैं, इसलिए अपना टिकट जल्दी ले लें (हो सके तो एक दिन पहले) और स्टॉप पर समय से पहले पहुँचें।',
+      'कोलोन में भुगतान करें और छोटे नोट साथ रखें। बड़े बैग बस के नीचे सामान वाले हिस्से में जाते हैं। पासपोर्ट, फ़ोन और पैसे अपने पास रखें।',
+    ],
+    stayRecommendationTitle: 'सुबह जल्दी की बस से पहले कहाँ ठहरें',
+    arrivalHeading: 'San José पहुँचना',
+    arrivalParagraphs: [
+      'बस San José डाउनटाउन के उत्तरी हिस्से में Gran Terminal del Caribe पर रुकती है। बाहर टैक्सियाँ मिलती हैं, और Uber भी चलता है। अगर आप सड़क से टैक्सी लेते हैं, तो आधिकारिक लाल टैक्सी ही लें और ड्राइवर से मीटर चालू करने को कहें, जिसे कोस्टा रिका के लोग "maría" कहते हैं।',
+    ],
+    flightHeading: 'SJO से फ्लाइट पकड़ना',
+    flightParagraphs: [
+      'Juan Santamaría अंतरराष्ट्रीय एयरपोर्ट (SJO), Alajuela में है, टर्मिनल से लगभग 20 किमी उत्तर-पश्चिम में। टैक्सी या Uber से 30 से 60 मिनट लगते हैं, दोपहर बाद के रश आवर में ज़्यादा।',
+      'सुबह 3:00 बजे की बस से आप लगभग सुबह 8 या 9 बजे तक एयरपोर्ट पहुँच जाएँगे, जो दोपहर के आसपास से जाने वाली फ्लाइट के लिए ठीक है। सुबह 5:30 बजे की बस असल में सिर्फ़ दोपहर बाद या उसके बाद की फ्लाइट के लिए काम करती है। सुबह की फ्लाइट के लिए, एक दिन पहले San José जाएँ और एयरपोर्ट के पास सोएँ, या ऐसा निजी ट्रांसफर बुक करें जो रात में ही Puerto Viejo से निकले और आपको टर्मिनल पर छोड़ दे।',
+    ],
+    fasterHeading: 'निजी ट्रांसफर या फ्लाइट',
+    fasterParagraphs: [
+      'निजी ट्रांसफर आपको Puerto Viejo में आपके दरवाज़े से लेता है और San José में कहीं भी, एयरपोर्ट समेत, छोड़ देता है। इसका खर्च प्रति गाड़ी US$300 है (चार लोगों तक), लगभग 4.5 घंटे लगते हैं, और यह आपके चुने हुए समय पर निकलता है, जो सुबह जल्दी की फ्लाइट से पहले इसे लेने की सबसे बड़ी वजह है।',
+      'Sansa भी Limón, जो Puerto Viejo से लगभग एक घंटा उत्तर में है, और San José के बीच उड़ान भरती है। फ्लाइट लगभग 45 मिनट की होती है।',
+    ],
+    tipsHeading: 'सफ़र के लिए सुझाव',
+    tipsItems: [
+      'पानी, कुछ खाने को और कोई गर्म कपड़ा साथ रखें। सड़क Braulio Carrillo के पहाड़ों से होकर ऊपर जाती है, और वहाँ ठंड बढ़ जाती है।',
+      'सुबह 3:00 बजे की बस के लिए स्टॉप पर ही इंतज़ार करें। हम भी ऐसा ही करते हैं, और उस समय वहाँ हमेशा कुछ और लोग इंतज़ार कर रहे होते हैं। कोशिश करें कि अकेले न जाएँ।',
+      'कीमती सामान अपने पास रखें, ऊपर वाले रैक या नीचे के सामान वाले हिस्से में नहीं।',
+      'भारी बारिश के बाद कभी-कभी भूस्खलन से Route 32 बंद हो जाता है और बसें देर से चलती हैं या दूसरे रास्ते से जाती हैं। बारिश के दिनों में ज़्यादा समय लेकर निकलें।',
+      'रविवार और सरकारी छुट्टियों पर निकलने से पहले MEPE से समय पक्का कर लें।',
+    ],
+    faqHeading: 'Puerto Viejo से San José बस: आम सवाल',
+    faqItems: [
+      { q: 'Puerto Viejo से San José की पहली बस कितने बजे चलती है?', a: 'MEPE की पहली सीधी बस Puerto Viejo से सुबह 3:00 बजे निकलती है। उसके बाद सुबह 5:30, 8:00 (सिर्फ़ वीकेंड पर) और 9:00 बजे की बसें हैं।' },
+      { q: 'Puerto Viejo से San José बस से कितना समय लगता है?', a: 'लगभग 4 से 5 घंटे। Route 32 पर ट्रैफ़िक और काम की वजह से ज़्यादा भी लग सकता है।' },
+      { q: 'Puerto Viejo से San José की बस का किराया कितना है?', a: 'एक तरफ़ लगभग US$11 से US$13। भुगतान MEPE बूथ पर कोलोन में होता है।' },
+      { q: 'क्या बस San José एयरपोर्ट (SJO) जाती है?', a: 'नहीं। यह San José डाउनटाउन के कैरिबियन टर्मिनल पर रुकती है, और वहाँ से एयरपोर्ट टैक्सी या Uber से 30 से 60 मिनट है।' },
+      { q: 'क्या टिकट पहले से खरीदना ज़रूरी है?', a: 'वीकेंड, छुट्टियों और हाई सीज़न में हाँ: San José की बसें भर जाती हैं। इसे Puerto Viejo में स्टॉप के पास MEPE बूथ से खरीदें।' },
+      { q: 'क्या बस Cahuita में रुकती है?', a: 'हाँ। यह Puerto Viejo से निकलने के लगभग आधे घंटे बाद Cahuita रुकती है, इसलिए आप वहाँ से भी चढ़ सकते हैं।' },
+    ],
+    contactHeading: 'MEPE से समय पक्का करना',
+    contactIntro: 'MEPE समय से जुड़े सवालों के जवाब WhatsApp पर देती है:',
+  },
+  nl: {
+    seoTitle: 'Bus Puerto Viejo–San José {{YEAR}}: MEPE-tijden, tickets, prijs',
+    heading: 'Met de bus van Puerto Viejo naar San José (dienstregeling {{YEAR}})',
+    seoDescription:
+      'MEPE-bussen van Puerto Viejo naar San José: 3:00, 5:30, 9:00, 12:00 en 16:00, in het weekend ook 8:00. Waar je een ticket koopt en hoe je bij SJO komt.',
+    heroAlt: 'MEPE-bussen geparkeerd op het busstation van Sixaola, provincie Limón, Costa Rica',
+    photoCredit: <>Foto van <a href={PV_SJ_PHOTO_CREDIT_LINK} target="_blank" rel="noopener noreferrer">hh oldman</a></>,
+    checkedLabel: 'Tijden gecontroleerd:',
+    introParagraphs: [
+      'De directe MEPE-bus is de goedkoopste manier om van Puerto Viejo terug te gaan naar San José. Hij vertrekt vijf keer per dag (zes keer in het weekend) vanuit het centrum van het dorp, stopt in Cahuita en doet er zo’n 4 tot 5 uur over tot de Caribische busterminal in San José.',
+      'Hij gaat niet naar de luchthaven. Moet je een vlucht halen, lees dan het stuk over vluchten voordat je een bus kiest.',
+    ],
+    quickFactsHeading: 'De bus in het kort',
+    quickFacts: [
+      ['Vertrek vanuit Puerto Viejo', '3:00, 5:30, 9:00, 12:00 en 16:00 uur. Op zaterdag en zondag rijdt er ook een bus om 8:00 uur.'],
+      ['Reistijd', 'Zo’n 4 tot 5 uur, langer bij verkeer of wegwerkzaamheden op Route 32'],
+      ['Prijs', 'Ongeveer US$11 tot US$13 enkele reis, te betalen in colones'],
+      ['Haltes', 'Cahuita, daarna de Gran Terminal del Caribe in San José'],
+      ['Tickets', 'Bij het MEPE-loket naast de bushalte in Puerto Viejo'],
+      ['Luchthaven SJO', 'De bus gaat er niet heen. Vanaf de terminal is het 30 tot 60 minuten met een taxi of Uber.'],
+    ],
+    timetableHeading: 'Dienstregeling Puerto Viejo ↔ San José',
+    timetableIntro: 'Directe MEPE-bussen rijden elke dag in beide richtingen. De bus van 8:00 uur vanuit Puerto Viejo rijdt alleen in het weekend.',
+    tableRouteHeader: 'Route',
+    tableDepartureHeader: 'Vertrektijden',
+    dayLabelFriSat: '(vr en za)',
+    dayLabelSatSun: '(weekend)',
+    timetableNote: 'Rond feestdagen veranderen de tijden. Is je aansluiting krap, vraag het dan voor vertrek via WhatsApp na bij MEPE (het nummer staat onderaan deze pagina).',
+    stopHeading: 'Waar je de bus neemt en je ticket koopt',
+    stopParagraphs: [
+      'De bus naar San José vertrekt in het centrum van Puerto Viejo, bij het basketbalveld en ijssalon Deleite. Er zijn twee haltes op een paar stappen van elkaar. De grotere is voor San José, de kleinere voor Limón.',
+      'Tickets worden verkocht bij het MEPE-loket naast de halte. In het weekend, op feestdagen en in het hoogseizoen zitten de bussen naar San José vol, dus koop je ticket op tijd (de dag ervoor als het kan) en wees ruim op tijd bij de halte.',
+      'Betaal in colones en neem kleine biljetten mee. Grote tassen gaan in het bagageruim onder de bus. Paspoort, telefoon en geld houd je bij je.',
+    ],
+    stayRecommendationTitle: 'Waar je verblijft voor een vroege bus',
+    arrivalHeading: 'Aankomst in San José',
+    arrivalParagraphs: [
+      'De bus eindigt bij de Gran Terminal del Caribe, aan de noordkant van het centrum van San José. Buiten staan taxi’s, en Uber werkt daar ook. Neem je een taxi op straat, kies dan een officiële rode en vraag de chauffeur de meter aan te zetten, die Costa Ricanen de "maría" noemen.',
+    ],
+    flightHeading: 'Een vlucht halen vanaf SJO',
+    flightParagraphs: [
+      'De internationale luchthaven Juan Santamaría (SJO) ligt in Alajuela, zo’n 20 km ten noordwesten van de terminal. Met een taxi of Uber ben je 30 tot 60 minuten onderweg, langer in de middagspits.',
+      'Met de bus van 3:00 uur ben je rond 8 of 9 uur op de luchthaven, en dat is prima voor vluchten vanaf ongeveer het middaguur. De bus van 5:30 uur werkt eigenlijk alleen voor een vlucht halverwege de middag of later. Heb je een ochtendvlucht, reis dan de dag ervoor naar San José en slaap bij de luchthaven, of boek een privétransfer die midden in de nacht uit Puerto Viejo vertrekt en je bij de terminal afzet.',
+    ],
+    fasterHeading: 'Privétransfer of vliegtuig',
+    fasterParagraphs: [
+      'Een privétransfer haalt je op bij je deur in Puerto Viejo en brengt je overal in San José, ook naar de luchthaven. Hij kost US$300 per auto (tot vier personen), duurt ongeveer 4,5 uur en vertrekt op het tijdstip dat jij kiest. Dat is de belangrijkste reden om er een te nemen voor een vroege vlucht.',
+      'Sansa vliegt ook tussen Limón, ongeveer een uur ten noorden van Puerto Viejo, en San José. De vlucht duurt zo’n 45 minuten.',
+    ],
+    tipsHeading: 'Tips voor de rit',
+    tipsItems: [
+      'Neem water, iets te eten en iets warms om aan te trekken mee. De weg klimt door de bergen van Braulio Carrillo, en daarboven wordt het koeler.',
+      'Wacht voor de bus van 3:00 uur gewoon bij de halte. Dat doen wij ook, en op dat uur staan er altijd andere mensen te wachten. Ga liever niet alleen.',
+      'Houd waardevolle spullen bij je, niet in het bagagerek of het bagageruim.',
+      'Na zware regen sluiten aardverschuivingen soms Route 32, en dan rijden de bussen met vertraging of via een omweg. Trek op regenachtige dagen extra tijd uit.',
+      'Check op zon- en feestdagen de tijden bij MEPE voordat je vertrekt.',
+    ],
+    faqHeading: 'Bus van Puerto Viejo naar San José: veelgestelde vragen',
+    faqItems: [
+      { q: 'Hoe laat vertrekt de eerste bus van Puerto Viejo naar San José?', a: 'De eerste directe MEPE-bus vertrekt om 3:00 uur uit Puerto Viejo. Daarna volgen de bussen van 5:30, 8:00 (alleen in het weekend) en 9:00 uur.' },
+      { q: 'Hoe lang duurt de busrit van Puerto Viejo naar San José?', a: 'Zo’n 4 tot 5 uur. Verkeer en wegwerkzaamheden op Route 32 kunnen dat verlengen.' },
+      { q: 'Wat kost de bus van Puerto Viejo naar San José?', a: 'Ongeveer US$11 tot US$13 enkele reis. Je betaalt in colones bij het MEPE-loket.' },
+      { q: 'Gaat de bus naar de luchthaven van San José (SJO)?', a: 'Nee. Hij stopt bij de Caribische terminal in het centrum van San José, en vandaar is de luchthaven 30 tot 60 minuten met een taxi of Uber.' },
+      { q: 'Moet ik mijn ticket van tevoren kopen?', a: 'In het weekend, op feestdagen en in het hoogseizoen wel: de bussen naar San José zitten vol. Koop het bij het MEPE-loket bij de halte in Puerto Viejo.' },
+      { q: 'Stopt de bus in Cahuita?', a: 'Ja. Hij stopt ongeveer een half uur na vertrek uit Puerto Viejo in Cahuita, dus je kunt daar ook instappen.' },
+    ],
+    contactHeading: 'Een tijd navragen bij MEPE',
+    contactIntro: 'MEPE beantwoordt vragen over tijden via WhatsApp:',
+  },
 };
 
 export function pvToSanJoseBusContent(locale: Locale): PvToSanJoseBusContent {
@@ -13869,6 +15273,237 @@ const privateTransfers: Partial<Record<Locale, PrivateTransfersContent>> = {
       { q: 'Somos más de cuatro. ¿Nos pueden llevar?', a: 'Elige el número de pasajeros en el formulario y envía el mensaje. Te cotizamos el viaje para tu grupo en el chat.' },
       { q: '¿Es más barato que el bus?', a: 'No. El bus directo de MEPE cuesta unos US$11 a US$13 por persona. El transfer es para cuando el tiempo importa: sale cuando quieras y va de puerta a puerta.' },
       { q: '¿Cómo reservo?', a: 'Con el formulario de esta página. Abre WhatsApp con tu viaje ya escrito; recibes el precio en el chat y reservas ahí.' },
+    ],
+  },
+  de: {
+    seoTitle: 'Privattransfer nach Puerto Viejo: San José (SJO) & Flughafen Limón',
+    seoDescription:
+      'Privattransfers zwischen Puerto Viejo, San José (inkl. SJO) und dem Flughafen Limón. US$300 ab San José für bis zu vier, ca. US$100 ab Limón. Angebot per WhatsApp.',
+    heading: 'Privattransfers von und nach Puerto Viejo',
+    introParagraphs: [
+      'Wir organisieren Privattransfers zwischen Puerto Viejo, San José (inklusive Flughafen) und dem Flughafen Limón. Das Auto ist nur für deine Gruppe da, holt dich an deiner Tür ab und fährt zu der Uhrzeit los, die du wählst.',
+      'Wähle im Formular unten Strecke, Datum und wie viele ihr seid. Es öffnet WhatsApp mit deiner Fahrt schon ausgeschrieben, und du bekommst den Preis im Chat, wo du auch direkt buchen kannst.',
+    ],
+    pricesHeading: 'Strecken und Preise',
+    tableRouteHeader: 'Strecke',
+    tablePriceHeader: 'Preis',
+    tableTimeHeader: 'Fahrzeit',
+    prices: [
+      ['San José oder Flughafen SJO ↔ Puerto Viejo', 'US$300 pro Fahrzeug, bis zu vier Personen', 'Etwa 4,5 Stunden'],
+      ['Flughafen Limón (LIO) ↔ Puerto Viejo', 'Etwa US$100', 'Etwa 1 Stunde'],
+      ['Flughafen Limón ↔ San José', 'Angebot anfragen', 'Angebot anfragen'],
+    ],
+    pricesNote: 'Mehr als vier Personen? Wähl die Anzahl im Formular, und wir machen dir ein Angebot für deine Gruppe.',
+    doorHeading: 'Von Tür zu Tür, zu deiner Zeit',
+    doorParagraphs: [
+      'Ab San José holt dich der Fahrer an deinem Hotel oder am Flughafen ab und bringt dich bis vor die Tür in Puerto Viejo. Auf dem Rückweg bestimmst du, wann es losgeht. Das ist der Hauptgrund, warum viele vor einem frühen Flug ab SJO lieber einen Transfer nehmen als den Bus um 3:00 Uhr morgens.',
+      'Am Flughafen Limón wartet der Fahrer bei deiner Landung auf dich und bringt dich direkt zu deiner Unterkunft.',
+    ],
+    guidesHeading: 'Andere Arten zu reisen',
+    faqHeading: 'Fragen zum Privattransfer',
+    faqItems: [
+      { q: 'Wie viel kostet ein Privattransfer von San José nach Puerto Viejo?', a: 'US$300 pro Fahrzeug, für bis zu vier Personen. Die Fahrt dauert etwa 4,5 Stunden, und du wirst überall in San José abgeholt, auch am Flughafen.' },
+      { q: 'Wie viel kostet ein Transfer vom Flughafen Limón nach Puerto Viejo?', a: 'Etwa US$100. Der Fahrer holt dich am Flughafen ab, und die Fahrt dauert ungefähr eine Stunde.' },
+      { q: 'Wir sind mehr als vier Personen. Könnt ihr uns trotzdem fahren?', a: 'Wähl die Anzahl der Fahrgäste im Formular und schick die Nachricht ab. Wir schicken dir im Chat ein Angebot für deine Gruppe.' },
+      { q: 'Ist das günstiger als der Bus?', a: 'Nein. Der direkte MEPE-Bus kostet etwa US$11 bis US$13 pro Person. Der Transfer ist für die Fälle, in denen Zeit zählt: Er fährt los, wann du willst, und bringt dich von Tür zu Tür.' },
+    ],
+  },
+  fr: {
+    seoTitle: 'Transfert privé à Puerto Viejo : San José (SJO) et aéroport de Limón',
+    seoDescription:
+      'Transferts privés entre Puerto Viejo, San José (SJO compris) et l’aéroport de Limón. US$300 depuis San José jusqu’à 4, environ US$100 depuis Limón. Devis sur WhatsApp.',
+    heading: 'Transferts privés depuis et vers Puerto Viejo',
+    introParagraphs: [
+      'Nous organisons des transferts privés entre Puerto Viejo, San José (aéroport compris) et l’aéroport de Limón. La voiture est rien que pour votre groupe, elle vient vous chercher à votre porte et part à l’heure que vous choisissez.',
+      'Choisissez l’itinéraire, la date et le nombre de voyageurs dans le formulaire ci-dessous. Il ouvre WhatsApp avec votre trajet déjà rédigé, et vous recevez le prix dans la conversation, où vous pouvez aussi réserver.',
+    ],
+    pricesHeading: 'Itinéraires et prix',
+    tableRouteHeader: 'Itinéraire',
+    tablePriceHeader: 'Prix',
+    tableTimeHeader: 'Durée du trajet',
+    prices: [
+      ['San José ou aéroport SJO ↔ Puerto Viejo', 'US$300 par véhicule, jusqu’à quatre personnes', 'Environ 4 h 30'],
+      ['Aéroport de Limón (LIO) ↔ Puerto Viejo', 'Environ US$100', 'Environ 1 heure'],
+      ['Aéroport de Limón ↔ San José', 'Sur devis', 'Sur devis'],
+    ],
+    pricesNote: 'Plus de quatre personnes ? Indiquez le nombre dans le formulaire, et nous vous ferons un devis pour votre groupe.',
+    doorHeading: 'De porte à porte, à votre heure',
+    doorParagraphs: [
+      'Depuis San José, le chauffeur vient vous chercher à votre hôtel ou à l’aéroport et vous dépose devant votre porte à Puerto Viejo. Au retour, c’est vous qui choisissez l’heure de départ. C’est la principale raison pour laquelle on prend un transfert avant un vol matinal depuis SJO plutôt que le bus de 3:00 du matin.',
+      'À l’aéroport de Limón, le chauffeur vous attend à l’atterrissage et vous conduit directement à votre logement.',
+    ],
+    guidesHeading: 'Autres façons de voyager',
+    faqHeading: 'Questions sur le transfert privé',
+    faqItems: [
+      { q: 'Combien coûte un transfert privé de San José à Puerto Viejo ?', a: 'US$300 par véhicule, jusqu’à quatre personnes. Le trajet dure environ 4 h 30, et le chauffeur vient vous chercher n’importe où à San José, aéroport compris.' },
+      { q: 'Combien coûte un transfert de l’aéroport de Limón à Puerto Viejo ?', a: 'Environ US$100. Le chauffeur vous attend à l’aéroport et le trajet dure environ une heure.' },
+      { q: 'Nous sommes plus de quatre. Pouvez-vous nous emmener ?', a: 'Indiquez le nombre de passagers dans le formulaire et envoyez le message. Nous vous ferons un devis pour votre groupe dans la conversation.' },
+      { q: 'Est-ce moins cher que le bus ?', a: 'Non. Le bus direct MEPE coûte environ US$11 à US$13 par personne. Le transfert, c’est pour quand le temps compte : il part quand vous voulez et va de porte à porte.' },
+    ],
+  },
+  it: {
+    seoTitle: 'Transfer privato per Puerto Viejo: San José (SJO) e aeroporto di Limón',
+    seoDescription:
+      'Transfer privati tra Puerto Viejo, San José (SJO incluso) e l’aeroporto di Limón. US$300 da San José fino a quattro persone, circa US$100 da Limón. Preventivo su WhatsApp.',
+    heading: 'Transfer privati da e per Puerto Viejo',
+    introParagraphs: [
+      'Organizziamo transfer privati tra Puerto Viejo, San José (aeroporto incluso) e l’aeroporto di Limón. L’auto è solo per il tuo gruppo, ti viene a prendere alla porta e parte all’ora che scegli tu.',
+      'Scegli nel modulo qui sotto il percorso, la data e quanti siete. Si apre WhatsApp con il tuo viaggio già scritto, e ricevi il prezzo in chat, dove puoi anche prenotare.',
+    ],
+    pricesHeading: 'Percorsi e prezzi',
+    tableRouteHeader: 'Percorso',
+    tablePriceHeader: 'Prezzo',
+    tableTimeHeader: 'Tempo di viaggio',
+    prices: [
+      ['San José o aeroporto SJO ↔ Puerto Viejo', 'US$300 a veicolo, fino a quattro persone', 'Circa 4,5 ore'],
+      ['Aeroporto di Limón (LIO) ↔ Puerto Viejo', 'Circa US$100', 'Circa 1 ora'],
+      ['Aeroporto di Limón ↔ San José', 'Chiedi un preventivo', 'Chiedi un preventivo'],
+    ],
+    pricesNote: 'Siete più di quattro? Scegli il numero nel modulo e ti facciamo un preventivo per il tuo gruppo.',
+    doorHeading: 'Porta a porta, all’ora che vuoi tu',
+    doorParagraphs: [
+      'Da San José, l’autista ti prende in hotel o in aeroporto e ti lascia davanti alla porta a Puerto Viejo. Al ritorno scegli tu quando partire, ed è il motivo principale per cui chi ha un volo presto da SJO prende un transfer invece del bus delle 3:00 di notte.',
+      'All’aeroporto di Limón l’autista ti aspetta all’atterraggio e ti porta direttamente al tuo alloggio.',
+    ],
+    guidesHeading: 'Altri modi per viaggiare',
+    faqHeading: 'Domande sul transfer privato',
+    faqItems: [
+      { q: 'Quanto costa un transfer privato da San José a Puerto Viejo?', a: 'US$300 a veicolo, fino a quattro persone. Ci vogliono circa 4,5 ore e ti viene a prendere ovunque a San José, aeroporto incluso.' },
+      { q: 'Quanto costa un transfer dall’aeroporto di Limón a Puerto Viejo?', a: 'Circa US$100. L’autista ti aspetta in aeroporto e il viaggio dura circa un’ora.' },
+      { q: 'Siamo più di quattro. Potete portarci?', a: 'Scegli il numero di passeggeri nel modulo e invia il messaggio. Ti mandiamo in chat un preventivo per il tuo gruppo.' },
+      { q: 'Costa meno del bus?', a: 'No. Il bus diretto MEPE costa circa US$11-13 a persona. Il transfer è per quando il tempo conta: parte quando vuoi e va porta a porta.' },
+    ],
+  },
+  pt: {
+    seoTitle: 'Transfer privado para Puerto Viejo: San José (SJO) e aeroporto de Limón',
+    seoDescription:
+      'Transfers privados entre Puerto Viejo, San José (SJO incluído) e o aeroporto de Limón. US$300 de San José para até quatro, cerca de US$100 de Limón. Cotação no WhatsApp.',
+    heading: 'Transfers privados de e para Puerto Viejo',
+    introParagraphs: [
+      'Organizamos transfers privados entre Puerto Viejo, San José (aeroporto incluído) e o aeroporto de Limón. O carro é só para o seu grupo, busca você na porta e sai no horário que você escolher.',
+      'Escolha no formulário abaixo a rota, a data e quantas pessoas vão viajar. Ele abre o WhatsApp com a sua viagem já escrita, e você recebe o preço no chat, onde também pode reservar.',
+    ],
+    pricesHeading: 'Rotas e preços',
+    tableRouteHeader: 'Rota',
+    tablePriceHeader: 'Preço',
+    tableTimeHeader: 'Tempo de viagem',
+    prices: [
+      ['San José ou aeroporto SJO ↔ Puerto Viejo', 'US$300 por veículo, até quatro pessoas', 'Cerca de 4,5 horas'],
+      ['Aeroporto de Limón (LIO) ↔ Puerto Viejo', 'Cerca de US$100', 'Cerca de 1 hora'],
+      ['Aeroporto de Limón ↔ San José', 'Peça uma cotação', 'Peça uma cotação'],
+    ],
+    pricesNote: 'Mais de quatro pessoas? Escolha o número no formulário e fazemos a cotação da viagem para o seu grupo.',
+    doorHeading: 'Porta a porta, no seu horário',
+    doorParagraphs: [
+      'Saindo de San José, o motorista busca você no hotel ou no aeroporto e deixa você na porta em Puerto Viejo. Na volta, você escolhe a hora de sair, e esse é o principal motivo para pegar um transfer antes de um voo cedo em SJO em vez do ônibus das 3:00 da manhã.',
+      'No aeroporto de Limón, o motorista espera você quando o avião pousa e leva você direto para a sua hospedagem.',
+    ],
+    guidesHeading: 'Outras formas de viajar',
+    faqHeading: 'Perguntas sobre o transfer privado',
+    faqItems: [
+      { q: 'Quanto custa um transfer privado de San José a Puerto Viejo?', a: 'US$300 por veículo, para até quatro pessoas. Leva cerca de 4,5 horas e busca você em qualquer lugar de San José, aeroporto incluído.' },
+      { q: 'Quanto custa um transfer do aeroporto de Limón a Puerto Viejo?', a: 'Cerca de US$100. O motorista espera você no aeroporto e a viagem leva cerca de uma hora.' },
+      { q: 'Somos mais de quatro. Vocês podem nos levar?', a: 'Escolha o número de passageiros no formulário e envie a mensagem. Fazemos a cotação da viagem para o seu grupo no chat.' },
+      { q: 'É mais barato que o ônibus?', a: 'Não. O ônibus direto da MEPE custa cerca de US$11 a US$13 por pessoa. O transfer é para quando o tempo importa: sai quando você quiser e vai de porta a porta.' },
+    ],
+  },
+  he: {
+    seoTitle: 'הסעה פרטית ל-Puerto Viejo: San José (SJO) ושדה התעופה של Limón',
+    seoDescription:
+      'הסעות פרטיות בין Puerto Viejo, San José (כולל SJO) ושדה התעופה של Limón. US$300 מ-San José לעד ארבעה, כ-US$100 מ-Limón. הצעת מחיר בוואטסאפ.',
+    heading: 'הסעות פרטיות אל Puerto Viejo וממנה',
+    introParagraphs: [
+      'אנחנו מארגנים הסעות פרטיות בין Puerto Viejo, San José (כולל שדה התעופה) ושדה התעופה של Limón. הרכב רק לקבוצה שלכם, אוסף אתכם מהדלת ויוצא בשעה שאתם בוחרים.',
+      'בחרו בטופס למטה את המסלול, התאריך וכמה אתם. הטופס פותח וואטסאפ עם פרטי הנסיעה כבר כתובים, ואת המחיר תקבלו בצ\'אט, שבו אפשר גם להזמין.',
+    ],
+    pricesHeading: 'מסלולים ומחירים',
+    tableRouteHeader: 'מסלול',
+    tablePriceHeader: 'מחיר',
+    tableTimeHeader: 'זמן נסיעה',
+    prices: [
+      ['San José או שדה התעופה SJO ↔ Puerto Viejo', 'US$300 לרכב, עד ארבעה אנשים', 'כ-4.5 שעות'],
+      ['שדה התעופה של Limón (LIO) ↔ Puerto Viejo', 'כ-US$100', 'כשעה'],
+      ['שדה התעופה של Limón ↔ San José', 'בקשו הצעת מחיר', 'בקשו הצעת מחיר'],
+    ],
+    pricesNote: 'יותר מארבעה אנשים? בחרו את המספר בטופס, ונשלח לכם הצעת מחיר לקבוצה שלכם.',
+    doorHeading: 'מדלת לדלת, בשעה שלכם',
+    doorParagraphs: [
+      'מ-San José הנהג אוסף אתכם מהמלון או משדה התעופה ומוריד אתכם בדלת ב-Puerto Viejo. בדרך חזרה אתם בוחרים מתי לצאת, וזו הסיבה העיקרית שאנשים לוקחים הסעה לפני טיסה מוקדמת מ-SJO במקום האוטובוס של 3:00 לפנות בוקר.',
+      'בשדה התעופה של Limón הנהג מחכה לכם כשאתם נוחתים ולוקח אתכם ישר למקום הלינה.',
+    ],
+    guidesHeading: 'דרכים אחרות לנסוע',
+    faqHeading: 'שאלות על הסעה פרטית',
+    faqItems: [
+      { q: 'כמה עולה הסעה פרטית מ-San José ל-Puerto Viejo?', a: 'US$300 לרכב, לעד ארבעה אנשים. הנסיעה לוקחת כ-4.5 שעות, והאיסוף הוא מכל מקום ב-San José, כולל שדה התעופה.' },
+      { q: 'כמה עולה הסעה משדה התעופה של Limón ל-Puerto Viejo?', a: 'כ-US$100. הנהג מחכה לכם בשדה התעופה, והנסיעה לוקחת בערך שעה.' },
+      { q: 'אנחנו יותר מארבעה. תוכלו להסיע אותנו?', a: 'בחרו בטופס את מספר הנוסעים ושלחו את ההודעה. נשלח לכם בצ\'אט הצעת מחיר לקבוצה שלכם.' },
+      { q: 'זה יותר זול מהאוטובוס?', a: 'לא. האוטובוס הישיר של MEPE עולה כ-US$11 עד US$13 לאדם. ההסעה מתאימה כשהזמן חשוב: היא יוצאת מתי שתרצו ומגיעה מדלת לדלת.' },
+    ],
+  },
+  hi: {
+    seoTitle: 'Puerto Viejo के लिए निजी ट्रांसफर: San José (SJO) और Limón एयरपोर्ट',
+    seoDescription:
+      'Puerto Viejo, San José (SJO सहित) और Limón एयरपोर्ट के बीच निजी ट्रांसफर। San José से चार लोगों तक US$300, Limón से लगभग US$100। WhatsApp पर कोटेशन लें।',
+    heading: 'Puerto Viejo से और Puerto Viejo तक निजी ट्रांसफर',
+    introParagraphs: [
+      'हम Puerto Viejo, San José (एयरपोर्ट सहित) और Limón एयरपोर्ट के बीच निजी ट्रांसफर की व्यवस्था करते हैं। गाड़ी सिर्फ आपके ग्रुप के लिए होती है, आपको आपके दरवाज़े से लेती है और आपके चुने हुए समय पर निकलती है।',
+      'नीचे दिए फ़ॉर्म में अपना रूट, तारीख और कितने लोग यात्रा कर रहे हैं, यह चुनें। इससे WhatsApp खुलता है जिसमें आपकी यात्रा पहले से लिखी होती है, और चैट में आपको कीमत मिल जाती है, जहाँ आप बुकिंग भी कर सकते हैं।',
+    ],
+    pricesHeading: 'रूट और कीमतें',
+    tableRouteHeader: 'रूट',
+    tablePriceHeader: 'कीमत',
+    tableTimeHeader: 'सफ़र का समय',
+    prices: [
+      ['San José या SJO एयरपोर्ट ↔ Puerto Viejo', 'प्रति वाहन US$300, चार लोगों तक', 'लगभग 4.5 घंटे'],
+      ['Limón एयरपोर्ट (LIO) ↔ Puerto Viejo', 'लगभग US$100', 'लगभग 1 घंटा'],
+      ['Limón एयरपोर्ट ↔ San José', 'कोटेशन माँगें', 'कोटेशन माँगें'],
+    ],
+    pricesNote: 'चार से ज़्यादा लोग हैं? फ़ॉर्म में संख्या चुनें, और हम आपके ग्रुप के लिए यात्रा का कोटेशन देंगे।',
+    doorHeading: 'दरवाज़े से दरवाज़े तक, आपके समय पर',
+    doorParagraphs: [
+      'San José से, ड्राइवर आपको आपके होटल या एयरपोर्ट से लेता है और Puerto Viejo में आपके दरवाज़े पर छोड़ता है। वापसी में आप तय करते हैं कि कब निकलना है, और SJO से सुबह की जल्दी वाली फ्लाइट से पहले लोग सुबह 3:00 बजे की बस की जगह ट्रांसफर इसी वजह से लेते हैं।',
+      'Limón एयरपोर्ट पर, आपके उतरते ही ड्राइवर आपका इंतज़ार कर रहा होता है और आपको सीधे आपके ठहरने की जगह तक ले जाता है।',
+    ],
+    guidesHeading: 'यात्रा के दूसरे तरीके',
+    faqHeading: 'निजी ट्रांसफर से जुड़े सवाल',
+    faqItems: [
+      { q: 'San José से Puerto Viejo तक निजी ट्रांसफर कितने का है?', a: 'प्रति वाहन US$300, चार लोगों तक के लिए। इसमें लगभग 4.5 घंटे लगते हैं और यह आपको San José में कहीं से भी ले सकता है, एयरपोर्ट सहित।' },
+      { q: 'Limón एयरपोर्ट से Puerto Viejo तक ट्रांसफर कितने का है?', a: 'लगभग US$100। ड्राइवर एयरपोर्ट पर आपका इंतज़ार करता है और सफ़र में लगभग एक घंटा लगता है।' },
+      { q: 'हम चार से ज़्यादा लोग हैं। क्या आप हमें ले जा सकते हैं?', a: 'फ़ॉर्म में यात्रियों की संख्या चुनें और मैसेज भेजें। हम चैट में आपके ग्रुप के लिए यात्रा का कोटेशन देंगे।' },
+      { q: 'क्या यह बस से सस्ता है?', a: 'नहीं। सीधी MEPE बस का किराया लगभग US$11 से US$13 प्रति व्यक्ति है। ट्रांसफर तब के लिए है जब समय मायने रखता है: यह आपके चाहे समय पर निकलता है और दरवाज़े से दरवाज़े तक जाता है।' },
+    ],
+  },
+  nl: {
+    seoTitle: 'Privétransfer naar Puerto Viejo: San José (SJO) en luchthaven Limón',
+    seoDescription:
+      'Privétransfers tussen Puerto Viejo, San José (inclusief SJO) en de luchthaven van Limón. US$300 vanaf San José voor max. vier, ca. US$100 vanaf Limón. Offerte via WhatsApp.',
+    heading: 'Privétransfers van en naar Puerto Viejo',
+    introParagraphs: [
+      'We regelen privétransfers tussen Puerto Viejo, San José (inclusief de luchthaven) en de luchthaven van Limón. De auto is alleen voor jouw groep, haalt je op bij de deur en vertrekt op het tijdstip dat jij kiest.',
+      'Kies in het formulier hieronder je route, datum en met hoeveel je reist. Het opent WhatsApp met je rit al uitgeschreven, en je krijgt de prijs in de chat, waar je ook kunt boeken.',
+    ],
+    pricesHeading: 'Routes en prijzen',
+    tableRouteHeader: 'Route',
+    tablePriceHeader: 'Prijs',
+    tableTimeHeader: 'Reistijd',
+    prices: [
+      ['San José of luchthaven SJO ↔ Puerto Viejo', 'US$300 per voertuig, tot vier personen', 'Ongeveer 4,5 uur'],
+      ['Luchthaven Limón (LIO) ↔ Puerto Viejo', 'Ongeveer US$100', 'Ongeveer 1 uur'],
+      ['Luchthaven Limón ↔ San José', 'Vraag een offerte', 'Vraag een offerte'],
+    ],
+    pricesNote: 'Met meer dan vier personen? Kies het aantal in het formulier, dan maken we een offerte voor je groep.',
+    doorHeading: 'Van deur tot deur, op jouw tijd',
+    doorParagraphs: [
+      'Vanuit San José haalt de chauffeur je op bij je hotel of op de luchthaven en zet je af voor je deur in Puerto Viejo. Op de terugweg kies jij wanneer je vertrekt. Dat is de belangrijkste reden dat mensen voor een vroege vlucht vanaf SJO een transfer nemen in plaats van de bus van 3:00 uur ’s nachts.',
+      'Op de luchthaven van Limón wacht de chauffeur op je als je landt en brengt je rechtstreeks naar je verblijf.',
+    ],
+    guidesHeading: 'Andere manieren om te reizen',
+    faqHeading: 'Vragen over de privétransfer',
+    faqItems: [
+      { q: 'Wat kost een privétransfer van San José naar Puerto Viejo?', a: 'US$300 per voertuig, voor maximaal vier personen. De rit duurt ongeveer 4,5 uur en je wordt overal in San José opgehaald, ook op de luchthaven.' },
+      { q: 'Wat kost een transfer van de luchthaven van Limón naar Puerto Viejo?', a: 'Ongeveer US$100. De chauffeur wacht op je op de luchthaven en de rit duurt ongeveer een uur.' },
+      { q: 'We zijn met meer dan vier. Kunnen jullie ons brengen?', a: 'Kies het aantal passagiers in het formulier en stuur het bericht. We sturen je in de chat een offerte voor je groep.' },
+      { q: 'Is het goedkoper dan de bus?', a: 'Nee. De directe bus van MEPE kost ongeveer US$11 tot US$13 per persoon. De transfer is voor als tijd belangrijk is: hij vertrekt wanneer jij wilt en gaat van deur tot deur.' },
     ],
   },
 };
@@ -14108,6 +15743,636 @@ const pacuareRafting: Partial<Record<Locale, TourGuideContent>> = {
       { name: 'Rafting de un día en el río Pacuare desde Puerto Viejo', description: 'Rafting clase III-IV en el río Pacuare con recogida en el Caribe Sur, desayuno, almuerzo, duchas y casilleros. Edad mínima 12 años.', price: 99 },
     ],
   },
+  de: {
+    seoTitle: 'Pacuare-Rafting ab Puerto Viejo: Tagestour, $99 + IVA',
+    seoDescription:
+      'Pacuare-Rafting als Tagestour ab Puerto Viejo, Cocles, Manzanillo oder Cahuita. Klasse III-IV, ab 12 Jahren, mit Frühstück und Mittagessen. Buchung per WhatsApp.',
+    heading: 'Rafting auf dem Pacuare ab Puerto Viejo, an einem Tag',
+    heroAlt: 'Der Pacuare zwischen bewaldeten Ufern in Costa Rica',
+    introParagraphs: [
+      'Der Pacuare fließt durch eine steile, bewaldete Schlucht auf der Karibikseite der Talamanca-Berge, und an ihn denken die meisten, wenn von Rafting in Costa Rica die Rede ist. Von der Südkaribik aus schaffst du ihn an einem einzigen Tag: Exploradores Outdoors holt dich vor Sonnenaufgang ab, fährt mit dir den Fluss hinunter und bringt dich am selben Tag zurück.',
+      'Wir buchen die Tour für dich per WhatsApp. Schick uns das Datum, wie viele ihr seid und wo ihr übernachtet, den Rest klären wir mit dem Veranstalter.',
+    ],
+    sections: [
+      {
+        heading: 'Abholzeiten an der Küste',
+        table: {
+          headers: ['Wo du übernachtest', 'Abholung'],
+          rows: [
+            ['Manzanillo', '5:20 Uhr'],
+            ['Cocles', '5:50 Uhr'],
+            ['Puerto Viejo', '6:00 Uhr'],
+            ['Cahuita', '6:30 Uhr'],
+          ],
+        },
+        after: ['Du übernachtest in Playa Chiquita oder Punta Uva, zwischen Cocles und Manzanillo? Schreib es in die Zeile für die Abholung, und wir bestätigen dir Uhrzeit und Treffpunkt zusammen mit der Buchung.'],
+      },
+      {
+        heading: 'So läuft der Tag ab',
+        items: [
+          'Frühe Abholung an der Küste, dann die Fahrt ins Landesinnere nach Siquirres.',
+          'Frühstück im Exploration Center von Exploradores Outdoors, eine Sicherheitseinweisung, und Helm, Schwimmweste und Paddel für alle.',
+          'Der Fluss: eine lange Folge von Stromschnellen der Klasse III und IV durch die Schlucht, dazwischen ruhigere Abschnitte, in denen du zum Wald hinaufschauen kannst.',
+          'Mittagessen, eine heiße Dusche und die trockenen Sachen aus deinem Schließfach, dann die Rückfahrt an die Küste.',
+        ],
+        after: ['Das dauert den ganzen Tag. Plane außer dem Abendessen nichts weiter ein.'],
+      },
+      {
+        heading: 'Wie wild ist der Pacuare?',
+        paragraphs: [
+          'Klasse III und IV heißt hohe Wellen, enge Kurven und Stufen, auf die der Guide das Boot genau ausrichten muss. Alle paddeln, und alle werden klatschnass. Ab und zu fällt jemand ins Wasser, und genau darauf bereitet dich die Sicherheitseinweisung vor.',
+          'Du musst vorher noch nie geraftet sein. Du musst aber mindestens 12 Jahre alt sein, einigermaßen fit, dich im Wasser wohlfühlen und kräftig paddeln, wenn der Guide es ansagt. Klingt das nach mehr, als deine Gruppe möchte, ist der Reventazón der sanftere Fluss.',
+        ],
+      },
+      {
+        heading: 'Wenn der Fluss zu hoch steht',
+        paragraphs: [
+          'Nach starkem Regen kann der Pacuare so weit ansteigen, dass Rafting nicht mehr sicher ist. An solchen Tagen verlegt Exploradores die Tour zum selben Preis auf den Reventazón, den Nachbarfluss. Der Veranstalter entscheidet das aus Sicherheitsgründen anhand des Wasserstands. Wenn dir der Pacuare viel bedeutet, plane also einen Puffertag ein.',
+        ],
+      },
+      {
+        heading: 'Preis und Leistungen',
+        items: [
+          '$99 pro Person, zuzüglich 13 % IVA.',
+          'Transport ab den oben genannten Abholpunkten und zurück.',
+          'Frühstück und Mittagessen.',
+          'Guides und die komplette Rafting-Ausrüstung.',
+          'Duschen und Schließfächer im Exploration Center in Siquirres.',
+        ],
+      },
+      {
+        heading: 'Was du mitbringen solltest',
+        items: [
+          'Badesachen unter schnell trocknender Kleidung.',
+          'Schuhe, die im Wasser am Fuß bleiben: Sportsandalen mit Fersenriemen oder alte Turnschuhe. Keine Flip-Flops.',
+          'Sonnencreme, und ein Brillenband, wenn du eine Brille trägst.',
+          'Komplette Wechselkleidung und ein Handtuch für nach dem Duschen.',
+          'Lass Handy und Wertsachen im Schließfach, außer du hast eine wasserdichte Hülle.',
+        ],
+      },
+    ],
+    bookingHeading: 'So funktioniert die Buchung',
+    bookingItems: [
+      'Tippe auf den Button deiner Tour. WhatsApp öffnet sich mit der Tour schon eingetragen und leeren Zeilen für Datum, Anzahl der Personen und Abholort. Füll sie aus und schick die Nachricht ab.',
+      'Wir prüfen das Datum mit Exploradores Outdoors und bestätigen dir Abholzeit und Abholort im Chat.',
+      'Du zahlst vorab über den sicheren Zahlungslink des Veranstalters. Er rechnet in Colones ab, deine Bank rechnet den Dollarpreis also zu ihrem eigenen Kurs um.',
+      'Die Preise gelten pro Person, dazu kommt die costa-ricanische Mehrwertsteuer IVA von 13 %.',
+      'Du kannst bis 12 Stunden vor der Tour stornieren. Die Bank- und Buchungsgebühr von 4,5 % wird nicht erstattet.',
+    ],
+    faqHeading: 'Fragen zum Rafting auf dem Pacuare',
+    faqItems: [
+      { q: 'Kann ich den Pacuare als Tagesausflug ab Puerto Viejo raften?', a: 'Ja. Exploradores Outdoors holt dich in Puerto Viejo gegen 6:00 Uhr ab (Manzanillo 5:20, Cocles 5:50, Cahuita 6:30) und bringt dich am selben Tag zurück, Frühstück und Mittagessen inklusive.' },
+      { q: 'Was kostet Rafting auf dem Pacuare?', a: '$99 pro Person plus 13 % IVA. Du zahlst vorab über den sicheren Link des Veranstalters, der in Colones abrechnet.' },
+      { q: 'Wie alt muss man mindestens sein?', a: '12 Jahre. Mit jüngeren Kindern ist der Reventazón die sanftere Wahl; nenn uns ihr Alter, und wir prüfen, auf welchem Abschnitt sie mitfahren können.' },
+      { q: 'Brauche ich Rafting-Erfahrung?', a: 'Nein. Die Stromschnellen sind Klasse III und IV, du solltest also fit sein und dich im Wasser wohlfühlen, aber die Guides bringen dir am Tag selbst alles Nötige bei.' },
+      { q: 'Was passiert, wenn der Fluss zu hoch steht?', a: 'Der Veranstalter verlegt die Tour zum selben Preis auf den Reventazón. Regen allein ist kein Grund für eine Absage; nass wirst du sowieso.' },
+      { q: 'Kann ich stornieren?', a: 'Ja, bis 12 Stunden vor der Tour. Die Bank- und Buchungsgebühr von 4,5 % wird nicht erstattet.' },
+    ],
+    guidesHeading: 'Weiter planen',
+    trips: [
+      { name: 'Rafting-Tagestour auf dem Pacuare ab Puerto Viejo', description: 'Rafting der Klasse III-IV auf dem Pacuare mit Abholung an der Südkaribikküste, Frühstück, Mittagessen, Duschen und Schließfächern. Mindestalter 12 Jahre.', price: 99 },
+    ],
+  },
+  fr: {
+    seoTitle: 'Rafting sur le Pacuare depuis Puerto Viejo : 1 jour, $99 + IVA',
+    seoDescription:
+      'Le Pacuare en rafting à la journée depuis Puerto Viejo, Cocles, Manzanillo ou Cahuita. Classe III-IV, dès 12 ans, repas inclus. Réservez sur WhatsApp.',
+    heading: 'Rafting sur le Pacuare depuis Puerto Viejo, en une journée',
+    heroAlt: 'Le Pacuare entre des rives boisées au Costa Rica',
+    introParagraphs: [
+      'Le Pacuare coule dans un canyon escarpé et boisé, sur le versant caraïbe de la cordillère de Talamanca, et c’est à lui que pensent la plupart des gens quand on parle de rafting au Costa Rica. Vous pouvez le descendre en une seule journée depuis la Caraïbe Sud : Exploradores Outdoors vient vous chercher avant le lever du soleil, vous emmène sur la rivière et vous ramène le jour même.',
+      'Nous le réservons pour vous sur WhatsApp. Envoyez-nous la date, le nombre de participants et l’endroit où vous logez, et nous organisons le reste avec l’opérateur.',
+    ],
+    sections: [
+      {
+        heading: 'Horaires de prise en charge sur la côte',
+        table: {
+          headers: ['Où vous logez', 'Prise en charge'],
+          rows: [
+            ['Manzanillo', '5 h 20'],
+            ['Cocles', '5 h 50'],
+            ['Puerto Viejo', '6 h 00'],
+            ['Cahuita', '6 h 30'],
+          ],
+        },
+        after: ['Vous logez à Playa Chiquita ou Punta Uva, entre Cocles et Manzanillo ? Indiquez-le sur la ligne de prise en charge, et nous vous confirmons l’heure et le lieu en même temps que la réservation.'],
+      },
+      {
+        heading: 'Le déroulement de la journée',
+        items: [
+          'Une prise en charge matinale sur la côte, puis la route vers l’intérieur jusqu’à Siquirres.',
+          'Petit-déjeuner à l’Exploration Center d’Exploradores Outdoors, briefing de sécurité, et casque, gilet de sauvetage et pagaie pour chacun.',
+          'La rivière : une longue suite de rapides de classe III et IV dans le canyon, avec des passages plus calmes entre les deux pour lever les yeux vers la forêt.',
+          'Déjeuner, douche chaude et les vêtements secs laissés dans votre casier, puis le retour vers la côte.',
+        ],
+        after: ['Cela prend toute la journée. Ne prévoyez rien d’autre que le dîner.'],
+      },
+      {
+        heading: 'Le Pacuare, c’est sportif à quel point ?',
+        paragraphs: [
+          'Classe III et IV, cela veut dire de grosses vagues, des virages serrés et des chutes pour lesquelles le guide doit bien placer le raft. Tout le monde pagaie, et tout le monde finit trempé. Il arrive qu’une personne tombe à l’eau, et c’est à cela que le briefing de sécurité vous prépare.',
+          'Pas besoin d’avoir déjà fait du rafting. Il faut en revanche avoir au moins 12 ans, être en assez bonne forme, à l’aise dans l’eau et prêt à pagayer fort quand le guide le demande. Si cela paraît trop pour votre groupe, le Reventazón est la rivière la plus douce.',
+        ],
+      },
+      {
+        heading: 'Quand la rivière est trop haute',
+        paragraphs: [
+          'Après de fortes pluies, le Pacuare peut monter au-delà du niveau sûr pour le rafting. Ces jours-là, Exploradores transfère la sortie sur le Reventazón, la rivière voisine, au même prix. C’est l’opérateur qui décide, pour la sécurité, selon le niveau de l’eau. Si le Pacuare compte beaucoup pour vous, gardez un jour de réserve dans votre programme.',
+        ],
+      },
+      {
+        heading: 'Prix et ce qui est inclus',
+        items: [
+          '$99 par personne, plus 13 % d’IVA.',
+          'Le transport depuis les points de prise en charge ci-dessus, aller et retour.',
+          'Petit-déjeuner et déjeuner.',
+          'Les guides et tout l’équipement de rafting.',
+          'Douches et casiers à l’Exploration Center de Siquirres.',
+        ],
+      },
+      {
+        heading: 'Quoi apporter',
+        items: [
+          'Un maillot de bain sous des vêtements qui sèchent vite.',
+          'Des chaussures qui tiennent dans l’eau : sandales de sport avec bride au talon ou vieilles baskets. Pas de tongs.',
+          'De la crème solaire, et un cordon pour vos lunettes si vous en portez.',
+          'Une tenue de rechange complète et une serviette pour après la douche.',
+          'Laissez votre téléphone et vos objets de valeur dans le casier, sauf si vous avez une pochette étanche.',
+        ],
+      },
+    ],
+    bookingHeading: 'Comment réserver',
+    bookingItems: [
+      'Touchez le bouton de votre excursion. WhatsApp s’ouvre avec l’excursion déjà écrite et des lignes vides pour la date, le nombre de participants et le lieu de prise en charge. Complétez-les et envoyez.',
+      'Nous vérifions la date avec Exploradores Outdoors et vous confirmons l’heure et le lieu de prise en charge dans la conversation.',
+      'Vous payez à l’avance via le lien de paiement sécurisé de l’opérateur. Il facture en colones, donc votre banque convertit le prix en dollars à son propre taux.',
+      'Les prix sont par personne, et l’IVA costaricienne de 13 % s’ajoute.',
+      'Vous pouvez annuler jusqu’à 12 heures avant l’excursion. Les frais bancaires et de réservation de 4,5 % ne sont pas remboursés.',
+    ],
+    faqHeading: 'Questions sur le rafting sur le Pacuare',
+    faqItems: [
+      { q: 'Peut-on faire le Pacuare en rafting à la journée depuis Puerto Viejo ?', a: 'Oui. Exploradores Outdoors vient vous chercher à Puerto Viejo vers 6 h 00 (Manzanillo 5 h 20, Cocles 5 h 50, Cahuita 6 h 30) et vous ramène le jour même, petit-déjeuner et déjeuner inclus.' },
+      { q: 'Combien coûte le rafting sur le Pacuare ?', a: '$99 par personne plus 13 % d’IVA. Vous payez à l’avance via le lien sécurisé de l’opérateur, qui facture en colones.' },
+      { q: 'Quel est l’âge minimum ?', a: '12 ans. Avec des enfants plus jeunes, le Reventazón est l’option la plus douce ; donnez-nous leur âge et nous vérifions quel tronçon ils peuvent faire.' },
+      { q: 'Faut-il de l’expérience en rafting ?', a: 'Non. Les rapides sont de classe III et IV, il vaut donc mieux être en forme et à l’aise dans l’eau, mais les guides vous apprennent tout ce qu’il faut le jour même.' },
+      { q: 'Que se passe-t-il si la rivière est trop haute ?', a: 'L’opérateur transfère la sortie sur le Reventazón, au même prix. La pluie seule n’annule pas la sortie ; vous serez mouillé de toute façon.' },
+      { q: 'Puis-je annuler ?', a: 'Oui, jusqu’à 12 heures avant l’excursion. Les frais bancaires et de réservation de 4,5 % ne sont pas remboursés.' },
+    ],
+    guidesHeading: 'Continuez à préparer votre voyage',
+    trips: [
+      { name: 'Rafting à la journée sur le Pacuare depuis Puerto Viejo', description: 'Rafting de classe III-IV sur le Pacuare avec prise en charge sur la côte de la Caraïbe Sud, petit-déjeuner, déjeuner, douches et casiers. Âge minimum 12 ans.', price: 99 },
+    ],
+  },
+  it: {
+    seoTitle: 'Rafting sul Pacuare da Puerto Viejo: 1 giorno, $99 + IVA',
+    seoDescription:
+      'Rafting sul fiume Pacuare in giornata da Puerto Viejo, Cocles, Manzanillo o Cahuita. Classe III-IV, dai 12 anni, colazione e pranzo inclusi. Prenota su WhatsApp.',
+    heading: 'Rafting sul Pacuare da Puerto Viejo, in un giorno',
+    heroAlt: 'Il fiume Pacuare tra sponde coperte di foresta in Costa Rica',
+    introParagraphs: [
+      'Il Pacuare scorre in un canyon ripido e coperto di foresta sul versante caraibico dei monti di Talamanca, ed è il fiume a cui pensano quasi tutti quando si parla di rafting in Costa Rica. Puoi farlo in un solo giorno dal Caribe Sud: Exploradores Outdoors ti passa a prendere prima dell’alba, ti porta giù per il fiume e ti riaccompagna lo stesso giorno.',
+      'Lo prenotiamo noi per te su WhatsApp. Mandaci la data, quanti siete e dove alloggiate, e organizziamo il resto con l’operatore.',
+    ],
+    sections: [
+      {
+        heading: 'Orari di partenza sulla costa',
+        table: {
+          headers: ['Dove alloggi', 'Partenza'],
+          rows: [
+            ['Manzanillo', '5:20'],
+            ['Cocles', '5:50'],
+            ['Puerto Viejo', '6:00'],
+            ['Cahuita', '6:30'],
+          ],
+        },
+        after: ['Alloggi a Playa Chiquita o Punta Uva, tra Cocles e Manzanillo? Scrivilo nella riga del punto di partenza e ti confermiamo orario e luogo quando confermiamo la prenotazione.'],
+      },
+      {
+        heading: 'Com’è la giornata',
+        items: [
+          'Partenza presto dalla costa, poi il viaggio verso l’interno fino a Siquirres.',
+          'Colazione all’Exploration Center di Exploradores Outdoors, briefing sulla sicurezza, e casco, giubbotto di salvataggio e pagaia per tutti.',
+          'Il fiume: una lunga serie di rapide di classe III e IV dentro il canyon, con tratti più tranquilli in mezzo per alzare lo sguardo verso la foresta.',
+          'Pranzo, doccia calda e i vestiti asciutti che hai lasciato nell’armadietto, poi il ritorno sulla costa.',
+        ],
+        after: ['Ci vuole tutto il giorno. Non programmare altro se non la cena.'],
+      },
+      {
+        heading: 'Quanto è impegnativo il Pacuare?',
+        paragraphs: [
+          'Classe III e IV vuol dire onde grandi, curve strette e salti per cui la guida deve allineare bene il gommone. Tutti pagaiano e tutti finiscono fradici. Ogni tanto qualcuno cade in acqua, ed è proprio a questo che ti prepara il briefing sulla sicurezza.',
+          'Non serve aver già fatto rafting. Serve però avere almeno 12 anni, essere in discreta forma, a proprio agio in acqua e pronti a pagaiare forte quando la guida lo chiede. Se al tuo gruppo sembra troppo, il Reventazón è il fiume più tranquillo.',
+        ],
+      },
+      {
+        heading: 'Quando il fiume è troppo alto',
+        paragraphs: [
+          'Dopo piogge forti il Pacuare può salire oltre il livello sicuro per il rafting. In quei giorni Exploradores sposta l’escursione sul Reventazón, il fiume vicino, allo stesso prezzo. La decisione spetta all’operatore, per sicurezza, in base al livello dell’acqua: se ci tieni molto al Pacuare, lascia un giorno libero di riserva nel tuo programma.',
+        ],
+      },
+      {
+        heading: 'Prezzo e cosa è incluso',
+        items: [
+          '$99 a persona, più il 13% di IVA.',
+          'Trasporto dai punti di partenza indicati sopra, andata e ritorno.',
+          'Colazione e pranzo.',
+          'Guide e tutta l’attrezzatura da rafting.',
+          'Docce e armadietti all’Exploration Center di Siquirres.',
+        ],
+      },
+      {
+        heading: 'Cosa portare',
+        items: [
+          'Costume da bagno sotto vestiti che si asciugano in fretta.',
+          'Scarpe che restano ai piedi in acqua: sandali sportivi con cinturino al tallone o vecchie scarpe da ginnastica. Niente infradito.',
+          'Crema solare, e un cordino per gli occhiali se li porti.',
+          'Un cambio completo di vestiti e un asciugamano per dopo la doccia.',
+          'Lascia telefono e oggetti di valore nell’armadietto, a meno che tu non abbia una custodia impermeabile.',
+        ],
+      },
+    ],
+    bookingHeading: 'Come si prenota',
+    bookingItems: [
+      'Tocca il pulsante del tuo tour. Si apre WhatsApp con il tour già scritto e righe vuote per la data, quanti siete e dove passarvi a prendere. Compilale e invia.',
+      'Verifichiamo la data con Exploradores Outdoors e ti confermiamo in chat l’orario e il luogo di partenza.',
+      'Paghi in anticipo con il link di pagamento sicuro dell’operatore. L’addebito è in colones, quindi la tua banca converte il prezzo in dollari al suo tasso di cambio.',
+      'I prezzi sono a persona, più il 13% di IVA costaricana.',
+      'Puoi cancellare fino a 12 ore prima del tour. La commissione bancaria e di prenotazione del 4,5% non è rimborsabile.',
+    ],
+    faqHeading: 'Domande sul rafting sul Pacuare',
+    faqItems: [
+      { q: 'Si può fare rafting sul Pacuare in giornata da Puerto Viejo?', a: 'Sì. Exploradores Outdoors ti passa a prendere a Puerto Viejo verso le 6:00 (Manzanillo 5:20, Cocles 5:50, Cahuita 6:30) e ti riaccompagna lo stesso giorno, con colazione e pranzo inclusi.' },
+      { q: 'Quanto costa il rafting sul Pacuare?', a: '$99 a persona più il 13% di IVA. Paghi in anticipo con il link sicuro dell’operatore, che addebita in colones.' },
+      { q: 'Qual è l’età minima?', a: '12 anni. Con bambini più piccoli il Reventazón è l’opzione più tranquilla; dicci le loro età e verifichiamo in quale tratto possono venire.' },
+      { q: 'Serve esperienza di rafting?', a: 'No. Le rapide sono di classe III e IV, quindi conviene essere in forma e a proprio agio in acqua, ma le guide ti insegnano tutto il necessario il giorno stesso.' },
+      { q: 'Cosa succede se il fiume è troppo alto?', a: 'L’operatore sposta l’escursione sul fiume Reventazón, allo stesso prezzo. La pioggia da sola non cancella il tour; ti bagnerai comunque.' },
+      { q: 'Posso cancellare?', a: 'Sì, fino a 12 ore prima del tour. La commissione bancaria e di prenotazione del 4,5% non è rimborsabile.' },
+    ],
+    guidesHeading: 'Continua a pianificare',
+    trips: [
+      { name: 'Rafting in giornata sul fiume Pacuare da Puerto Viejo', description: 'Rafting di classe III-IV sul fiume Pacuare con partenza dalla costa del Caribe Sud, colazione, pranzo, docce e armadietti. Età minima 12 anni.', price: 99 },
+    ],
+  },
+  pt: {
+    seoTitle: 'Rafting no Pacuare saindo de Puerto Viejo: 1 dia, $99 + IVA',
+    seoDescription:
+      'Rafting no rio Pacuare em um dia saindo de Puerto Viejo, Cocles, Manzanillo ou Cahuita. Classe III-IV, a partir de 12 anos, com refeições. Reserve pelo WhatsApp.',
+    heading: 'Rafting no rio Pacuare saindo de Puerto Viejo, em um dia',
+    heroAlt: 'O rio Pacuare entre margens cobertas de floresta na Costa Rica',
+    introParagraphs: [
+      'O Pacuare corre por um cânion íngreme e coberto de floresta na vertente caribenha das montanhas de Talamanca, e é o rio em que quase todo mundo pensa quando se fala de rafting na Costa Rica. Dá para fazer em um único dia a partir do Caribe Sul: a Exploradores Outdoors busca você antes do amanhecer, desce o rio com você e traz você de volta no mesmo dia.',
+      'Nós reservamos para você pelo WhatsApp. Mande a data, quantas pessoas vão e onde vocês estão hospedados, e combinamos o resto com a operadora.',
+    ],
+    sections: [
+      {
+        heading: 'Horários de busca na costa',
+        table: {
+          headers: ['Onde você está hospedado', 'Busca'],
+          rows: [
+            ['Manzanillo', '5h20'],
+            ['Cocles', '5h50'],
+            ['Puerto Viejo', '6h00'],
+            ['Cahuita', '6h30'],
+          ],
+        },
+        after: ['Está hospedado em Playa Chiquita ou Punta Uva, entre Cocles e Manzanillo? Escreva isso na linha do local de busca, e confirmamos o horário e o ponto quando confirmarmos a reserva.'],
+      },
+      {
+        heading: 'Como é o dia',
+        items: [
+          'Busca cedo na costa e depois a viagem para o interior, até Siquirres.',
+          'Café da manhã no Exploration Center da Exploradores Outdoors, instruções de segurança, e capacete, colete salva-vidas e remo para cada um.',
+          'O rio: uma longa sequência de corredeiras classe III e IV dentro do cânion, com trechos mais calmos no meio para olhar a floresta.',
+          'Almoço, banho quente e a roupa seca que você deixou no armário, e depois a volta para a costa.',
+        ],
+        after: ['Ocupa o dia inteiro. Não planeje mais nada além do jantar.'],
+      },
+      {
+        heading: 'O Pacuare é muito forte?',
+        paragraphs: [
+          'Classe III e IV significa ondas grandes, curvas fechadas e quedas para as quais o guia precisa alinhar o bote. Todo mundo rema e todo mundo sai encharcado. De vez em quando alguém cai na água, e é para isso que servem as instruções de segurança.',
+          'Você não precisa ter feito rafting antes. Precisa, sim, ter pelo menos 12 anos, estar em boa forma, se sentir à vontade na água e remar com força quando o guia pedir. Se isso parecer demais para o seu grupo, o Reventazón é o rio mais tranquilo.',
+        ],
+      },
+      {
+        heading: 'Quando o rio está cheio demais',
+        paragraphs: [
+          'Depois de chuvas fortes, o Pacuare pode subir além do nível seguro para o rafting. Nesses dias a Exploradores passa o passeio para o Reventazón, o rio vizinho, pelo mesmo preço. A operadora decide isso por segurança, de acordo com o nível da água; então, se o Pacuare é muito importante para você, deixe um dia livre de reserva no seu roteiro.',
+        ],
+      },
+      {
+        heading: 'Preço e o que está incluído',
+        items: [
+          '$99 por pessoa, mais 13% de IVA.',
+          'Transporte a partir dos pontos de busca acima, ida e volta.',
+          'Café da manhã e almoço.',
+          'Guias e todo o equipamento de rafting.',
+          'Chuveiros e armários no Exploration Center de Siquirres.',
+        ],
+      },
+      {
+        heading: 'O que levar',
+        items: [
+          'Roupa de banho por baixo de roupas que secam rápido.',
+          'Calçados que não saem do pé na água: sandálias esportivas com tira no calcanhar ou tênis velhos. Nada de chinelos.',
+          'Protetor solar, e uma cordinha para os óculos se você usa.',
+          'Uma muda completa de roupa e uma toalha para depois do banho.',
+          'Deixe o celular e os objetos de valor no armário, a não ser que você tenha uma capa à prova d’água.',
+        ],
+      },
+    ],
+    bookingHeading: 'Como reservar',
+    bookingItems: [
+      'Toque no botão do seu passeio. O WhatsApp abre com o passeio já escrito e linhas em branco para a data, quantas pessoas vão e onde buscar vocês. Preencha e envie.',
+      'Verificamos a data com a Exploradores Outdoors e confirmamos no chat o horário e o local de busca.',
+      'Você paga antecipadamente pelo link de pagamento seguro da operadora. A cobrança é em colones, então o seu banco converte o preço em dólares pela taxa dele.',
+      'Os preços são por pessoa, e o IVA de 13% da Costa Rica é somado.',
+      'Você pode cancelar até 12 horas antes do passeio. A taxa bancária e de reserva de 4,5% não é reembolsada.',
+    ],
+    faqHeading: 'Perguntas sobre o rafting no Pacuare',
+    faqItems: [
+      { q: 'Dá para fazer rafting no Pacuare em um dia saindo de Puerto Viejo?', a: 'Sim. A Exploradores Outdoors busca você em Puerto Viejo por volta das 6h00 (Manzanillo 5h20, Cocles 5h50, Cahuita 6h30) e traz você de volta no mesmo dia, com café da manhã e almoço inclusos.' },
+      { q: 'Quanto custa o rafting no Pacuare?', a: '$99 por pessoa mais 13% de IVA. Você paga antecipadamente pelo link seguro da operadora, que cobra em colones.' },
+      { q: 'Qual é a idade mínima?', a: '12 anos. Com crianças menores, o Reventazón é a opção mais tranquila; diga as idades delas e verificamos em qual trecho elas podem ir.' },
+      { q: 'Preciso ter experiência em rafting?', a: 'Não. As corredeiras são classe III e IV, então é bom estar em forma e à vontade na água, mas os guias ensinam tudo o que você precisa no próprio dia.' },
+      { q: 'O que acontece se o rio estiver cheio demais?', a: 'A operadora passa o passeio para o rio Reventazón, pelo mesmo preço. A chuva sozinha não cancela o passeio; você vai se molhar de qualquer jeito.' },
+      { q: 'Posso cancelar?', a: 'Sim, até 12 horas antes do passeio. A taxa bancária e de reserva de 4,5% não é reembolsada.' },
+    ],
+    guidesHeading: 'Continue planejando',
+    trips: [
+      { name: 'Rafting de um dia no rio Pacuare saindo de Puerto Viejo', description: 'Rafting classe III-IV no rio Pacuare com busca na costa do Caribe Sul, café da manhã, almoço, chuveiros e armários. Idade mínima de 12 anos.', price: 99 },
+    ],
+  },
+  he: {
+    seoTitle: 'רפטינג בנהר Pacuare מ-Puerto Viejo: יום אחד, $99 + IVA',
+    seoDescription:
+      'רפטינג בנהר Pacuare בטיול יום מ-Puerto Viejo, Cocles, Manzanillo או Cahuita. דרגה III-IV, מגיל 12, כולל ארוחת בוקר וצהריים. מזמינים בוואטסאפ.',
+    heading: 'רפטינג בנהר Pacuare מ-Puerto Viejo, ביום אחד',
+    heroAlt: 'נהר Pacuare זורם בין גדות מיוערות בקוסטה ריקה',
+    introParagraphs: [
+      'ה-Pacuare זורם בקניון תלול ומיוער בצד הקריבי של הרי Talamanca, וזה הנהר שרוב האנשים מתכוונים אליו כשהם מדברים על רפטינג בקוסטה ריקה. אפשר לעשות אותו ביום אחד מהקריביים הדרומיים: Exploradores Outdoors אוספים אתכם לפני הזריחה, לוקחים אתכם במורד הנהר ומחזירים אתכם באותו יום.',
+      'אנחנו מזמינים את זה בשבילכם בוואטסאפ. שלחו לנו את התאריך, כמה אתם ואיפה אתם מתארחים, ואת השאר נסדר מול המפעיל.',
+    ],
+    sections: [
+      {
+        heading: 'שעות האיסוף בחוף',
+        table: {
+          headers: ['איפה אתם מתארחים', 'איסוף'],
+          rows: [
+            ['Manzanillo', '5:20'],
+            ['Cocles', '5:50'],
+            ['Puerto Viejo', '6:00'],
+            ['Cahuita', '6:30'],
+          ],
+        },
+        after: ['מתארחים ב-Playa Chiquita או ב-Punta Uva, בין Cocles ל-Manzanillo? כתבו את זה בשורת האיסוף, ונאשר לכם את השעה והמקום יחד עם אישור ההזמנה.'],
+      },
+      {
+        heading: 'איך נראה היום',
+        items: [
+          'איסוף מוקדם בחוף, ואחר כך נסיעה פנימה אל Siquirres.',
+          'ארוחת בוקר ב-Exploration Center של Exploradores Outdoors, תדריך בטיחות, וקסדה, אפוד הצלה ומשוט לכל אחד.',
+          'הנהר: רצף ארוך של אשדות בדרגה III ו-IV בתוך הקניון, עם קטעים רגועים יותר ביניהם שבהם אפשר להרים את הראש אל היער.',
+          'ארוחת צהריים, מקלחת חמה והבגדים היבשים שהשארתם בלוקר, ואז הנסיעה חזרה לחוף.',
+        ],
+        after: ['זה לוקח את כל היום. אל תתכננו שום דבר חוץ מארוחת ערב.'],
+      },
+      {
+        heading: 'כמה פראי ה-Pacuare?',
+        paragraphs: [
+          'דרגה III ו-IV פירושה גלים גדולים, פניות חדות ומפלונים שהמדריך צריך לכוון אליהם את הסירה. כולם חותרים, וכולם נרטבים עד העצם. מדי פעם מישהו נופל למים, ולשם כך בדיוק נועד תדריך הבטיחות.',
+          'לא צריך ניסיון קודם ברפטינג. כן צריך להיות בני 12 לפחות, בכושר סביר, להרגיש בנוח במים ולהיות מוכנים לחתור חזק כשהמדריך קורא. אם זה נשמע ליותר ממה שהקבוצה שלכם מחפשת, ה-Reventazón הוא הנהר העדין יותר.',
+        ],
+      },
+      {
+        heading: 'כשהנהר גבוה מדי',
+        paragraphs: [
+          'אחרי גשם כבד ה-Pacuare יכול לעלות מעבר למה שבטוח לרפטינג. בימים כאלה Exploradores מעבירים את הטיול ל-Reventazón, הנהר השכן, באותו מחיר. המפעיל מחליט על כך משיקולי בטיחות, לפי מפלס המים, אז אם ה-Pacuare חשוב לכם במיוחד, השאירו יום רזרבי בתוכניות.',
+        ],
+      },
+      {
+        heading: 'מחיר ומה כלול',
+        items: [
+          '$99 לאדם, ועוד 13% IVA.',
+          'הסעה מנקודות האיסוף שלמעלה ובחזרה.',
+          'ארוחת בוקר וארוחת צהריים.',
+          'מדריכים וכל ציוד הרפטינג.',
+          'מקלחות ולוקרים ב-Exploration Center ב-Siquirres.',
+        ],
+      },
+      {
+        heading: 'מה להביא',
+        items: [
+          'בגד ים מתחת לבגדים שמתייבשים מהר.',
+          'נעליים שנשארות על הרגל במים: סנדלי ספורט עם רצועת עקב או נעלי ספורט ישנות. בלי כפכפים.',
+          'קרם הגנה, ורצועה למשקפיים אם אתם מרכיבים.',
+          'סט בגדים מלא להחלפה ומגבת לאחרי המקלחת.',
+          'השאירו את הטלפון ואת חפצי הערך בלוקר, אלא אם יש לכם כיסוי עמיד במים.',
+        ],
+      },
+    ],
+    bookingHeading: 'איך מזמינים',
+    bookingItems: [
+      'לחצו על הכפתור של הטיול שלכם. וואטסאפ נפתח עם שם הטיול כבר כתוב ושורות ריקות לתאריך, למספר המשתתפים ולמקום האיסוף. מלאו אותן ושלחו.',
+      'אנחנו בודקים את התאריך מול Exploradores Outdoors ומאשרים לכם בצ׳אט את שעת האיסוף ואת המקום.',
+      'משלמים מראש דרך קישור התשלום המאובטח של המפעיל. החיוב הוא בקולונים, כך שהבנק שלכם ממיר את המחיר בדולרים לפי השער שלו.',
+      'המחירים הם לאדם, ומתווסף עליהם IVA (מע״מ קוסטה ריקני) של 13%.',
+      'אפשר לבטל עד 12 שעות לפני הטיול. עמלת הבנק וההזמנה של 4.5% אינה מוחזרת.',
+    ],
+    faqHeading: 'שאלות על רפטינג ב-Pacuare',
+    faqItems: [
+      { q: 'אפשר לעשות רפטינג ב-Pacuare בטיול יום מ-Puerto Viejo?', a: 'כן. Exploradores Outdoors אוספים אתכם ב-Puerto Viejo בסביבות 6:00 (Manzanillo 5:20, Cocles 5:50, Cahuita 6:30) ומחזירים אתכם באותו יום, כולל ארוחת בוקר וצהריים.' },
+      { q: 'כמה עולה רפטינג ב-Pacuare?', a: '$99 לאדם ועוד 13% IVA. משלמים מראש דרך הקישור המאובטח של המפעיל, שמחייב בקולונים.' },
+      { q: 'מה הגיל המינימלי?', a: '12. עם ילדים צעירים יותר, ה-Reventazón הוא האפשרות העדינה יותר; ספרו לנו את הגילים שלהם ונבדוק לאיזה קטע הם יכולים להצטרף.' },
+      { q: 'צריך ניסיון ברפטינג?', a: 'לא. האשדות בדרגה III ו-IV, אז כדאי להיות בכושר ולהרגיש בנוח במים, אבל המדריכים מלמדים אתכם את כל מה שצריך באותו יום.' },
+      { q: 'מה קורה אם הנהר גבוה מדי?', a: 'המפעיל מעביר את הטיול לנהר Reventazón, באותו מחיר. גשם לבדו לא מבטל את הטיול; תירטבו בכל מקרה.' },
+      { q: 'אפשר לבטל?', a: 'כן, עד 12 שעות לפני הטיול. עמלת הבנק וההזמנה של 4.5% אינה מוחזרת.' },
+    ],
+    guidesHeading: 'ממשיכים לתכנן',
+    trips: [
+      { name: 'טיול יום של רפטינג בנהר Pacuare מ-Puerto Viejo', description: 'רפטינג בדרגה III-IV בנהר Pacuare עם איסוף בחוף הקריבי הדרומי, ארוחת בוקר, ארוחת צהריים, מקלחות ולוקרים. גיל מינימלי 12.', price: 99 },
+    ],
+  },
+  hi: {
+    seoTitle: 'Puerto Viejo से Pacuare नदी राफ़्टिंग: एक दिन, $99 + IVA',
+    seoDescription:
+      'Puerto Viejo, Cocles, Manzanillo या Cahuita से एक दिन की Pacuare नदी राफ़्टिंग। क्लास III-IV, 12+ उम्र, नाश्ता और दोपहर का खाना शामिल। WhatsApp पर बुक करें।',
+    heading: 'Puerto Viejo से एक दिन में Pacuare नदी राफ़्टिंग',
+    heroAlt: 'कोस्टा रिका में जंगल से ढके किनारों के बीच बहती Pacuare नदी',
+    introParagraphs: [
+      'Pacuare नदी Talamanca पहाड़ों की कैरिबियन ढलान पर एक खड़ी, जंगल से ढकी घाटी से होकर बहती है, और कोस्टा रिका में राफ़्टिंग की बात होते ही ज़्यादातर लोगों के मन में यही नदी आती है। दक्षिणी कैरिबियन से आप इसे एक ही दिन में कर सकते हैं: Exploradores Outdoors आपको सूरज उगने से पहले लेने आता है, नदी में राफ़्टिंग करवाता है और उसी दिन वापस छोड़ देता है।',
+      'हम इसे आपके लिए WhatsApp पर बुक करते हैं। हमें तारीख, आप कितने लोग हैं और कहाँ ठहरे हैं, यह भेज दीजिए, बाकी हम ऑपरेटर के साथ तय कर लेंगे।',
+    ],
+    sections: [
+      {
+        heading: 'तट पर पिक-अप का समय',
+        table: {
+          headers: ['आप कहाँ ठहरे हैं', 'पिक-अप'],
+          rows: [
+            ['Manzanillo', 'सुबह 5:20'],
+            ['Cocles', 'सुबह 5:50'],
+            ['Puerto Viejo', 'सुबह 6:00'],
+            ['Cahuita', 'सुबह 6:30'],
+          ],
+        },
+        after: ['Cocles और Manzanillo के बीच Playa Chiquita या Punta Uva में ठहरे हैं? इसे पिक-अप वाली लाइन में लिख दीजिए, बुकिंग कन्फ़र्म करते समय हम आपका समय और जगह भी बता देंगे।'],
+      },
+      {
+        heading: 'दिन कैसे बीतता है',
+        items: [
+          'तट पर सुबह-सुबह पिक-अप, फिर अंदर की ओर Siquirres तक का सफ़र।',
+          'Exploradores Outdoors के Exploration Center में नाश्ता, सुरक्षा ब्रीफ़िंग, और हर किसी के लिए हेलमेट, लाइफ़ जैकेट और पैडल।',
+          'नदी: घाटी के बीच क्लास III और IV रैपिड्स का लंबा सिलसिला, बीच-बीच में शांत हिस्से जहाँ आप ऊपर जंगल को निहार सकते हैं।',
+          'दोपहर का खाना, गरम पानी से नहाना और लॉकर में रखे सूखे कपड़े, फिर तट की ओर वापसी।',
+        ],
+        after: ['इसमें पूरा दिन लग जाता है। रात के खाने के अलावा उस दिन कुछ और प्लान न करें।'],
+      },
+      {
+        heading: 'Pacuare कितनी तेज़ है?',
+        paragraphs: [
+          'क्लास III और IV का मतलब है ऊँची लहरें, तीखे मोड़ और ऐसी ढलानें जिनके लिए गाइड को राफ़्ट को ठीक से सीध में लाना पड़ता है। सब पैडल चलाते हैं और सब पूरी तरह भीग जाते हैं। कभी-कभी कोई पानी में गिर भी जाता है, और सुरक्षा ब्रीफ़िंग इसी के लिए तैयार करती है।',
+          'पहले राफ़्टिंग का अनुभव ज़रूरी नहीं है। लेकिन आपकी उम्र कम से कम 12 साल होनी चाहिए, आप ठीक-ठाक फ़िट हों, पानी में सहज हों और गाइड के कहने पर ज़ोर से पैडल चला सकें। अगर यह आपके ग्रुप के लिए ज़्यादा लगे, तो Reventazón ज़्यादा शांत नदी है।',
+        ],
+      },
+      {
+        heading: 'जब नदी में पानी बहुत ज़्यादा हो',
+        paragraphs: [
+          'तेज़ बारिश के बाद Pacuare का जलस्तर इतना बढ़ सकता है कि राफ़्टिंग सुरक्षित न रहे। ऐसे दिनों में Exploradores ट्रिप को उसी कीमत पर पास की नदी Reventazón पर ले जाता है। यह फ़ैसला ऑपरेटर सुरक्षा के लिए पानी के स्तर को देखकर करता है, इसलिए अगर Pacuare आपके लिए बहुत मायने रखती है, तो अपनी योजना में एक दिन अतिरिक्त रखें।',
+        ],
+      },
+      {
+        heading: 'कीमत और क्या शामिल है',
+        items: [
+          '$99 प्रति व्यक्ति, साथ में 13% IVA।',
+          'ऊपर दिए पिक-अप पॉइंट से आने-जाने का ट्रांसपोर्ट।',
+          'नाश्ता और दोपहर का खाना।',
+          'गाइड और राफ़्टिंग का पूरा सामान।',
+          'Siquirres के Exploration Center में शावर और लॉकर।',
+        ],
+      },
+      {
+        heading: 'साथ क्या लाएँ',
+        items: [
+          'जल्दी सूखने वाले कपड़ों के नीचे स्विमवियर।',
+          'ऐसे जूते जो पानी में पैर से न निकलें: एड़ी के स्ट्रैप वाली स्पोर्ट्स सैंडल या पुराने स्नीकर्स। चप्पल नहीं।',
+          'सनस्क्रीन, और अगर चश्मा पहनते हैं तो उसके लिए एक स्ट्रैप।',
+          'नहाने के बाद के लिए कपड़ों का पूरा एक जोड़ा और एक तौलिया।',
+          'फ़ोन और कीमती सामान लॉकर में छोड़ दें, जब तक आपके पास वॉटरप्रूफ़ कवर न हो।',
+        ],
+      },
+    ],
+    bookingHeading: 'बुकिंग कैसे होती है',
+    bookingItems: [
+      'अपने टूर का बटन दबाएँ। WhatsApp खुल जाएगा, जिसमें टूर का नाम पहले से लिखा होगा और तारीख, कितने लोग जा रहे हैं और कहाँ से पिक-अप करना है, इसके लिए खाली लाइनें होंगी। उन्हें भरें और भेज दें।',
+      'हम Exploradores Outdoors से तारीख की पुष्टि करते हैं और चैट में पिक-अप का समय और जगह कन्फ़र्म करते हैं।',
+      'आप ऑपरेटर के सुरक्षित पेमेंट लिंक से पहले ही भुगतान करते हैं। यह कोलोन में चार्ज करता है, इसलिए आपका बैंक डॉलर की कीमत को अपनी दर पर बदलता है।',
+      'कीमतें प्रति व्यक्ति हैं और इन पर कोस्टा रिका का 13% IVA अलग से जुड़ता है।',
+      'आप टूर से 12 घंटे पहले तक कैंसल कर सकते हैं। 4.5% बैंक और बुकिंग शुल्क वापस नहीं होता।',
+    ],
+    faqHeading: 'Pacuare राफ़्टिंग से जुड़े सवाल',
+    faqItems: [
+      { q: 'क्या Puerto Viejo से एक दिन की ट्रिप में Pacuare पर राफ़्टिंग हो सकती है?', a: 'हाँ। Exploradores Outdoors आपको Puerto Viejo से सुबह करीब 6:00 बजे लेता है (Manzanillo 5:20, Cocles 5:50, Cahuita 6:30) और उसी दिन वापस छोड़ता है, नाश्ता और दोपहर का खाना शामिल है।' },
+      { q: 'Pacuare राफ़्टिंग की कीमत कितनी है?', a: '$99 प्रति व्यक्ति और 13% IVA। आप ऑपरेटर के सुरक्षित लिंक से पहले भुगतान करते हैं, जो कोलोन में चार्ज करता है।' },
+      { q: 'न्यूनतम उम्र कितनी है?', a: '12 साल। छोटे बच्चों के साथ Reventazón ज़्यादा शांत विकल्प है; उनकी उम्र बताइए, हम देखेंगे कि वे किस हिस्से में जा सकते हैं।' },
+      { q: 'क्या राफ़्टिंग का अनुभव ज़रूरी है?', a: 'नहीं। रैपिड्स क्लास III और IV के हैं, इसलिए फ़िट होना और पानी में सहज होना अच्छा है, लेकिन गाइड उसी दिन आपको सब कुछ सिखा देते हैं।' },
+      { q: 'अगर नदी में पानी बहुत ज़्यादा हो तो क्या होता है?', a: 'ऑपरेटर ट्रिप को उसी कीमत पर Reventazón नदी पर ले जाता है। सिर्फ़ बारिश से ट्रिप कैंसल नहीं होती; भीगना तो वैसे भी है।' },
+      { q: 'क्या मैं कैंसल कर सकता हूँ?', a: 'हाँ, टूर से 12 घंटे पहले तक। 4.5% बैंक और बुकिंग शुल्क वापस नहीं होता।' },
+    ],
+    guidesHeading: 'योजना आगे बढ़ाएँ',
+    trips: [
+      { name: 'Puerto Viejo से Pacuare नदी पर एक दिन की राफ़्टिंग', description: 'Pacuare नदी पर क्लास III-IV राफ़्टिंग, दक्षिणी कैरिबियन तट से पिक-अप, नाश्ता, दोपहर का खाना, शावर और लॉकर के साथ। न्यूनतम उम्र 12 साल।', price: 99 },
+    ],
+  },
+  nl: {
+    seoTitle: 'Raften op de Pacuare vanuit Puerto Viejo: dagtrip, $99 + IVA',
+    seoDescription:
+      'Raft de Pacuare op een dagtrip vanuit Puerto Viejo, Cocles, Manzanillo of Cahuita. Klasse III-IV, vanaf 12 jaar, ontbijt en lunch inbegrepen. Boek via WhatsApp.',
+    heading: 'Raften op de Pacuare vanuit Puerto Viejo, in één dag',
+    heroAlt: 'De Pacuare tussen beboste oevers in Costa Rica',
+    introParagraphs: [
+      'De Pacuare stroomt door een steile, beboste kloof aan de Caribische kant van het Talamanca-gebergte, en het is de rivier waar de meeste mensen aan denken als het over raften in Costa Rica gaat. Je kunt hem in één dag raften vanaf de Zuid-Caribische kust: Exploradores Outdoors haalt je voor zonsopgang op, neemt je mee de rivier af en brengt je dezelfde dag terug.',
+      'Wij boeken het voor je via WhatsApp. Stuur ons de datum, met hoeveel je bent en waar je verblijft, en wij regelen de rest met de organisator.',
+    ],
+    sections: [
+      {
+        heading: 'Ophaaltijden aan de kust',
+        table: {
+          headers: ['Waar je verblijft', 'Ophalen'],
+          rows: [
+            ['Manzanillo', '5.20 uur'],
+            ['Cocles', '5.50 uur'],
+            ['Puerto Viejo', '6.00 uur'],
+            ['Cahuita', '6.30 uur'],
+          ],
+        },
+        after: ['Verblijf je in Playa Chiquita of Punta Uva, tussen Cocles en Manzanillo? Zet het in de regel voor het ophalen, dan bevestigen we je tijd en ophaalplek samen met de boeking.'],
+      },
+      {
+        heading: 'Zo verloopt de dag',
+        items: [
+          'Vroeg ophalen aan de kust, dan de rit landinwaarts naar Siquirres.',
+          'Ontbijt in het Exploration Center van Exploradores Outdoors, een veiligheidsinstructie, en een helm, zwemvest en peddel voor iedereen.',
+          'De rivier: een lange reeks stroomversnellingen van klasse III en IV door de kloof, met rustigere stukken ertussen waar je omhoog kunt kijken naar het bos.',
+          'Lunch, een warme douche en de droge kleren die je in je kluisje hebt gelaten, en dan de rit terug naar de kust.',
+        ],
+        after: ['Het kost de hele dag. Plan er verder niets naast behalve het avondeten.'],
+      },
+      {
+        heading: 'Hoe wild is de Pacuare?',
+        paragraphs: [
+          'Klasse III en IV betekent hoge golven, scherpe bochten en drops waarvoor de gids het vlot precies goed moet richten. Iedereen peddelt en iedereen wordt kletsnat. Af en toe valt er iemand uit de boot, en daar bereidt de veiligheidsinstructie je op voor.',
+          'Je hoeft nog nooit geraft te hebben. Je moet wel minstens 12 jaar zijn, redelijk fit, je op je gemak voelen in het water en hard willen peddelen als de gids dat roept. Klinkt dat als meer dan je groep wil, dan is de Reventazón de rustigere rivier.',
+        ],
+      },
+      {
+        heading: 'Als de rivier te hoog staat',
+        paragraphs: [
+          'Na zware regen kan de Pacuare hoger komen te staan dan veilig is om te raften. Op die dagen verplaatst Exploradores de tocht naar de Reventazón, de rivier ernaast, voor dezelfde prijs. De organisator beslist dat voor de veiligheid, op basis van de waterstand. Is de Pacuare echt belangrijk voor je, houd dan een reservedag vrij in je planning.',
+        ],
+      },
+      {
+        heading: 'Prijs en wat er inbegrepen is',
+        items: [
+          '$99 per persoon, plus 13% IVA.',
+          'Vervoer vanaf de ophaalpunten hierboven en terug.',
+          'Ontbijt en lunch.',
+          'Gidsen en alle raftuitrusting.',
+          'Douches en kluisjes in het Exploration Center in Siquirres.',
+        ],
+      },
+      {
+        heading: 'Wat je meeneemt',
+        items: [
+          'Zwemkleding onder kleren die snel drogen.',
+          'Schoenen die in het water blijven zitten: sportsandalen met hielbandje of oude sneakers. Geen slippers.',
+          'Zonnebrand, en een koordje voor je bril als je er een draagt.',
+          'Een complete set schone kleren en een handdoek voor na het douchen.',
+          'Laat je telefoon en waardevolle spullen in het kluisje, tenzij je een waterdicht hoesje hebt.',
+        ],
+      },
+    ],
+    bookingHeading: 'Zo werkt boeken',
+    bookingItems: [
+      'Tik op de knop van je tour. WhatsApp opent met de tour al ingevuld en lege regels voor de datum, met hoeveel je bent en waar we je ophalen. Vul ze in en verstuur.',
+      'We checken de datum bij Exploradores Outdoors en bevestigen de ophaaltijd en -plek in de chat.',
+      'Je betaalt vooraf via de beveiligde betaallink van de organisator. Die rekent af in colones, dus je bank rekent de dollarprijs om tegen haar eigen koers.',
+      'Prijzen zijn per persoon, en de Costa Ricaanse btw (IVA) van 13% komt erbij.',
+      'Je kunt tot 12 uur voor de tour annuleren. De bank- en boekingskosten van 4,5% worden niet terugbetaald.',
+    ],
+    faqHeading: 'Vragen over raften op de Pacuare',
+    faqItems: [
+      { q: 'Kan ik de Pacuare raften als dagtrip vanuit Puerto Viejo?', a: 'Ja. Exploradores Outdoors haalt je rond 6.00 uur op in Puerto Viejo (Manzanillo 5.20, Cocles 5.50, Cahuita 6.30) en brengt je dezelfde dag terug, met ontbijt en lunch inbegrepen.' },
+      { q: 'Wat kost raften op de Pacuare?', a: '$99 per persoon plus 13% IVA. Je betaalt vooraf via de beveiligde link van de organisator, die in colones afrekent.' },
+      { q: 'Wat is de minimumleeftijd?', a: '12 jaar. Met jongere kinderen is de Reventazón de rustigere optie; laat ons hun leeftijden weten en we checken welk traject ze mee kunnen doen.' },
+      { q: 'Heb ik raftervaring nodig?', a: 'Nee. De stroomversnellingen zijn klasse III en IV, dus je moet fit zijn en je op je gemak voelen in het water, maar de gidsen leren je op de dag zelf alles wat je moet weten.' },
+      { q: 'Wat gebeurt er als de rivier te hoog staat?', a: 'De organisator verplaatst de tocht naar de Reventazón, voor dezelfde prijs. Regen alleen is geen reden om af te zeggen; nat word je toch wel.' },
+      { q: 'Kan ik annuleren?', a: 'Ja, tot 12 uur voor de tour. De bank- en boekingskosten van 4,5% worden niet terugbetaald.' },
+    ],
+    guidesHeading: 'Verder plannen',
+    trips: [
+      { name: 'Dagtrip raften op de Pacuare vanuit Puerto Viejo', description: 'Raften in klasse III-IV op de Pacuare met ophalen aan de Zuid-Caribische kust, ontbijt, lunch, douches en kluisjes. Minimumleeftijd 12 jaar.', price: 99 },
+    ],
+  },
 };
 
 export function pacuareRaftingContent(locale: Locale): TourGuideContent {
@@ -14245,6 +16510,559 @@ const raftingCompare: Partial<Record<Locale, TourGuideContent>> = {
       { name: 'Rafting de un día en el río Reventazón desde Puerto Viejo', description: 'Rafting clase II-III en el tramo El Carmen del Reventazón, para principiantes y familias.', price: 99 },
     ],
   },
+  de: {
+    seoTitle: 'Reventazón oder Pacuare: Welcher Raftingfluss ab Puerto Viejo?',
+    seoDescription:
+      'Pacuare (Klasse III-IV, ab 12) oder Reventazón (Klasse II-III, für Einsteiger und Familien)? Beide $99 + IVA als Tagestour ab Puerto Viejo. Vergleichen und buchen.',
+    heading: 'Reventazón oder Pacuare? So wählst du deinen Raftingtag ab Puerto Viejo',
+    heroAlt: 'Der Reventazón in Costa Rica',
+    introParagraphs: [
+      'Zwei Flüsse kommen bei Siquirres aus den Bergen, und Exploradores Outdoors bietet auf beiden Tagestouren ab der Südkaribikküste an. Sie kosten gleich viel, und bei beiden geht es früh am Morgen an der Küste los. Der Unterschied liegt darin, wie heftig das Wasser ist und wer aus deiner Gruppe mitkommen kann.',
+      'Kurz gesagt: Der Pacuare ist das größere Abenteuer, und auf den Reventazón kannst du die Kinder mitnehmen.',
+    ],
+    sections: [
+      {
+        heading: 'Im direkten Vergleich',
+        table: {
+          headers: ['', 'Pacuare', 'Reventazón (El Carmen)'],
+          rows: [
+            ['Stromschnellen', 'Klasse III-IV', 'Klasse II-III'],
+            ['Mindestalter', '12 Jahre', 'Niedriger, je nach Abschnitt: nenn uns das Alter'],
+            ['Ideal für', 'Fitte Erwachsene und Jugendliche, die einen echten Wildwassertag wollen', 'Neulinge, Familien und alle, denen Spaß wichtiger ist als Nervenkitzel'],
+            ['Preis', '$99 + IVA pro Person', '$99 + IVA pro Person'],
+          ],
+        },
+      },
+      {
+        heading: 'Nimm den Pacuare, wenn…',
+        paragraphs: [
+          'Alle in der Gruppe 12 oder älter sind und Lust haben, kräftig zu paddeln. Die Schlucht ist der Grund, hinzufahren: steile, bewaldete Wände, Bäche, die seitlich in den Fluss stürzen, und lange Abschnitte, auf denen du keine einzige Straße siehst. Die Stromschnellen folgen dicht aufeinander, und die Guides halten dich auf Trab.',
+          'Frühstück und Mittagessen sind inklusive, und im Exploration Center in Siquirres gibt es Duschen und Schließfächer für die Zeit nach dem Fluss.',
+        ],
+      },
+      {
+        heading: 'Nimm den Reventazón, wenn…',
+        paragraphs: [
+          'Du mit Kindern raftest, zum ersten Mal in einem Raft sitzt oder jemand in der Gruppe Respekt vor dem Wasser hat. Der Abschnitt El Carmen ist Klasse II-III: genug Spritzer für jede Menge Spaß, mit mehr Verschnaufpausen zwischen den Stromschnellen.',
+          'Das Mindestalter ist niedriger als auf dem Pacuare und hängt vom Abschnitt ab. Schreib also das Alter der Kinder in deine Nachricht, und wir wählen den passenden Abschnitt.',
+        ],
+      },
+      {
+        heading: 'Wenn der Fluss für dich entscheidet',
+        paragraphs: [
+          'Nach starkem Regen kann der Pacuare zu hoch stehen, um ihn sicher zu raften. Exploradores verlegt diese Touren dann auf den Reventazón, eine Pacuare-Buchung kann also auf dem sanfteren Fluss enden. Wenn du unbedingt auf den Pacuare willst, plane einen Puffertag ein.',
+        ],
+      },
+      {
+        heading: 'Abholzeiten',
+        paragraphs: ['Raftingtage beginnen früh an der Küste. Das sind die Abholzeiten; deine bestätigen wir zusammen mit der Buchung.'],
+        table: {
+          headers: ['Wo du übernachtest', 'Abholung'],
+          rows: [
+            ['Manzanillo', '5:20 Uhr'],
+            ['Cocles', '5:50 Uhr'],
+            ['Puerto Viejo', '6:00 Uhr'],
+            ['Cahuita', '6:30 Uhr'],
+          ],
+        },
+      },
+    ],
+    bookingHeading: 'So funktioniert die Buchung',
+    bookingItems: [
+      'Tippe auf den Button deiner Tour. WhatsApp öffnet sich mit der Tour schon eingetragen und leeren Zeilen für Datum, Anzahl der Personen und Abholort. Füll sie aus und schick die Nachricht ab.',
+      'Wir prüfen das Datum mit Exploradores Outdoors und bestätigen dir Abholzeit und Abholort im Chat.',
+      'Du zahlst vorab über den sicheren Zahlungslink des Veranstalters. Er rechnet in Colones ab, deine Bank rechnet den Dollarpreis also zu ihrem eigenen Kurs um.',
+      'Die Preise gelten pro Person, dazu kommt die costa-ricanische Mehrwertsteuer IVA von 13 %.',
+      'Du kannst bis 12 Stunden vor der Tour stornieren. Die Bank- und Buchungsgebühr von 4,5 % wird nicht erstattet.',
+    ],
+    faqHeading: 'Pacuare oder Reventazón: Fragen',
+    faqItems: [
+      { q: 'Was ist besser, der Pacuare oder der Reventazón?', a: 'Keiner von beiden: Sie passen zu unterschiedlichen Gruppen. Der Pacuare (Klasse III-IV, ab 12) ist wilder und führt durch eine tiefe Schlucht. Der Reventazón (Klasse II-III) ist sanfter und nimmt auch jüngere Kinder mit.' },
+      { q: 'Ist der Reventazón gut für Kinder?', a: 'Ja, das ist der Fluss, den wir Familien empfehlen. Das Mindestalter hängt vom Abschnitt ab, also schick uns das Alter der Kinder, und wir bestätigen, auf welchem Abschnitt sie mitfahren können.' },
+      { q: 'Kosten beide gleich viel?', a: 'Ja. Beide kosten $99 pro Person plus 13 % IVA.' },
+      { q: 'Kann eine Pacuare-Tour auf den Reventazón verlegt werden?', a: 'Ja. Wenn der Pacuare zu hoch steht, um ihn sicher zu raften, verlegt der Veranstalter die Tour auf den Reventazón.' },
+      { q: 'Wie buche ich?', a: 'Tippe auf den Button des Flusses, den du möchtest. WhatsApp öffnet sich mit der Tour schon eingetragen; ergänze Datum, Anzahl der Personen und Abholort.' },
+    ],
+    guidesHeading: 'Weiter planen',
+    trips: [
+      { name: 'Rafting-Tagestour auf dem Pacuare ab Puerto Viejo', description: 'Rafting der Klasse III-IV durch die Pacuare-Schlucht, mit Frühstück und Mittagessen. Mindestalter 12 Jahre.', price: 99 },
+      { name: 'Rafting-Tagestour auf dem Reventazón ab Puerto Viejo', description: 'Rafting der Klasse II-III auf dem Abschnitt El Carmen des Reventazón, für Einsteiger und Familien.', price: 99 },
+    ],
+  },
+  fr: {
+    seoTitle: 'Reventazón ou Pacuare : quel rafting depuis Puerto Viejo ?',
+    seoDescription:
+      'Pacuare (classe III-IV, dès 12 ans) ou Reventazón (classe II-III, débutants et familles) ? Tous deux à $99 + IVA la journée depuis Puerto Viejo. Comparez.',
+    heading: 'Reventazón ou Pacuare ? Bien choisir votre journée de rafting depuis Puerto Viejo',
+    heroAlt: 'Le Reventazón au Costa Rica',
+    introParagraphs: [
+      'Deux rivières descendent des montagnes près de Siquirres, et Exploradores Outdoors organise des sorties à la journée sur les deux depuis la côte de la Caraïbe Sud. Elles coûtent le même prix et partent toutes deux tôt le matin. Ce qui change, c’est la force de l’eau et qui, dans votre groupe, peut participer.',
+      'En bref : le Pacuare est la plus grande aventure, et le Reventazón celle où vous pouvez emmener les enfants.',
+    ],
+    sections: [
+      {
+        heading: 'Côte à côte',
+        table: {
+          headers: ['', 'Pacuare', 'Reventazón (El Carmen)'],
+          rows: [
+            ['Rapides', 'Classe III-IV', 'Classe II-III'],
+            ['Âge minimum', '12 ans', 'Plus bas, selon le tronçon : indiquez-nous les âges'],
+            ['Idéal pour', 'Adultes et ados en forme qui veulent une vraie journée en eaux vives', 'Débutants, familles et tous ceux qui cherchent le plaisir plus que les frissons'],
+            ['Prix', '$99 + IVA par personne', '$99 + IVA par personne'],
+          ],
+        },
+      },
+      {
+        heading: 'Choisissez le Pacuare si…',
+        paragraphs: [
+          'Tout le monde dans le groupe a 12 ans ou plus et a envie de pagayer fort. Le canyon est la vraie raison d’y aller : des parois abruptes couvertes de forêt, des ruisseaux qui tombent dans la rivière et de longs passages sans voir la moindre route. Les rapides s’enchaînent et les guides ne vous laissent pas souffler.',
+          'La journée comprend le petit-déjeuner et le déjeuner, avec douches et casiers à l’Exploration Center de Siquirres pour la sortie de l’eau.',
+        ],
+      },
+      {
+        heading: 'Choisissez le Reventazón si…',
+        paragraphs: [
+          'Vous partez avec des enfants, c’est votre première fois en raft, ou quelqu’un du groupe est inquiet face à l’eau. Le tronçon d’El Carmen est de classe II-III : assez d’éclaboussures pour s’amuser, avec plus de répit entre les rapides.',
+          'L’âge minimum est plus bas que sur le Pacuare et dépend du tronçon, alors indiquez l’âge des enfants dans votre message et nous les orientons vers le bon parcours.',
+        ],
+      },
+      {
+        heading: 'Quand la rivière décide pour vous',
+        paragraphs: [
+          'Après de fortes pluies, le Pacuare peut être trop haut pour être descendu en sécurité. Exploradores transfère alors ces sorties sur le Reventazón, si bien qu’une réservation sur le Pacuare peut finir sur la rivière la plus douce. Si vous tenez vraiment au Pacuare, gardez un jour de réserve dans votre programme.',
+        ],
+      },
+      {
+        heading: 'Horaires de prise en charge',
+        paragraphs: ['Les journées de rafting commencent tôt sur la côte. Voici les horaires de prise en charge ; nous vous confirmons le vôtre en même temps que la réservation.'],
+        table: {
+          headers: ['Où vous logez', 'Prise en charge'],
+          rows: [
+            ['Manzanillo', '5 h 20'],
+            ['Cocles', '5 h 50'],
+            ['Puerto Viejo', '6 h 00'],
+            ['Cahuita', '6 h 30'],
+          ],
+        },
+      },
+    ],
+    bookingHeading: 'Comment réserver',
+    bookingItems: [
+      'Touchez le bouton de votre excursion. WhatsApp s’ouvre avec l’excursion déjà écrite et des lignes vides pour la date, le nombre de participants et le lieu de prise en charge. Complétez-les et envoyez.',
+      'Nous vérifions la date avec Exploradores Outdoors et vous confirmons l’heure et le lieu de prise en charge dans la conversation.',
+      'Vous payez à l’avance via le lien de paiement sécurisé de l’opérateur. Il facture en colones, donc votre banque convertit le prix en dollars à son propre taux.',
+      'Les prix sont par personne, et l’IVA costaricienne de 13 % s’ajoute.',
+      'Vous pouvez annuler jusqu’à 12 heures avant l’excursion. Les frais bancaires et de réservation de 4,5 % ne sont pas remboursés.',
+    ],
+    faqHeading: 'Pacuare ou Reventazón : vos questions',
+    faqItems: [
+      { q: 'Lequel est le mieux, le Pacuare ou le Reventazón ?', a: 'Aucun des deux : ils conviennent à des groupes différents. Le Pacuare (classe III-IV, dès 12 ans) est plus sauvage et traverse un canyon profond. Le Reventazón (classe II-III) est plus doux et accepte des enfants plus jeunes.' },
+      { q: 'Le Reventazón convient-il aux enfants ?', a: 'Oui, c’est la rivière que nous conseillons aux familles. L’âge minimum dépend du tronçon, alors envoyez-nous l’âge des enfants et nous vous confirmons quel parcours ils peuvent faire.' },
+      { q: 'Les deux coûtent-ils le même prix ?', a: 'Oui. Les deux coûtent $99 par personne plus 13 % d’IVA.' },
+      { q: 'Une sortie sur le Pacuare peut-elle être déplacée sur le Reventazón ?', a: 'Oui. Quand le Pacuare est trop haut pour être descendu en sécurité, l’opérateur transfère la sortie sur le Reventazón.' },
+      { q: 'Comment réserver ?', a: 'Touchez le bouton de la rivière qui vous intéresse. WhatsApp s’ouvre avec l’excursion déjà écrite ; ajoutez la date, le nombre de participants et le lieu de prise en charge.' },
+    ],
+    guidesHeading: 'Continuez à préparer votre voyage',
+    trips: [
+      { name: 'Rafting à la journée sur le Pacuare depuis Puerto Viejo', description: 'Rafting de classe III-IV dans le canyon du Pacuare, avec petit-déjeuner et déjeuner. Âge minimum 12 ans.', price: 99 },
+      { name: 'Rafting à la journée sur le Reventazón depuis Puerto Viejo', description: 'Rafting de classe II-III sur le tronçon El Carmen du Reventazón, pour débutants et familles.', price: 99 },
+    ],
+  },
+  it: {
+    seoTitle: 'Rafting Reventazón o Pacuare: quale fiume da Puerto Viejo?',
+    seoDescription:
+      'Pacuare (classe III-IV, dai 12 anni) o Reventazón (classe II-III, per principianti e famiglie)? Entrambi $99 + IVA in giornata da Puerto Viejo. Confronta e prenota.',
+    heading: 'Reventazón o Pacuare? Come scegliere la tua giornata di rafting da Puerto Viejo',
+    heroAlt: 'Il fiume Reventazón in Costa Rica',
+    introParagraphs: [
+      'Due fiumi scendono dalle montagne vicino a Siquirres, ed Exploradores Outdoors organizza escursioni in giornata su entrambi dalla costa del Caribe Sud. Costano uguale e in tutti e due i casi si parte dalla costa la mattina presto. Quello che cambia è la forza dell’acqua e chi del tuo gruppo può venire.',
+      'In breve: il Pacuare è l’avventura più grande, il Reventazón è quello su cui puoi portare i bambini.',
+    ],
+    sections: [
+      {
+        heading: 'Uno accanto all’altro',
+        table: {
+          headers: ['', 'Pacuare', 'Reventazón (El Carmen)'],
+          rows: [
+            ['Rapide', 'Classe III-IV', 'Classe II-III'],
+            ['Età minima', '12 anni', 'Più bassa, dipende dal tratto: dicci le età'],
+            ['Ideale per', 'Adulti e ragazzi in forma che vogliono una vera giornata di acque bianche', 'Principianti, famiglie e chi cerca più divertimento che adrenalina'],
+            ['Prezzo', '$99 + IVA a persona', '$99 + IVA a persona'],
+          ],
+        },
+      },
+      {
+        heading: 'Scegli il Pacuare se…',
+        paragraphs: [
+          'Tutti nel gruppo hanno almeno 12 anni e voglia di pagaiare sul serio. Il canyon è il motivo per andarci: pareti ripide coperte di foresta, torrenti che cadono nel fiume e lunghi tratti senza vedere nemmeno una strada. Le rapide arrivano una dopo l’altra e le guide ti tengono sempre impegnato.',
+          'La giornata include colazione e pranzo, con docce e armadietti all’Exploration Center di Siquirres per quando esci dall’acqua.',
+        ],
+      },
+      {
+        heading: 'Scegli il Reventazón se…',
+        paragraphs: [
+          'Fai rafting con bambini, è la tua prima volta su un gommone o qualcuno nel gruppo è un po’ in ansia per l’acqua. Il tratto di El Carmen è di classe II-III: abbastanza schizzi per divertirsi, con più respiro tra una rapida e l’altra.',
+          'L’età minima è più bassa che sul Pacuare e dipende dal tratto, quindi scrivi le età dei bambini nel messaggio e li abbiniamo al percorso giusto.',
+        ],
+      },
+      {
+        heading: 'Quando è il fiume a decidere',
+        paragraphs: [
+          'Dopo piogge forti il Pacuare può essere troppo alto per scenderlo in sicurezza. Exploradores sposta allora quelle escursioni sul Reventazón, quindi una prenotazione sul Pacuare può finire sul fiume più tranquillo. Se ci tieni proprio al Pacuare, lascia un giorno libero di riserva nel tuo programma.',
+        ],
+      },
+      {
+        heading: 'Orari di partenza',
+        paragraphs: ['Le giornate di rafting iniziano presto sulla costa. Questi sono gli orari di partenza; il tuo te lo confermiamo quando confermiamo la prenotazione.'],
+        table: {
+          headers: ['Dove alloggi', 'Partenza'],
+          rows: [
+            ['Manzanillo', '5:20'],
+            ['Cocles', '5:50'],
+            ['Puerto Viejo', '6:00'],
+            ['Cahuita', '6:30'],
+          ],
+        },
+      },
+    ],
+    bookingHeading: 'Come si prenota',
+    bookingItems: [
+      'Tocca il pulsante del tuo tour. Si apre WhatsApp con il tour già scritto e righe vuote per la data, quanti siete e dove passarvi a prendere. Compilale e invia.',
+      'Verifichiamo la data con Exploradores Outdoors e ti confermiamo in chat l’orario e il luogo di partenza.',
+      'Paghi in anticipo con il link di pagamento sicuro dell’operatore. L’addebito è in colones, quindi la tua banca converte il prezzo in dollari al suo tasso di cambio.',
+      'I prezzi sono a persona, più il 13% di IVA costaricana.',
+      'Puoi cancellare fino a 12 ore prima del tour. La commissione bancaria e di prenotazione del 4,5% non è rimborsabile.',
+    ],
+    faqHeading: 'Pacuare o Reventazón: domande',
+    faqItems: [
+      { q: 'Qual è meglio, il Pacuare o il Reventazón?', a: 'Nessuno dei due: vanno bene per gruppi diversi. Il Pacuare (classe III-IV, dai 12 anni) è più selvaggio e attraversa un canyon profondo. Il Reventazón (classe II-III) è più tranquillo e accetta bambini più piccoli.' },
+      { q: 'Il Reventazón va bene per i bambini?', a: 'Sì, è il fiume che consigliamo alle famiglie. L’età minima dipende dal tratto, quindi mandaci le età dei bambini e ti confermiamo in quale percorso possono venire.' },
+      { q: 'Costano uguale?', a: 'Sì. Entrambi costano $99 a persona più il 13% di IVA.' },
+      { q: 'Un’escursione sul Pacuare può essere spostata sul Reventazón?', a: 'Sì. Quando il Pacuare è troppo alto per scenderlo in sicurezza, l’operatore sposta l’escursione sul Reventazón.' },
+      { q: 'Come prenoto?', a: 'Tocca il pulsante del fiume che preferisci. Si apre WhatsApp con il tour già scritto; aggiungi la data, quanti siete e dove passarvi a prendere.' },
+    ],
+    guidesHeading: 'Continua a pianificare',
+    trips: [
+      { name: 'Rafting in giornata sul fiume Pacuare da Puerto Viejo', description: 'Rafting di classe III-IV nel canyon del Pacuare, con colazione e pranzo. Età minima 12 anni.', price: 99 },
+      { name: 'Rafting in giornata sul fiume Reventazón da Puerto Viejo', description: 'Rafting di classe II-III sul tratto El Carmen del Reventazón, per principianti e famiglie.', price: 99 },
+    ],
+  },
+  pt: {
+    seoTitle: 'Rafting Reventazón ou Pacuare: qual rio saindo de Puerto Viejo?',
+    seoDescription:
+      'Pacuare (classe III-IV, a partir de 12 anos) ou Reventazón (classe II-III, para iniciantes e famílias)? Os dois custam $99 + IVA em um dia. Compare e reserve.',
+    heading: 'Reventazón ou Pacuare? Como escolher o seu dia de rafting saindo de Puerto Viejo',
+    heroAlt: 'O rio Reventazón na Costa Rica',
+    introParagraphs: [
+      'Dois rios descem das montanhas perto de Siquirres, e a Exploradores Outdoors faz passeios de um dia nos dois saindo da costa do Caribe Sul. Custam o mesmo e, nos dois casos, a saída da costa é bem cedo. O que muda é a força da água e quem do seu grupo pode ir.',
+      'Resumindo: o Pacuare é a aventura maior, e o Reventazón é o rio para onde você pode levar as crianças.',
+    ],
+    sections: [
+      {
+        heading: 'Lado a lado',
+        table: {
+          headers: ['', 'Pacuare', 'Reventazón (El Carmen)'],
+          rows: [
+            ['Corredeiras', 'Classe III-IV', 'Classe II-III'],
+            ['Idade mínima', '12 anos', 'Menor, e depende do trecho: diga as idades'],
+            ['Ideal para', 'Adultos e adolescentes em forma que querem um dia de águas bravas de verdade', 'Iniciantes, famílias e quem busca mais diversão do que adrenalina'],
+            ['Preço', '$99 + IVA por pessoa', '$99 + IVA por pessoa'],
+          ],
+        },
+      },
+      {
+        heading: 'Escolha o Pacuare se…',
+        paragraphs: [
+          'Todos no grupo têm 12 anos ou mais e estão a fim de remar pesado. O atrativo é o cânion: paredões íngremes cobertos de floresta, riachos caindo no rio e trechos longos sem ver uma única estrada. As corredeiras vêm uma atrás da outra e os guias mantêm todo mundo ocupado.',
+          'O dia inclui café da manhã e almoço, com chuveiros e armários no Exploration Center de Siquirres para quando você sair da água.',
+        ],
+      },
+      {
+        heading: 'Escolha o Reventazón se…',
+        paragraphs: [
+          'Você vai com crianças, é a sua primeira vez num bote ou alguém do grupo fica nervoso com a água. O trecho de El Carmen é classe II-III: água suficiente para se divertir, com mais respiro entre uma corredeira e outra.',
+          'A idade mínima é menor que no Pacuare e depende do trecho, então coloque as idades das crianças na sua mensagem e encaixamos vocês no trecho certo.',
+        ],
+      },
+      {
+        heading: 'Quando o rio decide por você',
+        paragraphs: [
+          'Depois de chuvas fortes, o Pacuare pode ficar cheio demais para descer com segurança. A Exploradores então passa esses passeios para o Reventazón, ou seja, uma reserva no Pacuare pode acabar no rio mais tranquilo. Se você faz questão do Pacuare, deixe um dia livre de reserva no seu roteiro.',
+        ],
+      },
+      {
+        heading: 'Horários de busca',
+        paragraphs: ['Os dias de rafting começam cedo na costa. Estes são os horários de busca; confirmamos o seu quando confirmarmos a reserva.'],
+        table: {
+          headers: ['Onde você está hospedado', 'Busca'],
+          rows: [
+            ['Manzanillo', '5h20'],
+            ['Cocles', '5h50'],
+            ['Puerto Viejo', '6h00'],
+            ['Cahuita', '6h30'],
+          ],
+        },
+      },
+    ],
+    bookingHeading: 'Como reservar',
+    bookingItems: [
+      'Toque no botão do seu passeio. O WhatsApp abre com o passeio já escrito e linhas em branco para a data, quantas pessoas vão e onde buscar vocês. Preencha e envie.',
+      'Verificamos a data com a Exploradores Outdoors e confirmamos no chat o horário e o local de busca.',
+      'Você paga antecipadamente pelo link de pagamento seguro da operadora. A cobrança é em colones, então o seu banco converte o preço em dólares pela taxa dele.',
+      'Os preços são por pessoa, e o IVA de 13% da Costa Rica é somado.',
+      'Você pode cancelar até 12 horas antes do passeio. A taxa bancária e de reserva de 4,5% não é reembolsada.',
+    ],
+    faqHeading: 'Pacuare ou Reventazón: perguntas',
+    faqItems: [
+      { q: 'Qual é melhor, o Pacuare ou o Reventazón?', a: 'Nenhum: eles servem a grupos diferentes. O Pacuare (classe III-IV, a partir de 12 anos) é mais bravo e passa por um cânion profundo. O Reventazón (classe II-III) é mais tranquilo e aceita crianças menores.' },
+      { q: 'O Reventazón é bom para crianças?', a: 'Sim, é o rio que recomendamos para famílias. A idade mínima depende do trecho, então mande as idades das crianças e confirmamos em qual trecho elas podem ir.' },
+      { q: 'Os dois custam o mesmo?', a: 'Sim. Os dois custam $99 por pessoa mais 13% de IVA.' },
+      { q: 'Um passeio no Pacuare pode ser passado para o Reventazón?', a: 'Sim. Quando o Pacuare está cheio demais para descer com segurança, a operadora passa o passeio para o Reventazón.' },
+      { q: 'Como eu reservo?', a: 'Toque no botão do rio que você quer. O WhatsApp abre com o passeio já escrito; acrescente a data, quantas pessoas vão e onde buscar vocês.' },
+    ],
+    guidesHeading: 'Continue planejando',
+    trips: [
+      { name: 'Rafting de um dia no rio Pacuare saindo de Puerto Viejo', description: 'Rafting classe III-IV pelo cânion do Pacuare, com café da manhã e almoço. Idade mínima de 12 anos.', price: 99 },
+      { name: 'Rafting de um dia no rio Reventazón saindo de Puerto Viejo', description: 'Rafting classe II-III no trecho El Carmen do Reventazón, para iniciantes e famílias.', price: 99 },
+    ],
+  },
+  he: {
+    seoTitle: 'רפטינג Reventazón או Pacuare: איזה נהר לבחור מ-Puerto Viejo?',
+    seoDescription:
+      'Pacuare (דרגה III-IV, מגיל 12) או Reventazón (דרגה II-III, למתחילים ולמשפחות)? שניהם $99 + IVA בטיול יום מ-Puerto Viejo. השוו והזמינו.',
+    heading: 'Reventazón או Pacuare? איך לבחור את יום הרפטינג שלכם מ-Puerto Viejo',
+    heroAlt: 'נהר Reventazón בקוסטה ריקה',
+    introParagraphs: [
+      'שני נהרות יורדים מההרים ליד Siquirres, ו-Exploradores Outdoors מפעילים טיולי יום בשניהם מחוף הקריביים הדרומי. המחיר זהה, ובשניהם יוצאים מהחוף מוקדם בבוקר. מה שמשתנה הוא עוצמת המים ומי מהקבוצה שלכם יכול להצטרף.',
+      'בקיצור: ה-Pacuare הוא ההרפתקה הגדולה יותר, וה-Reventazón הוא הנהר שאפשר לקחת אליו את הילדים.',
+    ],
+    sections: [
+      {
+        heading: 'זה לצד זה',
+        table: {
+          headers: ['', 'Pacuare', 'Reventazón (El Carmen)'],
+          rows: [
+            ['אשדות', 'דרגה III-IV', 'דרגה II-III'],
+            ['גיל מינימלי', '12', 'נמוך יותר, ותלוי בקטע: ספרו לנו את הגילים'],
+            ['מתאים במיוחד ל', 'מבוגרים ובני נוער בכושר שרוצים יום אמיתי של מים סוערים', 'מתחילים, משפחות וכל מי שמחפש כיף יותר מפחד'],
+            ['מחיר', '$99 + IVA לאדם', '$99 + IVA לאדם'],
+          ],
+        },
+      },
+      {
+        heading: 'בחרו ב-Pacuare אם…',
+        paragraphs: [
+          'כל חברי הקבוצה בני 12 ומעלה ומוכנים לחתירה קשה. הקניון הוא הסיבה לבוא: קירות תלולים מכוסים ביער, נחלים שנופלים לתוך הנהר וקטעים ארוכים שבהם לא רואים אף כביש. האשדות מגיעים בזה אחר זה, והמדריכים לא נותנים לכם לנוח.',
+          'היום כולל ארוחת בוקר וארוחת צהריים, עם מקלחות ולוקרים ב-Exploration Center ב-Siquirres לאחר היציאה מהמים.',
+        ],
+      },
+      {
+        heading: 'בחרו ב-Reventazón אם…',
+        paragraphs: [
+          'אתם יוצאים עם ילדים, זו הפעם הראשונה שלכם בסירת רפטינג, או שמישהו בקבוצה חושש מהמים. קטע El Carmen הוא בדרגה II-III: מספיק התזות כדי שיהיה כיף, עם יותר זמן לנשום בין האשדות.',
+          'הגיל המינימלי נמוך יותר מאשר ב-Pacuare ותלוי בקטע, אז כתבו בהודעה את הגילים של הילדים ונתאים להם את המסלול הנכון.',
+        ],
+      },
+      {
+        heading: 'כשהנהר מחליט בשבילכם',
+        paragraphs: [
+          'אחרי גשם כבד ה-Pacuare יכול להיות גבוה מדי לרפטינג בטוח. במקרה כזה Exploradores מעבירים את הטיולים ל-Reventazón, כך שהזמנה ל-Pacuare יכולה להסתיים בנהר העדין יותר. אם הלב שלכם נתון ל-Pacuare, השאירו יום רזרבי בתוכניות.',
+        ],
+      },
+      {
+        heading: 'שעות האיסוף',
+        paragraphs: ['ימי רפטינג מתחילים מוקדם בחוף. אלה שעות האיסוף; את השעה שלכם נאשר יחד עם אישור ההזמנה.'],
+        table: {
+          headers: ['איפה אתם מתארחים', 'איסוף'],
+          rows: [
+            ['Manzanillo', '5:20'],
+            ['Cocles', '5:50'],
+            ['Puerto Viejo', '6:00'],
+            ['Cahuita', '6:30'],
+          ],
+        },
+      },
+    ],
+    bookingHeading: 'איך מזמינים',
+    bookingItems: [
+      'לחצו על הכפתור של הטיול שלכם. וואטסאפ נפתח עם שם הטיול כבר כתוב ושורות ריקות לתאריך, למספר המשתתפים ולמקום האיסוף. מלאו אותן ושלחו.',
+      'אנחנו בודקים את התאריך מול Exploradores Outdoors ומאשרים לכם בצ׳אט את שעת האיסוף ואת המקום.',
+      'משלמים מראש דרך קישור התשלום המאובטח של המפעיל. החיוב הוא בקולונים, כך שהבנק שלכם ממיר את המחיר בדולרים לפי השער שלו.',
+      'המחירים הם לאדם, ומתווסף עליהם IVA (מע״מ קוסטה ריקני) של 13%.',
+      'אפשר לבטל עד 12 שעות לפני הטיול. עמלת הבנק וההזמנה של 4.5% אינה מוחזרת.',
+    ],
+    faqHeading: 'Pacuare או Reventazón: שאלות',
+    faqItems: [
+      { q: 'מה עדיף, ה-Pacuare או ה-Reventazón?', a: 'אף אחד מהם: הם מתאימים לקבוצות שונות. ה-Pacuare (דרגה III-IV, מגיל 12) פראי יותר ועובר בקניון עמוק. ה-Reventazón (דרגה II-III) עדין יותר ומקבל ילדים צעירים יותר.' },
+      { q: 'האם ה-Reventazón מתאים לילדים?', a: 'כן, זה הנהר שאנחנו ממליצים עליו למשפחות. הגיל המינימלי תלוי בקטע, אז שלחו לנו את הגילים של הילדים ונאשר לאיזה מסלול הם יכולים להצטרף.' },
+      { q: 'המחיר זהה?', a: 'כן. שניהם עולים $99 לאדם ועוד 13% IVA.' },
+      { q: 'אפשר שטיול ל-Pacuare יועבר ל-Reventazón?', a: 'כן. כשה-Pacuare גבוה מדי לרפטינג בטוח, המפעיל מעביר את הטיול ל-Reventazón.' },
+      { q: 'איך מזמינים?', a: 'לחצו על הכפתור של הנהר שאתם רוצים. וואטסאפ נפתח עם שם הטיול כבר כתוב; הוסיפו את התאריך, כמה אתם ומאיפה לאסוף אתכם.' },
+    ],
+    guidesHeading: 'ממשיכים לתכנן',
+    trips: [
+      { name: 'טיול יום של רפטינג בנהר Pacuare מ-Puerto Viejo', description: 'רפטינג בדרגה III-IV דרך הקניון של ה-Pacuare, עם ארוחת בוקר וארוחת צהריים. גיל מינימלי 12.', price: 99 },
+      { name: 'טיול יום של רפטינג בנהר Reventazón מ-Puerto Viejo', description: 'רפטינג בדרגה II-III בקטע El Carmen של ה-Reventazón, למתחילים ולמשפחות.', price: 99 },
+    ],
+  },
+  hi: {
+    seoTitle: 'Reventazón या Pacuare राफ़्टिंग: Puerto Viejo से कौन-सी नदी?',
+    seoDescription:
+      'Pacuare (क्लास III-IV, 12+) या Reventazón (क्लास II-III, नए लोगों और परिवारों के लिए)? दोनों Puerto Viejo से एक दिन की ट्रिप, $99 + IVA। तुलना करें और बुक करें।',
+    heading: 'Reventazón या Pacuare? Puerto Viejo से अपना राफ़्टिंग का दिन कैसे चुनें',
+    heroAlt: 'कोस्टा रिका में Reventazón नदी',
+    introParagraphs: [
+      'Siquirres के पास पहाड़ों से दो नदियाँ उतरती हैं, और Exploradores Outdoors दक्षिणी कैरिबियन तट से दोनों पर एक दिन की ट्रिप करवाता है। दोनों की कीमत एक जैसी है और दोनों के लिए तट से सुबह जल्दी निकलना होता है। फ़र्क इस बात का है कि पानी कितनी ज़ोर से टकराता है और आपके ग्रुप में से कौन जा सकता है।',
+      'छोटे में कहें तो: Pacuare बड़ा रोमांच है, और Reventazón वह नदी है जहाँ आप बच्चों को ले जा सकते हैं।',
+    ],
+    sections: [
+      {
+        heading: 'आमने-सामने',
+        table: {
+          headers: ['', 'Pacuare', 'Reventazón (El Carmen)'],
+          rows: [
+            ['रैपिड्स', 'क्लास III-IV', 'क्लास II-III'],
+            ['न्यूनतम उम्र', '12 साल', 'कम, और हिस्से पर निर्भर: हमें उम्र बताइए'],
+            ['सबसे उपयुक्त', 'फ़िट वयस्क और किशोर जो असली व्हाइटवॉटर वाला दिन चाहते हैं', 'पहली बार वाले, परिवार और वे सब जो डर से ज़्यादा मज़ा चाहते हैं'],
+            ['कीमत', '$99 + IVA प्रति व्यक्ति', '$99 + IVA प्रति व्यक्ति'],
+          ],
+        },
+      },
+      {
+        heading: 'Pacuare चुनें अगर…',
+        paragraphs: [
+          'ग्रुप में सभी 12 साल या उससे बड़े हैं और जमकर पैडल चलाने को तैयार हैं। असली आकर्षण घाटी है: जंगल से ढकी खड़ी दीवारें, नदी में गिरती छोटी धाराएँ, और लंबे हिस्से जहाँ एक भी सड़क नज़र नहीं आती। रैपिड्स एक के बाद एक आते हैं और गाइड आपको लगातार व्यस्त रखते हैं।',
+          'दिन में नाश्ता और दोपहर का खाना शामिल है, और पानी से निकलने के बाद के लिए Siquirres के Exploration Center में शावर और लॉकर हैं।',
+        ],
+      },
+      {
+        heading: 'Reventazón चुनें अगर…',
+        paragraphs: [
+          'आप बच्चों के साथ राफ़्टिंग कर रहे हैं, पहली बार राफ़्ट में बैठ रहे हैं, या ग्रुप में किसी को पानी से थोड़ा डर लगता है। El Carmen वाला हिस्सा क्लास II-III है: मज़े के लिए भरपूर छींटे, और रैपिड्स के बीच साँस लेने का ज़्यादा समय।',
+          'न्यूनतम उम्र Pacuare से कम है और हिस्से पर निर्भर करती है, इसलिए अपने मैसेज में बच्चों की उम्र लिख दीजिए, हम उनके लिए सही हिस्सा चुन देंगे।',
+        ],
+      },
+      {
+        heading: 'जब फ़ैसला नदी करती है',
+        paragraphs: [
+          'तेज़ बारिश के बाद Pacuare में पानी इतना ज़्यादा हो सकता है कि सुरक्षित राफ़्टिंग न हो सके। तब Exploradores उन ट्रिप्स को Reventazón पर ले जाता है, यानी Pacuare की बुकिंग शांत नदी पर पूरी हो सकती है। अगर आपका मन Pacuare पर ही है, तो अपनी योजना में एक दिन अतिरिक्त रखें।',
+        ],
+      },
+      {
+        heading: 'पिक-अप का समय',
+        paragraphs: ['राफ़्टिंग के दिन तट पर सुबह जल्दी शुरू होते हैं। ये पिक-अप के समय हैं; आपका समय हम बुकिंग कन्फ़र्म करते समय बता देंगे।'],
+        table: {
+          headers: ['आप कहाँ ठहरे हैं', 'पिक-अप'],
+          rows: [
+            ['Manzanillo', 'सुबह 5:20'],
+            ['Cocles', 'सुबह 5:50'],
+            ['Puerto Viejo', 'सुबह 6:00'],
+            ['Cahuita', 'सुबह 6:30'],
+          ],
+        },
+      },
+    ],
+    bookingHeading: 'बुकिंग कैसे होती है',
+    bookingItems: [
+      'अपने टूर का बटन दबाएँ। WhatsApp खुल जाएगा, जिसमें टूर का नाम पहले से लिखा होगा और तारीख, कितने लोग जा रहे हैं और कहाँ से पिक-अप करना है, इसके लिए खाली लाइनें होंगी। उन्हें भरें और भेज दें।',
+      'हम Exploradores Outdoors से तारीख की पुष्टि करते हैं और चैट में पिक-अप का समय और जगह कन्फ़र्म करते हैं।',
+      'आप ऑपरेटर के सुरक्षित पेमेंट लिंक से पहले ही भुगतान करते हैं। यह कोलोन में चार्ज करता है, इसलिए आपका बैंक डॉलर की कीमत को अपनी दर पर बदलता है।',
+      'कीमतें प्रति व्यक्ति हैं और इन पर कोस्टा रिका का 13% IVA अलग से जुड़ता है।',
+      'आप टूर से 12 घंटे पहले तक कैंसल कर सकते हैं। 4.5% बैंक और बुकिंग शुल्क वापस नहीं होता।',
+    ],
+    faqHeading: 'Pacuare या Reventazón: सवाल',
+    faqItems: [
+      { q: 'कौन बेहतर है, Pacuare या Reventazón?', a: 'कोई भी नहीं: दोनों अलग-अलग ग्रुप के लिए हैं। Pacuare (क्लास III-IV, 12 साल और ऊपर) ज़्यादा तेज़ है और एक गहरी घाटी से गुज़रती है। Reventazón (क्लास II-III) ज़्यादा शांत है और छोटे बच्चों को भी ले जाती है।' },
+      { q: 'क्या Reventazón बच्चों के लिए ठीक है?', a: 'हाँ, परिवारों को हम यही नदी सुझाते हैं। न्यूनतम उम्र हिस्से पर निर्भर करती है, इसलिए बच्चों की उम्र भेज दीजिए, हम बता देंगे कि वे किस हिस्से में जा सकते हैं।' },
+      { q: 'क्या दोनों की कीमत एक जैसी है?', a: 'हाँ। दोनों $99 प्रति व्यक्ति और 13% IVA हैं।' },
+      { q: 'क्या Pacuare की ट्रिप Reventazón पर ले जाई जा सकती है?', a: 'हाँ। जब Pacuare में सुरक्षित राफ़्टिंग के लिए पानी बहुत ज़्यादा होता है, तो ऑपरेटर ट्रिप को Reventazón पर ले जाता है।' },
+      { q: 'मैं बुक कैसे करूँ?', a: 'जिस नदी पर जाना है, उसका बटन दबाएँ। WhatsApp टूर का नाम पहले से लिखा हुआ खोलेगा; तारीख, कितने लोग जा रहे हैं और कहाँ से पिक-अप करना है, यह जोड़ दें।' },
+    ],
+    guidesHeading: 'योजना आगे बढ़ाएँ',
+    trips: [
+      { name: 'Puerto Viejo से Pacuare नदी पर एक दिन की राफ़्टिंग', description: 'Pacuare की घाटी से होकर क्लास III-IV राफ़्टिंग, नाश्ते और दोपहर के खाने के साथ। न्यूनतम उम्र 12 साल।', price: 99 },
+      { name: 'Puerto Viejo से Reventazón नदी पर एक दिन की राफ़्टिंग', description: 'Reventazón के El Carmen हिस्से पर क्लास II-III राफ़्टिंग, नए लोगों और परिवारों के लिए।', price: 99 },
+    ],
+  },
+  nl: {
+    seoTitle: 'Reventazón of Pacuare raften: welke rivier vanuit Puerto Viejo?',
+    seoDescription:
+      'Pacuare (klasse III-IV, vanaf 12) of Reventazón (klasse II-III, voor beginners en gezinnen)? Beide $99 + IVA als dagtrip vanuit Puerto Viejo. Vergelijk en boek.',
+    heading: 'Reventazón of Pacuare? Zo kies je je raftingdag vanuit Puerto Viejo',
+    heroAlt: 'De Reventazón in Costa Rica',
+    introParagraphs: [
+      'Twee rivieren komen bij Siquirres uit de bergen, en Exploradores Outdoors doet op allebei dagtrips vanaf de Zuid-Caribische kust. Ze kosten hetzelfde en bij allebei vertrek je vroeg in de ochtend van de kust. Het verschil zit in hoe hard het water tekeergaat en wie uit je groep mee kan.',
+      'Kort gezegd: de Pacuare is het grotere avontuur, en op de Reventazón kun je de kinderen meenemen.',
+    ],
+    sections: [
+      {
+        heading: 'Naast elkaar',
+        table: {
+          headers: ['', 'Pacuare', 'Reventazón (El Carmen)'],
+          rows: [
+            ['Stroomversnellingen', 'Klasse III-IV', 'Klasse II-III'],
+            ['Minimumleeftijd', '12 jaar', 'Lager, en hangt af van het traject: laat ons de leeftijden weten'],
+            ['Ideaal voor', 'Fitte volwassenen en tieners die een echte wildwaterdag willen', 'Beginners, gezinnen en iedereen die meer plezier dan spanning zoekt'],
+            ['Prijs', '$99 + IVA per persoon', '$99 + IVA per persoon'],
+          ],
+        },
+      },
+      {
+        heading: 'Kies de Pacuare als…',
+        paragraphs: [
+          'Iedereen in de groep 12 of ouder is en zin heeft om flink te peddelen. De kloof is waar je voor komt: steile wanden vol bos, beekjes die in de rivier vallen en lange stukken waar je geen enkele weg ziet. De stroomversnellingen volgen elkaar snel op en de gidsen houden je flink bezig.',
+          'Ontbijt en lunch zijn inbegrepen, en in het Exploration Center in Siquirres zijn douches en kluisjes voor als je uit het water komt.',
+        ],
+      },
+      {
+        heading: 'Kies de Reventazón als…',
+        paragraphs: [
+          'Je met kinderen gaat raften, het je eerste keer in een raft is of iemand in de groep wat zenuwachtig is voor het water. Het traject bij El Carmen is klasse II-III: genoeg spetters voor de lol, met meer adempauze tussen de stroomversnellingen.',
+          'De minimumleeftijd is lager dan op de Pacuare en hangt af van het traject. Zet dus de leeftijden van de kinderen in je bericht, dan koppelen we ze aan het juiste traject.',
+        ],
+      },
+      {
+        heading: 'Als de rivier voor je beslist',
+        paragraphs: [
+          'Na zware regen kan de Pacuare te hoog staan om veilig te raften. Exploradores verplaatst die tochten dan naar de Reventazón, dus een Pacuare-boeking kan op de rustigere rivier eindigen. Wil je per se de Pacuare doen, houd dan een reservedag vrij in je planning.',
+        ],
+      },
+      {
+        heading: 'Ophaaltijden',
+        paragraphs: ['Raftingdagen beginnen vroeg aan de kust. Dit zijn de ophaaltijden; die van jou bevestigen we samen met de boeking.'],
+        table: {
+          headers: ['Waar je verblijft', 'Ophalen'],
+          rows: [
+            ['Manzanillo', '5.20 uur'],
+            ['Cocles', '5.50 uur'],
+            ['Puerto Viejo', '6.00 uur'],
+            ['Cahuita', '6.30 uur'],
+          ],
+        },
+      },
+    ],
+    bookingHeading: 'Zo werkt boeken',
+    bookingItems: [
+      'Tik op de knop van je tour. WhatsApp opent met de tour al ingevuld en lege regels voor de datum, met hoeveel je bent en waar we je ophalen. Vul ze in en verstuur.',
+      'We checken de datum bij Exploradores Outdoors en bevestigen de ophaaltijd en -plek in de chat.',
+      'Je betaalt vooraf via de beveiligde betaallink van de organisator. Die rekent af in colones, dus je bank rekent de dollarprijs om tegen haar eigen koers.',
+      'Prijzen zijn per persoon, en de Costa Ricaanse btw (IVA) van 13% komt erbij.',
+      'Je kunt tot 12 uur voor de tour annuleren. De bank- en boekingskosten van 4,5% worden niet terugbetaald.',
+    ],
+    faqHeading: 'Pacuare of Reventazón: vragen',
+    faqItems: [
+      { q: 'Wat is beter, de Pacuare of de Reventazón?', a: 'Geen van beide: ze passen bij verschillende groepen. De Pacuare (klasse III-IV, vanaf 12) is wilder en loopt door een diepe kloof. De Reventazón (klasse II-III) is rustiger en neemt ook jongere kinderen mee.' },
+      { q: 'Is de Reventazón geschikt voor kinderen?', a: 'Ja, het is de rivier die we gezinnen aanraden. De minimumleeftijd hangt af van het traject, dus stuur ons de leeftijden van de kinderen en we bevestigen welk traject ze kunnen doen.' },
+      { q: 'Kosten ze hetzelfde?', a: 'Ja. Beide kosten $99 per persoon plus 13% IVA.' },
+      { q: 'Kan een Pacuare-tocht naar de Reventazón worden verplaatst?', a: 'Ja. Als de Pacuare te hoog staat om veilig te raften, verplaatst de organisator de tocht naar de Reventazón.' },
+      { q: 'Hoe boek ik?', a: 'Tik op de knop van de rivier die je wilt. WhatsApp opent met de tour al ingevuld; voeg de datum toe, met hoeveel je bent en waar we je ophalen.' },
+    ],
+    guidesHeading: 'Verder plannen',
+    trips: [
+      { name: 'Dagtrip raften op de Pacuare vanuit Puerto Viejo', description: 'Raften in klasse III-IV door de kloof van de Pacuare, met ontbijt en lunch. Minimumleeftijd 12 jaar.', price: 99 },
+      { name: 'Dagtrip raften op de Reventazón vanuit Puerto Viejo', description: 'Raften in klasse II-III op het traject El Carmen van de Reventazón, voor beginners en gezinnen.', price: 99 },
+    ],
+  },
 };
 
 export function raftingCompareContent(locale: Locale): TourGuideContent {
@@ -14370,6 +17188,468 @@ const caribbeanTours: Partial<Record<Locale, TourGuideContent>> = {
       { name: 'Tour de medio día en el Caribe desde Puerto Viejo', description: 'Medio día guiado: kayak y caminata en Punta Uva, snorkel y caminata en Cahuita, chocolate bribri o Gandoca-Manzanillo. Desde 5 años.', price: 65 },
       { name: 'Tour Caribe 3 en 1 desde Puerto Viejo', description: 'Tres actividades guiadas en el Caribe Sur en un solo día. Desde 5 años.', price: 99 },
       { name: 'Día completo en el Caribe con centro de rescate', description: 'Punta Uva con el Jaguar Rescue Center, o Cahuita con el Sloth Sanctuary. Desde 5 años.', price: 129 },
+    ],
+  },
+  de: {
+    seoTitle: 'Touren ab Puerto Viejo: Kajak, Schnorcheln, Schokolade',
+    seoDescription:
+      'Geführte Touren ab Puerto Viejo: Kajak in Punta Uva, Schnorcheln in Cahuita, Bribri-Schokolade, Gandoca-Manzanillo. Ab $65 + IVA, Kinder ab 5 Jahren.',
+    heading: 'Touren rund um Puerto Viejo: Kajak, Schnorcheln, Cahuita und Schokolade',
+    heroAlt: 'Der Strand und das ruhige Wasser in Punta Uva, südlich von Puerto Viejo',
+    introParagraphs: [
+      'Vieles an der Südkaribik kannst du gut auf eigene Faust entdecken, manches ist mit Guide aber besser: das Riff vor Cahuita, der Wald auf der Landspitze von Punta Uva, eine Kakaofarm auf dem Land der Bribri. Exploradores Outdoors bietet geführte Halbtages- und Tagestouren entlang der Küste an, und wir buchen sie für dich über WhatsApp.',
+      'Kinder können ab 5 Jahren mit, alle Touren eignen sich also für Familien.',
+    ],
+    sections: [
+      {
+        heading: 'Halbtagestouren, $65 + IVA',
+        paragraphs: ['Jede Halbtagestour zeigt dir mit einem Guide einen Teil der Küste. Es gibt vier zur Auswahl:'],
+        items: [
+          'Kajak und Wanderung in Punta Uva: Du paddelst im geschützten Wasser vor Punta Uva, einem der ruhigsten Strände der Küste, und gehst den Waldpfad auf der Landspitze.',
+          'Schnorcheln und Wandern in Cahuita: eine geführte Wanderung im Nationalpark Cahuita, bei der der Guide die Faultiere und Affen findet, an denen du sonst vorbeilaufen würdest, und Zeit zum Schnorcheln am Riff.',
+          'Indigene Kultur und Schokolade: ein Besuch bei einer Bribri-Familie, die Kakao anbaut, von der Frucht am Baum bis zum Getränk in deiner Tasse.',
+          'Gandoca-Manzanillo: das Wildschutzgebiet am Ende der Küstenstraße, mit seinem Pfad durch den Wald am Meer entlang.',
+        ],
+        after: ['Ob du schnorcheln kannst, hängt vom Meer ab. Am ruhigsten und klarsten ist das Wasser meist im September und Oktober, wenn im übrigen Costa Rica größtenteils Regenzeit ist.'],
+      },
+      {
+        heading: 'Die 3-in-1-Tour, $99 + IVA',
+        paragraphs: [
+          'Wenn du dich nicht entscheiden kannst, packt die 3-in-1-Tour drei Aktivitäten in einen Tag, für viel weniger, als drei Halbtagestouren kosten würden. Schreib uns, was dich am meisten interessiert, und wir stimmen den Tagesplan mit dir ab.',
+        ],
+      },
+      {
+        heading: 'Tagestouren mit Auffangstation, $129 + IVA',
+        items: [
+          'Punta Uva und das Jaguar Rescue Center: Kajak und Wanderung, dazu ein geführter Besuch in der Auffangstation, die verletzte und verwaiste Wildtiere aufnimmt und sie, wo es geht, in den Wald zurückbringt.',
+          'Cahuita und das Sloth Sanctuary: Schnorcheln und Wandern in Cahuita, dazu ein Besuch im Sloth Sanctuary bei Cahuita, das sich seit den 1990er-Jahren um gerettete Faultiere kümmert.',
+        ],
+      },
+      {
+        heading: 'Wer mitkommen kann und was du anziehst',
+        paragraphs: [
+          'Alle Touren auf dieser Seite nehmen Kinder ab 5 Jahren mit. Trag Kleidung, die nass werden darf, und Schuhe, mit denen du über einen matschigen Pfad gehen kannst, und nimm Sonnencreme, Insektenschutz und Wasser mit.',
+          'Schreib in die Zeile für die Abholung, wo du wohnst. Uhrzeit und Treffpunkt bestätigen wir dir zusammen mit der Buchung.',
+        ],
+      },
+    ],
+    bookingHeading: 'So funktioniert die Buchung',
+    bookingItems: [
+      'Tippe auf den Button deiner Tour. WhatsApp öffnet sich mit der Tour schon im Text und leeren Zeilen für das Datum, die Zahl der Personen und den Abholort. Füll sie aus und schick die Nachricht ab.',
+      'Wir prüfen das Datum mit Exploradores Outdoors und bestätigen dir im Chat Uhrzeit und Ort der Abholung.',
+      'Du zahlst im Voraus über den sicheren Zahlungslink des Anbieters. Er bucht in Colones ab, deine Bank rechnet den Dollarpreis also zu ihrem eigenen Kurs um.',
+      'Die Preise gelten pro Person, dazu kommen 13 % IVA, die Mehrwertsteuer in Costa Rica.',
+      'Du kannst bis 12 Stunden vor der Tour stornieren. Die Bank- und Buchungsgebühr von 4,5 % wird nicht erstattet.',
+    ],
+    faqHeading: 'Fragen zu den Touren',
+    faqItems: [
+      { q: 'Welche Touren kann ich ab Puerto Viejo machen?', a: 'Halbtagestouren mit Kajak in Punta Uva, Schnorcheln und Wandern in Cahuita, Bribri-Schokolade oder Gandoca-Manzanillo ($65 + IVA); die 3-in-1-Tour ($99 + IVA); und Tagestouren mit dem Jaguar Rescue Center oder dem Sloth Sanctuary ($129 + IVA).' },
+      { q: 'Können Kinder mitkommen?', a: 'Ja, ab 5 Jahren, bei allen Touren auf dieser Seite.' },
+      { q: 'Brauche ich einen Guide für den Nationalpark Cahuita?', a: 'Den Pfad kannst du auch allein gehen. Ein Guide entdeckt aber viel mehr Tiere und erklärt dir, was du siehst, und Schnorcheln am Riff von Cahuita ist nur mit Guide erlaubt.' },
+      { q: 'Wie bezahle ich?', a: 'Du zahlst im Voraus über den sicheren Link des Anbieters, der in Colones abbucht. Die Preise gelten pro Person, plus 13 % IVA.' },
+      { q: 'Wie sind die Stornobedingungen?', a: 'Stornieren kannst du bis 12 Stunden vor der Tour. Die Bank- und Buchungsgebühr von 4,5 % wird nicht erstattet.' },
+    ],
+    guidesHeading: 'Weiter planen',
+    trips: [
+      { name: 'Karibik-Halbtagestour ab Puerto Viejo', description: 'Ein geführter halber Tag: Kajak und Wanderung in Punta Uva, Schnorcheln und Wandern in Cahuita, Bribri-Schokolade oder Gandoca-Manzanillo. Ab 5 Jahren.', price: 65 },
+      { name: 'Karibik-3-in-1-Tour ab Puerto Viejo', description: 'Drei geführte Aktivitäten an der Südkaribikküste an einem Tag. Ab 5 Jahren.', price: 99 },
+      { name: 'Karibik-Tagestour mit Wildtier-Auffangstation', description: 'Punta Uva mit dem Jaguar Rescue Center oder Cahuita mit dem Sloth Sanctuary. Ab 5 Jahren.', price: 129 },
+    ],
+  },
+  fr: {
+    seoTitle: 'Excursions à Puerto Viejo : kayak, snorkeling, chocolat',
+    seoDescription:
+      'Excursions guidées depuis Puerto Viejo : kayak à Punta Uva, snorkeling à Cahuita, chocolat bribri, Gandoca-Manzanillo. Dès $65 + IVA, enfants dès 5 ans.',
+    heading: 'Excursions autour de Puerto Viejo : kayak, snorkeling, Cahuita et chocolat',
+    heroAlt: "La plage et l'eau calme de Punta Uva, au sud de Puerto Viejo",
+    introParagraphs: [
+      "Une bonne partie de la Caraïbe Sud se découvre facilement seul, mais certaines choses sont meilleures avec un guide : le récif au large de Cahuita, la forêt de la pointe de Punta Uva, une ferme de cacao en terre bribri. Exploradores Outdoors organise des demi-journées et des journées guidées le long de la côte, et nous les réservons pour vous sur WhatsApp.",
+      "Les enfants peuvent participer dès 5 ans, donc toutes ces sorties conviennent aux familles.",
+    ],
+    sections: [
+      {
+        heading: 'Demi-journées, $65 + IVA',
+        paragraphs: ["Chaque demi-journée explore un coin de la côte avec un guide. Vous avez le choix entre quatre :"],
+        items: [
+          "Kayak et randonnée à Punta Uva : vous pagayez dans l'eau abritée de Punta Uva, l'une des plages les plus calmes de la côte, et vous suivez le sentier forestier de la pointe.",
+          "Snorkeling et randonnée à Cahuita : une marche guidée dans le parc national de Cahuita, où le guide repère les paresseux et les singes devant lesquels vous passeriez sans les voir, et du temps pour faire du snorkeling sur le récif.",
+          "Culture autochtone et chocolat : une visite chez une famille bribri qui cultive le cacao, de la cabosse sur l'arbre à la boisson dans votre tasse.",
+          "Gandoca-Manzanillo : le refuge de faune au bout de la route côtière, avec son sentier dans la forêt le long de la mer.",
+        ],
+        after: ["Le snorkeling dépend de la mer. L'eau est le plus souvent calme et claire en septembre et octobre, quand une grande partie du reste du Costa Rica est en saison des pluies."],
+      },
+      {
+        heading: 'Le 3 en 1, $99 + IVA',
+        paragraphs: [
+          "Si vous n'arrivez pas à choisir, le 3 en 1 réunit trois activités en une seule journée, pour bien moins cher que trois demi-journées. Dites-nous ce qui vous intéresse le plus quand vous écrivez, et nous validons avec vous le programme de la journée.",
+        ],
+      },
+      {
+        heading: 'Journées avec un centre de sauvetage, $129 + IVA',
+        items: [
+          "Punta Uva et le Jaguar Rescue Center : le kayak et la randonnée, plus une visite guidée du centre, qui recueille des animaux sauvages blessés ou orphelins et les relâche en forêt quand c'est possible.",
+          "Cahuita et le Sloth Sanctuary : le snorkeling et la randonnée à Cahuita, plus une visite du Sloth Sanctuary près de Cahuita, qui soigne des paresseux recueillis depuis les années 1990.",
+        ],
+      },
+      {
+        heading: 'Qui peut venir et comment s’habiller',
+        paragraphs: [
+          "Toutes les excursions de cette page acceptent les enfants dès 5 ans. Portez des vêtements qui peuvent être mouillés et des chaussures adaptées à un sentier boueux, et emportez crème solaire, anti-moustique et eau.",
+          "Indiquez où vous logez sur la ligne de prise en charge de votre message. Nous vous confirmons l'heure et le point de rendez-vous en confirmant la réservation.",
+        ],
+      },
+    ],
+    bookingHeading: 'Comment réserver',
+    bookingItems: [
+      "Touchez le bouton de votre excursion. WhatsApp s'ouvre avec l'excursion déjà écrite et des lignes vides pour la date, le nombre de participants et le lieu de prise en charge. Remplissez-les et envoyez.",
+      "Nous vérifions la date avec Exploradores Outdoors et vous confirmons dans la conversation l'heure et le lieu de prise en charge.",
+      "Vous payez d'avance via le lien de paiement sécurisé de l'opérateur. Il débite en colones, donc votre banque convertit le prix en dollars à son propre taux.",
+      "Les prix sont par personne, avec 13 % d'IVA (la TVA costaricienne) en plus.",
+      "Vous pouvez annuler jusqu'à 12 heures avant l'excursion. Les frais bancaires et de réservation de 4,5 % ne sont pas remboursés.",
+    ],
+    faqHeading: 'Questions sur les excursions',
+    faqItems: [
+      { q: 'Quelles excursions peut-on faire depuis Puerto Viejo ?', a: "Des demi-journées de kayak à Punta Uva, de snorkeling et randonnée à Cahuita, une visite chocolat chez les Bribri ou Gandoca-Manzanillo ($65 + IVA) ; le 3 en 1 ($99 + IVA) ; et des journées qui ajoutent le Jaguar Rescue Center ou le Sloth Sanctuary ($129 + IVA)." },
+      { q: 'Les enfants peuvent-ils venir ?', a: 'Oui, dès 5 ans, pour toutes les excursions de cette page.' },
+      { q: 'Faut-il un guide pour le parc national de Cahuita ?', a: "Vous pouvez parcourir le sentier seul. Un guide repère beaucoup plus d'animaux et vous explique ce que vous voyez, et le snorkeling sur le récif de Cahuita n'est autorisé qu'avec un guide." },
+      { q: 'Comment paie-t-on ?', a: "Vous payez d'avance via le lien sécurisé de l'opérateur, qui débite en colones. Les prix sont par personne, plus 13 % d'IVA." },
+      { q: "Quelle est la politique d'annulation ?", a: "Annulation possible jusqu'à 12 heures avant l'excursion. Les frais bancaires et de réservation de 4,5 % ne sont pas remboursés." },
+    ],
+    guidesHeading: 'Continuer à préparer votre voyage',
+    trips: [
+      { name: 'Demi-journée dans la Caraïbe depuis Puerto Viejo', description: 'Une demi-journée guidée : kayak et randonnée à Punta Uva, snorkeling et randonnée à Cahuita, chocolat bribri ou Gandoca-Manzanillo. Dès 5 ans.', price: 65 },
+      { name: 'Excursion Caraïbe 3 en 1 depuis Puerto Viejo', description: 'Trois activités guidées sur la côte de la Caraïbe Sud en une journée. Dès 5 ans.', price: 99 },
+      { name: 'Journée dans la Caraïbe avec un centre de sauvetage de la faune', description: 'Punta Uva avec le Jaguar Rescue Center, ou Cahuita avec le Sloth Sanctuary. Dès 5 ans.', price: 129 },
+    ],
+  },
+  it: {
+    seoTitle: 'Tour da Puerto Viejo: kayak, snorkeling a Cahuita, cioccolato',
+    seoDescription:
+      'Tour guidati da Puerto Viejo: kayak a Punta Uva, snorkeling a Cahuita, cioccolato bribri, Gandoca-Manzanillo. Da $65 + IVA, bambini dai 5 anni.',
+    heading: 'Tour intorno a Puerto Viejo: kayak, snorkeling, Cahuita e cioccolato',
+    heroAlt: "La spiaggia e l'acqua calma di Punta Uva, a sud di Puerto Viejo",
+    introParagraphs: [
+      "Gran parte del Caribe Sud si visita facilmente da soli, ma alcune cose sono meglio con una guida: la barriera corallina di Cahuita, la foresta sulla punta di Punta Uva, una piantagione di cacao in terra bribri. Exploradores Outdoors organizza mezze giornate e giornate intere guidate lungo la costa, e noi te le prenotiamo su WhatsApp.",
+      'I bambini possono partecipare dai 5 anni, quindi vanno tutti bene per le famiglie.',
+    ],
+    sections: [
+      {
+        heading: 'Mezze giornate, $65 + IVA',
+        paragraphs: ['Ogni mezza giornata ti porta con una guida in un angolo della costa. Ce ne sono quattro tra cui scegliere:'],
+        items: [
+          "Kayak ed escursione a Punta Uva: pagaia nell'acqua riparata di Punta Uva, una delle spiagge più tranquille della costa, e percorri il sentiero nel bosco sulla punta.",
+          'Snorkeling ed escursione a Cahuita: una camminata guidata nel Parco Nazionale Cahuita, dove la guida trova i bradipi e le scimmie davanti a cui passeresti senza accorgertene, e tempo per fare snorkeling sulla barriera.',
+          "Cultura indigena e cioccolato: una visita a una famiglia bribri che coltiva cacao, dal frutto sull'albero alla bevanda nella tua tazza.",
+          'Gandoca-Manzanillo: il rifugio faunistico in fondo alla strada costiera, con il suo sentiero nel bosco lungo il mare.',
+        ],
+        after: ["Lo snorkeling dipende dal mare. L'acqua è più spesso calma e limpida a settembre e ottobre, quando gran parte del resto della Costa Rica è nella stagione delle piogge."],
+      },
+      {
+        heading: 'Il 3 in 1, $99 + IVA',
+        paragraphs: [
+          'Se non riesci a sceglierne uno, il 3 in 1 mette tre attività in una sola giornata, a molto meno di quanto costerebbero tre mezze giornate. Quando ci scrivi, dicci cosa ti interessa di più e concordiamo con te il programma della giornata.',
+        ],
+      },
+      {
+        heading: 'Giornate intere con un centro di recupero, $129 + IVA',
+        items: [
+          'Punta Uva e il Jaguar Rescue Center: il kayak e l’escursione, più una visita guidata al centro, che accoglie animali selvatici feriti o orfani e li riporta nella foresta quando è possibile.',
+          'Cahuita e il Sloth Sanctuary: lo snorkeling e l’escursione a Cahuita, più una visita al Sloth Sanctuary vicino a Cahuita, che si prende cura di bradipi salvati dagli anni Novanta.',
+        ],
+      },
+      {
+        heading: 'Chi può venire e cosa indossare',
+        paragraphs: [
+          "Tutti i tour di questa pagina accettano bambini dai 5 anni. Metti vestiti che possono bagnarsi e scarpe adatte a un sentiero fangoso, e porta crema solare, repellente per insetti e acqua.",
+          "Scrivi dove alloggi nella riga del pick-up del tuo messaggio. L'orario e il punto d'incontro te li confermiamo insieme alla prenotazione.",
+        ],
+      },
+    ],
+    bookingHeading: 'Come si prenota',
+    bookingItems: [
+      'Tocca il pulsante del tuo tour. Si apre WhatsApp con il tour già scritto e righe vuote per la data, quanti siete e dove venirvi a prendere. Compilale e invia.',
+      "Verifichiamo la data con Exploradores Outdoors e ti confermiamo in chat l'orario e il luogo del pick-up.",
+      "Paghi in anticipo tramite il link di pagamento sicuro dell'operatore. L'addebito è in colones, quindi la tua banca converte il prezzo in dollari al proprio tasso di cambio.",
+      "I prezzi sono a persona, con in più il 13 % di IVA, l'imposta costaricana.",
+      "Puoi cancellare fino a 12 ore prima del tour. La commissione bancaria e di prenotazione del 4,5 % non viene rimborsata.",
+    ],
+    faqHeading: 'Domande sui tour',
+    faqItems: [
+      { q: 'Quali tour posso fare da Puerto Viejo?', a: 'Mezze giornate di kayak a Punta Uva, snorkeling ed escursione a Cahuita, una visita al cioccolato bribri o Gandoca-Manzanillo ($65 + IVA); il 3 in 1 ($99 + IVA); e giornate intere che aggiungono il Jaguar Rescue Center o il Sloth Sanctuary ($129 + IVA).' },
+      { q: 'Possono venire i bambini?', a: 'Sì, dai 5 anni, in tutti i tour di questa pagina.' },
+      { q: 'Serve una guida per il Parco Nazionale Cahuita?', a: "Il sentiero puoi percorrerlo da solo. Una guida però avvista molti più animali e ti spiega cosa stai vedendo, e lo snorkeling sulla barriera di Cahuita è consentito solo con una guida." },
+      { q: 'Come si paga?', a: "Paghi in anticipo tramite il link sicuro dell'operatore, che addebita in colones. I prezzi sono a persona, più il 13 % di IVA." },
+      { q: 'Qual è la politica di cancellazione?', a: 'Puoi cancellare fino a 12 ore prima del tour. La commissione bancaria e di prenotazione del 4,5 % non viene rimborsata.' },
+    ],
+    guidesHeading: 'Continua a organizzare',
+    trips: [
+      { name: 'Tour di mezza giornata nel Caribe da Puerto Viejo', description: 'Una mezza giornata guidata: kayak ed escursione a Punta Uva, snorkeling ed escursione a Cahuita, cioccolato bribri o Gandoca-Manzanillo. Dai 5 anni.', price: 65 },
+      { name: 'Tour Caribe 3 in 1 da Puerto Viejo', description: 'Tre attività guidate sulla costa del Caribe Sud in un solo giorno. Dai 5 anni.', price: 99 },
+      { name: 'Giornata intera nel Caribe con un centro di recupero fauna', description: 'Punta Uva con il Jaguar Rescue Center, o Cahuita con il Sloth Sanctuary. Dai 5 anni.', price: 129 },
+    ],
+  },
+  pt: {
+    seoTitle: 'Passeios em Puerto Viejo: caiaque, snorkel em Cahuita, chocolate',
+    seoDescription:
+      'Passeios guiados saindo de Puerto Viejo: caiaque em Punta Uva, snorkel em Cahuita, chocolate bribri, Gandoca-Manzanillo. A partir de $65 + IVA, a partir de 5 anos.',
+    heading: 'Passeios em Puerto Viejo: caiaque, snorkel, Cahuita e chocolate',
+    heroAlt: 'A praia e a água calma de Punta Uva, ao sul de Puerto Viejo',
+    introParagraphs: [
+      'Boa parte do Caribe Sul dá para conhecer por conta própria, mas algumas coisas ficam melhores com guia: o recife de Cahuita, a floresta na ponta de Punta Uva, uma plantação de cacau em terra bribri. A Exploradores Outdoors faz passeios guiados de meio dia e de dia inteiro pela costa, e nós reservamos para você pelo WhatsApp.',
+      'Crianças podem ir a partir dos 5 anos, então todos servem para famílias.',
+    ],
+    sections: [
+      {
+        heading: 'Meio dia, $65 + IVA',
+        paragraphs: ['Cada passeio de meio dia percorre um canto da costa com guia. São quatro para escolher:'],
+        items: [
+          'Caiaque e trilha em Punta Uva: você rema na água protegida de Punta Uva, uma das praias mais calmas da costa, e faz a trilha da floresta na ponta.',
+          'Snorkel e trilha em Cahuita: uma caminhada guiada no Parque Nacional Cahuita, onde o guia encontra as preguiças e os macacos pelos quais você passaria sem ver, e tempo para fazer snorkel no recife.',
+          'Cultura indígena e chocolate: uma visita a uma família bribri que cultiva cacau, do fruto na árvore até a bebida na sua xícara.',
+          'Gandoca-Manzanillo: o refúgio de vida silvestre no fim da estrada costeira, com sua trilha pela floresta à beira-mar.',
+        ],
+        after: ['O snorkel depende do mar. A água costuma estar mais calma e clara em setembro e outubro, quando grande parte do resto da Costa Rica está na estação chuvosa.'],
+      },
+      {
+        heading: 'O 3 em 1, $99 + IVA',
+        paragraphs: [
+          'Se você não consegue escolher um, o 3 em 1 junta três atividades em um só dia por bem menos do que custariam três passeios de meio dia. Conte o que mais te interessa quando escrever, e combinamos com você o roteiro do dia.',
+        ],
+      },
+      {
+        heading: 'Dia inteiro com centro de resgate, $129 + IVA',
+        items: [
+          'Punta Uva e o Jaguar Rescue Center: o caiaque e a trilha, mais uma visita guiada ao centro de resgate, que recebe animais silvestres feridos ou órfãos e os devolve à floresta quando é possível.',
+          'Cahuita e o Sloth Sanctuary: o snorkel e a trilha em Cahuita, mais uma visita ao Sloth Sanctuary, perto de Cahuita, que cuida de preguiças resgatadas desde os anos 1990.',
+        ],
+      },
+      {
+        heading: 'Quem pode ir e o que vestir',
+        paragraphs: [
+          'Todos os passeios desta página aceitam crianças a partir dos 5 anos. Use roupas que possam molhar e calçados para andar numa trilha com lama, e leve protetor solar, repelente e água.',
+          'Coloque onde você está hospedado na linha de busca da sua mensagem. Confirmamos o horário e o ponto de encontro quando confirmamos a reserva.',
+        ],
+      },
+    ],
+    bookingHeading: 'Como reservar',
+    bookingItems: [
+      'Toque no botão do seu passeio. O WhatsApp abre com o passeio já escrito e linhas em branco para a data, quantas pessoas vão e onde buscar vocês. Preencha e envie.',
+      'Verificamos a data com a Exploradores Outdoors e confirmamos no chat o horário e o local de busca.',
+      'Você paga antecipado pelo link de pagamento seguro da operadora. A cobrança é em colones, então seu banco converte o preço em dólares pela cotação dele.',
+      'Os preços são por pessoa, mais 13% de IVA, o imposto da Costa Rica.',
+      'Você pode cancelar até 12 horas antes do passeio. A taxa bancária e de reserva de 4,5% não é reembolsada.',
+    ],
+    faqHeading: 'Dúvidas sobre os passeios',
+    faqItems: [
+      { q: 'Que passeios posso fazer saindo de Puerto Viejo?', a: 'Meio dia de caiaque em Punta Uva, snorkel e trilha em Cahuita, uma visita de chocolate bribri ou Gandoca-Manzanillo ($65 + IVA); o 3 em 1 ($99 + IVA); e dias inteiros que incluem o Jaguar Rescue Center ou o Sloth Sanctuary ($129 + IVA).' },
+      { q: 'Crianças podem ir?', a: 'Sim, a partir dos 5 anos, em todos os passeios desta página.' },
+      { q: 'Preciso de guia para o Parque Nacional Cahuita?', a: 'Você pode fazer a trilha sozinho. Um guia encontra muito mais animais e explica o que você está vendo, e o snorkel no recife de Cahuita só é permitido com guia.' },
+      { q: 'Como pago?', a: 'Você paga antecipado pelo link seguro da operadora, que cobra em colones. Os preços são por pessoa, mais 13% de IVA.' },
+      { q: 'Qual é a política de cancelamento?', a: 'Dá para cancelar até 12 horas antes do passeio. A taxa bancária e de reserva de 4,5% não é reembolsada.' },
+    ],
+    guidesHeading: 'Continue planejando',
+    trips: [
+      { name: 'Passeio de meio dia no Caribe saindo de Puerto Viejo', description: 'Meio dia guiado: caiaque e trilha em Punta Uva, snorkel e trilha em Cahuita, chocolate bribri ou Gandoca-Manzanillo. A partir de 5 anos.', price: 65 },
+      { name: 'Passeio Caribe 3 em 1 saindo de Puerto Viejo', description: 'Três atividades guiadas na costa do Caribe Sul em um só dia. A partir de 5 anos.', price: 99 },
+      { name: 'Dia inteiro no Caribe com centro de resgate de animais', description: 'Punta Uva com o Jaguar Rescue Center, ou Cahuita com o Sloth Sanctuary. A partir de 5 anos.', price: 129 },
+    ],
+  },
+  he: {
+    seoTitle: 'סיורים מ-Puerto Viejo: קיאקים, שנורקלינג ושוקולד',
+    seoDescription:
+      'סיורים מודרכים מ-Puerto Viejo: קיאקים ב-Punta Uva, שנורקלינג ב-Cahuita, שוקולד של שבט הבריברי, Gandoca-Manzanillo. החל מ-$65 + IVA, מגיל 5.',
+    heading: 'סיורים סביב Puerto Viejo: קיאקים, שנורקלינג, Cahuita ושוקולד',
+    heroAlt: 'החוף והמים השקטים ב-Punta Uva, דרומית ל-Puerto Viejo',
+    introParagraphs: [
+      'את רוב הקריביים הדרומיים קל לראות לבד, אבל חלק מהדברים טובים יותר עם מדריך: שונית האלמוגים מול Cahuita, היער על הכף של Punta Uva, חוות קקאו באדמת הבריברי. Exploradores Outdoors מפעילים חצאי ימים וימים מלאים מודרכים לאורך החוף, ואנחנו מזמינים אותם בשבילכם בוואטסאפ.',
+      'ילדים יכולים להצטרף מגיל 5, כך שכל הסיורים מתאימים למשפחות.',
+    ],
+    sections: [
+      {
+        heading: 'חצאי ימים, $65 + IVA',
+        paragraphs: ['כל חצי יום מכסה פינה אחת של החוף עם מדריך. יש ארבעה לבחירה:'],
+        items: [
+          'קיאקים והליכה ב-Punta Uva: חותרים במים המוגנים מול Punta Uva, אחד החופים השקטים ביותר בחוף, והולכים בשביל היער שעל הכף.',
+          'שנורקלינג והליכה ב-Cahuita: הליכה מודרכת בפארק הלאומי Cahuita, שבה המדריך מוצא את העצלנים והקופים שהייתם עוברים לידם בלי לשים לב, וזמן לשנורקלינג בשונית.',
+          'תרבות ילידית ושוקולד: ביקור אצל משפחה בריברית שמגדלת קקאו, מהפרי על העץ ועד המשקה בכוס שלכם.',
+          'Gandoca-Manzanillo: שמורת חיות הבר בקצה כביש החוף, עם שביל שעובר ביער לאורך הים.',
+        ],
+        after: ['השנורקלינג תלוי בים. המים לרוב הכי שקטים וצלולים בספטמבר ובאוקטובר, כשרוב שאר קוסטה ריקה נמצאת בעונת הגשמים.'],
+      },
+      {
+        heading: '3 ב-1, $99 + IVA',
+        paragraphs: [
+          'אם קשה לכם לבחור, ה-3 ב-1 מכניס שלוש פעילויות ליום אחד, בהרבה פחות ממה שהיו עולים שלושה חצאי ימים. כתבו לנו מה הכי מעניין אתכם, ונסגור איתכם את תוכנית היום.',
+        ],
+      },
+      {
+        heading: 'ימים מלאים עם מרכז הצלה, $129 + IVA',
+        items: [
+          'Punta Uva ו-Jaguar Rescue Center: הקיאקים וההליכה, ועוד ביקור מודרך במרכז ההצלה, שקולט חיות בר פצועות ויתומות ומחזיר אותן ליער כשאפשר.',
+          'Cahuita ו-Sloth Sanctuary: השנורקלינג וההליכה ב-Cahuita, ועוד ביקור ב-Sloth Sanctuary ליד Cahuita, שמטפל בעצלנים שחולצו מאז שנות ה-90.',
+        ],
+      },
+      {
+        heading: 'מי יכול להצטרף ומה ללבוש',
+        paragraphs: [
+          'כל הסיורים בעמוד הזה מקבלים ילדים מגיל 5. לבשו בגדים שיכולים להירטב ונעליים שאפשר ללכת בהן בשביל בוצי, וקחו קרם הגנה, דוחה יתושים ומים.',
+          'כתבו איפה אתם גרים בשורת האיסוף בהודעה. את השעה ונקודת המפגש נאשר לכם יחד עם אישור ההזמנה.',
+        ],
+      },
+    ],
+    bookingHeading: 'איך מזמינים',
+    bookingItems: [
+      'לחצו על הכפתור של הסיור שלכם. וואטסאפ נפתח עם הסיור כבר כתוב ושורות ריקות לתאריך, למספר המשתתפים ולמקום האיסוף. מלאו אותן ושלחו.',
+      'אנחנו בודקים את התאריך מול Exploradores Outdoors ומאשרים בצ׳אט את שעת האיסוף ואת המקום.',
+      'התשלום מראש, דרך קישור התשלום המאובטח של המפעיל. החיוב בקולונים, כך שהבנק שלכם ממיר את המחיר בדולרים לפי השער שלו.',
+      'המחירים הם לאדם, ובנוסף 13% IVA, המע״מ של קוסטה ריקה.',
+      'אפשר לבטל עד 12 שעות לפני הסיור. עמלת הבנק וההזמנה של 4.5% אינה מוחזרת.',
+    ],
+    faqHeading: 'שאלות על הסיורים',
+    faqItems: [
+      { q: 'אילו סיורים אפשר לעשות מ-Puerto Viejo?', a: 'חצאי ימים של קיאקים ב-Punta Uva, שנורקלינג והליכה ב-Cahuita, ביקור שוקולד אצל הבריברי או Gandoca-Manzanillo ($65 + IVA); ה-3 ב-1 ($99 + IVA); וימים מלאים שמוסיפים את Jaguar Rescue Center או את Sloth Sanctuary ($129 + IVA).' },
+      { q: 'ילדים יכולים להצטרף?', a: 'כן, מגיל 5, בכל הסיורים בעמוד הזה.' },
+      { q: 'צריך מדריך לפארק הלאומי Cahuita?', a: 'אפשר ללכת בשביל לבד. מדריך מוצא הרבה יותר חיות ומסביר מה אתם רואים, ושנורקלינג בשונית של Cahuita מותר רק עם מדריך.' },
+      { q: 'איך משלמים?', a: 'משלמים מראש דרך הקישור המאובטח של המפעיל, שמחייב בקולונים. המחירים הם לאדם, ובנוסף 13% IVA.' },
+      { q: 'מה מדיניות הביטול?', a: 'אפשר לבטל עד 12 שעות לפני הסיור. עמלת הבנק וההזמנה של 4.5% אינה מוחזרת.' },
+    ],
+    guidesHeading: 'להמשיך לתכנן',
+    trips: [
+      { name: 'סיור חצי יום בקריביים מ-Puerto Viejo', description: 'חצי יום מודרך: קיאקים והליכה ב-Punta Uva, שנורקלינג והליכה ב-Cahuita, שוקולד בריברי או Gandoca-Manzanillo. מגיל 5.', price: 65 },
+      { name: 'סיור 3 ב-1 בקריביים מ-Puerto Viejo', description: 'שלוש פעילויות מודרכות בחוף הקריבי הדרומי ביום אחד. מגיל 5.', price: 99 },
+      { name: 'יום מלא בקריביים עם מרכז הצלה לחיות בר', description: 'Punta Uva עם Jaguar Rescue Center, או Cahuita עם Sloth Sanctuary. מגיל 5.', price: 129 },
+    ],
+  },
+  hi: {
+    seoTitle: 'Puerto Viejo टूर: कयाकिंग, Cahuita में स्नॉर्कलिंग, चॉकलेट',
+    seoDescription:
+      'Puerto Viejo से गाइडेड टूर: Punta Uva में कयाकिंग, Cahuita में स्नॉर्कलिंग, ब्रिब्री चॉकलेट, Gandoca-Manzanillo। $65 + IVA से, 5 साल और उससे बड़े बच्चों के लिए।',
+    heading: 'Puerto Viejo के आसपास टूर: कयाकिंग, स्नॉर्कलिंग, Cahuita और चॉकलेट',
+    heroAlt: 'Puerto Viejo के दक्षिण में Punta Uva का समुद्र तट और शांत पानी',
+    introParagraphs: [
+      'दक्षिण कैरिबियन का ज़्यादातर हिस्सा आप खुद आराम से देख सकते हैं, लेकिन कुछ चीज़ें गाइड के साथ बेहतर हैं: Cahuita के पास की कोरल रीफ, Punta Uva के सिरे पर फैला जंगल, ब्रिब्री ज़मीन पर कोको का एक फ़ार्म। Exploradores Outdoors तट पर गाइडेड आधे दिन और पूरे दिन के टूर चलाता है, और हम उन्हें WhatsApp पर आपके लिए बुक करते हैं।',
+      '5 साल से बड़े बच्चे साथ आ सकते हैं, इसलिए ये सभी टूर परिवारों के लिए ठीक हैं।',
+    ],
+    sections: [
+      {
+        heading: 'आधे दिन के टूर, $65 + IVA',
+        paragraphs: ['हर आधे दिन का टूर गाइड के साथ तट का एक हिस्सा दिखाता है। चुनने के लिए चार हैं:'],
+        items: [
+          'Punta Uva में कयाकिंग और हाइक: Punta Uva के सुरक्षित पानी में चप्पू चलाइए, जो तट के सबसे शांत समुद्र तटों में से एक है, और सिरे पर जंगल की पगडंडी पर चलिए।',
+          'Cahuita में स्नॉर्कलिंग और हाइक: Cahuita नेशनल पार्क में गाइड के साथ सैर, जहाँ गाइड वे स्लॉथ और बंदर ढूँढ लेता है जिनके पास से आप बिना देखे निकल जाते, और रीफ पर स्नॉर्कलिंग का समय।',
+          'स्थानीय आदिवासी संस्कृति और चॉकलेट: कोको उगाने वाले एक ब्रिब्री परिवार से मुलाक़ात, पेड़ पर लगे फल से लेकर आपके कप में पेय तक।',
+          'Gandoca-Manzanillo: तटीय सड़क के आख़िर में वन्यजीव अभयारण्य, जहाँ समुद्र के किनारे जंगल से होकर पगडंडी जाती है।',
+        ],
+        after: ['स्नॉर्कलिंग समुद्र पर निर्भर करती है। पानी अक्सर सितंबर और अक्टूबर में सबसे शांत और साफ़ होता है, जब कोस्टा रिका के बाकी हिस्से में ज़्यादातर बारिश का मौसम होता है।'],
+      },
+      {
+        heading: '3-इन-1, $99 + IVA',
+        paragraphs: [
+          'अगर आप एक नहीं चुन पा रहे, तो 3-इन-1 एक ही दिन में तीन गतिविधियाँ कराता है, तीन आधे दिन के टूर से काफ़ी कम क़ीमत में। लिखते समय बताइए कि आपको सबसे ज़्यादा किसमें दिलचस्पी है, और हम आपके साथ दिन का प्लान पक्का कर देंगे।',
+        ],
+      },
+      {
+        heading: 'रेस्क्यू सेंटर के साथ पूरे दिन के टूर, $129 + IVA',
+        items: [
+          'Punta Uva और Jaguar Rescue Center: कयाकिंग और हाइक, साथ में रेस्क्यू सेंटर की गाइडेड विज़िट, जो घायल और अनाथ वन्यजीवों को रखता है और जहाँ संभव हो उन्हें वापस जंगल में छोड़ता है।',
+          'Cahuita और Sloth Sanctuary: Cahuita में स्नॉर्कलिंग और हाइक, साथ में Cahuita के पास Sloth Sanctuary की विज़िट, जो 1990 के दशक से बचाए गए स्लॉथ की देखभाल कर रहा है।',
+        ],
+      },
+      {
+        heading: 'कौन आ सकता है और क्या पहनें',
+        paragraphs: [
+          'इस पेज के सभी टूर में 5 साल से बड़े बच्चे आ सकते हैं। ऐसे कपड़े पहनिए जो गीले हो सकें और ऐसे जूते जिनमें कीचड़ भरी पगडंडी पर चल सकें, और सनस्क्रीन, मच्छर भगाने वाली क्रीम और पानी साथ रखिए।',
+          'अपने मैसेज की पिक-अप वाली लाइन में लिखिए कि आप कहाँ ठहरे हैं। बुकिंग कन्फ़र्म करते समय हम समय और मिलने की जगह भी बता देंगे।',
+        ],
+      },
+    ],
+    bookingHeading: 'बुकिंग कैसे होती है',
+    bookingItems: [
+      'अपने टूर का बटन दबाइए। WhatsApp खुलेगा, जिसमें टूर पहले से लिखा होगा और तारीख़, कितने लोग जा रहे हैं और पिक-अप की जगह के लिए खाली लाइनें होंगी। उन्हें भरकर भेज दीजिए।',
+      'हम Exploradores Outdoors से तारीख़ चेक करते हैं और चैट में पिक-अप का समय और जगह कन्फ़र्म करते हैं।',
+      'आप ऑपरेटर के सुरक्षित पेमेंट लिंक से पहले ही भुगतान करते हैं। यह कोलोन में चार्ज करता है, इसलिए आपका बैंक डॉलर की क़ीमत अपनी दर से बदलता है।',
+      'क़ीमतें प्रति व्यक्ति हैं, और इनके ऊपर कोस्टा रिका का 13% IVA (टैक्स) लगता है।',
+      'आप टूर से 12 घंटे पहले तक कैंसल कर सकते हैं। 4.5% की बैंक और बुकिंग फ़ीस वापस नहीं होती।',
+    ],
+    faqHeading: 'टूर से जुड़े सवाल',
+    faqItems: [
+      { q: 'Puerto Viejo से कौन-से टूर कर सकते हैं?', a: 'Punta Uva में कयाकिंग, Cahuita में स्नॉर्कलिंग और हाइक, ब्रिब्री चॉकलेट विज़िट या Gandoca-Manzanillo के आधे दिन के टूर ($65 + IVA); 3-इन-1 ($99 + IVA); और पूरे दिन के टूर जिनमें Jaguar Rescue Center या Sloth Sanctuary भी शामिल है ($129 + IVA)।' },
+      { q: 'क्या बच्चे आ सकते हैं?', a: 'हाँ, 5 साल से, इस पेज के सभी टूर में।' },
+      { q: 'क्या Cahuita नेशनल पार्क के लिए गाइड ज़रूरी है?', a: 'पगडंडी पर आप खुद चल सकते हैं। गाइड कहीं ज़्यादा जानवर ढूँढ लेता है और समझाता है कि आप क्या देख रहे हैं, और Cahuita की रीफ पर स्नॉर्कलिंग सिर्फ़ गाइड के साथ ही की जा सकती है।' },
+      { q: 'भुगतान कैसे करें?', a: 'आप ऑपरेटर के सुरक्षित लिंक से पहले भुगतान करते हैं, जो कोलोन में चार्ज करता है। क़ीमतें प्रति व्यक्ति हैं, साथ में 13% IVA।' },
+      { q: 'कैंसलेशन पॉलिसी क्या है?', a: 'टूर से 12 घंटे पहले तक कैंसल कर सकते हैं। 4.5% की बैंक और बुकिंग फ़ीस वापस नहीं होती।' },
+    ],
+    guidesHeading: 'आगे की प्लानिंग',
+    trips: [
+      { name: 'Puerto Viejo से कैरिबियन में आधे दिन का टूर', description: 'गाइड के साथ आधा दिन: Punta Uva में कयाकिंग और हाइक, Cahuita में स्नॉर्कलिंग और हाइक, ब्रिब्री चॉकलेट या Gandoca-Manzanillo। 5 साल और उससे ऊपर।', price: 65 },
+      { name: 'Puerto Viejo से कैरिबियन 3-इन-1 टूर', description: 'दक्षिण कैरिबियन तट पर एक ही दिन में तीन गाइडेड गतिविधियाँ। 5 साल और उससे ऊपर।', price: 99 },
+      { name: 'वन्यजीव रेस्क्यू सेंटर के साथ कैरिबियन में पूरा दिन', description: 'Jaguar Rescue Center के साथ Punta Uva, या Sloth Sanctuary के साथ Cahuita। 5 साल और उससे ऊपर।', price: 129 },
+    ],
+  },
+  nl: {
+    seoTitle: 'Tours vanuit Puerto Viejo: kajak, snorkelen, chocolade',
+    seoDescription:
+      'Begeleide tours vanuit Puerto Viejo: kajakken bij Punta Uva, snorkelen in Cahuita, Bribri-chocolade, Gandoca-Manzanillo. Vanaf $65 + IVA, kinderen vanaf 5.',
+    heading: 'Tours rond Puerto Viejo: kajakken, snorkelen, Cahuita en chocolade',
+    heroAlt: 'Het strand en het rustige water bij Punta Uva, ten zuiden van Puerto Viejo',
+    introParagraphs: [
+      'Veel van de Zuid-Caribische kust zie je makkelijk op eigen houtje, maar sommige dingen zijn beter met een gids: het rif voor Cahuita, het bos op de landtong van Punta Uva, een cacaoboerderij op Bribri-grond. Exploradores Outdoors verzorgt begeleide halve en hele dagen langs de kust, en wij boeken ze voor je via WhatsApp.',
+      'Kinderen kunnen mee vanaf 5 jaar, dus alle tours zijn geschikt voor gezinnen.',
+    ],
+    sections: [
+      {
+        heading: 'Halve dagen, $65 + IVA',
+        paragraphs: ['Elke halve dag laat je met een gids een stukje van de kust zien. Je kiest uit vier:'],
+        items: [
+          'Kajakken en wandelen bij Punta Uva: je peddelt in het beschutte water bij Punta Uva, een van de rustigste stranden van de kust, en loopt het bospad op de landtong.',
+          'Snorkelen en wandelen in Cahuita: een begeleide wandeling in Nationaal Park Cahuita, waar de gids de luiaards en apen vindt waar je anders zo langs zou lopen, en tijd om te snorkelen op het rif.',
+          'Inheemse cultuur en chocolade: een bezoek aan een Bribri-familie die cacao teelt, van de vrucht aan de boom tot het drankje in je kopje.',
+          'Gandoca-Manzanillo: het natuurreservaat aan het eind van de kustweg, met een pad door het bos langs de zee.',
+        ],
+        after: ['Of je kunt snorkelen, hangt af van de zee. Het water is meestal het rustigst en helderst in september en oktober, wanneer een groot deel van de rest van Costa Rica in het regenseizoen zit.'],
+      },
+      {
+        heading: 'De 3-in-1, $99 + IVA',
+        paragraphs: [
+          'Kun je niet kiezen, dan past de 3-in-1 drie activiteiten in één dag, voor veel minder dan drie halve dagen zouden kosten. Laat ons weten wat je het meest interesseert als je schrijft, dan spreken we het dagprogramma met je af.',
+        ],
+      },
+      {
+        heading: 'Hele dagen met een opvangcentrum, $129 + IVA',
+        items: [
+          'Punta Uva en het Jaguar Rescue Center: het kajakken en de wandeling, plus een rondleiding in het opvangcentrum, dat gewonde en verweesde wilde dieren opvangt en ze waar het kan teruglaat in het bos.',
+          'Cahuita en het Sloth Sanctuary: het snorkelen en wandelen in Cahuita, plus een bezoek aan het Sloth Sanctuary bij Cahuita, dat sinds de jaren negentig geredde luiaards verzorgt.',
+        ],
+      },
+      {
+        heading: 'Wie mee kan en wat je aantrekt',
+        paragraphs: [
+          'Alle tours op deze pagina nemen kinderen vanaf 5 jaar mee. Draag kleren die nat mogen worden en schoenen waarmee je over een modderig pad kunt lopen, en neem zonnebrand, insectenwerend middel en water mee.',
+          'Zet in de ophaalregel van je bericht waar je verblijft. De tijd en het ontmoetingspunt bevestigen we samen met de boeking.',
+        ],
+      },
+    ],
+    bookingHeading: 'Zo werkt boeken',
+    bookingItems: [
+      'Tik op de knop van je tour. WhatsApp opent met de tour al ingevuld en lege regels voor de datum, met hoeveel je bent en waar we je ophalen. Vul ze in en verstuur.',
+      'We checken de datum bij Exploradores Outdoors en bevestigen de ophaaltijd en -plek in de chat.',
+      'Je betaalt vooraf via de beveiligde betaallink van de aanbieder. Die rekent af in colones, dus je bank rekent de dollarprijs om tegen haar eigen koers.',
+      'Prijzen zijn per persoon, met daarbovenop 13% IVA, de Costa Ricaanse btw.',
+      'Je kunt tot 12 uur voor de tour annuleren. De bank- en boekingskosten van 4,5% worden niet terugbetaald.',
+    ],
+    faqHeading: 'Vragen over de tours',
+    faqItems: [
+      { q: 'Welke tours kan ik doen vanuit Puerto Viejo?', a: 'Halve dagen kajakken bij Punta Uva, snorkelen en wandelen in Cahuita, een Bribri-chocoladebezoek of Gandoca-Manzanillo ($65 + IVA); de 3-in-1 ($99 + IVA); en hele dagen met het Jaguar Rescue Center of het Sloth Sanctuary erbij ($129 + IVA).' },
+      { q: 'Kunnen kinderen mee?', a: 'Ja, vanaf 5 jaar, bij alle tours op deze pagina.' },
+      { q: 'Heb ik een gids nodig voor Nationaal Park Cahuita?', a: 'Het pad kun je zelf lopen. Een gids ziet veel meer dieren en legt uit wat je ziet, en snorkelen op het rif van Cahuita mag alleen met een gids.' },
+      { q: 'Hoe betaal ik?', a: 'Je betaalt vooraf via de beveiligde link van de aanbieder, die afrekent in colones. Prijzen zijn per persoon, plus 13% IVA.' },
+      { q: 'Wat zijn de annuleringsvoorwaarden?', a: 'Annuleren kan tot 12 uur voor de tour. De bank- en boekingskosten van 4,5% worden niet terugbetaald.' },
+    ],
+    guidesHeading: 'Verder plannen',
+    trips: [
+      { name: 'Caribische halvedagtour vanuit Puerto Viejo', description: 'Een begeleide halve dag: kajakken en wandelen bij Punta Uva, snorkelen en wandelen in Cahuita, Bribri-chocolade of Gandoca-Manzanillo. Vanaf 5 jaar.', price: 65 },
+      { name: 'Caribische 3-in-1-tour vanuit Puerto Viejo', description: 'Drie begeleide activiteiten aan de Zuid-Caribische kust op één dag. Vanaf 5 jaar.', price: 99 },
+      { name: 'Hele dag Caribisch gebied met een opvangcentrum voor wilde dieren', description: 'Punta Uva met het Jaguar Rescue Center, of Cahuita met het Sloth Sanctuary. Vanaf 5 jaar.', price: 129 },
     ],
   },
 };
@@ -14513,6 +17793,482 @@ const tourTransfers: Partial<Record<Locale, TourGuideContent>> = {
     guidesHeading: 'Más sobre cómo moverse',
     trips: [
       { name: 'Shuttle compartido de Puerto Viejo a San José, Arenal o Tortuguero', description: 'Shuttle compartido desde el Caribe Sur con recogida temprano entre Manzanillo y Cahuita.', price: 65 },
+    ],
+  },
+  de: {
+    seoTitle: 'Von Puerto Viejo nach Arenal, Tortuguero, San José: Shuttle oder privat?',
+    seoDescription:
+      'Sammelshuttle von Puerto Viejo nach San José, Arenal oder Tortuguero für $65 + IVA pro Person, oder Privattransfer von Tür zu Tür. Vergleich und Buchung.',
+    heading: 'Weiter ab Puerto Viejo: Sammelshuttle oder Privattransfer?',
+    heroAlt: 'Ein Boot auf einem Kanal in Tortuguero, Costa Rica',
+    introParagraphs: [
+      'Wenn es Zeit ist, weiterzuziehen, nach La Fortuna und zum Vulkan Arenal, zu den Kanälen von Tortuguero oder zurück nach San José, hast du neben dem öffentlichen Bus zwei bequeme Möglichkeiten. Das Sammelshuttle ist die günstige: feste Abfahrt, Preis pro Person und andere Reisende an Bord. Der Privattransfer ist nur für deine Gruppe und fährt los, wann du willst.',
+      'Wir buchen beides über WhatsApp.',
+    ],
+    sections: [
+      {
+        heading: 'Der Vergleich',
+        table: {
+          headers: ['', 'Sammelshuttle', 'Privattransfer'],
+          rows: [
+            ['Wer an Bord ist', 'Andere Reisende mit demselben Ziel', 'Nur deine Gruppe'],
+            ['Abfahrt', 'Früh: Abholung etwa zwischen 5:20 und 6:30 Uhr', 'Zu der Uhrzeit, die du wählst'],
+            ['Abholung', 'Feste Punkte entlang der Küste', 'An deiner Tür'],
+            ['Stopps', 'Nach dem Fahrplan des Shuttles', 'Wo du möchtest'],
+            ['Preis', '$65 + IVA pro Person', 'Pro Fahrzeug, je nach Strecke'],
+            ['Ziele', 'San José, Arenal, Tortuguero', 'Wohin du als Nächstes willst'],
+          ],
+        },
+      },
+      {
+        heading: 'Das Sammelshuttle',
+        paragraphs: [
+          'Exploradores Outdoors fährt ein Shuttle von der Südkaribik nach San José, Arenal und Tortuguero für $65 pro Person plus 13 % IVA. Es geht früh los: Abgeholt wird ab etwa 5:20 Uhr in Manzanillo bis 6:30 Uhr in Cahuita, und deine genaue Uhrzeit bestätigen wir bei der Buchung.',
+          'Für eine oder zwei Personen ist es meist die günstigste Art zu reisen, ohne selbst zu fahren, und durch den frühen Start kommst du an, wenn noch fast der ganze Tag vor dir liegt.',
+          'Nach Tortuguero führt keine Straße. Jede Reise dorthin endet mit einem Boot über die Kanäle, frag uns also bei der Buchung, wie das Shuttle an das Boot anschließt.',
+        ],
+      },
+      {
+        heading: 'Der Privattransfer',
+        paragraphs: [
+          'Ein Privattransfer holt dich an der Tür deiner Unterkunft ab, zu der Uhrzeit, die du wählst, und bringt dich zu deinem nächsten Hotel. Im Fahrzeug sitzt nur deine Gruppe, und der Fahrer hält, wenn du fragst: zum Mittagessen, an einem Aussichtspunkt, für ein Faultier am Straßenrand.',
+          'Er wird pro Fahrzeug berechnet, lohnt sich also umso mehr, je mehr ihr seid. Nach San José zum Beispiel kostet ein Privatwagen für bis zu vier Personen $300, während vier Shuttle-Plätze vor IVA auf $260 kommen.',
+        ],
+      },
+      {
+        heading: 'Was du buchen solltest',
+        items: [
+          'Das Shuttle, wenn ihr ein oder zwei Personen seid, mit leichtem Gepäck reist und der frühe Start euch nichts ausmacht.',
+          'Einen Privattransfer, wenn ihr drei oder mehr seid, mit kleinen Kindern oder viel Gepäck reist, einen Flug erreichen müsst oder selbst bestimmen wollt, wann es losgeht.',
+        ],
+      },
+    ],
+    bookingHeading: 'So funktioniert die Buchung',
+    bookingItems: [
+      'Tippe oben auf das Shuttle oder den Privattransfer. WhatsApp öffnet sich mit deiner Wahl und leeren Zeilen für das Ziel, das Datum, die Zahl der Reisenden und den Abholort.',
+      'Wir bestätigen dir im Chat die Plätze oder das Auto, den Preis und die Abholzeit.',
+      'Das Shuttle zahlst du im Voraus über den sicheren Link des Anbieters, der in Colones abbucht: $65 pro Person plus 13 % IVA. Du kannst bis 12 Stunden vorher stornieren; die Bank- und Buchungsgebühr von 4,5 % wird nicht erstattet.',
+      'Für einen Privattransfer schicken wir dir den Preis für deine Strecke und deine Gruppe, bevor du dich zu irgendetwas verpflichtest.',
+    ],
+    faqHeading: 'Fragen zu Shuttle und Transfer',
+    faqItems: [
+      { q: 'Gibt es ein Shuttle von Puerto Viejo nach Arenal?', a: 'Ja. Das Sammelshuttle fährt von der Südkaribikküste nach Arenal (La Fortuna) für $65 pro Person plus 13 % IVA, mit Abholung früh am Morgen.' },
+      { q: 'Wie komme ich von Puerto Viejo nach Tortuguero?', a: 'Das Sammelshuttle fährt für $65 pro Person plus IVA nach Tortuguero. Jede Reise nach Tortuguero endet mit dem Boot, und wie der Anschluss funktioniert, bestätigen wir dir bei der Buchung.' },
+      { q: 'Wann fährt das Shuttle ab?', a: 'Abgeholt wird ab etwa 5:20 Uhr in Manzanillo bis etwa 6:30 Uhr in Cahuita, mit Cocles und Puerto Viejo dazwischen.' },
+      { q: 'Was kostet ein Privattransfer?', a: 'Er wird pro Fahrzeug berechnet und hängt von der Strecke ab. Puerto Viejo nach San José kostet $300 für bis zu vier Personen; für andere Strecken nennen wir dir den Preis im Chat.' },
+      { q: 'Kann ich das Shuttle stornieren?', a: 'Ja, bis 12 Stunden vorher. Die Bank- und Buchungsgebühr von 4,5 % wird nicht erstattet.' },
+    ],
+    guidesHeading: 'Mehr zum Unterwegssein',
+    trips: [
+      { name: 'Sammelshuttle von Puerto Viejo nach San José, Arenal oder Tortuguero', description: 'Sammelshuttle von der Südkaribikküste mit Abholung früh am Morgen zwischen Manzanillo und Cahuita.', price: 65 },
+    ],
+  },
+  fr: {
+    seoTitle: 'De Puerto Viejo à Arenal, Tortuguero, San José : navette ou privé ?',
+    seoDescription:
+      'Navette partagée de Puerto Viejo à San José, Arenal ou Tortuguero pour $65 + IVA par personne, ou transfert privé de porte à porte. Comparatif et réservation.',
+    heading: 'Quitter Puerto Viejo : navette partagée ou transfert privé ?',
+    heroAlt: 'Un bateau sur un canal à Tortuguero, au Costa Rica',
+    introParagraphs: [
+      "Quand vient le moment de repartir vers La Fortuna et le volcan Arenal, vers les canaux de Tortuguero ou de rentrer à San José, vous avez deux options confortables en plus du bus public. La navette partagée est la plus économique : départ fixe, prix par personne et d'autres voyageurs à bord. Le transfert privé est réservé à votre groupe et part quand vous le décidez.",
+      'Nous réservons les deux sur WhatsApp.',
+    ],
+    sections: [
+      {
+        heading: 'Comparaison',
+        table: {
+          headers: ['', 'Navette partagée', 'Transfert privé'],
+          rows: [
+            ['Qui est à bord', "D'autres voyageurs qui vont dans la même direction", 'Seulement votre groupe'],
+            ['Départ', 'Tôt : prise en charge entre 5 h 20 et 6 h 30 environ', "À l'heure que vous choisissez"],
+            ['Prise en charge', 'Points fixes le long de la côte', 'À votre porte'],
+            ['Arrêts', 'Selon le programme de la navette', 'Où vous le demandez'],
+            ['Prix', '$65 + IVA par personne', 'Par véhicule, sur devis pour votre trajet'],
+            ['Destinations', 'San José, Arenal, Tortuguero', 'Là où vous allez ensuite'],
+          ],
+        },
+      },
+      {
+        heading: 'La navette partagée',
+        paragraphs: [
+          "Exploradores Outdoors assure une navette de la Caraïbe Sud vers San José, Arenal et Tortuguero pour $65 par personne plus 13 % d'IVA. Le départ est matinal : la prise en charge va d'environ 5 h 20 à Manzanillo jusqu'à 6 h 30 à Cahuita, et nous vous confirmons l'heure exacte à la réservation.",
+          "Pour une ou deux personnes, c'est en général la façon la moins chère de voyager sans conduire, et grâce au départ matinal vous arrivez avec presque toute la journée devant vous.",
+          "Aucune route ne mène à Tortuguero. Tout trajet se termine en bateau sur les canaux, alors demandez-nous à la réservation comment la navette assure la correspondance avec le bateau.",
+        ],
+      },
+      {
+        heading: 'Le transfert privé',
+        paragraphs: [
+          "Un transfert privé vient vous chercher à la porte de votre hébergement, à l'heure que vous choisissez, et vous dépose à votre hôtel suivant. Le véhicule ne transporte que votre groupe, et le chauffeur s'arrête quand vous le demandez : pour déjeuner, à un point de vue, pour un paresseux au bord de la route.",
+          "Le prix est par véhicule, donc plus vous êtes nombreux, plus c'est avantageux. Pour San José, par exemple, une voiture privée jusqu'à quatre personnes coûte $300, alors que quatre places en navette font $260 hors IVA.",
+        ],
+      },
+      {
+        heading: 'Lequel réserver',
+        items: [
+          "La navette, si vous êtes une ou deux personnes, voyagez léger et ne craignez pas de vous lever tôt.",
+          "Un transfert privé, si vous êtes trois ou plus, voyagez avec de jeunes enfants ou beaucoup de bagages, avez un avion à prendre ou voulez choisir l'heure du départ.",
+        ],
+      },
+    ],
+    bookingHeading: 'Comment réserver',
+    bookingItems: [
+      "Touchez la navette ou le transfert privé ci-dessus. WhatsApp s'ouvre avec votre choix et des lignes vides pour la destination, la date, le nombre de voyageurs et le lieu de prise en charge.",
+      "Nous vous confirmons dans la conversation les places ou la voiture, le prix et l'heure de prise en charge.",
+      "La navette se paie d'avance via le lien sécurisé de l'opérateur, qui débite en colones, à $65 par personne plus 13 % d'IVA. Vous pouvez annuler jusqu'à 12 heures avant ; les frais bancaires et de réservation de 4,5 % ne sont pas remboursés.",
+      "Pour un transfert privé, nous vous envoyons le prix pour votre trajet et votre groupe avant tout engagement.",
+    ],
+    faqHeading: 'Questions sur la navette et le transfert',
+    faqItems: [
+      { q: 'Y a-t-il une navette de Puerto Viejo à Arenal ?', a: "Oui. La navette partagée relie la côte de la Caraïbe Sud à Arenal (La Fortuna) pour $65 par personne plus 13 % d'IVA, avec une prise en charge tôt le matin." },
+      { q: 'Comment aller de Puerto Viejo à Tortuguero ?', a: "La navette partagée va à Tortuguero pour $65 par personne plus IVA. Tout trajet vers Tortuguero se termine en bateau, et nous vous confirmons le fonctionnement de la correspondance à la réservation." },
+      { q: 'À quelle heure part la navette ?', a: "La prise en charge va d'environ 5 h 20 à Manzanillo à environ 6 h 30 à Cahuita, avec Cocles et Puerto Viejo entre les deux." },
+      { q: 'Combien coûte un transfert privé ?', a: "Le prix est par véhicule et dépend du trajet. De Puerto Viejo à San José, c'est $300 jusqu'à quatre personnes ; pour les autres trajets, nous vous faisons un devis dans la conversation." },
+      { q: 'Puis-je annuler la navette ?', a: "Oui, jusqu'à 12 heures avant. Les frais bancaires et de réservation de 4,5 % ne sont pas remboursés." },
+    ],
+    guidesHeading: 'Plus sur les déplacements',
+    trips: [
+      { name: 'Navette partagée de Puerto Viejo à San José, Arenal ou Tortuguero', description: 'Navette partagée depuis la côte de la Caraïbe Sud, avec prise en charge tôt le matin entre Manzanillo et Cahuita.', price: 65 },
+    ],
+  },
+  it: {
+    seoTitle: 'Da Puerto Viejo ad Arenal, Tortuguero, San José: navetta o privato?',
+    seoDescription:
+      'Navetta condivisa da Puerto Viejo a San José, Arenal o Tortuguero a $65 + IVA a persona, o transfer privato porta a porta. Il confronto e come prenotare.',
+    heading: 'Lasciare Puerto Viejo: navetta condivisa o transfer privato?',
+    heroAlt: 'Una barca su un canale a Tortuguero, Costa Rica',
+    introParagraphs: [
+      "Quando è ora di ripartire verso La Fortuna e il vulcano Arenal, verso i canali di Tortuguero o di tornare a San José, oltre al bus pubblico hai due opzioni comode. La navetta condivisa è quella economica: partenza fissa, prezzo a persona e altri viaggiatori a bordo. Il transfer privato è solo per il tuo gruppo e parte quando dici tu.",
+      'Prenotiamo entrambi su WhatsApp.',
+    ],
+    sections: [
+      {
+        heading: 'Il confronto',
+        table: {
+          headers: ['', 'Navetta condivisa', 'Transfer privato'],
+          rows: [
+            ['Chi c’è a bordo', 'Altri viaggiatori diretti nello stesso posto', 'Solo il tuo gruppo'],
+            ['Quando parte', 'Presto: pick-up tra le 5:20 e le 6:30 circa', "All'ora che scegli tu"],
+            ['Pick-up', 'Punti fissi lungo la costa', 'Alla tua porta'],
+            ['Soste', 'Secondo il programma della navetta', 'Dove chiedi tu'],
+            ['Prezzo', '$65 + IVA a persona', 'A veicolo, con preventivo per il tuo percorso'],
+            ['Destinazioni', 'San José, Arenal, Tortuguero', 'Ovunque tu vada dopo'],
+          ],
+        },
+      },
+      {
+        heading: 'La navetta condivisa',
+        paragraphs: [
+          "Exploradores Outdoors gestisce una navetta dal Caribe Sud a San José, Arenal e Tortuguero a $65 a persona più il 13 % di IVA. Si parte presto: il pick-up va dalle 5:20 circa a Manzanillo alle 6:30 a Cahuita, e l'orario esatto te lo confermiamo alla prenotazione.",
+          "Per una o due persone di solito è il modo più economico di viaggiare senza guidare, e partendo presto arrivi con quasi tutta la giornata davanti.",
+          "A Tortuguero non arriva nessuna strada. Ogni viaggio finisce in barca lungo i canali, quindi chiedici alla prenotazione come la navetta si collega con la barca.",
+        ],
+      },
+      {
+        heading: 'Il transfer privato',
+        paragraphs: [
+          "Un transfer privato ti viene a prendere alla porta dell'alloggio, all'ora che scegli, e ti lascia al tuo prossimo hotel. Sul veicolo c'è solo il tuo gruppo, e l'autista si ferma quando glielo chiedi: per pranzo, a un belvedere, per un bradipo a bordo strada.",
+          "Il prezzo è a veicolo, quindi conviene di più quanti più siete. Per San José, per esempio, un'auto privata fino a quattro persone costa $300, mentre quattro posti in navetta fanno $260 IVA esclusa.",
+        ],
+      },
+      {
+        heading: 'Quale prenotare',
+        items: [
+          'La navetta, se siete una o due persone, viaggiate leggeri e la partenza all’alba non vi pesa.',
+          "Un transfer privato, se siete tre o più, viaggiate con bambini piccoli o molti bagagli, dovete prendere un volo o volete scegliere quando partire.",
+        ],
+      },
+    ],
+    bookingHeading: 'Come si prenota',
+    bookingItems: [
+      "Tocca la navetta o il transfer privato qui sopra. Si apre WhatsApp con la tua scelta e righe vuote per la destinazione, la data, quanti viaggiate e dove venirvi a prendere.",
+      "Ti confermiamo in chat i posti o l'auto, il prezzo e l'orario del pick-up.",
+      "La navetta si paga in anticipo tramite il link sicuro dell'operatore, che addebita in colones, a $65 a persona più il 13 % di IVA. Puoi cancellare fino a 12 ore prima; la commissione bancaria e di prenotazione del 4,5 % non viene rimborsata.",
+      'Per un transfer privato, ti mandiamo il prezzo per il tuo percorso e il tuo gruppo prima che tu ti impegni a qualsiasi cosa.',
+    ],
+    faqHeading: 'Domande su navetta e transfer',
+    faqItems: [
+      { q: "C'è una navetta da Puerto Viejo ad Arenal?", a: "Sì. La navetta condivisa va dalla costa del Caribe Sud ad Arenal (La Fortuna) a $65 a persona più il 13 % di IVA, con pick-up di prima mattina." },
+      { q: 'Come arrivo da Puerto Viejo a Tortuguero?', a: 'La navetta condivisa va a Tortuguero a $65 a persona più IVA. Ogni viaggio a Tortuguero finisce in barca, e alla prenotazione ti confermiamo come funziona la coincidenza.' },
+      { q: 'A che ora parte la navetta?', a: 'Il pick-up va dalle 5:20 circa a Manzanillo alle 6:30 circa a Cahuita, con Cocles e Puerto Viejo nel mezzo.' },
+      { q: 'Quanto costa un transfer privato?', a: 'Il prezzo è a veicolo e dipende dal percorso. Da Puerto Viejo a San José costa $300 fino a quattro persone; per gli altri percorsi ti facciamo un preventivo in chat.' },
+      { q: 'Posso cancellare la navetta?', a: 'Sì, fino a 12 ore prima. La commissione bancaria e di prenotazione del 4,5 % non viene rimborsata.' },
+    ],
+    guidesHeading: 'Altro su come spostarsi',
+    trips: [
+      { name: 'Navetta condivisa da Puerto Viejo a San José, Arenal o Tortuguero', description: 'Navetta condivisa dalla costa del Caribe Sud con pick-up di prima mattina tra Manzanillo e Cahuita.', price: 65 },
+    ],
+  },
+  pt: {
+    seoTitle: 'De Puerto Viejo a Arenal, Tortuguero e San José: shuttle ou privado?',
+    seoDescription:
+      'Shuttle compartilhado de Puerto Viejo a San José, Arenal ou Tortuguero por $65 + IVA por pessoa, ou transfer privado porta a porta. Como comparar e reservar.',
+    heading: 'Saindo de Puerto Viejo: shuttle compartilhado ou transfer privado?',
+    heroAlt: 'Um barco num canal de Tortuguero, Costa Rica',
+    introParagraphs: [
+      'Quando chega a hora de seguir para La Fortuna e o vulcão Arenal, para os canais de Tortuguero ou de voltar a San José, você tem duas opções confortáveis além do ônibus público. O shuttle compartilhado é a econômica: saída fixa, preço por pessoa e outros viajantes a bordo. O transfer privado é só para o seu grupo e sai quando você quiser.',
+      'Reservamos os dois pelo WhatsApp.',
+    ],
+    sections: [
+      {
+        heading: 'Comparação',
+        table: {
+          headers: ['', 'Shuttle compartilhado', 'Transfer privado'],
+          rows: [
+            ['Quem vai a bordo', 'Outros viajantes indo para o mesmo lugar', 'Só o seu grupo'],
+            ['Horário de saída', 'Cedo: busca entre 5h20 e 6h30, aproximadamente', 'No horário que você escolher'],
+            ['Busca', 'Pontos fixos ao longo da costa', 'Na sua porta'],
+            ['Paradas', 'Conforme o horário do shuttle', 'Onde você pedir'],
+            ['Preço', '$65 + IVA por pessoa', 'Por veículo, orçado para a sua rota'],
+            ['Destinos', 'San José, Arenal, Tortuguero', 'Para onde você for depois'],
+          ],
+        },
+      },
+      {
+        heading: 'O shuttle compartilhado',
+        paragraphs: [
+          'A Exploradores Outdoors tem um shuttle do Caribe Sul para San José, Arenal e Tortuguero por $65 por pessoa mais 13% de IVA. Ele sai cedo: a busca vai de cerca de 5h20 em Manzanillo até 6h30 em Cahuita, e confirmamos o seu horário exato na reserva.',
+          'Para uma ou duas pessoas, costuma ser a forma mais barata de viajar sem dirigir, e com a saída cedo você chega com quase o dia inteiro pela frente.',
+          'Não há estrada até Tortuguero. Toda viagem termina de barco pelos canais, então pergunte na reserva como o shuttle se conecta com o barco.',
+        ],
+      },
+      {
+        heading: 'O transfer privado',
+        paragraphs: [
+          'Um transfer privado busca você na porta de onde está hospedado, no horário que escolher, e deixa você no próximo hotel. O veículo leva só o seu grupo, e o motorista para quando você pede: para almoçar, num mirante, por uma preguiça na beira da estrada.',
+          'O preço é por veículo, então compensa mais quanto mais pessoas forem. Para San José, por exemplo, um carro privado para até quatro pessoas custa $300, enquanto quatro lugares no shuttle somam $260 antes do IVA.',
+        ],
+      },
+      {
+        heading: 'Qual reservar',
+        items: [
+          'O shuttle, se vocês são uma ou duas pessoas, viajam com pouca bagagem e não se importam de acordar cedo.',
+          'Um transfer privado, se vocês são três ou mais, viajam com crianças pequenas ou muita bagagem, têm um voo para pegar ou querem escolher quando sair.',
+        ],
+      },
+    ],
+    bookingHeading: 'Como reservar',
+    bookingItems: [
+      'Toque no shuttle ou no transfer privado acima. O WhatsApp abre com a sua escolha e linhas em branco para o destino, a data, quantas pessoas viajam e onde buscar vocês.',
+      'Confirmamos no chat os lugares ou o carro, o preço e o horário de busca.',
+      'O shuttle é pago antecipado pelo link seguro da operadora, que cobra em colones, a $65 por pessoa mais 13% de IVA. Você pode cancelar até 12 horas antes; a taxa bancária e de reserva de 4,5% não é reembolsada.',
+      'Para um transfer privado, enviamos o preço para a sua rota e o seu grupo antes de você se comprometer com qualquer coisa.',
+    ],
+    faqHeading: 'Dúvidas sobre o shuttle e o transfer',
+    faqItems: [
+      { q: 'Tem shuttle de Puerto Viejo para Arenal?', a: 'Sim. O shuttle compartilhado vai da costa do Caribe Sul até Arenal (La Fortuna) por $65 por pessoa mais 13% de IVA, com busca bem cedo de manhã.' },
+      { q: 'Como chego de Puerto Viejo a Tortuguero?', a: 'O shuttle compartilhado vai a Tortuguero por $65 por pessoa mais IVA. Toda viagem a Tortuguero termina de barco, e confirmamos como funciona a conexão na reserva.' },
+      { q: 'A que horas sai o shuttle?', a: 'A busca vai de cerca de 5h20 em Manzanillo até cerca de 6h30 em Cahuita, com Cocles e Puerto Viejo no meio do caminho.' },
+      { q: 'Quanto custa um transfer privado?', a: 'O preço é por veículo e depende da rota. De Puerto Viejo a San José custa $300 para até quatro pessoas; para outras rotas, fazemos o orçamento no chat.' },
+      { q: 'Posso cancelar o shuttle?', a: 'Sim, até 12 horas antes. A taxa bancária e de reserva de 4,5% não é reembolsada.' },
+    ],
+    guidesHeading: 'Mais sobre como se locomover',
+    trips: [
+      { name: 'Shuttle compartilhado de Puerto Viejo a San José, Arenal ou Tortuguero', description: 'Shuttle compartilhado saindo da costa do Caribe Sul, com busca bem cedo entre Manzanillo e Cahuita.', price: 65 },
+    ],
+  },
+  he: {
+    seoTitle: 'מ-Puerto Viejo ל-Arenal, Tortuguero, San José: שאטל או פרטי?',
+    seoDescription:
+      'שאטל משותף מ-Puerto Viejo ל-San José, Arenal או Tortuguero ב-$65 + IVA לאדם, או הסעה פרטית מדלת לדלת. איך הם משתווים ואיך מזמינים.',
+    heading: 'עוזבים את Puerto Viejo: שאטל משותף או הסעה פרטית?',
+    heroAlt: 'סירה בתעלה ב-Tortuguero, קוסטה ריקה',
+    introParagraphs: [
+      'כשמגיע הזמן להמשיך ל-La Fortuna ולהר הגעש Arenal, לתעלות של Tortuguero או חזרה ל-San José, יש לכם שתי אפשרויות נוחות מלבד האוטובוס הציבורי. השאטל המשותף הוא האפשרות החסכונית: יציאה קבועה, מחיר לאדם ונוסעים נוספים על הרכב. ההסעה הפרטית היא רק לקבוצה שלכם ויוצאת מתי שתגידו.',
+      'אנחנו מזמינים את שתיהן בוואטסאפ.',
+    ],
+    sections: [
+      {
+        heading: 'השוואה',
+        table: {
+          headers: ['', 'שאטל משותף', 'הסעה פרטית'],
+          rows: [
+            ['מי נוסע איתכם', 'נוסעים אחרים לאותו כיוון', 'רק הקבוצה שלכם'],
+            ['מתי יוצאים', 'מוקדם: איסוף בערך בין 5:20 ל-6:30 בבוקר', 'בשעה שאתם בוחרים'],
+            ['איסוף', 'נקודות קבועות לאורך החוף', 'מהדלת שלכם'],
+            ['עצירות', 'לפי לוח הזמנים של השאטל', 'איפה שתבקשו'],
+            ['מחיר', '$65 + IVA לאדם', 'לרכב, לפי הצעת מחיר למסלול שלכם'],
+            ['יעדים', 'San José, Arenal, Tortuguero', 'לאן שאתם ממשיכים'],
+          ],
+        },
+      },
+      {
+        heading: 'השאטל המשותף',
+        paragraphs: [
+          'Exploradores Outdoors מפעילים שאטל מהקריביים הדרומיים ל-San José, Arenal ו-Tortuguero ב-$65 לאדם ועוד 13% IVA. היציאה מוקדמת: האיסוף מתחיל בערך ב-5:20 בבוקר ב-Manzanillo ונמשך עד 6:30 ב-Cahuita, ואת השעה המדויקת שלכם נאשר בהזמנה.',
+          'לאדם אחד או שניים זו בדרך כלל הדרך הזולה ביותר לנסוע בלי לנהוג בעצמכם, ובזכות היציאה המוקדמת אתם מגיעים כשרוב היום עוד לפניכם.',
+          'אין כביש ל-Tortuguero. כל נסיעה לשם מסתיימת בסירה בתעלות, אז שאלו אותנו בהזמנה איך השאטל מתחבר לסירה.',
+        ],
+      },
+      {
+        heading: 'ההסעה הפרטית',
+        paragraphs: [
+          'הסעה פרטית אוספת אתכם מהדלת של מקום הלינה, בשעה שתבחרו, ומורידה אתכם במלון הבא. ברכב נוסעת רק הקבוצה שלכם, והנהג עוצר כשמבקשים: לארוחת צהריים, בנקודת תצפית, בשביל עצלן בצד הדרך.',
+          'המחיר הוא לרכב, כך שככל שאתם יותר אנשים זה משתלם יותר. ל-San José, למשל, רכב פרטי לעד ארבעה אנשים עולה $300, בעוד שארבעה מקומות בשאטל מסתכמים ב-$260 לפני IVA.',
+        ],
+      },
+      {
+        heading: 'מה להזמין',
+        items: [
+          'את השאטל, אם אתם אחד או שניים, נוסעים עם מעט ציוד ולא אכפת לכם לקום מוקדם.',
+          'הסעה פרטית, אם אתם שלושה או יותר, נוסעים עם ילדים קטנים או הרבה מזוודות, צריכים להגיע לטיסה או רוצים לבחור מתי לצאת.',
+        ],
+      },
+    ],
+    bookingHeading: 'איך מזמינים',
+    bookingItems: [
+      'לחצו על השאטל או על ההסעה הפרטית למעלה. וואטסאפ נפתח עם הבחירה שלכם ושורות ריקות ליעד, לתאריך, למספר הנוסעים ולמקום האיסוף.',
+      'נאשר לכם בצ׳אט את המקומות או את הרכב, את המחיר ואת שעת האיסוף.',
+      'על השאטל משלמים מראש דרך הקישור המאובטח של המפעיל, שמחייב בקולונים, $65 לאדם ועוד 13% IVA. אפשר לבטל עד 12 שעות לפני; עמלת הבנק וההזמנה של 4.5% אינה מוחזרת.',
+      'להסעה פרטית, נשלח לכם את המחיר למסלול ולקבוצה שלכם לפני שאתם מתחייבים למשהו.',
+    ],
+    faqHeading: 'שאלות על השאטל וההסעה',
+    faqItems: [
+      { q: 'יש שאטל מ-Puerto Viejo ל-Arenal?', a: 'כן. השאטל המשותף נוסע מהחוף הקריבי הדרומי ל-Arenal (La Fortuna) ב-$65 לאדם ועוד 13% IVA, עם איסוף מוקדם בבוקר.' },
+      { q: 'איך מגיעים מ-Puerto Viejo ל-Tortuguero?', a: 'השאטל המשותף נוסע ל-Tortuguero ב-$65 לאדם ועוד IVA. כל נסיעה ל-Tortuguero מסתיימת בסירה, ונאשר לכם איך החיבור עובד בזמן ההזמנה.' },
+      { q: 'מתי השאטל יוצא?', a: 'האיסוף מתחיל בערך ב-5:20 בבוקר ב-Manzanillo ונמשך עד בערך 6:30 ב-Cahuita, עם Cocles ו-Puerto Viejo באמצע.' },
+      { q: 'כמה עולה הסעה פרטית?', a: 'המחיר הוא לרכב ותלוי במסלול. מ-Puerto Viejo ל-San José זה $300 לעד ארבעה אנשים; למסלולים אחרים ניתן הצעת מחיר בצ׳אט.' },
+      { q: 'אפשר לבטל את השאטל?', a: 'כן, עד 12 שעות לפני. עמלת הבנק וההזמנה של 4.5% אינה מוחזרת.' },
+    ],
+    guidesHeading: 'עוד על התניידות',
+    trips: [
+      { name: 'שאטל משותף מ-Puerto Viejo ל-San José, Arenal או Tortuguero', description: 'שאטל משותף מהחוף הקריבי הדרומי עם איסוף מוקדם בבוקר בין Manzanillo ל-Cahuita.', price: 65 },
+    ],
+  },
+  hi: {
+    seoTitle: 'Puerto Viejo से Arenal, Tortuguero, San José: शटल या प्राइवेट?',
+    seoDescription:
+      'Puerto Viejo से San José, Arenal या Tortuguero के लिए साझा शटल $65 + IVA प्रति व्यक्ति, या घर से घर तक प्राइवेट ट्रांसफर। तुलना और बुकिंग का तरीका।',
+    heading: 'Puerto Viejo से आगे: साझा शटल या प्राइवेट ट्रांसफर?',
+    heroAlt: 'कोस्टा रिका के Tortuguero में एक नहर पर नाव',
+    introParagraphs: [
+      'जब La Fortuna और Arenal ज्वालामुखी, Tortuguero की नहरों या वापस San José जाने का समय आए, तो सरकारी बस के अलावा आपके पास दो आरामदायक विकल्प हैं। साझा शटल किफ़ायती विकल्प है: तय समय पर रवानगी, प्रति व्यक्ति क़ीमत और साथ में दूसरे यात्री। प्राइवेट ट्रांसफर सिर्फ़ आपके ग्रुप के लिए है और जब आप कहें तब निकलता है।',
+      'हम दोनों WhatsApp पर बुक करते हैं।',
+    ],
+    sections: [
+      {
+        heading: 'दोनों की तुलना',
+        table: {
+          headers: ['', 'साझा शटल', 'प्राइवेट ट्रांसफर'],
+          rows: [
+            ['साथ में कौन होगा', 'उसी दिशा में जा रहे दूसरे यात्री', 'सिर्फ़ आपका ग्रुप'],
+            ['कब निकलता है', 'जल्दी: पिक-अप लगभग सुबह 5:20 से 6:30 के बीच', 'आपके चुने हुए समय पर'],
+            ['पिक-अप', 'तट के किनारे तय जगहें', 'आपके दरवाज़े से'],
+            ['रुकना', 'शटल के अपने शेड्यूल के हिसाब से', 'जहाँ आप कहें'],
+            ['क़ीमत', '$65 + IVA प्रति व्यक्ति', 'प्रति गाड़ी, आपके रूट के हिसाब से'],
+            ['कहाँ जाता है', 'San José, Arenal, Tortuguero', 'जहाँ भी आप आगे जा रहे हों'],
+          ],
+        },
+      },
+      {
+        heading: 'साझा शटल',
+        paragraphs: [
+          'Exploradores Outdoors दक्षिण कैरिबियन से San José, Arenal और Tortuguero के लिए शटल चलाता है, $65 प्रति व्यक्ति और साथ में 13% IVA। यह जल्दी निकलता है: पिक-अप Manzanillo में लगभग सुबह 5:20 से Cahuita में 6:30 तक होता है, और आपका सही समय हम बुकिंग के वक़्त कन्फ़र्म करते हैं।',
+          'एक या दो लोगों के लिए यह आमतौर पर खुद गाड़ी चलाए बिना सफ़र का सबसे सस्ता तरीका है, और जल्दी निकलने से आप तब पहुँचते हैं जब लगभग पूरा दिन बाकी होता है।',
+          'Tortuguero तक कोई सड़क नहीं जाती। वहाँ का हर सफ़र नहरों में नाव से पूरा होता है, इसलिए बुकिंग के समय हमसे पूछ लीजिए कि शटल नाव से कैसे जुड़ता है।',
+        ],
+      },
+      {
+        heading: 'प्राइवेट ट्रांसफर',
+        paragraphs: [
+          'प्राइवेट ट्रांसफर आपको आपके ठहरने की जगह के दरवाज़े से, आपके चुने हुए समय पर लेता है और अगले होटल पर छोड़ता है। गाड़ी में सिर्फ़ आपका ग्रुप होता है, और ड्राइवर आपके कहने पर रुकता है: खाने के लिए, किसी व्यूपॉइंट पर, या सड़क किनारे किसी स्लॉथ के लिए।',
+          'इसकी क़ीमत प्रति गाड़ी होती है, इसलिए जितने ज़्यादा लोग, उतना फ़ायदा। मिसाल के तौर पर San José तक चार लोगों तक की प्राइवेट कार $300 की है, जबकि शटल की चार सीटें IVA से पहले $260 की पड़ती हैं।',
+        ],
+      },
+      {
+        heading: 'कौन-सा बुक करें',
+        items: [
+          'शटल, अगर आप एक या दो लोग हैं, सामान कम है और जल्दी उठने में दिक्कत नहीं है।',
+          'प्राइवेट ट्रांसफर, अगर आप तीन या ज़्यादा लोग हैं, छोटे बच्चों या ज़्यादा सामान के साथ हैं, फ़्लाइट पकड़नी है, या खुद तय करना चाहते हैं कि कब निकलें।',
+        ],
+      },
+    ],
+    bookingHeading: 'बुकिंग कैसे होती है',
+    bookingItems: [
+      'ऊपर शटल या प्राइवेट ट्रांसफर पर टैप कीजिए। WhatsApp खुलेगा, जिसमें आपका चुना हुआ विकल्प होगा और मंज़िल, तारीख़, कितने लोग जा रहे हैं और पिक-अप की जगह के लिए खाली लाइनें होंगी।',
+      'हम चैट में सीटें या गाड़ी, क़ीमत और पिक-अप का समय कन्फ़र्म करते हैं।',
+      'शटल का भुगतान ऑपरेटर के सुरक्षित लिंक से पहले होता है, जो कोलोन में चार्ज करता है: $65 प्रति व्यक्ति और साथ में 13% IVA। आप 12 घंटे पहले तक कैंसल कर सकते हैं; 4.5% की बैंक और बुकिंग फ़ीस वापस नहीं होती।',
+      'प्राइवेट ट्रांसफर के लिए, किसी भी चीज़ के लिए हामी भरने से पहले हम आपके रूट और ग्रुप की क़ीमत भेज देते हैं।',
+    ],
+    faqHeading: 'शटल और ट्रांसफर से जुड़े सवाल',
+    faqItems: [
+      { q: 'क्या Puerto Viejo से Arenal के लिए शटल है?', a: 'हाँ। साझा शटल दक्षिण कैरिबियन तट से Arenal (La Fortuna) जाता है, $65 प्रति व्यक्ति और साथ में 13% IVA, सुबह जल्दी पिक-अप के साथ।' },
+      { q: 'Puerto Viejo से Tortuguero कैसे पहुँचें?', a: 'साझा शटल $65 प्रति व्यक्ति और IVA में Tortuguero जाता है। Tortuguero का हर सफ़र नाव से पूरा होता है, और कनेक्शन कैसे काम करता है, यह हम बुकिंग के समय कन्फ़र्म करते हैं।' },
+      { q: 'शटल कितने बजे निकलता है?', a: 'पिक-अप Manzanillo में लगभग सुबह 5:20 से Cahuita में लगभग 6:30 तक होता है, बीच में Cocles और Puerto Viejo आते हैं।' },
+      { q: 'प्राइवेट ट्रांसफर कितने का है?', a: 'क़ीमत प्रति गाड़ी है और रूट पर निर्भर करती है। Puerto Viejo से San José चार लोगों तक के लिए $300 है; दूसरे रूट के लिए हम चैट में क़ीमत बताते हैं।' },
+      { q: 'क्या मैं शटल कैंसल कर सकता हूँ?', a: 'हाँ, 12 घंटे पहले तक। 4.5% की बैंक और बुकिंग फ़ीस वापस नहीं होती।' },
+    ],
+    guidesHeading: 'घूमने-फिरने के बारे में और',
+    trips: [
+      { name: 'Puerto Viejo से San José, Arenal या Tortuguero के लिए साझा शटल', description: 'दक्षिण कैरिबियन तट से साझा शटल, Manzanillo और Cahuita के बीच सुबह जल्दी पिक-अप के साथ।', price: 65 },
+    ],
+  },
+  nl: {
+    seoTitle: 'Puerto Viejo naar Arenal, Tortuguero, San José: shuttle of privé?',
+    seoDescription:
+      'Gedeelde shuttle van Puerto Viejo naar San José, Arenal of Tortuguero voor $65 + IVA per persoon, of een privétransfer van deur tot deur. Vergelijking en boeken.',
+    heading: 'Weg uit Puerto Viejo: gedeelde shuttle of privétransfer?',
+    heroAlt: 'Een boot op een kanaal in Tortuguero, Costa Rica',
+    introParagraphs: [
+      'Als het tijd is om door te reizen naar La Fortuna en de vulkaan Arenal, naar de kanalen van Tortuguero of terug naar San José, heb je naast de openbare bus twee comfortabele opties. De gedeelde shuttle is de voordelige: een vaste vertrektijd, een prijs per persoon en andere reizigers aan boord. De privétransfer is alleen voor jouw groep en vertrekt wanneer jij wilt.',
+      'We boeken allebei via WhatsApp.',
+    ],
+    sections: [
+      {
+        heading: 'De vergelijking',
+        table: {
+          headers: ['', 'Gedeelde shuttle', 'Privétransfer'],
+          rows: [
+            ['Wie er meerijdt', 'Andere reizigers met dezelfde bestemming', 'Alleen jouw groep'],
+            ['Vertrek', 'Vroeg: ophalen tussen ongeveer 5.20 en 6.30 uur', 'Op het tijdstip dat jij kiest'],
+            ['Ophalen', 'Vaste punten langs de kust', 'Aan je deur'],
+            ['Stops', 'Volgens het schema van de shuttle', 'Waar je maar wilt'],
+            ['Prijs', '$65 + IVA per persoon', 'Per voertuig, offerte voor jouw route'],
+            ['Bestemmingen', 'San José, Arenal, Tortuguero', 'Waar je daarna ook heen gaat'],
+          ],
+        },
+      },
+      {
+        heading: 'De gedeelde shuttle',
+        paragraphs: [
+          'Exploradores Outdoors rijdt een shuttle van de Zuid-Caribische kust naar San José, Arenal en Tortuguero voor $65 per persoon plus 13% IVA. Hij vertrekt vroeg: ophalen gaat van ongeveer 5.20 uur in Manzanillo tot 6.30 uur in Cahuita, en je precieze tijd bevestigen we bij het boeken.',
+          'Voor één of twee personen is het meestal de goedkoopste manier om te reizen zonder zelf te rijden, en door het vroege vertrek kom je aan met bijna de hele dag nog voor je.',
+          'Naar Tortuguero loopt geen weg. Elke reis erheen eindigt met een boot over de kanalen, dus vraag ons bij het boeken hoe de shuttle aansluit op de boot.',
+        ],
+      },
+      {
+        heading: 'De privétransfer',
+        paragraphs: [
+          'Een privétransfer haalt je op aan de deur van je verblijf, op het uur dat jij kiest, en zet je af bij je volgende hotel. In het voertuig zit alleen jouw groep, en de chauffeur stopt wanneer je het vraagt: voor de lunch, bij een uitkijkpunt, voor een luiaard langs de weg.',
+          'Je betaalt per voertuig, dus hoe meer je met elkaar bent, hoe voordeliger. Naar San José kost een privéauto voor maximaal vier personen bijvoorbeeld $300, terwijl vier shuttlestoelen op $260 exclusief IVA uitkomen.',
+        ],
+      },
+      {
+        heading: 'Welke je boekt',
+        items: [
+          'De shuttle, als je met één of twee bent, licht reist en het vroege vertrek niet erg vindt.',
+          'Een privétransfer, als je met drie of meer bent, met kleine kinderen of veel bagage reist, een vlucht moet halen of zelf wilt kiezen wanneer je vertrekt.',
+        ],
+      },
+    ],
+    bookingHeading: 'Zo werkt boeken',
+    bookingItems: [
+      'Tik hierboven op de shuttle of de privétransfer. WhatsApp opent met je keuze en lege regels voor je bestemming, de datum, met hoeveel je reist en waar we je ophalen.',
+      'We bevestigen de plaatsen of de auto, de prijs en de ophaaltijd in de chat.',
+      'De shuttle betaal je vooraf via de beveiligde link van de aanbieder, die afrekent in colones, voor $65 per persoon plus 13% IVA. Je kunt tot 12 uur van tevoren annuleren; de bank- en boekingskosten van 4,5% worden niet terugbetaald.',
+      'Voor een privétransfer sturen we je de prijs voor jouw route en groep voordat je je ergens aan vastlegt.',
+    ],
+    faqHeading: 'Vragen over shuttle en transfer',
+    faqItems: [
+      { q: 'Is er een shuttle van Puerto Viejo naar Arenal?', a: 'Ja. De gedeelde shuttle rijdt van de Zuid-Caribische kust naar Arenal (La Fortuna) voor $65 per persoon plus 13% IVA, met ophalen vroeg in de ochtend.' },
+      { q: 'Hoe kom ik van Puerto Viejo naar Tortuguero?', a: 'De gedeelde shuttle gaat naar Tortuguero voor $65 per persoon plus IVA. Elke reis naar Tortuguero eindigt per boot, en hoe de aansluiting werkt bevestigen we bij het boeken.' },
+      { q: 'Hoe laat vertrekt de shuttle?', a: 'Ophalen gaat van ongeveer 5.20 uur in Manzanillo tot ongeveer 6.30 uur in Cahuita, met Cocles en Puerto Viejo daartussen.' },
+      { q: 'Wat kost een privétransfer?', a: 'Je betaalt per voertuig en de prijs hangt af van de route. Puerto Viejo naar San José kost $300 voor maximaal vier personen; voor andere routes geven we een prijs in de chat.' },
+      { q: 'Kan ik de shuttle annuleren?', a: 'Ja, tot 12 uur van tevoren. De bank- en boekingskosten van 4,5% worden niet terugbetaald.' },
+    ],
+    guidesHeading: 'Meer over je verplaatsen',
+    trips: [
+      { name: 'Gedeelde shuttle van Puerto Viejo naar San José, Arenal of Tortuguero', description: 'Gedeelde shuttle vanaf de Zuid-Caribische kust met ophalen vroeg in de ochtend tussen Manzanillo en Cahuita.', price: 65 },
     ],
   },
 };

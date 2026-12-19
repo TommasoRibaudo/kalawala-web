@@ -123,7 +123,8 @@ const BusHours = () => {
                         <p>{content.introParagraph}</p>
                     </div>
                     <div className="description" style={{ maxWidth: 1000, }}>
-                        <BlogSummary locale={locale} blogSlug="bushours" title={content.heading} facts={pickLocale(summary, locale)} />
+                        {/* No WhatsApp button: readers would write to us about MEPE buses. */}
+                        <BlogSummary locale={locale} blogSlug="bushours" title={content.heading} facts={pickLocale(summary, locale)} contact={false} />
                         <BlogToc locale={locale} headings={[content.schedulesHeading, content.routesHeading, content.ticketsHeading, content.tipsHeading, content.contactHeading]} />
                         <h2 id={headingId(content.schedulesHeading)}><strong>{content.schedulesHeading}</strong></h2>
                         <br />

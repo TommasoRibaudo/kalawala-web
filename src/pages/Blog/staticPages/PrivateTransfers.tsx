@@ -13,7 +13,6 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey, type RouteKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { privateTransfersContent } from "../../../i18n/content/blog";
-import { leadIn } from "../Components/leadIn";
 import { Prose, ProseList } from "../Components/readability/Prose";
 import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
 import { pickLocale } from "../../../i18n/content/blogReadability";
@@ -26,7 +25,7 @@ const OTHER_WAYS: RouteKey[] = ['blogSanjoseOptions', 'blogPvToSanJoseBus', 'blo
 
 /**
  * The page for the transfer quote form: the form first, then the routes and
- * prices the transport guides already state, how booking on WhatsApp works,
+ * prices the transport guides already state, door-to-door details, FAQs
  * and links to the bus and plane guides.
  */
 const PrivateTransfers = () => {
@@ -66,7 +65,7 @@ const PrivateTransfers = () => {
                         <ProseList items={content.introParagraphs} />
 
                         <PartnerOffers locale={locale} blogSlug="private-transfers-puerto-viejo" offers={["transfer"]} />
-                        <BlogToc locale={locale} headings={[content.pricesHeading, content.howHeading ?? "", content.doorHeading, content.faqHeading, content.guidesHeading]} />
+                        <BlogToc locale={locale} headings={[content.pricesHeading, content.doorHeading, content.faqHeading, content.guidesHeading]} />
                         <BlogFigure locale={locale} photo={photos.route32} />
 
                         <h2 id={headingId(content.pricesHeading)}>{content.pricesHeading}</h2>
@@ -92,16 +91,6 @@ const PrivateTransfers = () => {
                         </div>
                         <TipBox locale={locale}>{content.pricesNote}</TipBox>
                         <br />
-
-                        {content.howHeading && content.howItems && (
-                            <>
-                                <h2 id={headingId(content.howHeading)}>{content.howHeading}</h2>
-                                <ol>
-                                    {content.howItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
-                                </ol>
-                                <br />
-                            </>
-                        )}
 
                         <BlogFigure locale={locale} photo={photos.sjo} />
                         <h2 id={headingId(content.doorHeading)}>{content.doorHeading}</h2>

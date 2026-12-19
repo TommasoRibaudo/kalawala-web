@@ -15191,8 +15191,6 @@ export interface PrivateTransfersContent {
   /** [route, price, time] */
   prices: [string, string, string][];
   pricesNote: string;
-  howHeading?: string;
-  howItems?: string[];
   doorHeading: string;
   doorParagraphs: string[];
   guidesHeading: string;
@@ -15253,13 +15251,6 @@ const privateTransfers: Partial<Record<Locale, PrivateTransfersContent>> = {
       ['Aeropuerto de Limón ↔ San José', 'Pide cotización', 'Pide cotización'],
     ],
     pricesNote: '¿Son más de cuatro? Elige el número en el formulario y te cotizamos el viaje para tu grupo.',
-    howHeading: 'Cómo se reserva',
-    howItems: [
-      'Elige de dónde sales, a dónde vas y la fecha. Marca "Ida y vuelta" si también necesitas la vuelta.',
-      'Indica cuántas personas viajan.',
-      'Toca "Cotizar por WhatsApp". El mensaje ya está escrito; envíalo tal cual.',
-      'Recibes el precio en el chat y puedes reservar ahí mismo.',
-    ],
     doorHeading: 'Puerta a puerta, a tu hora',
     doorParagraphs: [
       'Desde San José, el chofer te recoge en tu hotel o en el aeropuerto y te deja en la puerta en Puerto Viejo. De regreso, tú eliges la hora de salida, que es la razón principal para tomar un transfer antes de un vuelo temprano en el SJO en vez del bus de las 3:00 a. m.',
@@ -15272,7 +15263,6 @@ const privateTransfers: Partial<Record<Locale, PrivateTransfersContent>> = {
       { q: '¿Cuánto cuesta el transfer del aeropuerto de Limón a Puerto Viejo?', a: 'Unos US$100. El chofer te espera en el aeropuerto y el viaje dura una hora.' },
       { q: 'Somos más de cuatro. ¿Nos pueden llevar?', a: 'Elige el número de pasajeros en el formulario y envía el mensaje. Te cotizamos el viaje para tu grupo en el chat.' },
       { q: '¿Es más barato que el bus?', a: 'No. El bus directo de MEPE cuesta unos US$11 a US$13 por persona. El transfer es para cuando el tiempo importa: sale cuando quieras y va de puerta a puerta.' },
-      { q: '¿Cómo reservo?', a: 'Con el formulario de esta página. Abre WhatsApp con tu viaje ya escrito; recibes el precio en el chat y reservas ahí.' },
     ],
   },
   de: {

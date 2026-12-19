@@ -85,16 +85,6 @@ const PrivateTransfers = () => {
                         <p>{content.pricesNote}</p>
                         <br />
 
-                        {content.howHeading && content.howItems && (
-                            <>
-                                <h2>{content.howHeading}</h2>
-                                <ol>
-                                    {content.howItems.map((item, i) => <li key={i}>{item}</li>)}
-                                </ol>
-                                <br />
-                            </>
-                        )}
-
                         <h2>{content.doorHeading}</h2>
                         {content.doorParagraphs.map((p, i) => <p key={i}>{p}</p>)}
                         <br />

@@ -3503,3 +3503,12 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
 - Monthly weather pages: the snapshot table became the summary box and the variability note a tip box; no photos added there. Property category pages and the rentals hub only got paragraph splitting.
 - Verified in the dev preview: EN tours, EN January weather, DE Cahuita/Limón, HE weather on mobile (RTL summary, tip box, TOC).
 - 2026-12-19: PR #215 merged into `dev` (merge commit da3f34e) after merging `dev` in to resolve a conflict with #213 in `PrivateTransfers.tsx` (kept #213's removal of "How booking works", dropped its heading from the table of contents). Release PR `dev` into `main` opened; after it deploys, request indexing in GSC for the eight newly translated guides in de/fr/it/pt/he/hi/nl.
+
+### 2026-12-19 — summary boxes rewritten (branch `fix/blog-summary-facts`)
+
+- Owner feedback: the "At a glance" boxes made no sense. The facts sat side by side in a grid, so a row read as one sentence (on the shuttle vs private guide, "Privado: Por vehículo" looked like it described the shuttle), and many values were shorthand fragments.
+- `BlogSummary` now shows one fact per row (label left, answer right; label above answer on phones).
+- Facts rewritten by hand in EN and ES for all 26 guides: each row answers one question in a complete phrase, comparison guides name the service in the label, no "~"/"hrs"/fragments, "per person"/"for the whole car" spelled out. The other seven locales were rewritten from the new EN, checked against each locale's own article (numbers, currency style, time format, place-name spelling).
+- Corrected: the refuge summary now says southeast of Puerto Viejo, as the articles do.
+- Noted, not fixed: Hebrew and Hindi articles spell Cahuita, Cocles and Manzanillo differently from one guide to another.
+

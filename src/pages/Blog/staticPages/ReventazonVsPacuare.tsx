@@ -1,5 +1,6 @@
 import React from "react";
 import TourGuidePage from "../Components/TourGuidePage";
+import { photos, summary } from "../../../i18n/content/blogExtras/ReventazonVsPacuare";
 import { raftingCompareContent } from "../../../i18n/content/blog";
 
 /**
@@ -12,6 +13,8 @@ const ReventazonVsPacuare = () => (
         content={raftingCompareContent}
         offers={['pacuare', 'reventazon']}
         guides={['blogPacuareRafting', 'blogCaribbeanTours', 'blogTourTransfers']}
+        summary={summary}
+        photos={photos}
         hero={{
             src: "https://upload.wikimedia.org/wikipedia/commons/a/ab/R%C3%ADo_Reventaz%C3%B3n._Costa_Rica.JPG",
             width: 667,

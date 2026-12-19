@@ -17,6 +17,11 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { cahuitaParkContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/CahuitaPark";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Cahuita_national_park%2C_Costa_Rica.jpg/1280px-Cahuita_national_park%2C_Costa_Rica.jpg?20090819063715";
 
@@ -24,6 +29,15 @@ const CahuitaPark = () => {
     const locale = useLocale();
     const m = useMessages();
     const content = cahuitaParkContent(locale);
+    const headings = [
+        content.enterHeading,
+        content.snorkelHeading,
+        content.wildlifeHeading,
+        content.scheduleHeading,
+        content.boatHeading,
+        content.plasticHeading,
+        content.tipsHeading,
+    ];
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -77,16 +91,18 @@ const CahuitaPark = () => {
                         </div>
                     </div>
                     <div className="description" style={{ maxWidth: 1000, }}>
+                        <BlogSummary locale={locale} blogSlug="cahuitaParkwhattodo" title={content.heading} facts={pickLocale(summary, locale)} />
 
-                        {content.introParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <ProseList items={content.introParagraphs} />
                         <p>
                             <Link to={pathForKey('blogTenhours', locale)}><strong>{internalLinkLabel('blogTenhours', locale)}</strong></Link>
                         </p>
 
+                        <BlogToc locale={locale} headings={headings} />
+
                         <br />
-                        <h3><strong>{content.enterHeading}</strong></h3>
-                        <p></p>
-                        {content.enterParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h3 id={headingId(content.enterHeading)}><strong>{content.enterHeading}</strong></h3>
+                        <ProseList items={content.enterParagraphs} />
                         <p>
                             <Link to={pathForKey('blogCahuitaLimon', locale)}><strong>{internalLinkLabel('blogCahuitaLimon', locale)}</strong></Link>
                         </p>
@@ -100,30 +116,27 @@ const CahuitaPark = () => {
                         />
                         <br />
 
-                        <h3><strong>{content.snorkelHeading}</strong></h3>
-                        <p>{content.snorkelParagraphs[0]}</p>
-                        <p>{content.snorkelParagraphs[1]}</p>
-                        <p>{content.snorkelParagraphs[2]}</p>
+                        <BlogFigure locale={locale} photo={photos.reef} />
+                        <h3 id={headingId(content.snorkelHeading)}><strong>{content.snorkelHeading}</strong></h3>
+                        <ProseList items={content.snorkelParagraphs} />
                         <ul>
-                            <li><strong>{content.snorkelListItems[0]}</strong></li>
-                            <li><strong>{content.snorkelListItems[1]}</strong> </li>
-                            <li><strong>{content.snorkelListItems[2]}</strong> </li>
+                            {content.snorkelListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
-                        <br />
 
-                        <p>{content.snorkelClosing}</p>
+                        <TipBox locale={locale}>{content.snorkelClosing}</TipBox>
 
                         <br />
-                        <h3><strong>{content.wildlifeHeading}</strong></h3>
-                        {content.wildlifeParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <BlogFigure locale={locale} photo={photos.capuchin} />
+                        <h3 id={headingId(content.wildlifeHeading)}><strong>{content.wildlifeHeading}</strong></h3>
+                        <Prose text={content.wildlifeParagraphs[0]} />
+                        <TipBox locale={locale}>{content.wildlifeParagraphs.slice(1)}</TipBox>
                         <p>
                             <Link to={pathForKey('blogWildlife', locale)}><strong>{internalLinkLabel('blogWildlife', locale)}</strong></Link>
                         </p>
 
                         <br />
-                        <h3><strong>{content.scheduleHeading}</strong></h3>
-                        <p>{content.scheduleParagraphs[0]}</p>
-                        <p>{content.scheduleParagraphs[1]}</p>
+                        <h3 id={headingId(content.scheduleHeading)}><strong>{content.scheduleHeading}</strong></h3>
+                        <ProseList items={content.scheduleParagraphs} />
 
                     {/* Why Stay With Us Component - after main content, before OtherBlogs */}
                     <div style={{ maxWidth: 1000 }}>
@@ -133,26 +146,20 @@ const CahuitaPark = () => {
                         />
                     </div>
 
-                        <h3><strong>{content.boatHeading}</strong></h3>
-                        <p>{content.boatParagraphs[0]}</p>
-                        <p>{content.boatParagraphs[1]}</p>
-                        <p>{content.boatParagraphs[2]}</p>
+                        <BlogFigure locale={locale} photo={photos.trail} />
+                        <h3 id={headingId(content.boatHeading)}><strong>{content.boatHeading}</strong></h3>
+                        <ProseList items={content.boatParagraphs} />
 
                         <br />
-                        <h3><strong>{content.plasticHeading}</strong></h3>
-                        <p>{content.plasticParagraphs[0]}</p>
-                        <p>{content.plasticParagraphs[1]}</p>
-                        <p>{content.plasticParagraphs[2]}</p>
+                        <h3 id={headingId(content.plasticHeading)}><strong>{content.plasticHeading}</strong></h3>
+                        <ProseList items={content.plasticParagraphs} />
 
                         <br />
-                        <h3><strong>{content.tipsHeading}</strong></h3>
+                        <h3 id={headingId(content.tipsHeading)}><strong>{content.tipsHeading}</strong></h3>
                         <ul>
-                            <li><strong>{content.tipsListItems[0]}</strong></li>
-                            <li><strong>{content.tipsListItems[1]}</strong> </li>
-                            <li><strong>{content.tipsListItems[2]}</strong> </li>
-                            <li><strong>{content.tipsListItems[3]}</strong> </li>
+                            {content.tipsListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
-                        <p>{content.closing}</p>
+                        <Prose text={content.closing} />
                     </div>
 
 

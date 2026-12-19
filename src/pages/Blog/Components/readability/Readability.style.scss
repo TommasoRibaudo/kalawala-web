@@ -1,0 +1,181 @@
+@import '../../../../styles/variables';
+
+// Reading aids for the guides. Same card language as .partner-offers:
+// white, 14px radius, warm grey rules, green for the WhatsApp action.
+
+$rule: #e6e2d8;
+$muted: #5a5348;
+$soft: #f7f6f3;
+$wa: #1f8a4c;
+
+.blog-summary {
+  font-family: $primary-font;
+  margin: 0 0 1.75rem;
+  border: 1px solid $rule;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+
+  &__heading {
+    margin: 0;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    color: $muted;
+    background: $soft;
+    border-bottom: 1px solid $rule;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    // Hide the last column's rule under the card's own border.
+    margin: 0 -1px 0 0;
+
+    // No button below: the bottom rule hides under the card's border too.
+    &:last-child {
+      margin-bottom: -1px;
+    }
+  }
+
+  &__fact {
+    padding: 12px 16px;
+    border-bottom: 1px solid $rule;
+    border-inline-end: 1px solid $rule;
+    margin: 0;
+
+    dt {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: $muted;
+      margin-bottom: 2px;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.35;
+      color: $kalawala-text-gray;
+    }
+  }
+
+  &__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $wa;
+    text-decoration: none;
+    transition: background 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: $soft;
+      color: $wa;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #17703c;
+      outline-offset: -2px;
+    }
+  }
+
+  &__glyph {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.blog-toc {
+  font-family: $primary-font;
+  margin: 0 0 2rem;
+  padding: 14px 18px;
+  background: $soft;
+  border-radius: 14px;
+
+  &__heading {
+    margin: 0 0 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $muted;
+  }
+
+  li {
+    margin: 0;
+    padding: 3px 0;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  a {
+    color: $kalawala-dark-green;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Headings with an id sit below the fixed navigation when jumped to.
+.description [id] {
+  scroll-margin-top: 90px;
+}
+
+.blog-tip {
+  font-family: $primary-font;
+  margin: 1.25rem 0 1.75rem;
+  padding: 14px 18px;
+  background: #eef4ee;
+  border-inline-start: 4px solid $kalawala-dark-green;
+  border-radius: 0 12px 12px 0;
+
+  [dir='rtl'] & {
+    border-radius: 12px 0 0 12px;
+  }
+
+  &__label {
+    margin: 0 0 4px !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $kalawala-dark-green;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.blog-figure {
+  margin: 1.75rem 0 2rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  figcaption {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: $muted;
+
+    a {
+      color: inherit;
+    }
+  }
+}

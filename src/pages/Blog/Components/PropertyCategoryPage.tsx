@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { Prose } from "./readability/Prose";
 import { Col, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import '../../Listing/Listing.style.scss';
@@ -64,9 +65,9 @@ const PropertyCategoryPage: React.FC<IPropertyCategoryPage> = ({ routeKey, categ
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <p>{content.introParagraphs[0]}</p>
+                        <Prose text={content.introParagraphs[0]} />
                         <br />
-                        <p>{content.introParagraphs[1]}</p>
+                        <Prose text={content.introParagraphs[1]} />
                     </div>
 
                     <h2 style={{ maxWidth: 1000, marginTop: '2rem' }}>{content.gridHeading}</h2>

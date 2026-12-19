@@ -1,5 +1,6 @@
 import React from "react";
 import TourGuidePage from "../Components/TourGuidePage";
+import { photos, summary } from "../../../i18n/content/blogExtras/PacuareRafting";
 import { pacuareRaftingContent } from "../../../i18n/content/blog";
 
 /**
@@ -12,6 +13,8 @@ const PacuareRafting = () => (
         content={pacuareRaftingContent}
         offers={['pacuare']}
         guides={['blogRaftingCompare', 'blogCaribbeanTours', 'blogTourTransfers']}
+        summary={summary}
+        photos={photos}
         hero={{
             src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Rio_Pacuare_Costa_Rica_002.JPG/960px-Rio_Pacuare_Costa_Rica_002.JPG",
             width: 960,

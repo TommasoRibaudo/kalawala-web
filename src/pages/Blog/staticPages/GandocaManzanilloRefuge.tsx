@@ -18,6 +18,11 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { gandocaRefugeContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/GandocaManzanilloRefuge";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg";
 
@@ -25,6 +30,14 @@ const GandocaManzanilloRefuge = () => {
     const locale = useLocale();
     const m = useMessages();
     const content = gandocaRefugeContent(locale);
+    const headings = [
+        content.wildlifeHeading,
+        content.beachesHeading,
+        content.thingsHeading,
+        content.practicalHeading,
+        content.gettingThereHeading,
+        content.takeawaysHeading,
+    ];
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -63,14 +76,16 @@ const GandocaManzanilloRefuge = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <p>{content.introParagraphs[0]}</p>
-                        <br />
-                        <p>{content.introParagraphs[1]}</p>
+                        <BlogSummary locale={locale} blogSlug="gandoca-manzanillo-refuge" title={content.heading} facts={pickLocale(summary, locale)} />
+
+                        <ProseList items={content.introParagraphs} />
+
+                        <BlogToc locale={locale} headings={headings} />
                         <br />
 
-                        <h2>{content.wildlifeHeading}</h2>
-                        <p>{content.wildlifeIntro}</p>
-                        <ul>{content.wildlifeItems.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                        <h2 id={headingId(content.wildlifeHeading)}>{content.wildlifeHeading}</h2>
+                        <Prose text={content.wildlifeIntro} />
+                        <ul>{content.wildlifeItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}</ul>
                         <p>
                             <Link to={pathForKey('blogWildlife', locale)}><strong>{internalLinkLabel('blogWildlife', locale)}</strong></Link>
                         </p>
@@ -80,21 +95,23 @@ const GandocaManzanilloRefuge = () => {
                         <StayRecommendation title={content.stayRecommendationTitle} properties={generalPuertoViejoRecommendations(locale)} />
                         <br />
 
-                        <h2>{content.beachesHeading}</h2>
-                        <p>{content.beachesParagraphs[0]}</p>
-                        <p>{content.beachesParagraphs[1]}</p>
+                        <BlogFigure locale={locale} photo={photos.manzanillo} />
+                        <h2 id={headingId(content.beachesHeading)}>{content.beachesHeading}</h2>
+                        <Prose text={content.beachesParagraphs[0]} />
+                        <TipBox locale={locale}>{content.beachesParagraphs[1]}</TipBox>
                         <p>
                             <Link to={pathForKey('blogBeaches', locale)}><strong>{internalLinkLabel('blogBeaches', locale)}</strong></Link>
                         </p>
                         <br />
 
-                        <h2>{content.thingsHeading}</h2>
-                        <p>{content.thingsIntro}</p>
-                        <ul>{content.thingsItems.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                        <BlogFigure locale={locale} photo={photos.puntaMona} />
+                        <h2 id={headingId(content.thingsHeading)}>{content.thingsHeading}</h2>
+                        <Prose text={content.thingsIntro} />
+                        <ul>{content.thingsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}</ul>
                         <br />
 
-                        <h2>{content.practicalHeading}</h2>
-                        <ul>{content.practicalItems.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                        <h2 id={headingId(content.practicalHeading)}>{content.practicalHeading}</h2>
+                        <ul>{content.practicalItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}</ul>
                         <br />
 
                         <div style={{ maxWidth: 1000 }}>
@@ -102,15 +119,15 @@ const GandocaManzanilloRefuge = () => {
                         </div>
                         <br />
 
-                        <h2>{content.gettingThereHeading}</h2>
-                        <p>{content.gettingThereParagraph}</p>
+                        <h2 id={headingId(content.gettingThereHeading)}>{content.gettingThereHeading}</h2>
+                        <Prose text={content.gettingThereParagraph} />
                         <p><Link to={pathForKey('blogGandoca', locale)}><strong>{content.gettingThereLinkText}</strong></Link></p>
                         {/* Getting here on your own wheels, or on the guided ride that ends here. */}
                         <PartnerOffers locale={locale} blogSlug="gandoca-manzanillo-refuge" offers={["tour", "rental"]} />
                         <br />
 
-                        <h2>{content.takeawaysHeading}</h2>
-                        <p>{content.takeawaysParagraph}</p>
+                        <h2 id={headingId(content.takeawaysHeading)}>{content.takeawaysHeading}</h2>
+                        <Prose text={content.takeawaysParagraph} />
                     </div>
 
                     <div className="blog-smoobu-container" style={{ maxWidth: 1000, marginTop: '2rem', marginBottom: '2rem' }}>

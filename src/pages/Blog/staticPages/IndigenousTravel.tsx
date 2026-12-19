@@ -18,6 +18,10 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { indigenousTravelContent } from "../../../i18n/content/blog";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/IndigenousTravel";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Palenque_bribri._Costa_Rica.jpg/960px-Palenque_bribri._Costa_Rica.jpg";
 
@@ -25,6 +29,13 @@ const IndigenousTravel = () => {
     const locale = useLocale();
     const m = useMessages();
     const content = indigenousTravelContent(locale);
+    const headings = [
+        content.territoriesHeading,
+        content.experiencesHeading,
+        content.operatorsHeading,
+        content.tipsHeading,
+        content.differentWayHeading,
+    ];
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -85,7 +96,9 @@ const IndigenousTravel = () => {
 
                         <br />
 
-                        <p>{content.introParagraph}</p>
+                        <BlogSummary locale={locale} blogSlug="indigenousTravelPV" title={content.heading} facts={pickLocale(summary, locale)} />
+
+                        <Prose text={content.introParagraph} />
                         <p>
                             <Link to={pathForKey('blogBeaches', locale)}><strong>{internalLinkLabel('blogBeaches', locale)}</strong></Link>
                         </p>
@@ -97,39 +110,37 @@ const IndigenousTravel = () => {
                             properties={generalPuertoViejoRecommendations(locale)}
                         />
 
-                        <p>{content.afterStayParagraph}</p>
+                        <Prose text={content.afterStayParagraph} />
+
+                        <BlogToc locale={locale} headings={headings} />
 
                         <br />
 
-                        <h2>{content.territoriesHeading}</h2>
+                        <h2 id={headingId(content.territoriesHeading)}>{content.territoriesHeading}</h2>
 
-                        <p>{content.territoriesParagraphs[0]}</p>
+                        <ProseList items={content.territoriesParagraphs} />
 
-                        <br />
-
-                        <p>{content.territoriesParagraphs[1]}</p>
+                        <BlogFigure locale={locale} photo={photos.territory} />
 
                         <br />
 
-                        <h2>{content.experiencesHeading}</h2>
+                        <h2 id={headingId(content.experiencesHeading)}>{content.experiencesHeading}</h2>
 
-                        <p>{content.experiencesIntro}</p>
+                        <Prose text={content.experiencesIntro} />
 
                         <br />
 
                         <h3>{content.dailyLifeHeading}</h3>
 
-                        <p>{content.dailyLifeParagraph}</p>
+                        <Prose text={content.dailyLifeParagraph} />
 
                         <br />
+
+                        <BlogFigure locale={locale} photo={photos.cacao} />
 
                         <h3>{content.cacaoHeading}</h3>
 
-                        <p>{content.cacaoParagraphs[0]}</p>
-
-                        <br />
-
-                        <p>{content.cacaoParagraphs[1]}</p>
+                        <ProseList items={content.cacaoParagraphs} />
                         {/* Mistery Jungle's guided ride to a Bribri cacao farm. */}
                         <PartnerOffers locale={locale} blogSlug="indigenousTravelPV" offers={["tour"]} />
 
@@ -137,17 +148,13 @@ const IndigenousTravel = () => {
 
                         <h3>{content.medicinalHeading}</h3>
 
-                        <p>{content.medicinalParagraphs[0]}</p>
+                        <ProseList items={content.medicinalParagraphs} />
 
                         <br />
 
-                        <p>{content.medicinalParagraphs[1]}</p>
+                        <h2 id={headingId(content.operatorsHeading)}>{content.operatorsHeading}</h2>
 
-                        <br />
-
-                        <h2>{content.operatorsHeading}</h2>
-
-                        <p>{content.operatorsIntro}</p>
+                        <Prose text={content.operatorsIntro} />
 
                         <br />
 
@@ -174,31 +181,23 @@ const IndigenousTravel = () => {
                             />
                         </div>
 
-                        <p>{content.askAboutTourParagraph}</p>
+                        <TipBox locale={locale}>{content.askAboutTourParagraph}</TipBox>
 
                         <br />
 
-                        <h2>{content.tipsHeading}</h2>
+                        <h2 id={headingId(content.tipsHeading)}>{content.tipsHeading}</h2>
 
-                        <p>{content.tipsParagraphs[0]}</p>
+                        <Prose text={content.tipsParagraphs[0]} />
 
-                        <br />
+                        <TipBox locale={locale}>{content.tipsParagraphs[1]}</TipBox>
 
-                        <p>{content.tipsParagraphs[1]}</p>
-
-                        <br />
-
-                        <p>{content.tipsParagraphs[2]}</p>
+                        <Prose text={content.tipsParagraphs[2]} />
 
                         <br />
 
-                        <h2>{content.differentWayHeading}</h2>
+                        <h2 id={headingId(content.differentWayHeading)}>{content.differentWayHeading}</h2>
 
-                        <p>{content.differentWayParagraphs[0]}</p>
-
-                        <br />
-
-                        <p>{content.differentWayParagraphs[1]}</p>
+                        <ProseList items={content.differentWayParagraphs} />
                     </div>
 
                     <div

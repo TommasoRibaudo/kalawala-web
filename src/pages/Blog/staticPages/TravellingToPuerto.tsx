@@ -20,6 +20,10 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { travellingToPuertoContent } from "../../../i18n/content/blog";
+import { Prose } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, TipBox } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/TravellingToPuerto";
 
 const HERO_IMAGE =
   'https://lh3.googleusercontent.com/d/1JxE6lYoK9C2maxtGP9rlUp2a47Ce5C9W=w1000';
@@ -82,9 +86,11 @@ const TravellingToPuerto = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000, }}>
+                        <BlogSummary locale={locale} blogSlug="travellingtopuertoviejo" title={content.heading} facts={pickLocale(summary, locale)} />
                         {content.paragraphsBeforeStay.map((paragraph, i) => (
                             <React.Fragment key={i}>
-                                <p>{paragraph}</p>
+                                {/* The last paragraph is the "no advance tickets, come early" warning. */}
+                                {i === 3 ? <TipBox locale={locale}>{paragraph}</TipBox> : <Prose text={paragraph} />}
                                 <br />
                             </React.Fragment>
                         ))}
@@ -103,8 +109,10 @@ const TravellingToPuerto = () => {
 
                         {content.paragraphsBetween.map((paragraph, i) => (
                             <React.Fragment key={i}>
-                                <p>{paragraph}</p>
-                                <br />
+                                {/* Index 3 warns about the last bus from Limón; index 2 walks to the MEPE stop by Limón's market. */}
+                                {i === 3 ? <TipBox locale={locale}>{paragraph}</TipBox> : <Prose text={paragraph} />}
+                                {i === 2 && <BlogFigure locale={locale} photo={photos.limonMarket} />}
+                                {i !== 2 && <br />}
                             </React.Fragment>
                         ))}
                         <PartnerOffers locale={locale} blogSlug="travellingtopuertoviejo" offers={["transfer"]} transferFrom="san_jose" />

@@ -20,6 +20,10 @@ import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { cahuitaLimonTransportContent } from "../../../i18n/content/blog";
 import { LIMON_PUERTO_VIEJO_SCHEDULE } from "../busSchedules";
 import { leadIn } from "../Components/leadIn";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/CahuitaLimonTransport";
 
 // Same MEPE bus photo the bus-hours and San José guides use.
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg";
@@ -76,11 +80,12 @@ const CahuitaLimonTransport = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        {content.introParagraphs.map((p, i) => <p key={i}>{p}</p>)}
-                        <br />
+                        <BlogSummary locale={locale} blogSlug="puerto-viejo-to-cahuita-and-limon" title={content.heading} facts={pickLocale(summary, locale)} />
+                        <ProseList items={content.introParagraphs} />
+                        <BlogToc locale={locale} headings={[content.compareHeading, content.busHeading, content.cahuitaHeading, content.limonHeading, content.taxiHeading, content.bikeHeading, content.tipsHeading, content.takeawaysHeading]} />
 
-                        <h2>{content.compareHeading}</h2>
-                        <p>{content.compareIntro}</p>
+                        <h2 id={headingId(content.compareHeading)}>{content.compareHeading}</h2>
+                        <Prose text={content.compareIntro} />
                         <br />
                         <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
@@ -104,11 +109,11 @@ const CahuitaLimonTransport = () => {
                                 </tbody>
                             </table>
                         </div>
-                        <p>{content.compareFootnote}</p>
+                        <TipBox locale={locale}>{content.compareFootnote}</TipBox>
                         <br />
 
-                        <h2>{content.busHeading}</h2>
-                        {content.busParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.busHeading)}>{content.busHeading}</h2>
+                        <ProseList items={content.busParagraphs} />
                         <br />
                         <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
@@ -130,14 +135,15 @@ const CahuitaLimonTransport = () => {
                                 </tbody>
                             </table>
                         </div>
-                        <p>{content.busScheduleNote}</p>
+                        <TipBox locale={locale}>{content.busScheduleNote}</TipBox>
                         <p>
                             <Link to={pathForKey('blogBushours', locale)}><strong>{content.busLinkText}</strong></Link>
                         </p>
                         <br />
 
-                        <h2>{content.cahuitaHeading}</h2>
-                        {content.cahuitaParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <BlogFigure locale={locale} photo={photos.cahuita} />
+                        <h2 id={headingId(content.cahuitaHeading)}>{content.cahuitaHeading}</h2>
+                        <ProseList items={content.cahuitaParagraphs} />
                         <p>
                             <Link to={pathForKey('blogCahuitapark', locale)}><strong>{internalLinkLabel('blogCahuitapark', locale)}</strong></Link>
                         </p>
@@ -150,8 +156,9 @@ const CahuitaLimonTransport = () => {
                         />
                         <br />
 
-                        <h2>{content.limonHeading}</h2>
-                        {content.limonParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <BlogFigure locale={locale} photo={photos.port} />
+                        <h2 id={headingId(content.limonHeading)}>{content.limonHeading}</h2>
+                        <ProseList items={content.limonParagraphs} />
                         <p>
                             <Link to={pathForKey('blogByplane', locale)}><strong>{content.byPlaneLinkText}</strong></Link>
                         </p>
@@ -164,12 +171,13 @@ const CahuitaLimonTransport = () => {
                         </p>
                         <br />
 
-                        <h2>{content.taxiHeading}</h2>
-                        {content.taxiParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <BlogFigure locale={locale} photo={photos.taxis} />
+                        <h2 id={headingId(content.taxiHeading)}>{content.taxiHeading}</h2>
+                        <ProseList items={content.taxiParagraphs} />
                         <br />
 
-                        <h2>{content.bikeHeading}</h2>
-                        {content.bikeParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.bikeHeading)}>{content.bikeHeading}</h2>
+                        <ProseList items={content.bikeParagraphs} />
                         <br />
 
                         <div style={{ maxWidth: 1000 }}>
@@ -177,14 +185,14 @@ const CahuitaLimonTransport = () => {
                         </div>
                         <br />
 
-                        <h2>{content.tipsHeading}</h2>
+                        <h2 id={headingId(content.tipsHeading)}>{content.tipsHeading}</h2>
                         <ul>
                             {content.tipsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
 
-                        <h2>{content.takeawaysHeading}</h2>
-                        <p>{content.takeawaysParagraph}</p>
+                        <h2 id={headingId(content.takeawaysHeading)}>{content.takeawaysHeading}</h2>
+                        <Prose text={content.takeawaysParagraph} />
                     </div>
 
                     <div className="blog-smoobu-container" style={{ maxWidth: 1000, marginTop: '2rem', marginBottom: '2rem' }}>

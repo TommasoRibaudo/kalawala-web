@@ -18,6 +18,10 @@ import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { bestTimeToVisitContent } from "../../../i18n/content/blog";
 import { leadIn } from "../Components/leadIn";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/BestTimeToVisitPuerto";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg/1280px-Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg?20170313071619";
 
@@ -89,8 +93,20 @@ const BestTimeToVisitPuerto = () => {
                         <br />
                         <br />
 
-                        <p>{content.introParagraphs[0]}</p>
-                        <p>{content.introParagraphs[1]}</p>
+                        <BlogSummary locale={locale} blogSlug="bestTimeToVisitPuerto" title={content.heading} facts={pickLocale(summary, locale)} />
+                        <ProseList items={content.introParagraphs} />
+
+                        <BlogToc
+                            locale={locale}
+                            headings={[
+                                content.hardToPredictHeading,
+                                content.bestTimeHeading,
+                                content.febAprHeading,
+                                content.wetMonthsHeading,
+                                content.tipsHeading,
+                                content.conclusionHeading,
+                            ]}
+                        />
 
                         <BlogBookingPrompt locale={locale} topic="bestTime" />
 
@@ -100,10 +116,9 @@ const BestTimeToVisitPuerto = () => {
                             properties={generalPuertoViejoRecommendations(locale)}
                         />
 
-                        <h2>{content.hardToPredictHeading}</h2>
+                        <h2 id={headingId(content.hardToPredictHeading)}>{content.hardToPredictHeading}</h2>
 
-                        <p>{content.hardToPredictParagraphs[0]}</p>
-                        <p>{content.hardToPredictParagraphs[1]}</p>
+                        <ProseList items={content.hardToPredictParagraphs} />
 
                         <ul>
                             {content.surprisesListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
@@ -111,10 +126,11 @@ const BestTimeToVisitPuerto = () => {
 
                         <br />
 
-                        <h2>{content.bestTimeHeading}</h2>
+                        {/* September and October: clear sky and a calm sea. */}
+                        <BlogFigure locale={locale} photo={photos.calmSea} />
+                        <h2 id={headingId(content.bestTimeHeading)}>{content.bestTimeHeading}</h2>
 
-                        <p>{content.bestTimeParagraphs[0]}</p>
-                        <p>{content.bestTimeParagraphs[1]}</p>
+                        <ProseList items={content.bestTimeParagraphs} />
 
                         <ul>
                             {content.bestTimeListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
@@ -125,19 +141,19 @@ const BestTimeToVisitPuerto = () => {
 
                         <br />
 
-                        <h2>{content.febAprHeading}</h2>
+                        <h2 id={headingId(content.febAprHeading)}>{content.febAprHeading}</h2>
 
-                        <p>{content.febAprParagraphs[0]}</p>
-                        <p>{content.febAprParagraphs[1]}</p>
+                        <Prose text={content.febAprParagraphs[0]} />
+                        {/* "Keep a rainy-day plan ready." */}
+                        <TipBox locale={locale}>{content.febAprParagraphs[1]}</TipBox>
 
                         <br />
 
-                        <h2>{content.wetMonthsHeading}</h2>
+                        {/* The wetter months: grey sky and a rougher sea. */}
+                        <BlogFigure locale={locale} photo={photos.greySky} />
+                        <h2 id={headingId(content.wetMonthsHeading)}>{content.wetMonthsHeading}</h2>
 
-                        <p>{content.wetMonthsParagraphs[0]}</p>
-                        <p>{content.wetMonthsParagraphs[1]}</p>
-                        <p>{content.wetMonthsParagraphs[2]}</p>
-                        <p>{content.wetMonthsParagraphs[3]}</p>
+                        <ProseList items={content.wetMonthsParagraphs} />
 
                         {/* Why Stay With Us Component - after main content, before OtherBlogs */}
                         <div style={{ maxWidth: 1000 }}>
@@ -146,7 +162,7 @@ const BestTimeToVisitPuerto = () => {
 
                         <br />
 
-                        <h2>{content.tipsHeading}</h2>
+                        <h2 id={headingId(content.tipsHeading)}>{content.tipsHeading}</h2>
 
                         <ul>
                             {content.tipsListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
@@ -154,9 +170,9 @@ const BestTimeToVisitPuerto = () => {
 
                         <br />
 
-                        <h2>{content.conclusionHeading}</h2>
+                        <h2 id={headingId(content.conclusionHeading)}>{content.conclusionHeading}</h2>
 
-                        <p>{content.conclusionParagraph}</p>
+                        <Prose text={content.conclusionParagraph} />
                     </div>
 
                     <div

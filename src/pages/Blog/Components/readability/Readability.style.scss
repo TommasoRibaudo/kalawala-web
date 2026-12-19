@@ -30,6 +30,11 @@ $wa: #1f8a4c;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     // Hide the last column's rule under the card's own border.
     margin: 0 -1px 0 0;
+
+    // No button below: the bottom rule hides under the card's border too.
+    &:last-child {
+      margin-bottom: -1px;
+    }
   }
 
   &__fact {

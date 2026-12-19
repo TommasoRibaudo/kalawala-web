@@ -18,6 +18,10 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey, RouteKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { thingsToDoContent } from "../../../i18n/content/blog";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale, type BlogPhoto } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/ThingsToDoPuertoViejo";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Puerto_Viejo_de_Talamanca%2C_Costa_Rica_2012.JPG/960px-Puerto_Viejo_de_Talamanca%2C_Costa_Rica_2012.JPG?20120902175205";
 
@@ -40,6 +44,13 @@ const ACTIVITY_TOUR_GUIDES: Record<number, RouteKey> = { 4: 'blogCaribbeanTours'
 
 // Day trips and onward travel, linked from the itinerary section.
 const TOUR_GUIDE_LINKS: RouteKey[] = ['blogPacuareRafting', 'blogRaftingCompare', 'blogCaribbeanTours', 'blogTourTransfers'];
+
+// A photo shown before the activity at that index, paired the same way:
+// a sloth in Cahuita National Park and a spider monkey at the Jaguar Rescue Center.
+const ACTIVITY_PHOTOS: Record<number, BlogPhoto> = { 2: photos.cahuitaSloth, 4: photos.rescueCentre };
+
+// The rainy-day backup plan reads as an aside, so its text sits in a tip box.
+const ACTIVITY_TIP = 10;
 
 const ThingsToDoPuertoViejo = () => {
     const locale = useLocale();
@@ -96,17 +107,22 @@ const ThingsToDoPuertoViejo = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <p>{content.introParagraphs[0]}</p>
+                        <BlogSummary locale={locale} blogSlug="things-to-do-puerto-viejo" title={content.heading} facts={pickLocale(summary, locale)} />
+                        <ProseList items={content.introParagraphs} />
                         <br />
-                        <p>{content.introParagraphs[1]}</p>
-                        <br />
+
+                        <BlogToc
+                            locale={locale}
+                            headings={[...content.activities.map((a) => a.title), content.itineraryHeading, content.takeawaysHeading]}
+                        />
 
                         {content.activities.slice(0, 4).map((activity, i) => {
                             const key = ACTIVITY_LINKS[i];
                             return (
                                 <React.Fragment key={activity.title}>
-                                    <h2>{activity.title}</h2>
-                                    <p>{activity.description}</p>
+                                    {ACTIVITY_PHOTOS[i] && <BlogFigure locale={locale} photo={ACTIVITY_PHOTOS[i]} />}
+                                    <h2 id={headingId(activity.title)}>{activity.title}</h2>
+                                    <Prose text={activity.description} />
                                     {key && activity.linkText && (
                                         <p><Link to={pathForKey(key, locale)}><strong>{activity.linkText}</strong></Link></p>
                                     )}
@@ -127,8 +143,11 @@ const ThingsToDoPuertoViejo = () => {
                             const key = ACTIVITY_LINKS[i + 4];
                             return (
                                 <React.Fragment key={activity.title}>
-                                    <h2>{activity.title}</h2>
-                                    <p>{activity.description}</p>
+                                    {ACTIVITY_PHOTOS[i + 4] && <BlogFigure locale={locale} photo={ACTIVITY_PHOTOS[i + 4]} />}
+                                    <h2 id={headingId(activity.title)}>{activity.title}</h2>
+                                    {i + 4 === ACTIVITY_TIP
+                                        ? <TipBox locale={locale}>{activity.description}</TipBox>
+                                        : <Prose text={activity.description} />}
                                     {key && activity.linkText && (
                                         <p><Link to={pathForKey(key, locale)}><strong>{activity.linkText}</strong></Link></p>
                                     )}
@@ -149,9 +168,8 @@ const ThingsToDoPuertoViejo = () => {
                         </div>
                         <br />
 
-                        <h2>{content.itineraryHeading}</h2>
-                        <p>{content.itineraryParagraphs[0]}</p>
-                        <p>{content.itineraryParagraphs[1]}</p>
+                        <h2 id={headingId(content.itineraryHeading)}>{content.itineraryHeading}</h2>
+                        <ProseList items={content.itineraryParagraphs} />
                         <p><Link to={pathForKey('blogSanjoseOptions', locale)}><strong>{content.itineraryLinkText}</strong></Link></p>
                         <p><Link to={pathForKey('blogFood', locale)}><strong>{internalLinkLabel('blogFood', locale)}</strong></Link></p>
                         {TOUR_GUIDE_LINKS.map((key) => (
@@ -159,8 +177,8 @@ const ThingsToDoPuertoViejo = () => {
                         ))}
                         <br />
 
-                        <h2>{content.takeawaysHeading}</h2>
-                        <p>{content.takeawaysParagraph}</p>
+                        <h2 id={headingId(content.takeawaysHeading)}>{content.takeawaysHeading}</h2>
+                        <Prose text={content.takeawaysParagraph} />
                     </div>
 
                     {/* Smoobu Booking Component */}

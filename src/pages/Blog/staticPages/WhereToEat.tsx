@@ -15,6 +15,10 @@ import { homePath } from "../../../i18n/paths";
 import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { foodContent } from "../../../i18n/content/blog";
 import { leadIn } from "../Components/leadIn";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, TipBox } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/WhereToEat";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_-_Rice_and_Beans.jpg/1280px-Lim%C3%B3n_-_Rice_and_Beans.jpg";
 
@@ -60,13 +64,14 @@ const WhereToEat = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <p>{content.introParagraphs[0]}</p>
-                        <br />
-                        <p>{content.introParagraphs[1]}</p>
+                        <BlogSummary locale={locale} blogSlug="where-to-eat-puerto-viejo" title={content.heading} facts={pickLocale(summary, locale)} />
+                        <ProseList items={content.introParagraphs} />
                         <br />
 
+                        {/* Rondón, the coast's signature dish the guide sends you to Selvin's for. */}
+                        <BlogFigure locale={locale} photo={photos.rondon} />
                         <h2>{content.restaurantsHeading}</h2>
-                        <p>{content.restaurantsIntro}</p>
+                        <Prose text={content.restaurantsIntro} />
                         <ul>
                             {content.restaurants.map((restaurant, i) => (
                                 <li key={i}><strong>{restaurant.name}</strong> — {restaurant.description}</li>
@@ -84,13 +89,15 @@ const WhereToEat = () => {
                         <br />
 
                         <h2>{content.tipsHeading}</h2>
-                        <ul>
-                            {content.tipsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
-                        </ul>
+                        <TipBox locale={locale}>
+                            <ul>
+                                {content.tipsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
+                            </ul>
+                        </TipBox>
                         <br />
 
                         <h2>{content.takeawaysHeading}</h2>
-                        <p>{content.takeawaysParagraph}</p>
+                        <Prose text={content.takeawaysParagraph} />
                     </div>
 
                     <div className="blog-smoobu-container" style={{ maxWidth: 1000, marginTop: '2rem', marginBottom: '2rem' }}>

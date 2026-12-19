@@ -19,6 +19,10 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey, type RouteKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { twoDaysInPVContent } from "../../../i18n/content/blog";
+import { Prose } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, TipBox } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/TwoDaysInPV";
 
 const HERO_IMAGE =
   'https://lh3.googleusercontent.com/d/13j6FfwVMxVg9lU4SuGST8ljrVkyW7rla=w1000';
@@ -84,7 +88,8 @@ const TwoDaysInPV = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000, }}>
-                        <p>{content.intro}</p>
+                        <BlogSummary locale={locale} blogSlug="twodaysinpuertoviejo" title={content.heading} facts={pickLocale(summary, locale)} />
+                        <Prose text={content.intro} />
                         <br />
                         {/* Stay Recommendation Component - positioned in middle of article */}
                         <StayRecommendation
@@ -93,11 +98,15 @@ const TwoDaysInPV = () => {
                         />
                         <br />
 
+                        {/* Day one starts on the beach at Punta Uva. */}
+                        <BlogFigure locale={locale} photo={photos.puntaUva} />
                         {content.day1Paragraphs.map((paragraph, i) => (
                             <React.Fragment key={i}>
-                                <p>{paragraph}</p>
+                                <Prose text={paragraph} />
                                 {/* The quad from Mistery Jungle is in the first paragraph. */}
                                 {i === 0 && <PartnerOffers locale={locale} blogSlug="twodaysinpuertoviejo" offers={["rental"]} />}
+                                {/* The evening in town, by the beach. */}
+                                {i === 1 && <BlogFigure locale={locale} photo={photos.town} />}
                                 <br />
                             </React.Fragment>
                         ))}
@@ -125,12 +134,13 @@ const TwoDaysInPV = () => {
 
                         {content.day2Paragraphs.map((paragraph, i) => (
                             <React.Fragment key={i}>
-                                <p>{paragraph}</p>
+                                {/* No big trucks on Sunday: the practical note for the drive back. */}
+                                {i === 1 ? <TipBox locale={locale}>{paragraph}</TipBox> : <Prose text={paragraph} />}
                                 <br />
                             </React.Fragment>
                         ))}
 
-                        <p>{content.closing}</p>
+                        <Prose text={content.closing} />
                     </div>
 
 

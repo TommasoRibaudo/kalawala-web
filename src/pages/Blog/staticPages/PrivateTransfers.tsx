@@ -14,6 +14,10 @@ import { pathForKey, type RouteKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { privateTransfersContent } from "../../../i18n/content/blog";
 import { leadIn } from "../Components/leadIn";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/PrivateTransfers";
 
 const cell: React.CSSProperties = { border: '1px solid #ddd', padding: '10px 12px', verticalAlign: 'top' };
 
@@ -57,12 +61,15 @@ const PrivateTransfers = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        {content.introParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        {/* The quote form sits right below the intro, so the summary leaves out its own WhatsApp button. */}
+                        <BlogSummary locale={locale} blogSlug="private-transfers-puerto-viejo" title={content.heading} facts={pickLocale(summary, locale)} contact={false} />
+                        <ProseList items={content.introParagraphs} />
 
                         <PartnerOffers locale={locale} blogSlug="private-transfers-puerto-viejo" offers={["transfer"]} />
-                        <br />
+                        <BlogToc locale={locale} headings={[content.pricesHeading, content.howHeading ?? "", content.doorHeading, content.faqHeading, content.guidesHeading]} />
+                        <BlogFigure locale={locale} photo={photos.route32} />
 
-                        <h2>{content.pricesHeading}</h2>
+                        <h2 id={headingId(content.pricesHeading)}>{content.pricesHeading}</h2>
                         <div style={{ overflowX: 'auto', marginBottom: '12px' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
                                 <thead>
@@ -83,12 +90,12 @@ const PrivateTransfers = () => {
                                 </tbody>
                             </table>
                         </div>
-                        <p>{content.pricesNote}</p>
+                        <TipBox locale={locale}>{content.pricesNote}</TipBox>
                         <br />
 
                         {content.howHeading && content.howItems && (
                             <>
-                                <h2>{content.howHeading}</h2>
+                                <h2 id={headingId(content.howHeading)}>{content.howHeading}</h2>
                                 <ol>
                                     {content.howItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                                 </ol>
@@ -96,20 +103,21 @@ const PrivateTransfers = () => {
                             </>
                         )}
 
-                        <h2>{content.doorHeading}</h2>
-                        {content.doorParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <BlogFigure locale={locale} photo={photos.sjo} />
+                        <h2 id={headingId(content.doorHeading)}>{content.doorHeading}</h2>
+                        <ProseList items={content.doorParagraphs} />
                         <br />
 
-                        <h2>{content.faqHeading}</h2>
+                        <h2 id={headingId(content.faqHeading)}>{content.faqHeading}</h2>
                         {content.faqItems.map(({ q, a }) => (
                             <React.Fragment key={q}>
                                 <h3 style={{ fontSize: '1.15rem', marginTop: '1.25rem' }}>{q}</h3>
-                                <p>{a}</p>
+                                <Prose text={a} />
                             </React.Fragment>
                         ))}
                         <br />
 
-                        <h2>{content.guidesHeading}</h2>
+                        <h2 id={headingId(content.guidesHeading)}>{content.guidesHeading}</h2>
                         {OTHER_WAYS.map((key) => (
                             <p key={key}>
                                 <Link to={pathForKey(key, locale)}><strong>{internalLinkLabel(key, locale)}</strong></Link>

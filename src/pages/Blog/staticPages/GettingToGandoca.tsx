@@ -20,6 +20,10 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { gettingToGandocaContent } from "../../../i18n/content/blog";
+import { Prose } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/GettingToGandoca";
 
 // Matches the real "gettingtogandoca" thumbnail in assets/blogs/blogs.ts and
 // the pre-merge Spanish page. The pre-merge English page pointed at a
@@ -95,8 +99,10 @@ const GettingToGandoca = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000, }}>
-                        <p>{content.intro}</p>
-                        <br />
+                        <BlogSummary locale={locale} blogSlug="gettingtogandoca" title={content.heading} facts={pickLocale(summary, locale)} />
+                        <Prose text={content.intro} />
+                        <BlogToc locale={locale} headings={[content.busHeading, content.scooterHeading, content.carHeading, content.conclusionHeading]} />
+                        <BlogFigure locale={locale} photo={photos.coast} />
                         <h3><strong>{content.transportOptionsHeading}</strong></h3>
                         <br />
                         {/* Stay Recommendation Component - positioned in middle of article */}
@@ -107,7 +113,7 @@ const GettingToGandoca = () => {
                         />
                         <br />
 
-                        <h4><strong>{content.busHeading}</strong></h4>
+                        <h4 id={headingId(content.busHeading)}><strong>{content.busHeading}</strong></h4>
                         <p>{content.busIntro}</p>
                         <br />
                         <p><strong>{content.busSchedulesLabel}</strong></p>
@@ -143,23 +149,24 @@ const GettingToGandoca = () => {
                                 ctaLink={homePath(locale)}
                             />
                         </div>
-                        <h4><strong>{content.scooterHeading}</strong></h4>
+                        <h4 id={headingId(content.scooterHeading)}><strong>{content.scooterHeading}</strong></h4>
                         <p>{content.scooterParagraph1}</p>
                         <br />
-                        <p>{content.scooterParagraph2}</p>
+                        <Prose text={content.scooterParagraph2} />
                         {/* The rental, and the guided ride that ends at the refuge. */}
                         <PartnerOffers locale={locale} blogSlug="gettingtogandoca" offers={["rental", "tour"]} />
-                        <h4><strong>{content.carHeading}</strong></h4>
-                        <p>{content.carParagraph}</p>
+                        <BlogFigure locale={locale} photo={photos.beach} />
+                        <h4 id={headingId(content.carHeading)}><strong>{content.carHeading}</strong></h4>
+                        <Prose text={content.carParagraph} />
                         <br />
-                        <h3><strong>{content.conclusionHeading}</strong></h3>
-                        <p>{content.conclusionParagraph1}</p>
+                        <h3 id={headingId(content.conclusionHeading)}><strong>{content.conclusionHeading}</strong></h3>
+                        <Prose text={content.conclusionParagraph1} />
                         <br />
                         <p>
                             <Link to={pathForKey('blogGandocaRefuge', locale)}><strong>{internalLinkLabel('blogGandocaRefuge', locale)}</strong></Link>
                         </p>
                         <br />
-                        <p>{content.conclusionParagraph2}</p>
+                        <Prose text={content.conclusionParagraph2} />
                     </div>
 
 

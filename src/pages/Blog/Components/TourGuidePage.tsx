@@ -17,7 +17,7 @@ import type { Locale } from "../../../i18n";
 import { leadIn } from "./leadIn";
 import { ProseList } from "./readability/Prose";
 import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "./readability/Readability";
-import { pickLocale, type BlogPhoto, type SummaryFact } from "../../../i18n/content/blogReadability";
+import { blogReadabilityCopy, pickLocale, type BlogPhoto, type SummaryFact } from "../../../i18n/content/blogReadability";
 
 const cell: React.CSSProperties = { border: '1px solid #ddd', padding: '10px 12px', verticalAlign: 'top' };
 
@@ -142,7 +142,7 @@ const TourGuidePage: React.FC<TourGuidePageProps> = ({ routeKey, slug, content: 
                 height={hero.height}
               />
               <p style={{ fontSize: '0.85rem', margin: '4px 0 0' }}>
-                {locale === 'es' ? 'Foto' : 'Photo'}: <a href={hero.creditHref} target="_blank" rel="noopener noreferrer">{hero.credit}</a>
+                {blogReadabilityCopy(locale).photo}: <a href={hero.creditHref} target="_blank" rel="noopener noreferrer">{hero.credit}</a>
               </p>
             </div>
           </div>

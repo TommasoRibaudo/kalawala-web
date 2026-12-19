@@ -18,6 +18,10 @@ import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { wildlifeSpottingContent } from "../../../i18n/content/blog";
 import { leadIn } from "../Components/leadIn";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/WildlifeSpotting";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Three-toed_sloth_crossing_road_in_Costa_Rica.jpg/1280px-Three-toed_sloth_crossing_road_in_Costa_Rica.jpg";
 
@@ -25,6 +29,13 @@ const WildlifeSpotting = () => {
     const locale = useLocale();
     const m = useMessages();
     const content = wildlifeSpottingContent(locale);
+    const headings = [
+        content.animalsHeading,
+        content.whereHeading,
+        content.tipsHeading,
+        content.safetyHeading,
+        content.takeawaysHeading,
+    ];
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -63,35 +74,38 @@ const WildlifeSpotting = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <p>{content.introParagraphs[0]}</p>
-                        <br />
-                        <p>{content.introParagraphs[1]}</p>
+                        <BlogSummary locale={locale} blogSlug="wildlife-puerto-viejo" title={content.heading} facts={pickLocale(summary, locale)} />
+
+                        <ProseList items={content.introParagraphs} />
+
+                        <BlogToc locale={locale} headings={headings} />
                         <br />
 
-                        <h2>{content.animalsHeading}</h2>
-                        <p>{content.animalsIntro}</p>
+                        <h2 id={headingId(content.animalsHeading)}>{content.animalsHeading}</h2>
+                        <Prose text={content.animalsIntro} />
                         <ul>
                             {content.animals.map((animal, i) => (
                                 <li key={i}><strong>{animal.name}</strong> — {animal.description}</li>
                             ))}
                         </ul>
+                        <BlogFigure locale={locale} photo={photos.howler} />
                         <br />
 
                         <BlogBookingPrompt locale={locale} topic="trip" />
                         <StayRecommendation title={content.stayRecommendationTitle} properties={generalPuertoViejoRecommendations(locale)} />
                         <br />
 
-                        <h2>{content.whereHeading}</h2>
-                        <p>{content.whereParagraphs[0]}</p>
+                        <h2 id={headingId(content.whereHeading)}>{content.whereHeading}</h2>
+                        <Prose text={content.whereParagraphs[0]} />
                         <p>
                             <Link to={pathForKey('blogCahuitapark', locale)}><strong>{internalLinkLabel('blogCahuitapark', locale)}</strong></Link>
                         </p>
-                        <p>{content.whereParagraphs[1]}</p>
+                        <BlogFigure locale={locale} photo={photos.cahuitaTrail} />
+                        <Prose text={content.whereParagraphs[1]} />
                         <p>
                             <Link to={pathForKey('blogGandocaRefuge', locale)}><strong>{internalLinkLabel('blogGandocaRefuge', locale)}</strong></Link>
                         </p>
-                        <p>{content.whereParagraphs[2]}</p>
-                        <p>{content.whereParagraphs[3]}</p>
+                        <ProseList items={content.whereParagraphs.slice(2)} />
                         <br />
 
                         <div style={{ maxWidth: 1000 }}>
@@ -99,18 +113,19 @@ const WildlifeSpotting = () => {
                         </div>
                         <br />
 
-                        <h2>{content.tipsHeading}</h2>
+                        <h2 id={headingId(content.tipsHeading)}>{content.tipsHeading}</h2>
                         <ul>
                             {content.tipsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
 
-                        <h2>{content.safetyHeading}</h2>
-                        <p>{content.safetyParagraph}</p>
+                        <BlogFigure locale={locale} photo={photos.frog} />
+                        <h2 id={headingId(content.safetyHeading)}>{content.safetyHeading}</h2>
+                        <TipBox locale={locale}>{content.safetyParagraph}</TipBox>
                         <br />
 
-                        <h2>{content.takeawaysHeading}</h2>
-                        <p>{content.takeawaysParagraph}</p>
+                        <h2 id={headingId(content.takeawaysHeading)}>{content.takeawaysHeading}</h2>
+                        <Prose text={content.takeawaysParagraph} />
                     </div>
 
                     <div className="blog-smoobu-container" style={{ maxWidth: 1000, marginTop: '2rem', marginBottom: '2rem' }}>

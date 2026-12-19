@@ -86,7 +86,8 @@ const TravellingToPuerto = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000, }}>
-                        <BlogSummary locale={locale} blogSlug="travellingtopuertoviejo" title={content.heading} facts={pickLocale(summary, locale)} />
+                        {/* No WhatsApp button: readers would write to us about MEPE buses. */}
+                        <BlogSummary locale={locale} blogSlug="travellingtopuertoviejo" title={content.heading} facts={pickLocale(summary, locale)} contact={false} />
                         {content.paragraphsBeforeStay.map((paragraph, i) => (
                             <React.Fragment key={i}>
                                 {/* The last paragraph is the "no advance tickets, come early" warning. */}

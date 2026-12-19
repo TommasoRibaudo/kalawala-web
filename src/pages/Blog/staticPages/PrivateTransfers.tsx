@@ -13,6 +13,7 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey, type RouteKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { privateTransfersContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
 
 const cell: React.CSSProperties = { border: '1px solid #ddd', padding: '10px 12px', verticalAlign: 'top' };
 
@@ -89,7 +90,7 @@ const PrivateTransfers = () => {
                             <>
                                 <h2>{content.howHeading}</h2>
                                 <ol>
-                                    {content.howItems.map((item, i) => <li key={i}>{item}</li>)}
+                                    {content.howItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                                 </ol>
                                 <br />
                             </>

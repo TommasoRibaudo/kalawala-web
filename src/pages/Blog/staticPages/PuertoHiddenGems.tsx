@@ -18,6 +18,7 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { puertoHiddenGemsContent, HiddenGemSection } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Puerto_Viejo_de_Talamanca%2C_Costa_Rica_2012.JPG/960px-Puerto_Viejo_de_Talamanca%2C_Costa_Rica_2012.JPG?20120902175205";
 
@@ -36,7 +37,7 @@ const Section = ({ section }: { section: HiddenGemSection }) => (
             <p>
                 {section.list.label}
                 <ul>
-                    {section.list.items.map((item) => <li key={item}>{item}</li>)}
+                    {section.list.items.map((item) => <li key={item}>{leadIn(item)}</li>)}
                 </ul>
             </p>
         )}
@@ -137,7 +138,7 @@ const PuertoHiddenGems = () => {
                         <br />
                         <p>
                             <ul>
-                                {content.tipsListItems.map((item, i) => <li key={i}>{item}</li>)}
+                                {content.tipsListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                             </ul>
                         </p>
                         <br />

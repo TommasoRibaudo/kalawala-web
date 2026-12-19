@@ -124,7 +124,50 @@ html,
             // background-color: rgb(21, 199, 212);
             color:  $kalawala-text-gray;
             font-size: 20px;
-            font-family: sans-serif;
+            // Same face as the global `p` rule, so lists, tables and FAQ
+            // answers no longer fall back to Arial.
+            font-family: $primary-font;
+
+            p {
+                line-height: 1.65;
+            }
+
+            h2 {
+                margin-top: 1.5rem;
+            }
+
+            // Lists that carry their own inline layout (forecast strip,
+            // blog index) are left alone.
+            ul:not([style]),
+            ol:not([style]) {
+                padding-inline-start: 1.4em;
+                margin: 0.5rem 0 1.25rem;
+                // A global reset strips markers; blog lists need them back.
+                list-style: disc;
+
+                > li {
+                    line-height: 1.6;
+                    margin-bottom: 0.7rem;
+                    padding-inline-start: 0.25em;
+
+                    &::marker {
+                        color: $kalawala-dark-green;
+                    }
+
+                    strong:first-child {
+                        color: $kalawala-dark-green;
+                    }
+                }
+            }
+
+            ol:not([style]) {
+                list-style: decimal;
+            }
+
+            // A list nested in a <p> (old markup) inherits a smaller font.
+            p > ul {
+                font-size: inherit;
+            }
         }
     }
 

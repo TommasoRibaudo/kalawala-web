@@ -17,6 +17,7 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { beachesContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg/1280px-Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg?20170313071619";
 
@@ -82,7 +83,7 @@ const PuertoViejoBeaches = () => {
 
                         <h2>{content.bestForHeading}</h2>
                         <p>{content.bestForIntro}</p>
-                        <ul>{content.bestForItems.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                        <ul>{content.bestForItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}</ul>
                         <br />
 
                         <div style={{ maxWidth: 1000 }}>

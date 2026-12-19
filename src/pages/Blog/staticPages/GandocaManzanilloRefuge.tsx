@@ -18,6 +18,7 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { gandocaRefugeContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg";
 
@@ -70,7 +71,7 @@ const GandocaManzanilloRefuge = () => {
 
                         <h2>{content.wildlifeHeading}</h2>
                         <p>{content.wildlifeIntro}</p>
-                        <ul>{content.wildlifeItems.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                        <ul>{content.wildlifeItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}</ul>
                         <p>
                             <Link to={pathForKey('blogWildlife', locale)}><strong>{internalLinkLabel('blogWildlife', locale)}</strong></Link>
                         </p>
@@ -90,11 +91,11 @@ const GandocaManzanilloRefuge = () => {
 
                         <h2>{content.thingsHeading}</h2>
                         <p>{content.thingsIntro}</p>
-                        <ul>{content.thingsItems.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                        <ul>{content.thingsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}</ul>
                         <br />
 
                         <h2>{content.practicalHeading}</h2>
-                        <ul>{content.practicalItems.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                        <ul>{content.practicalItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}</ul>
                         <br />
 
                         <div style={{ maxWidth: 1000 }}>

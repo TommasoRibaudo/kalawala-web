@@ -17,6 +17,7 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { wildlifeSpottingContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Three-toed_sloth_crossing_road_in_Costa_Rica.jpg/1280px-Three-toed_sloth_crossing_road_in_Costa_Rica.jpg";
 
@@ -100,7 +101,7 @@ const WildlifeSpotting = () => {
 
                         <h2>{content.tipsHeading}</h2>
                         <ul>
-                            {content.tipsItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.tipsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
 

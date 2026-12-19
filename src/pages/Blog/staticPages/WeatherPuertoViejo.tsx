@@ -19,6 +19,7 @@ import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { weatherHubContent } from "../../../i18n/content/blog";
 import LiveForecast from "../Components/LiveForecast";
 import RainyCaribbean from "../Components/RainyCaribbean";
+import { leadIn } from "../Components/leadIn";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg/1280px-Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg?20170313071619";
 
@@ -161,7 +162,7 @@ const WeatherPuertoViejo = () => {
                         <h2>{content.rainyHeading}</h2>
                         <p>{content.rainyIntro}</p>
                         <ul>
-                            {content.rainyListItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.rainyListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <p>
                             <Link to={pathForKey('blogIndigenous', locale)}><strong>{internalLinkLabel('blogIndigenous', locale)}</strong></Link>
@@ -179,7 +180,7 @@ const WeatherPuertoViejo = () => {
 
                         <h2>{content.packHeading}</h2>
                         <ul>
-                            {content.packListItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.packListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
 

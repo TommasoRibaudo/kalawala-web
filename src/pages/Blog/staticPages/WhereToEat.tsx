@@ -14,6 +14,7 @@ import { useLocale, useMessages } from "../../../i18n";
 import { homePath } from "../../../i18n/paths";
 import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { foodContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_-_Rice_and_Beans.jpg/1280px-Lim%C3%B3n_-_Rice_and_Beans.jpg";
 
@@ -84,7 +85,7 @@ const WhereToEat = () => {
 
                         <h2>{content.tipsHeading}</h2>
                         <ul>
-                            {content.tipsItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.tipsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
 

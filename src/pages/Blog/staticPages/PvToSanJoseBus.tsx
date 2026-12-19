@@ -18,6 +18,7 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { pvToSanJoseBusContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
 import {
     PUERTO_VIEJO_TO_SAN_JOSE, SAN_JOSE_TO_PUERTO_VIEJO, SCHEDULES_CHECKED,
     departureLabels, withScheduleYear,
@@ -167,7 +168,7 @@ const PvToSanJoseBus = () => {
 
                         <h2>{content.tipsHeading}</h2>
                         <ul>
-                            {content.tipsItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.tipsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
 

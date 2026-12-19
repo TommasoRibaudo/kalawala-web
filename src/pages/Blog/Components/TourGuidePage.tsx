@@ -14,6 +14,10 @@ import { pathForKey, type RouteKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import type { TourGuideContent, TourGuideSection } from "../../../i18n/content/blog";
 import type { Locale } from "../../../i18n";
+import { leadIn } from "./leadIn";
+import { ProseList } from "./readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "./readability/Readability";
+import { pickLocale, type BlogPhoto, type SummaryFact } from "../../../i18n/content/blogReadability";
 
 const cell: React.CSSProperties = { border: '1px solid #ddd', padding: '10px 12px', verticalAlign: 'top' };
 
@@ -36,15 +40,20 @@ interface TourGuidePageProps {
   /** Guides linked at the end of the page. */
   guides: RouteKey[];
   hero: TourGuideHero;
+  /** Key facts for the summary box under the title, per locale. */
+  summary?: Partial<Record<Locale, SummaryFact[]>> & { en: SummaryFact[] };
+  /** Photos shown before the section at that index. */
+  photos?: Record<number, BlogPhoto>;
 }
 
-const Section: React.FC<{ section: TourGuideSection }> = ({ section }) => (
+const Section: React.FC<{ section: TourGuideSection; locale: Locale; photo?: BlogPhoto }> = ({ section, locale, photo }) => (
   <>
-    <h2>{section.heading}</h2>
-    {section.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
+    {photo && <BlogFigure locale={locale} photo={photo} />}
+    <h2 id={headingId(section.heading)}>{section.heading}</h2>
+    {section.paragraphs && <ProseList items={section.paragraphs} />}
     {section.items && (
       <ul>
-        {section.items.map((item, i) => <li key={i}>{item}</li>)}
+        {section.items.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
       </ul>
     )}
     {section.table && (
@@ -66,7 +75,9 @@ const Section: React.FC<{ section: TourGuideSection }> = ({ section }) => (
         </table>
       </div>
     )}
-    {section.after?.map((p, i) => <p key={`after-${i}`}>{p}</p>)}
+    {section.after && section.after.length > 0 && (
+      <TipBox locale={locale}>{section.after.map((p, i) => <p key={i}>{p}</p>)}</TipBox>
+    )}
     <br />
   </>
 );
@@ -79,7 +90,7 @@ const Section: React.FC<{ section: TourGuideSection }> = ({ section }) => (
  * and transport guides (see TOUR_GUIDES in utils/constants.ts). The WhatsApp
  * bot must never take a reader from here into a home-stay conversation.
  */
-const TourGuidePage: React.FC<TourGuidePageProps> = ({ routeKey, slug, content: contentFor, offers, guides, hero }) => {
+const TourGuidePage: React.FC<TourGuidePageProps> = ({ routeKey, slug, content: contentFor, offers, guides, hero, summary, photos }) => {
   const locale = useLocale();
   const content = contentFor(locale);
 
@@ -137,20 +148,30 @@ const TourGuidePage: React.FC<TourGuidePageProps> = ({ routeKey, slug, content: 
           </div>
 
           <div className="description" style={{ maxWidth: 1000 }}>
-            {content.introParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+            {summary && (
+              <BlogSummary locale={locale} blogSlug={slug} title={content.heading} facts={pickLocale(summary, locale)} contact={false} />
+            )}
+            <ProseList items={content.introParagraphs} />
 
             <PartnerOffers locale={locale} blogSlug={slug} offers={offers} />
             <br />
 
-            {content.sections.map((section) => <Section key={section.heading} section={section} />)}
+            <BlogToc
+              locale={locale}
+              headings={[...content.sections.map((s) => s.heading), content.bookingHeading, content.faqHeading]}
+            />
 
-            <h2>{content.bookingHeading}</h2>
+            {content.sections.map((section, i) => (
+              <Section key={section.heading} section={section} locale={locale} photo={photos?.[i]} />
+            ))}
+
+            <h2 id={headingId(content.bookingHeading)}>{content.bookingHeading}</h2>
             <ol>
-              {content.bookingItems.map((item, i) => <li key={i}>{item}</li>)}
+              {content.bookingItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
             </ol>
             <br />
 
-            <h2>{content.faqHeading}</h2>
+            <h2 id={headingId(content.faqHeading)}>{content.faqHeading}</h2>
             {content.faqItems.map(({ q, a }) => (
               <React.Fragment key={q}>
                 <h3 style={{ fontSize: '1.15rem', marginTop: '1.25rem' }}>{q}</h3>

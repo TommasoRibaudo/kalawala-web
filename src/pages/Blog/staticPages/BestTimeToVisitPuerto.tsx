@@ -17,6 +17,7 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { bestTimeToVisitContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
 
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg/1280px-Lim%C3%B3n_Province%2C_Puerto_Viejo_de_Talamanca%2C_Costa_Rica_-_panoramio_%281%29.jpg?20170313071619";
 
@@ -105,7 +106,7 @@ const BestTimeToVisitPuerto = () => {
                         <p>{content.hardToPredictParagraphs[1]}</p>
 
                         <ul>
-                            {content.surprisesListItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.surprisesListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
 
                         <br />
@@ -116,7 +117,7 @@ const BestTimeToVisitPuerto = () => {
                         <p>{content.bestTimeParagraphs[1]}</p>
 
                         <ul>
-                            {content.bestTimeListItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.bestTimeListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <p>
                             <Link to={pathForKey('blogWeather', locale)}><strong>{internalLinkLabel('blogWeather', locale)}</strong></Link>
@@ -148,7 +149,7 @@ const BestTimeToVisitPuerto = () => {
                         <h2>{content.tipsHeading}</h2>
 
                         <ul>
-                            {content.tipsListItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.tipsListItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
 
                         <br />

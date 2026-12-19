@@ -19,6 +19,7 @@ import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { cahuitaLimonTransportContent } from "../../../i18n/content/blog";
 import { LIMON_PUERTO_VIEJO_SCHEDULE } from "../busSchedules";
+import { leadIn } from "../Components/leadIn";
 
 // Same MEPE bus photo the bus-hours and San José guides use.
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg";
@@ -178,7 +179,7 @@ const CahuitaLimonTransport = () => {
 
                         <h2>{content.tipsHeading}</h2>
                         <ul>
-                            {content.tipsItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.tipsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
 

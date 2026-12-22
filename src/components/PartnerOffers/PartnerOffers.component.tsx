@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBusSimple, faCarSide, faMapLocationDot, faMotorcycle, faUmbrellaBeach, faVanShuttle, faWater, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { faBusSimple, faCarSide, faCloudSunRain, faMapLocationDot, faMotorcycle, faUmbrellaBeach, faVanShuttle, faWater, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import type { Locale } from '../../i18n';
 import { getMessages } from '../../i18n';
 import { bookingLanguage } from '../../i18n/paths';
@@ -14,6 +14,7 @@ import {
 import { transferWhatsappUrl, WhatsAppGlyph } from '../TransferWhatsAppCta/transferWhatsapp';
 import TransferWhatsAppFloat from '../TransferWhatsAppCta/TransferWhatsAppFloat.component';
 import { tourOffersCopy } from '../../i18n/content/tourOffers';
+import { activityOfferCopy, type ActivityWeather } from '../../i18n/content/activityOffer';
 import './PartnerOffers.style.scss';
 
 /**
@@ -22,7 +23,7 @@ import './PartnerOffers.style.scss';
  * Mistery Jungle). Every row opens the reservations WhatsApp with the request
  * typed out; the bot there offers it, takes the details and passes it on.
  */
-export type PartnerOffer = 'rental' | 'tour' | 'transfer' | TourOption;
+export type PartnerOffer = 'rental' | 'tour' | 'transfer' | 'activity' | TourOption;
 
 /**
  * The tour guides' rows: Exploradores Outdoors day trips and shuttle, and the
@@ -42,6 +43,7 @@ const ICONS: Record<PartnerOffer, IconDefinition> = {
   rental: faMotorcycle,
   tour: faMapLocationDot,
   transfer: faVanShuttle,
+  activity: faCloudSunRain,
   pacuare: faWater,
   reventazon: faWater,
   caribbean_half_day: faUmbrellaBeach,
@@ -56,6 +58,7 @@ const LOCATIONS: Record<PartnerOffer, WhatsappClickLocation> = {
   rental: 'blog_rental',
   tour: 'blog_tour',
   transfer: 'blog_transfer',
+  activity: 'blog_tour',
   pacuare: 'blog_tour',
   reventazon: 'blog_tour',
   caribbean_half_day: 'blog_tour',
@@ -74,6 +77,8 @@ interface PartnerOffersProps {
   /** A transfer tied to the route the page is about: the request names it. */
   transferFrom?: TransferPlace;
   transferTo?: TransferPlace;
+  /** For the `activity` offer: the weather the page is about. */
+  weather?: ActivityWeather;
 }
 
 /** The non-Puerto Viejo end, the way the transfer clicks have always reported it. */
@@ -83,7 +88,7 @@ function routeOf(from?: TransferPlace, to?: TransferPlace): TransferRoute | unde
   return undefined;
 }
 
-const PartnerOffers: React.FC<PartnerOffersProps> = ({ locale, blogSlug, offers, transferFrom, transferTo }) => {
+const PartnerOffers: React.FC<PartnerOffersProps> = ({ locale, blogSlug, offers, transferFrom, transferTo, weather = 'any' }) => {
   const messages = getMessages(locale).blog;
   const t = messages.partnerOffers;
   const places = messages.transferCta.places;
@@ -94,14 +99,17 @@ const PartnerOffers: React.FC<PartnerOffersProps> = ({ locale, blogSlug, offers,
   const to = transferTo ?? (transferFrom && transferFrom !== 'puerto_viejo' ? 'puerto_viejo' : undefined);
   const from = transferFrom ?? (transferTo && transferTo !== 'puerto_viejo' ? 'puerto_viejo' : undefined);
 
-  const copy = (offer: PartnerOffer) => (isTourOption(offer) ? tours.options[offer] : t[offer]);
+  const copy = (offer: PartnerOffer) => {
+    if (offer === 'activity') return activityOfferCopy(locale, weather);
+    return isTourOption(offer) ? tours.options[offer] : t[offer];
+  };
 
   const prefill = (offer: PartnerOffer): string => {
     if (isTourOption(offer)) return tours.options[offer].prefill;
     if (offer === 'transfer' && from && to) {
       return t.transfer.prefillRoute.replace('{from}', places[from]).replace('{to}', places[to]);
     }
-    return t[offer].prefill;
+    return copy(offer).prefill;
   };
 
   const track = (offer: PartnerOffer) => trackContactWhatsappClicked({
@@ -109,6 +117,7 @@ const PartnerOffers: React.FC<PartnerOffersProps> = ({ locale, blogSlug, offers,
     language: bookingLanguage(locale),
     blog_slug: blogSlug,
     ...(isTourOption(offer) ? { tour_option: offer } : {}),
+    ...(offer === 'activity' ? { tour_option: 'help_me_choose' as const } : {}),
     ...(offer === 'transfer' && from && to ? { transfer_route: routeOf(from, to), transfer_from: from, transfer_to: to } : {}),
   });
 

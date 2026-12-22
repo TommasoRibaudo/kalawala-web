@@ -10,6 +10,7 @@ import RainyCaribbean from "./RainyCaribbean";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
@@ -21,6 +22,9 @@ import { internalLinkLabel, RAINY_DAY_LINK_TARGET } from "../../../i18n/content/
 import { leadIn } from "./leadIn";
 import { Prose, ProseList } from "./readability/Prose";
 import { BlogSummary, BlogToc, TipBox, headingId } from "./readability/Readability";
+
+/** Months the site describes as low rain with an often calm sea (weather hub table). */
+const DRY_MONTHS: readonly MonthKey[] = ['february', 'march', 'april', 'september', 'october'];
 
 interface IMonthlyWeatherArticle {
     /** Which month's content to render. */
@@ -111,6 +115,7 @@ const MonthlyWeatherArticle: FC<IMonthlyWeatherArticle> = ({ month, routeKey, sl
 
                         <h2 id={headingId(content.whatItsLikeHeading)}>{content.whatItsLikeHeading}</h2>
                         <ProseList items={content.whatItsLikeParagraphs} />
+                        <PartnerOffers locale={locale} blogSlug={slug} offers={["activity"]} weather={DRY_MONTHS.includes(month) ? 'dry' : 'rainy'} />
                         <br />
 
                         {/* Stay Recommendation Component - positioned in middle of article */}

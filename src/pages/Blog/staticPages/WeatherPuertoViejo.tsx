@@ -9,6 +9,7 @@ import OtherBlogs from "../Components/OtherBlogs.Component";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
@@ -147,6 +148,8 @@ const WeatherPuertoViejo = () => {
                             </table>
                         </div>
                         <br />
+
+                        <PartnerOffers locale={locale} blogSlug="weather-puerto-viejo" offers={["activity"]} weather="any" />
 
                         <BlogBookingPrompt locale={locale} topic="weather" />
 

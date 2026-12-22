@@ -212,6 +212,7 @@ export type WhatsappClickLocation =
   | 'call_to_action'
   | 'booking_checkout_paypal'
   | 'booking_checkout_deposit'
+  | 'booking_hold_limit'
   | 'portal_detail_cancellation_blocked'
   | 'portal_detail_contacts'
   | 'blog_transfer'

@@ -291,7 +291,7 @@ function stepIndex(step: WizardStep): number {
  * and retry, then contact us — since by the time a guest sees any of these
  * they're already stuck, whatever the underlying cause.
  */
-const WizardAlert = ({ message, strings, className, variant = 'danger' }: { message: string | null | undefined; strings: BookingStrings; className?: string; variant?: 'danger' | 'warning' }) => {
+const WizardAlert = ({ message, strings, className, variant = 'danger', language = 'en' }: { message: string | null | undefined; strings: BookingStrings; className?: string; variant?: 'danger' | 'warning'; language?: BookingLanguage }) => {
   const ref = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
@@ -306,9 +306,18 @@ const WizardAlert = ({ message, strings, className, variant = 'danger' }: { mess
 
   if (!message) return null;
 
+  // The booking limits (too many unpaid holds) can only be resolved by talking
+  // to staff, so those messages carry a WhatsApp button, not just the link below.
+  const needsStaff = [strings.cardBookingsPaused, strings.depositBookingsPaused, strings.tooManyPendingCardBookings, strings.tooManyPendingDepositBookings].includes(message);
+
   return (
     <Alert ref={ref} tabIndex={-1} className={className} variant={variant} role="alert">
       <span>{message}</span>
+      {needsStaff && (
+        <p className="booking-wizard-alert__whatsapp">
+          <a className="btn btn-success" href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer" onClick={() => trackContactWhatsappClicked({ location: 'booking_hold_limit', language })}>{strings.messageUsOnWhatsapp}</a>
+        </p>
+      )}
       <p className="booking-wizard-alert__help">
         {strings.errorRecoveryHelp}{' '}
         <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">{strings.contactByWhatsapp}</a>
@@ -1684,7 +1693,7 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
         {withPet && <div><span>{strings.petSummaryLabel}</span><strong><FontAwesomeIcon icon={faPaw} /> {strings.petSummaryValue}</strong></div>}
       </div>
       <PriceEstimateNote strings={strings} language={language} chargedInDollars />
-      <WizardAlert message={holdError} strings={strings} className="booking-search-alert" />
+      <WizardAlert message={holdError} strings={strings} language={language} className="booking-search-alert" />
       {holdResponse ? (
         <div className="booking-checkout-panel__hold" aria-live="polite">
           <h3>{strings.holdActiveTitle}</h3><p>{strings.holdActiveBody}</p>
@@ -1791,7 +1800,7 @@ const DepositCheckoutPanel = ({ result, property, strings, language, withPet, no
 
       <PriceEstimateNote strings={strings} language={language} chargedInDollars={false} />
 
-      <WizardAlert message={holdError} strings={strings} className="booking-search-alert" />
+      <WizardAlert message={holdError} strings={strings} language={language} className="booking-search-alert" />
 
       {holdResponse && holdResponse.booking.status !== 'hold_active' ? (
         <div className="booking-deposit-checkout__resolved" aria-live="polite">
@@ -2139,7 +2148,7 @@ function getHoldFieldErrors(error: unknown, strings: BookingStrings): Record<str
   return Object.keys(mapped).length > 0 ? mapped : null;
 }
 
-function getHoldErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'property_not_pet_friendly') return strings.petNotAllowedError; if (error.code === 'captcha_required') return strings.captchaError; if (error.code === 'property_no_longer_available' || error.code === 'no_longer_available') return strings.propertyNoLongerAvailable; if (error.code === 'property_not_bookable') return strings.propertyNotBookable; if (error.status === 503 || error.retryable) return strings.holdProviderHiccup; } return strings.checkoutUnavailable; }
+function getHoldErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'property_not_pet_friendly') return strings.petNotAllowedError; if (error.code === 'captcha_required') return strings.captchaError; if (error.code === 'property_no_longer_available' || error.code === 'no_longer_available') return strings.propertyNoLongerAvailable; if (error.code === 'property_not_bookable') return strings.propertyNotBookable; if (error.code === 'card_bookings_paused') return strings.cardBookingsPaused; if (error.code === 'deposit_bookings_paused') return strings.depositBookingsPaused; if (error.code === 'too_many_pending_card_bookings') return strings.tooManyPendingCardBookings; if (error.code === 'too_many_pending_deposit_bookings') return strings.tooManyPendingDepositBookings; if (error.status === 503 || error.retryable) return strings.holdProviderHiccup; } return strings.checkoutUnavailable; }
 function getPayPalOrderErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'hold_expired') return strings.bookingExpired; if (error.status === 503 || error.retryable) return strings.providerUnavailable; } return strings.paymentNotReady; }
 function getReceiptErrorMessage(error: unknown, strings: BookingStrings): string {
   if (error instanceof BookingApiError) {

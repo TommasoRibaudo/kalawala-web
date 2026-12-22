@@ -264,7 +264,7 @@ export interface ContactWhatsappClickedProps {
   /** On the blog transfer locations: the guide the click came from. */
   blog_slug?: string;
   /** On a tour guide's offer or float: the day trip or transfer option asked about. */
-  tour_option?: TourOption;
+  tour_option?: TourOption | 'help_me_choose';
 }
 
 // ---------------------------------------------------------------------------

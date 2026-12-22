@@ -7,7 +7,8 @@ import { faCalendarDays, faUser, faWifi, faSnowflake, faCar, faKitchenSet, faArr
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import FixedNavigation from '../components/FixedNavigation/FixedNavigation.component';
 import { bookingLanguage, useLocale } from '../i18n';
-import { persistPortalSession, savePortalCredentials, readPortalCredentials, removePortalCredentials, markNoPortalAccess, hasNoPortalAccess } from '../services/PortalSession.service';
+import { readStashedDepositToken } from '../utils/depositLinkToken';
+import { persistPortalSession, markNoPortalAccess, hasNoPortalAccess } from '../services/PortalSession.service';
 import { PHONE_PLACEHOLDER, initialPhoneValue } from '../utils/phonePrefix';
 import {
   BookingApiError,
@@ -389,7 +390,7 @@ const BookingPage = () => {
   if (resumeFromUrlRef.current === undefined) {
     const paramBookingSessionId = searchParams.get('bookingSessionId');
     resumeFromUrlRef.current = (!resumedDeposit && !isPayPalReturnRoute && !isConfirmationRoute && paramBookingSessionId)
-      ? { bookingSessionId: paramBookingSessionId, depositAccessToken: searchParams.get('depositAccessToken') ?? undefined }
+      ? { bookingSessionId: paramBookingSessionId, depositAccessToken: searchParams.get('depositAccessToken') ?? readStashedDepositToken(paramBookingSessionId) }
       : null;
   }
   const [isResumingHold, setIsResumingHold] = React.useState(() => resumeFromUrlRef.current !== null);
@@ -1013,7 +1014,7 @@ const BookingPage = () => {
     try {
       const response = await createPayPalOrder({ bookingSessionId: holdResponse.booking.bookingSessionId, language, ...(captchaTokenOverride ? { captchaToken: captchaTokenOverride } : {}) });
       const paypalOrder = response.paypal;
-      if (!paypalOrder?.approvalUrl) { setPayPalOrderError(strings.paymentNotReady); return; }
+      if (!paypalOrder?.approvalUrl || !isTrustedPaymentUrl(paypalOrder.approvalUrl)) { setPayPalOrderError(strings.paymentNotReady); return; }
       persistPayPalCheckoutState({ bookingSessionId: holdResponse.booking.bookingSessionId, paypalOrderId: paypalOrder.orderId, reservationPublicId: holdResponse.booking.reservationPublicId, propertyId: checkoutProperty?.propertyId, language });
       // Fire before the redirect, not after — window.location.assign() tears
       // down the page and anything queued behind it is lost. PostHog sends
@@ -1034,9 +1035,10 @@ const BookingPage = () => {
   };
 
   const handleManageBooking = async (reservationPublicId: string) => {
-    // Try the durable credential cache first, then fall back to the session-only auto-login.
-    const cached = readPortalCredentials(reservationPublicId);
-    const storedPassword = cached?.password ?? readPortalAutoLogin();
+    // The password typed at checkout, kept for this tab only (see the portal
+    // auto-login helpers). Any other visit goes to the login form, which the
+    // browser's password manager fills.
+    const storedPassword = readPortalAutoLogin();
     const base = pathForKey('portal', language);
     const detailPath = (id: string) => pathForKey('portalDetail', language).replace(':reservationPublicId', encodeURIComponent(id));
     if (!storedPassword) { navigate(`${base}?reservationId=${encodeURIComponent(reservationPublicId)}`); return; }
@@ -1045,7 +1047,7 @@ const BookingPage = () => {
       persistPortalSession(response.token, response.reservationPublicId);
       clearPortalAutoLogin();
       navigate(detailPath(response.reservationPublicId));
-    } catch { removePortalCredentials(reservationPublicId); clearPortalAutoLogin(); navigate(`${base}?reservationId=${encodeURIComponent(reservationPublicId)}`); }
+    } catch { clearPortalAutoLogin(); navigate(`${base}?reservationId=${encodeURIComponent(reservationPublicId)}`); }
   };
 
   // PayPal return — transient processing state
@@ -2169,6 +2171,23 @@ function formatDuration(durationMs: number): string {
 }
 function formatPaymentStatus(status: string, strings: BookingStrings): string { return status === 'captured' ? strings.paymentConfirmed : status; }
 function redirectToUrl(url: string): void { window.location.assign(url); }
+const isLocalDevHost = (hostname: string): boolean => hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
+/**
+ * The guest is sent wherever the create-order response says, to pay. Only go
+ * if that is PayPal over HTTPS: a response that was tampered with, or that came
+ * from the wrong server, must not be able to send a guest who is about to pay
+ * to a look-alike page, or run a javascript: URL on this one. Same-origin and
+ * localhost-to-localhost targets are what the test mocks return.
+ */
+function isTrustedPaymentUrl(url: string): boolean {
+  try {
+    const target = new URL(url, window.location.href);
+    if (target.protocol !== 'https:' && target.protocol !== 'http:') return false;
+    if (target.origin === window.location.origin) return true;
+    if (isLocalDevHost(window.location.hostname) && isLocalDevHost(target.hostname)) return true;
+    return target.protocol === 'https:' && /(^|\.)paypal\.com$/i.test(target.hostname);
+  } catch { return false; }
+}
 function isBookingReturnPath(pathname: string): boolean { const n = pathname.replace(/\/+$/, '').toLowerCase(); return n === pathForKey('bookReturn', 'en') || n === pathForKey('bookReturn', 'es'); }
 function isBookingConfirmedPath(pathname: string): boolean { const n = pathname.replace(/\/+$/, '').toLowerCase(); return n === pathForKey('bookConfirmed', 'en') || n === pathForKey('bookConfirmed', 'es'); }
 function confirmedBookingPath(language: BookingLanguage): string { return pathForKey('bookConfirmed', language); }
@@ -2231,22 +2250,20 @@ function buildListingUrl(slug: string, language: BookingLanguage): string {
 
 // Portal auto-login helpers
 // The password is stashed in sessionStorage temporarily during the checkout→confirmation flow.
-// Once we have the reservationPublicId (after hold creation / capture), we persist the pair
-// into the durable localStorage credential cache via savePortalCredentials.
+// It lives only as long as the tab and is never copied anywhere durable: the
+// localStorage password cache was removed (see PortalSession.service.ts for why).
 function persistPortalAutoLogin(password: string): void { try { window.sessionStorage.setItem(portalAutoLoginKey, password); } catch { /* non-critical */ } }
 function readPortalAutoLogin(): string | null { try { return window.sessionStorage.getItem(portalAutoLoginKey); } catch { return null; } }
 function clearPortalAutoLogin(): void { try { window.sessionStorage.removeItem(portalAutoLoginKey); } catch { /* non-critical */ } }
 /** Stash this checkout's password, or clear one left by an earlier checkout when the guest set none. */
 function stashPortalAutoLogin(password: string): void { if (password) persistPortalAutoLogin(password); else clearPortalAutoLogin(); }
 /**
- * Once the reservation ID is known: cache the password for quick sign-in, or,
- * when the guest set none, record that this booking has no portal access so the
- * confirmation page does not offer a sign-in that the API will refuse.
+ * Once the reservation ID is known: when the guest set no password, record
+ * that this booking has no portal access so the confirmation page does not
+ * offer a sign-in that the API will refuse.
  */
 function rememberPortalAccess(reservationPublicId: string, password: string): void {
-  if (password) { savePortalCredentials(reservationPublicId, password); return; }
-  removePortalCredentials(reservationPublicId);
-  markNoPortalAccess(reservationPublicId);
+  if (!password) markNoPortalAccess(reservationPublicId);
 }
 
 /**

@@ -30,6 +30,23 @@ import { isPrerender } from '../utils/isPrerender';
  * The webpackChunkName comments living in routes.config.ts are still
  * load-bearing: scripts/inject-route-preloads.js recomputes those names
  * after build and fails if one goes missing from asset-manifest.json.
+ *
+ * SECURITY — applies to every navigate(), <Link to>, <Navigate to> and
+ * redirect in the app, not just this file:
+ *
+ * DO NOT pass a value an outsider controls (a URL query parameter, a hash,
+ * an API response, anything a guest typed) as a navigation target. This
+ * app is on react-router 6, which has open-redirect advisories that are
+ * only fixed in version 7 (a target such as `/\evil.example` or one
+ * containing a tab is treated as a path here but as another site by the
+ * browser). A link like /en/portal?next=... wired straight into navigate()
+ * would let anyone send our guests from our own domain to a phishing page.
+ *
+ * Navigation targets must be built from pathForKey() / the helpers in
+ * routes.config.ts. When an outside value has to appear in one (a
+ * reservation id, a property slug), it goes through encodeURIComponent()
+ * or a lookup such as routeKeyForSlug() first, never in raw. Today every
+ * call site follows this; keep it that way until the upgrade to 7.
  */
 const ROUTE_ELEMENTS: React.ReactNode[] = (Object.keys(ROUTES) as RouteKey[]).flatMap((key) => {
   return RELEASED_LOCALES.map((locale) => {

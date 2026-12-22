@@ -11,6 +11,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Read-only token: these jobs run PR code next to the PayPal sandbox secrets.
+permissions:
+  contents: read
+
 concurrency:
   group: booking-e2e-live-${{ github.ref }}
   cancel-in-progress: true

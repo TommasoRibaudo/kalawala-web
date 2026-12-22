@@ -778,6 +778,79 @@ test('shows a clear message when PayPal hold creation loses the availability rac
   expect(screen.queryByText('Your stay is on hold')).not.toBeInTheDocument();
 });
 
+test('shows a friendly message and a WhatsApp button when card bookings are paused', async () => {
+  const propertyId = 'b8a1f2e7-86d3-4c30-8f6a-8046a5f9a111';
+  mockJsonResponses([
+    {
+      body: {
+        bookingSessionId: '3d0f8ac0-5c30-4b09-bb49-12fd1df120f1',
+        quoteId: 'qt_TEST',
+        quoteExpiresAt: '2099-06-01T12:00:00Z',
+        arrivalDate: '2099-06-10',
+        departureDate: '2099-06-14',
+        guests: 2,
+        language: 'en',
+        resultsCount: 1,
+        properties: [
+          {
+            propertyId,
+            slug: 'Geco',
+            listingUrl: '/Geco',
+            name: 'Casa Geco',
+            guestCapacity: 5,
+            thumbnailUrl: 'https://example.com/geco.jpg',
+            amenities: [{ code: 'wifi', label: '100Mbps WiFi' }],
+            price: {
+              currency: 'USD',
+              totalAmountCents: 51000,
+              nightlyAverageCents: 12750,
+              nights: 4,
+              includesTaxes: false,
+              rateSource: 'smoobu',
+            },
+            actions: {
+              viewListingUrl: '/Geco',
+              canCreatePayPalHold: true,
+              canUseManualDepositHandoff: true,
+            },
+          },
+        ],
+        availabilityWarnings: [],
+      },
+    },
+    {
+      status: 409,
+      body: {
+        error: {
+          code: 'card_bookings_paused',
+          message: 'Card bookings are briefly unavailable.',
+          retryable: true,
+        },
+      },
+    },
+  ]);
+
+  renderBookingPage();
+
+  fireEvent.change(activeSlide().getByLabelText('Check-in'), { target: { value: '2099-06-10' } });
+  fireEvent.change(activeSlide().getByLabelText('Check-out'), { target: { value: '2099-06-14' } });
+  fireEvent.click(screen.getByRole('button', { name: /^search$/i }));
+  await screen.findByText('Casa Geco');
+
+  fireEvent.click(screen.getByRole('button', { name: /book with paypal/i }));
+  fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
+  fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
+  fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+50688888888' } });
+  fireEvent.change(screen.getByLabelText('Create a password to manage your booking (optional)'), { target: { value: 'long-secure-password' } });
+  fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
+  fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
+
+  await screen.findByText(/Card bookings are paused for a few minutes/);
+  expect(screen.getByRole('link', { name: 'Message us on WhatsApp' })).toHaveAttribute('href', 'https://wa.me/50684632276');
+  expect(screen.queryByText('Your stay is on hold')).not.toBeInTheDocument();
+});
+
 test('captures PayPal payment on the return route using token and stored booking session', async () => {
   CookieConsentService.acceptAll();
   (window as any).gtag = jest.fn();

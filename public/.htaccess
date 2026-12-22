@@ -88,6 +88,24 @@ ErrorDocument 404 /404.html
     Header always set X-Content-Type-Options "nosniff"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
+    # Clickjacking: nobody else may put this site (the booking form, the guest
+    # portal's "cancel reservation" button) inside a frame on their own page.
+    # frame-ancestors is the modern control, X-Frame-Options covers old
+    # browsers. base-uri and object-src close two cheap script-injection
+    # routes. This is deliberately not a full script-src policy: the page runs
+    # inline scripts and several third-party tags, and a wrong allow-list
+    # would break checkout.
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+
+    # The site uses none of these device features, so no script on it (ours
+    # or a third party's) may ask for them.
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+    # Do not advertise the exact PHP version.
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+
     # HTTP Link header pointing AI agents to the markdown summary
     Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\"; title=\"LLM-friendly site summary\""
 
@@ -105,6 +123,16 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
+
+    # Never serve dotfiles. The FTP deploy action keeps its state file,
+    # .ftp-deploy-sync-state.json, in the web root: a list of every deployed
+    # file with its hash, which anyone could download. /.well-known/ stays
+    # reachable (certificate renewal, security.txt).
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+    # smoobu-config.php holds the webhook secret and the PostHog key. It is
+    # only ever included by smoobu-webhook.php; nobody should request it.
+    RewriteRule ^smoobu-config\.php$ - [F,L]
 
     # The bare domain answered 200 with a copy of every page (its canonical
     # tag pointed at www, but that is only a hint). Send it to www with a 301,

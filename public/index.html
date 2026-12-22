@@ -4,6 +4,35 @@
 <head>
   <meta charset="utf-8" />
 
+  <!-- Must stay the FIRST script on the page. Deposit-reminder emails link to
+       /book?bookingSessionId=...&depositAccessToken=..., and that token is a
+       bearer credential for the guest's hold. Every analytics tag reports the
+       full page URL (GA4 page_location, PostHog $current_url, Meta Pixel dl),
+       so the token is moved out of the address bar and into sessionStorage
+       before any of them can read it. The booking page picks it up again via
+       src/utils/depositLinkToken.ts, which shares the storage key and shape
+       below. If sessionStorage is unavailable the URL is left alone, so the
+       link still works. -->
+  <script>
+    (function () {
+      try {
+        var search = window.location.search;
+        var token = /[?&]depositAccessToken=([^&#]*)/.exec(search);
+        if (!token) return;
+        var session = /[?&]bookingSessionId=([^&#]*)/.exec(search);
+        var decode = function (v) { return decodeURIComponent(v.replace(/\+/g, ' ')); };
+        try {
+          window.sessionStorage.setItem('kalawala_deposit_link_token', JSON.stringify({
+            bookingSessionId: session ? decode(session[1]) : '',
+            depositAccessToken: decode(token[1])
+          }));
+        } catch (e) { return; }
+        var rest = search.replace(/([?&])depositAccessToken=[^&#]*&?/g, '$1').replace(/[?&]$/, '');
+        window.history.replaceState(window.history.state, '', window.location.pathname + rest + window.location.hash);
+      } catch (e) { /* never block the page over this */ }
+    })();
+  </script>
+
   <!-- Google tag (gtag.js) — measurement ID must match the GA4 data stream for
        www.reservaskalawala.com. Do not add a second gtag('config') block: a
        typo'd ID silently duplicates every hit into a property that does not exist.

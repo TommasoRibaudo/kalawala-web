@@ -39,7 +39,7 @@ export const chatbotPrivacy: ChatbotPrivacyContent = {
     'How Chatbot Coastal, operated by Xelion S.R.L., handles personal data when you talk to its assistant on a business website, WhatsApp, Facebook Messenger or Instagram.',
   heading: 'Privacy Policy: Chatbot Coastal',
   lastUpdatedLabel: 'Last updated',
-  lastUpdated: '14 October 2026',
+  lastUpdated: '22 December 2026',
   intro: (
     <>
       This policy explains how personal data is handled when you talk to a Chatbot Coastal assistant on a
@@ -80,9 +80,13 @@ export const chatbotPrivacy: ChatbotPrivacyContent = {
             </li>
             <li>
               <strong>An identifier for you on the channel.</strong> On WhatsApp this is your phone number. On
-              Messenger and Instagram it is a number Meta assigns to you for that Page or account (we do not
-              receive your profile, friends or contacts). On a website it is a random conversation code created by
-              the chat window.
+              Messenger and Instagram it is a number Meta assigns to you for that Page or account. On a website it
+              is a random conversation code created by the chat window.
+            </li>
+            <li>
+              <strong>Your name, where the channel provides it.</strong> On WhatsApp, Meta sends the profile name
+              you have set together with your message. We do not receive your friends, contacts or other profile
+              information.
             </li>
             <li>
               <strong>On websites only:</strong> the address of the page you were on when you wrote, and the
@@ -93,9 +97,9 @@ export const chatbotPrivacy: ChatbotPrivacyContent = {
               type them into the conversation or into a contact card the assistant shows.
             </li>
             <li>
-              <strong>Voice notes on WhatsApp.</strong> If you send one, it is converted to text so the assistant
-              can answer. The conversation keeps the text. Pictures and Messenger or Instagram voice messages are
-              not read; the assistant asks you to write instead.
+              <strong>Voice messages on WhatsApp, Messenger and Instagram.</strong> If you send one, it is
+              converted to text so the assistant can answer. The conversation keeps the text. Pictures are not
+              read; the assistant asks you to write instead.
             </li>
             <li>
               <strong>Technical records:</strong> message identifiers, times, whether a reply succeeded or failed,
@@ -119,6 +123,10 @@ export const chatbotPrivacy: ChatbotPrivacyContent = {
             <li>
               To send a copy of the conversation to the business, so its team can follow up. The business receives
               the conversation by email, together with any contact details you left.
+            </li>
+            <li>
+              To pass on your request when you ask for a service from one of the business's partners, such as a
+              transfer or a tour (see section 4).
             </li>
             <li>
               To show the client how the assistant is doing and which questions it could not answer, and to fix
@@ -145,7 +153,7 @@ export const chatbotPrivacy: ChatbotPrivacyContent = {
             </li>
             <li>
               <strong>OpenAI</strong>: writes the answer. It receives your message, recent messages of the
-              conversation, relevant text from the client's website, and, for WhatsApp voice notes, the audio to be
+              conversation, relevant text from the client's website, and, for voice messages, the audio to be
               transcribed.
             </li>
             <li>
@@ -162,9 +170,17 @@ export const chatbotPrivacy: ChatbotPrivacyContent = {
             </li>
           </ul>
           <p>
-            The client (the business) receives the conversations it is responsible for. We disclose data to
-            authorities only when the law requires it.
+            The client (the business) receives the conversations it is responsible for.
           </p>
+          <p>
+            <strong>The business's partners, only if you ask for their service</strong> (for example a transfer, a
+            tour or a vehicle rental). The partner receives the details of your request, such as the service, date,
+            places and number of people, by WhatsApp or email. It does not receive your name, your WhatsApp number,
+            your Messenger or Instagram identity, or the rest of your conversation. Some partners take bookings only
+            by email: the assistant then asks for your email address for that purpose, and the request is emailed to
+            the partner with you in copy.
+          </p>
+          <p>We disclose data to authorities only when the law requires it.</p>
         </>
       ),
     },
@@ -182,9 +198,9 @@ export const chatbotPrivacy: ChatbotPrivacyContent = {
       heading: '6. How long we keep it',
       body: (
         <>
-          Conversations are kept for as long as the client uses the assistant, unless they are deleted earlier. They
-          are deleted when you ask us to (see section 8), when the client asks us to, or when the client's assistant
-          is permanently removed. Technical error and usage records are kept only as long as needed to run and
+          Conversations are deleted automatically 24 months after their last message. They are deleted earlier when
+          you ask us to (see section 8), when the client asks us to, or when the client's assistant is permanently
+          removed. Technical error and usage records are kept only as long as needed to run and
           improve the service.
         </>
       ),
@@ -200,7 +216,7 @@ export const chatbotPrivacy: ChatbotPrivacyContent = {
             directly to the business whose assistant you spoke with.
           </p>
           <p>
-            <strong>Stopping the assistant on WhatsApp:</strong> send the word <strong>STOP</strong> and it will
+            <strong>Stopping the assistant on WhatsApp, Messenger or Instagram:</strong> send the word <strong>STOP</strong> and it will
             stop answering you; send <strong>START</strong> to turn it back on.
           </p>
         </>

@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { CookieConsentService } from './services/CookieConsent.service';
 import { initPostHog } from './services/PostHog.service';
+import { purgeLegacyPortalCredentials } from './services/PortalSession.service';
 import { routeKeyForPath } from './routes.config';
 import { preloadRoute, type LoadableKey } from './routeLoader';
 import { isPrerender } from './utils/isPrerender';
@@ -17,6 +18,10 @@ import '../src/styles/style.css'
 // the bundle twice. Only the sheets that style.scss does NOT cover are listed.
 import '../src/styles/_typography.scss'
 import '../src/styles/scss/style.scss'
+
+// Before anything else runs: delete guest portal passwords that an earlier
+// version of the site cached in this browser's localStorage.
+purgeLegacyPortalCredentials();
 
 // Replay stored consent for returning visitors. Consent Mode defaults to denied
 // in index.html on every load, so without this a visitor who accepted last week

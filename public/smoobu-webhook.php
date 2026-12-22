@@ -25,24 +25,63 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit(json_encode(['error' => 'Method not allowed']));
 }
 
+// Fail closed. If the deploy ran without SMOOBU_WEBHOOK_SECRET the constant is
+// an empty string, and hash_equals('', '') is true: a request with no secret at
+// all would be accepted and anyone could write fake bookings into PostHog.
+$expected = defined('WEBHOOK_SECRET') ? (string) WEBHOOK_SECRET : '';
+if ($expected === '') {
+    error_log('[smoobu-webhook] WEBHOOK_SECRET is not set; refusing all requests');
+    http_response_code(503);
+    exit(json_encode(['error' => 'Not configured']));
+}
+
 $secret = $_GET['secret'] ?? '';
-if (!hash_equals(WEBHOOK_SECRET, $secret)) {
+if (!is_string($secret) || !hash_equals($expected, $secret)) {
     http_response_code(401);
     exit(json_encode(['error' => 'Unauthorized']));
 }
 
-$body = file_get_contents('php://input');
+// A booking event is a few KB. Refuse anything that is clearly not one before
+// reading it into memory.
+const MAX_BODY_BYTES = 262144;
+if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX_BODY_BYTES) {
+    http_response_code(413);
+    exit(json_encode(['error' => 'Payload too large']));
+}
+$input = fopen('php://input', 'rb');
+$body  = $input ? stream_get_contents($input, MAX_BODY_BYTES + 1) : false;
+if ($body === false || strlen($body) > MAX_BODY_BYTES) {
+    http_response_code(413);
+    exit(json_encode(['error' => 'Payload too large']));
+}
 $data = json_decode($body, true);
 
-if (!$data) {
+if (!is_array($data)) {
     http_response_code(400);
     exit(json_encode(['error' => 'Invalid JSON']));
 }
 
 // ── Map Smoobu event → PostHog event name ─────────────────────────────────────
 
+/** Only short scalar values are forwarded; anything else becomes null. */
+function scalar_or_null($value, int $maxLength = 200)
+{
+    if (is_int($value) || is_float($value) || is_bool($value)) {
+        return $value;
+    }
+    return is_string($value) ? substr($value, 0, $maxLength) : null;
+}
+
 $action    = $data['action']  ?? $data['type'] ?? 'unknown';
+// The action ends up inside an event name: keep it to a plain identifier.
+$action    = is_string($action) ? substr(preg_replace('/[^A-Za-z0-9_]/', '', $action), 0, 40) : 'unknown';
+if ($action === '') {
+    $action = 'unknown';
+}
 $booking   = $data['data']    ?? $data;
+if (!is_array($booking)) {
+    $booking = [];
+}
 
 $eventMap = [
     'newReservation'        => 'smoobu_booking_confirmed',
@@ -55,8 +94,9 @@ $eventName = $eventMap[$action] ?? 'smoobu_webhook_' . $action;
 
 // ── Build PostHog properties ──────────────────────────────────────────────────
 
-$guestEmail  = $booking['guestEmail']    ?? $booking['email']   ?? null;
-$bookingId   = $booking['id']            ?? $booking['reservationId'] ?? 'unknown';
+$guestEmail  = scalar_or_null($booking['guestEmail'] ?? $booking['email'] ?? null);
+$guestEmail  = is_string($guestEmail) && $guestEmail !== '' ? $guestEmail : null;
+$bookingId   = scalar_or_null($booking['id'] ?? $booking['reservationId'] ?? null) ?? 'unknown';
 $distinctId  = $guestEmail ?? 'smoobu_booking_' . $bookingId;
 
 $properties = [
@@ -72,6 +112,7 @@ $properties = [
     'guest_country'     => $booking['guestCountry'] ?? null,
     'source'            => 'smoobu_webhook',
 ];
+$properties = array_map('scalar_or_null', $properties);
 
 // ── Send to PostHog ───────────────────────────────────────────────────────────
 

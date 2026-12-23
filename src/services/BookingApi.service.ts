@@ -102,6 +102,48 @@ export interface CreatePayPalHoldRequest {
   /** Guest is bringing a pet. The server rejects it for homes that ban pets. */
   withPet?: boolean;
   captchaToken?: string;
+  /**
+   * The card provider the guest picked. PayPal unless the guest chose a card
+   * through Tilopay, which the server offers only while it is switched on
+   * (getPaymentMethods).
+   */
+  paymentMethod?: CardPaymentProvider;
+}
+
+/** Card providers the booking API can take a payment through. */
+export type CardPaymentProvider = 'paypal' | 'tilopay';
+
+export interface PaymentMethodsResponse {
+  paymentMethods: {
+    card: {
+      enabled: boolean;
+      provider: CardPaymentProvider | null;
+      /** Every card provider the guest can pick now, main one first. Older servers leave it out. */
+      providers?: CardPaymentProvider[];
+      /** Paying in instalments (BAC Minicuotas, a Tilopay card payment). Older servers leave it out. */
+      installments?: { enabled: boolean };
+    };
+    bankDeposit: { enabled: boolean };
+  };
+}
+
+export interface TilopayOrderResponse {
+  paymentUrl: string;
+  /** Tilopay's order number: the reservation id. */
+  orderId: string;
+  booking: PayPalHoldResponse['booking'];
+  nextAction?: 'redirect_to_payment' | string;
+}
+
+export interface TilopayConfirmResponse {
+  booking: PayPalCaptureResponse['booking'];
+  payment: {
+    method: 'tilopay';
+    status: 'captured' | string;
+    orderId: string;
+    transactionId?: string;
+    capturedAt?: string;
+  };
 }
 
 /**
@@ -161,6 +203,8 @@ export interface PayPalHoldResponse {
     price: BookingPrice;
     hold: {
       status: 'active' | string;
+      /** When the dates were held. Older servers leave it out. */
+      createdAt?: string;
       expiresAt: string;
     };
     payment: {
@@ -247,6 +291,8 @@ export interface PayPalCaptureResponse {
     paypalOrderId: string;
     paypalCaptureId?: string;
     capturedAt?: string;
+    /** Set by the site (not the server) when a Tilopay card payment was made in instalments. */
+    plan?: 'installments';
   };
 }
 
@@ -601,7 +647,7 @@ export async function createPayPalHold(request: CreatePayPalHoldRequest): Promis
       quoteId: request.quoteId,
       bookingSessionId: request.bookingSessionId,
       propertyId: request.propertyId,
-      paymentMethod: 'paypal',
+      paymentMethod: request.paymentMethod ?? 'paypal',
       guest: pruneOptionalFields(request.guest),
       ...(request.portalPassword ? { portalPassword: request.portalPassword } : {}),
       termsAccepted: request.termsAccepted,
@@ -815,6 +861,129 @@ export async function capturePayPalOrder(request: CapturePayPalOrderRequest): Pr
   }
 
   return body as PayPalCaptureResponse;
+}
+
+/**
+ * How guests can pay right now. The site offers card payment through Tilopay
+ * only when the server lists it, so it can be switched on and off server-side.
+ */
+export async function getPaymentMethods(): Promise<PaymentMethodsResponse> {
+  const response = await fetch(`${apiBaseUrl}/api/payment-methods`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+  });
+
+  const body = await parseJson(response);
+
+  if (!response.ok) {
+    throw new BookingApiError(response.status, body as BookingErrorResponse);
+  }
+
+  return body as PaymentMethodsResponse;
+}
+
+/** The card providers a guest can pick, from a payment-methods answer (PayPal when it says nothing). */
+export function cardProvidersFrom(response: PaymentMethodsResponse | null): CardPaymentProvider[] {
+  const card = response?.paymentMethods?.card;
+  if (!card) return ['paypal'];
+  const listed = card.providers ?? (card.provider ? [card.provider] : []);
+  return listed.filter((provider): provider is CardPaymentProvider => provider === 'paypal' || provider === 'tilopay');
+}
+
+/** Whether the server offers paying in instalments, which goes through Tilopay. */
+export function installmentsOfferedFrom(response: PaymentMethodsResponse | null): boolean {
+  return response?.paymentMethods?.card?.installments?.enabled === true && cardProvidersFrom(response).includes('tilopay');
+}
+
+/**
+ * Lets go of the guest's own unpaid hold so they can pick another payment
+ * method. A bank-transfer hold needs its deposit access token. The server
+ * refuses (409) a hold that money may already have reached.
+ */
+export async function releaseHold(request: { bookingSessionId: string; depositAccessToken?: string; language: BookingLanguage }): Promise<void> {
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    'Accept-Language': request.language,
+    'Idempotency-Key': createIdempotencyKey('hold-release'),
+  };
+  if (request.depositAccessToken) headers.Authorization = `Bearer ${request.depositAccessToken}`;
+
+  const response = await fetch(`${apiBaseUrl}/api/holds/${encodeURIComponent(request.bookingSessionId)}/release`, {
+    method: 'POST',
+    headers,
+  });
+  const body = await parseJson(response);
+  if (!response.ok) {
+    throw new BookingApiError(response.status, body as BookingErrorResponse);
+  }
+}
+
+/**
+ * Starts (or restarts) the Tilopay payment for a card hold. The guest is sent
+ * to `paymentUrl` and comes back to /<lang>/book/return/ with Tilopay's own
+ * query parameters.
+ */
+export async function createTilopayOrder(request: {
+  bookingSessionId: string;
+  language: BookingLanguage;
+  captchaToken?: string;
+}): Promise<TilopayOrderResponse> {
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    'Accept-Language': request.language,
+    'Content-Type': 'application/json',
+    'Idempotency-Key': createIdempotencyKey('tilopay-order'),
+  };
+  if (request.captchaToken) {
+    headers['X-Captcha-Token'] = request.captchaToken;
+  }
+
+  const response = await fetch(`${apiBaseUrl}/api/tilopay/order`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ bookingSessionId: request.bookingSessionId }),
+  });
+
+  const body = await parseJson(response);
+
+  if (!response.ok) {
+    throw new BookingApiError(response.status, body as BookingErrorResponse);
+  }
+
+  return body as TilopayOrderResponse;
+}
+
+/**
+ * Asks the server to confirm the booking after the guest is back from
+ * Tilopay. The server checks the payment with Tilopay itself; the return
+ * query is only a hint.
+ */
+export async function confirmTilopayPayment(request: {
+  bookingSessionId: string;
+  returnQuery: string;
+  language: BookingLanguage;
+}): Promise<TilopayConfirmResponse> {
+  const response = await fetch(`${apiBaseUrl}/api/tilopay/confirm`, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Accept-Language': request.language,
+      'Content-Type': 'application/json',
+      'Idempotency-Key': createIdempotencyKey('tilopay-confirm'),
+    },
+    body: JSON.stringify({
+      bookingSessionId: request.bookingSessionId,
+      returnQuery: request.returnQuery.replace(/^\?/, '').slice(0, 4096),
+    }),
+  });
+
+  const body = await parseJson(response);
+
+  if (!response.ok) {
+    throw new BookingApiError(response.status, body as BookingErrorResponse);
+  }
+
+  return body as TilopayConfirmResponse;
 }
 
 export async function getDepositHandoff(request: DepositHandoffRequest): Promise<DepositHandoffResponse> {

@@ -23,7 +23,7 @@ resume without re-investigating the codebase.
 |---|---|
 | **Current phase** | **Nine languages, one (Dutch/`nl`) not yet shipped.** Eight languages (EN/ES/DE/FR/IT/PT/HE/HI) have been live and independently verified in production since 2026-08-10 (PRs #52, #54, #60, #61). A ninth, Dutch, was found built out in full but uncommitted, verified, and opened as PR #62 (branch `feat/i18n-phase-12-dutch`) — see [Phase 12](#phase-12--dutch-nl-ninth-language). Phase 11's P0 and P1/P2 items are all now done. P1/P2 minus hydration cause #3 opened as PR #63 (branch `fix/i18n-phase-11-p1-p2`, stacked on PR #62). Hydration cause #3 itself fixed and committed (not yet PR'd) on `fix/hydration-cause-3-manual-loader`, stacked on #63 — see the 2026-08-11 "Hydration cause #3 fixed" session log entry. **Phase 10 (GSC submission and monitoring) is done** — sitemap resubmitted and re-read (176 pages), indexing requested on all 8 home pages + 2 listings, Indexing/Enhancements/Crawl-stats reports checked directly against the live property, and 2/6/12-week monitoring reminders scheduled (2026-08-23/09-20/11-01); only the time-gated traffic comparisons themselves remain. Next: merge/deploy #62 → #63 → the hydration branch (open its PR first). |
 | **Last updated** | 2026-12-18 |
-| **Branch(es) in flight** | `feat/exploradores-tour-guides` (not i18n: four EN/ES tour guides for Exploradores Outdoors day trips and the shuttle, booked on WhatsApp with no home booking, see the fifth 2026-12-18 session log entry), PR into `dev` open, not merged. `feat/partner-offers` (not i18n: compact WhatsApp offer rows for vehicle rental, tours and private transfer in 9 languages, replacing the big transfer box; see the fourth 2026-12-18 session log entry), not yet committed. `feat/optional-portal-password` (not i18n: optional checkout password and phone country code by language, see the third 2026-12-18 session log entry), merged via PR #205 and released via PR #206, deployed 2026-12-18 (run 50346047436); booking-server#37 deployed first (run 50344311308). `fix/amenity-label-orphans` (PR #201), `content/guides-firsthand` (PR #202) and `feat/private-transfers-page` (PR #203), not i18n, see the second 2026-12-18 session log entry; open against `dev`. `content/rain-positive-weather` merged via PR #195 and released via PR #199. `feat/blog-transfer-whatsapp` (not i18n: private transfer WhatsApp buttons on the transport guides, see the second 2026-12-16 session log entry), merged via PR #189 and released to `main` via PR #190, deployed 2026-12-17 (run 49974338604); duplicate floating icon fixed in PR #192, released via PR #193, deployed 2026-12-17 (run 49978657650). `feat/booking-conversion-tracking` (not i18n: property-page titles/descriptions, `alternateName` in JSON-LD, the date search on 13 more guides and tracked article CTAs, see the 2026-12-16 session log), merged via PR #184 and released to `main` via PR #185, deployed 2026-12-16 (run 49917696805); booking engine side booking-server#34 and #35 merged, prod deploy awaiting approval. `feat/lirio-pet-friendly` (not i18n: Casa Lirio pet-friendly, see the 2026-12-15 session log), merged via PR #181 and released to `main` via PR #182, deployed 2026-12-15 (run 49678733033); booking engine side merged as booking-server#33 and deployed (run 49677743674). `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
+| **Branch(es) in flight** | `feat/tilopay-checkout` (not i18n: card payment through Tilopay beside PayPal in the checkout, 9 languages, see the sixth 2026-12-18 session log entry), not yet committed; server side on booking-server branch `feat/kalawala-tilopay`, also not committed. Tilopay stays off for Kalawala: the account is approved and its API creates payment pages since 2026-12-23 (the earlier type 300 came from an `@example.com` test email); a full local test booking passed the same day, see that entry. Third pass the same day: a listing opened from search results offers that stay and Book goes straight into this checkout (see the third pass in that entry). Second pass the same day: single "Book" button, method chosen in checkout, guest can release a hold, 1-hour receipt timer, BAC Minicuotas option (off). `feat/exploradores-tour-guides` (not i18n: four EN/ES tour guides for Exploradores Outdoors day trips and the shuttle, booked on WhatsApp with no home booking, see the fifth 2026-12-18 session log entry), PR into `dev` open, not merged. `feat/partner-offers` (not i18n: compact WhatsApp offer rows for vehicle rental, tours and private transfer in 9 languages, replacing the big transfer box; see the fourth 2026-12-18 session log entry), not yet committed. `feat/optional-portal-password` (not i18n: optional checkout password and phone country code by language, see the third 2026-12-18 session log entry), merged via PR #205 and released via PR #206, deployed 2026-12-18 (run 50346047436); booking-server#37 deployed first (run 50344311308). `fix/amenity-label-orphans` (PR #201), `content/guides-firsthand` (PR #202) and `feat/private-transfers-page` (PR #203), not i18n, see the second 2026-12-18 session log entry; open against `dev`. `content/rain-positive-weather` merged via PR #195 and released via PR #199. `feat/blog-transfer-whatsapp` (not i18n: private transfer WhatsApp buttons on the transport guides, see the second 2026-12-16 session log entry), merged via PR #189 and released to `main` via PR #190, deployed 2026-12-17 (run 49974338604); duplicate floating icon fixed in PR #192, released via PR #193, deployed 2026-12-17 (run 49978657650). `feat/booking-conversion-tracking` (not i18n: property-page titles/descriptions, `alternateName` in JSON-LD, the date search on 13 more guides and tracked article CTAs, see the 2026-12-16 session log), merged via PR #184 and released to `main` via PR #185, deployed 2026-12-16 (run 49917696805); booking engine side booking-server#34 and #35 merged, prod deploy awaiting approval. `feat/lirio-pet-friendly` (not i18n: Casa Lirio pet-friendly, see the 2026-12-15 session log), merged via PR #181 and released to `main` via PR #182, deployed 2026-12-15 (run 49678733033); booking engine side merged as booking-server#33 and deployed (run 49677743674). `content/beach-safety-map` (not i18n: new EN/ES blog article on swimming safety and the Caribbean Guard beach map, see the 2026-12-12 session log), merged via PR #178 and released to `main` via PR #179, deployed 2026-12-12 (run 49031003109). `feat/blog-booking-ctas` (not i18n: blog booking prompts, nearby dates on empty searches and `when=` links, see the 2026-12-11 session log), merged into `dev` and released to `main` through PRs. PR #174 (`feat/catalog-bookable`) merged into `dev`. PR #62 (Phase 12, Dutch) open, not yet merged — branch `feat/i18n-phase-12-dutch`. PR #63 (Phase 11 P1/P2) open, stacked on #62, not yet merged — branch `fix/i18n-phase-11-p1-p2`. `fix/hydration-cause-3-manual-loader`, stacked on #63, committed but no PR opened yet. |
 | **Blocked on** | Nothing blocking. PostHog export (organic sessions, EN vs ES, 12 months) is still the one open Phase 0 owner action. A residual set of ~15-18 harmless-but-unexplained hydration console warnings is filed as a follow-up in the 2026-08-11 session log — needs a temporary non-minified dev build to pin down further, not blocking. `PROPERTY_MARKETING_CONFIG`/`locale === 'es'` fallback pattern from the Phase 8 session log still renders English for six locales in ~15 files — graceful, not broken, owner decision on a fast-follow still open. `VacationRental` structured data (flagged 2026-08-09 checking GSC Enhancements) — **fixed**, see PR #78. |
 
 Phase progress:
@@ -3486,3 +3486,144 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
   pixels), pages untouched here.
 - Go live only once the coastal bot routes these prefills (its routing
   evals replay the exact strings from `tourOffers.ts`).
+
+### 2026-12-18 — Tilopay card payments beside PayPal (branch `feat/tilopay-checkout`, not i18n, logged here per CLAUDE.md)
+
+- Goal: let Kalawala guests pay by card through Tilopay as well as PayPal,
+  reusing the Tilopay flow built for Jaco (booking-server PR #30).
+- Server (booking-server `feat/kalawala-tilopay`, worktree
+  `booking-server-kalawala-tilopay`): a client can now list extra card
+  providers (`payments.alsoAccept`). Kalawala lists Tilopay with
+  `cardEnabled: false`, so production behaviour is unchanged until it is
+  switched on. `POST /api/holds` takes `paymentMethod` `paypal` or `tilopay`;
+  `/api/payment-methods` gains `card.providers`; reconciliation runs per
+  provider (a Tilopay failure never stops PayPal's); Kalawala's secret entry
+  accepts optional `tilopayApiKey/User/Password`; Tilopay bookings get
+  card-payment email lines in all 9 languages (PayPal emails unchanged, golden
+  snapshots pass). Tilopay's return URL now falls back to `links.siteOrigin`,
+  because Kalawala's Lambda has no `BOOKING_PAGE_BASE_URL`.
+- Site: the checkout asks `/api/payment-methods` once results are shown; while
+  Tilopay is on, the result button reads "Pay by card or PayPal" and the form
+  has a PayPal / card choice. A card hold redirects to Tilopay's page; the
+  return page (`/<lang>/book/return/`) confirms through `/api/tilopay/confirm`,
+  with a "try again" button after a decline or cancel. With Tilopay off the
+  page is exactly as before.
+- Checks: site `tsc`, unit suite 1084/1084 (7 new in
+  `Booking.tilopay.test.tsx`); server `tsc`, 907 unit + 64 Postgres tests.
+  Full flow run locally against the provider mocks with Tilopay switched on
+  in the worktree only: decline → retry → pay → booking confirmed.
+- To go live: Kalawala's Tilopay merchant account; its API key, user and
+  password in `kalawala/prod/booking-api`; Tilopay's webhook pointed at
+  `/api/webhooks/tilopay`; `tilopayEnvironment` matching the account's mode;
+  then `cardEnabled: true` and a server deploy. Deploy the server first, then
+  the site (the site shows card only when the server lists it).
+- Same day, second pass (same branches, still not committed):
+  - One "Book" button per home with a "Pay by …" line under it; the method is
+    chosen in checkout (radios: bank transfer / SINPE first and marked
+    "Recommended", card, BAC instalments, PayPal; nothing is preselected, except
+    SINPE for Spanish). The old per-method buttons are gone.
+  - "Choose another payment method" (and Back after a hold) frees the hold via
+    the new server `POST /api/holds/:id/release`, searches again and returns to
+    checkout with the guest's details kept. The server refuses (409) when the
+    booking is confirmed, a deposit receipt was uploaded, or Tilopay cannot
+    prove the card was not charged.
+  - Bank transfer: a 1-hour "Send your payment receipt within" countdown from
+    the hold's new `createdAt`, display only; after that, or once the receipt
+    is sent, the real hold timer shows. The dates stay held for the full window.
+  - BAC Minicuotas as its own option, through Tilopay; off until the server's
+    `tilopayInstallments.enabled` is set (needs Minicuotas switched on in
+    Kalawala's Tilopay account first).
+  - Analytics: `book_clicked`, `hold_released`; `payment_method_selected` now
+    fires once, on submit, with the final method; `tilopay_installments` type.
+  - No surcharge for card or PayPal (Costa Rica card rules; owner decision).
+  - Checks: site `tsc`, 1094/1094 tests; server `tsc`, 918 unit + 65 Postgres
+    tests. Run locally: SINPE hold with the 1-hour timer → switch to card →
+    Tilopay mock → booking confirmed.
+- Same day, third pass (session "Booking engine listing flow", added to this
+  branch at the owner's request, still not committed): **a listing opened
+  from search results offers that stay and books it through this checkout.**
+  - Why it is here and not on its own branch: guests searched dates, opened a
+    home, then had to search the same dates again to book it (on mobile the
+    sticky "Ver disponibilidad" only scrolled to an empty date picker). The
+    fix needs this branch's single "Book" → checkout (`handleBook`), so the
+    owner asked for it to ship with Tilopay rather than wait for it. It was
+    first built on `feat/listing-dated-offer` (worktree
+    `kalawala-dated-offer`) with a copy of this branch's code; only the
+    listing changes were then applied here. That branch and worktree were
+    then deleted (never pushed).
+  - Results card: listing links carry the stay (`arrivalDate`,
+    `departureDate`, `guests`, plus `rate` / `pets`). Clicking one hands the
+    card's displayed total to the new tab via localStorage
+    (`kalawala_listing_quotes`, 30 minutes; after that the card shows dates and
+    Book and says the exact total comes before payment). The listing never
+    searches itself, so no extra booking sessions are opened.
+  - Listing (all 11, new `components/DatedStayOffer`, strings in 9 languages
+    under `property.stayOffer*`): with a valid stay in the URL (read after
+    mount, so prerender and hydration still match) the price box and date
+    picker are replaced by "Your stay" (dates, nights, guests, total, Book,
+    Change dates, other homes for these dates); on mobile the sticky bar shows
+    the total and Book instead of "Check availability".
+  - Book → `/<lang>/book?…&property=<Home>&autoSearch=true&src=listing_offer&book=1`.
+    The search runs behind the loading state for a fresh quote, then a layout
+    effect in `BookingPage` calls `handleBook(home)`, so the guest lands on
+    "Checkout" with the payment choice and never sees the results. Back shows
+    the other homes for the same dates without searching again. If the home is
+    gone, not bookable, or not pet-friendly with pets on, the guest stays on
+    the results with the usual notice. `book` is dropped with `autoSearch`.
+  - If you rework `handleBook`, the result card or the auto-search effect, keep
+    that `book=1` effect working; it is covered by three tests at the end of
+    `Booking.tilopay.test.tsx` and by `components/DatedStayOffer/*.test.ts(x)`.
+  - Checks: `tsc` clean; full suite 1118/1119. The one failure,
+    "deposit hold: a refreshed quote without the home says it is no longer
+    available" in `Booking.holdRecovery.test.tsx`, is intermittent: it
+    failed in the full run and in one run of its own file, and passed in the
+    other run of its file and three runs on its own. It does not go through
+    the `book=1` path (no `book` parameter, so the new effect returns early). Run end to end at 375px against `booking-api-tilopay` with
+    local Postgres: Spanish results → Villa Mar listing "≈ ₡318 000" →
+    Reservar → "Finalizar reserva" for Villa Mar at the same total, with SINPE,
+    card and PayPal offered. No hold was created.
+- 2026-12-21, account status (nothing deployed, no code changed):
+  - Tilopay approved Reservas Kalawala and emailed the contract. Whether the
+    account is fully active (signature, identity check) is not confirmed.
+  - `processPayment` still answers HTTP 400, type 300 "We are unable to process
+    the transaction at this time", in USD and CRC, with test mode off and on.
+    Login works, a wrong key gives type 400 instead, the site URL is verified,
+    and a real address, no `hashVersion` or another redirect change nothing.
+  - Failed order numbers sent to Tilopay support, ticket SP-32354; waiting for
+    their answer, also on Minicuotas in USD and minimum amounts.
+  - Test mode was switched ON in the Tilopay panel (Métodos de pago). Switch it
+    OFF before launch. All Minicuotas terms are off in the panel.
+- 2026-12-23, follow-up (nothing deployed, no code changed):
+  - The owner says the contract is signed and the identity check was done.
+    Tilopay has not confirmed the check or that the account is active.
+  - `processPayment` retried on 12-22 and 12-23 with test mode on: still type
+    300 in USD and CRC. No attempts showed in the panel on 12-22.
+  - No reply from support since 12-20. Follow-up sent 12-23 in SP-32354.
+  - Solved the same day. Tilopay confirmed the identity check and that the
+    account is approved for the API. The type 300 came from our test email:
+    `processPayment` refuses `@example.com` billing addresses. The unchanged
+    client with a real address gets a payment page in USD and CRC. Never test
+    with `@example.com`.
+  - Only `https://www.reservaskalawala.com` is registered in Tilopay. Other
+    redirect hosts work now but trigger a warning email, and Tilopay says it
+    will reject them after 30 days. Two warnings on 12-23 came from our tests
+    (no-www and example.com redirects).
+  - Minicuotas BAC works by API in USD; the minimum is set in the panel.
+  - Full test booking done locally against the real Tilopay in test mode
+    (mock Smoobu, emails off): listing, checkout, hold, card, return,
+    confirmed. KWL-FXM6PQLB approved; KWL-5JG4LWZK declined (code 51), then
+    approved on retry of the same booking. The return OrderHash matches ours.
+  - Bug found and fixed on the server branch (`src/tilopayClient.ts`, with a
+    test, uncommitted): consult returns our order number behind a prefix
+    ("PFC033864-KWL-..."), so approved payments were dropped and the guest was
+    told to pay again.
+  - Then fixed on both branches, uncommitted: (1) Kalawala's own address goes to
+    Tilopay as the billing address (`payments.tilopayBillingAddress`), so its page
+    shows only the card fields; the country must be CR too, a foreign one brings
+    the long form back. Watch declines on foreign cards. (2) the payment page
+    opens in Spanish or English (`lng` on the URL). (3) the return page no longer
+    names PayPal on card payments. (4) a return that says approved while consult
+    has no approval answers `payment_not_verified`: "do not pay again", no retry.
+  - Checked with a US guest in Spanish: KWL-3M3W6BQD paid and confirmed.
+  - Not tested: webhook, 3D Secure challenge (the listed challenge cards went
+    through without one), amounts of 1,000 or more, colones, Minicuotas.

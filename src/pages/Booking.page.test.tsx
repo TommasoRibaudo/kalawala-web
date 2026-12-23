@@ -99,7 +99,7 @@ function rateUnavailableResponse() {
 
 function mockJsonResponse(body: unknown, status = 200) {
   global.fetch = jest.fn(async (url?: unknown) =>
-    String(url).includes('/api/exchange-rate') ? rateUnavailableResponse() :
+    /\/api\/(exchange-rate|payment-methods)/.test(String(url)) ? rateUnavailableResponse() :
     new Response(JSON.stringify(body), {
       status,
       headers: { 'Content-Type': 'application/json' },
@@ -110,7 +110,7 @@ function mockJsonResponse(body: unknown, status = 200) {
 function mockJsonResponses(responses: Array<{ body: unknown; status?: number }>) {
   const queue = [...responses];
   global.fetch = jest.fn(async (url?: unknown) => {
-    if (String(url).includes('/api/exchange-rate')) {
+    if (/\/api\/(exchange-rate|payment-methods)/.test(String(url))) {
       return rateUnavailableResponse();
     }
 
@@ -132,7 +132,7 @@ function mockJsonResponses(responses: Array<{ body: unknown; status?: number }>)
  * index into the calls must not see it.
  */
 function bookingApiCalls(): Array<[string, any]> {
-  return (global.fetch as jest.Mock).mock.calls.filter(([url]) => !String(url).includes('/api/exchange-rate'));
+  return (global.fetch as jest.Mock).mock.calls.filter(([url]) => !/\/api\/(exchange-rate|payment-methods)/.test(String(url)));
 }
 
 function activeSlide() {
@@ -220,7 +220,7 @@ test('submits availability search and renders available properties', async () =>
   expect(screen.getByText('1 home is available')).toBeInTheDocument();
   expect(screen.getByText('$510.00')).toBeInTheDocument();
   expect(screen.getByText(/sleeps 5/i)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'View listing' })).toHaveAttribute('href', '/en/geco/');
+  expect(screen.getByRole('link', { name: 'View listing' })).toHaveAttribute('href', '/en/geco/?arrivalDate=2099-06-10&departureDate=2099-06-14&guests=2');
   expect(screen.getByRole('link', { name: 'View listing' })).toHaveAttribute('target', '_blank');
   expect(screen.getByRole('link', { name: 'View listing' })).toHaveAttribute('rel', 'noopener noreferrer');
 });
@@ -290,6 +290,7 @@ function mockSearchWithExchangeRate(
   language: 'en' | 'es' | 'de' = 'es'
 ) {
   global.fetch = jest.fn(async (url: string) => {
+    if (String(url).includes('/api/payment-methods')) return rateUnavailableResponse();
     if (String(url).includes('/api/exchange-rate')) {
       if (!exchangeRate) {
         throw new TypeError('Network request failed');
@@ -513,12 +514,12 @@ test('builds Spanish listing links from the property slug and opens them in a ne
   // The result card's photo gallery renders one link per photo, all sharing
   // the same accessible name.
   const imageListingLinks = screen.getAllByRole('link', { name: 'Ver alojamiento: Casa Geco' });
-  expect(viewListingLink).toHaveAttribute('href', '/es/geco/');
+  expect(viewListingLink).toHaveAttribute('href', '/es/geco/?arrivalDate=2099-07-10&departureDate=2099-07-14&guests=2');
   expect(viewListingLink).toHaveAttribute('target', '_blank');
   expect(viewListingLink).toHaveAttribute('rel', 'noopener noreferrer');
   expect(imageListingLinks.length).toBeGreaterThan(0);
   imageListingLinks.forEach((link) => {
-    expect(link).toHaveAttribute('href', '/es/geco/');
+    expect(link).toHaveAttribute('href', '/es/geco/?arrivalDate=2099-07-10&departureDate=2099-07-14&guests=2');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
@@ -644,8 +645,9 @@ test('creates a PayPal hold from the property result card and shows the live hol
   fireEvent.click(screen.getByRole('button', { name: /^search$/i }));
   await screen.findByText('Casa Geco');
 
-  fireEvent.click(screen.getByRole('button', { name: /book with paypal/i }));
+  fireEvent.click(screen.getByRole('button', { name: 'Book' }));
   await screen.findByRole('heading', { name: 'Checkout' });
+  fireEvent.click(screen.getByLabelText(/^PayPal$/));
 
   fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
@@ -765,7 +767,8 @@ test('shows a clear message when PayPal hold creation loses the availability rac
   fireEvent.click(screen.getByRole('button', { name: /^search$/i }));
   await screen.findByText('Casa Geco');
 
-  fireEvent.click(screen.getByRole('button', { name: /book with paypal/i }));
+  fireEvent.click(screen.getByRole('button', { name: 'Book' }));
+  fireEvent.click(screen.getByLabelText(/^PayPal$/));
   fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } });
@@ -1159,8 +1162,9 @@ async function reachDepositCheckout() {
   fireEvent.click(screen.getByRole('button', { name: /^search$/i }));
   await screen.findByText('Casa Geco');
 
-  fireEvent.click(screen.getByRole('button', { name: 'Bank transfer / SINPE' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Book' }));
   await screen.findByRole('heading', { name: 'Checkout' });
+  fireEvent.click(screen.getByLabelText(/^Bank transfer \/ SINPE Móvil/));
 }
 
 function fillGuestDetails() {
@@ -1509,7 +1513,7 @@ test('a wizard error scrolls itself into view, takes focus, and shows recovery g
   delete (window.HTMLElement.prototype as any).scrollIntoView;
 });
 
-test('a stale quote clicking "Book with PayPal" shows a visible error instead of doing nothing (#333)', async () => {
+test('a stale quote clicking "Book" shows a visible error instead of doing nothing (#333)', async () => {
   // bookingSessionId missing mirrors whatever "for some reason" state the
   // guard in handleStartPayPalHold exists to catch — the point under test is
   // that the resulting error is actually visible, not what triggers it.
@@ -1523,7 +1527,7 @@ test('a stale quote clicking "Book with PayPal" shows a visible error instead of
   fireEvent.click(screen.getByRole('button', { name: /^search$/i }));
   await screen.findByText('Casa Geco');
 
-  fireEvent.click(screen.getByRole('button', { name: 'Book with PayPal' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Book' }));
 
   // Previously this set an error with nowhere to render (PayPalCheckoutPanel
   // never mounts, since the guard returns before advancing the wizard) — the
@@ -1627,8 +1631,9 @@ test('the declared pet rides along to the PayPal hold', async () => {
   ]);
 
   togglePet();
-  fireEvent.click(screen.getByRole('button', { name: /book with paypal/i }));
+  fireEvent.click(screen.getByRole('button', { name: 'Book' }));
   await screen.findByRole('heading', { name: 'Checkout' });
+  fireEvent.click(screen.getByLabelText(/^PayPal$/));
 
   // The guest can see what they declared before they pay.
   expect(screen.getByText('Travelling with a pet')).toBeInTheDocument();
@@ -1648,8 +1653,9 @@ test('the declared pet rides along to the PayPal hold', async () => {
 test('no pet declared means no pet flag on the hold', async () => {
   await searchWith(PET_SEARCH_FIXTURE, [{ body: DEPOSIT_HOLD_FIXTURE }]);
 
-  fireEvent.click(screen.getAllByRole('button', { name: 'Bank transfer / SINPE' })[0]);
+  fireEvent.click(screen.getAllByRole('button', { name: 'Book' })[0]);
   await screen.findByRole('heading', { name: 'Checkout' });
+  fireEvent.click(screen.getByLabelText(/^Bank transfer \/ SINPE Móvil/));
   fillGuestDetails();
   fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
   await screen.findByText('CR61010200009629385364');
@@ -1737,8 +1743,9 @@ test('the non-refundable label survives once the hold is created, not just the p
   ]);
 
   fireEvent.click(activeSlide().getByRole('button', { name: /non-refundable/i }));
-  fireEvent.click(screen.getByRole('button', { name: /book with paypal/i }));
+  fireEvent.click(screen.getByRole('button', { name: 'Book' }));
   await screen.findByRole('heading', { name: 'Checkout' });
+  fireEvent.click(screen.getByLabelText(/^PayPal$/));
 
   fillGuestDetails();
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
@@ -1761,8 +1768,9 @@ test('the discount follows the guest into the checkout summary', async () => {
   fireEvent.click(screen.getByRole('button', { name: /^search$/i }));
   await screen.findByText('Casa Geco');
 
-  fireEvent.click(screen.getByRole('button', { name: /book with paypal/i }));
+  fireEvent.click(screen.getByRole('button', { name: 'Book' }));
   await screen.findByRole('heading', { name: 'Checkout' });
+  fireEvent.click(screen.getByLabelText(/^PayPal$/));
 
   const summary = document.querySelector('.booking-checkout-panel__summary') as HTMLElement;
   expect(within(summary).getByText('$892.50')).toBeInTheDocument();
@@ -1950,4 +1958,16 @@ test('an over-narrow filter combination shows an empty state with Clear filters'
   const params = new URLSearchParams(currentSearch());
   expect(params.get('pool')).toBeNull();
   expect(params.get('location')).toBeNull();
+});
+
+test('opening a listing from a result hands its price to the listing tab', async () => {
+  window.localStorage.removeItem('kalawala_listing_quotes');
+  mockJsonResponse(SEARCH_RESULT_FIXTURE);
+  renderBookingPage('/en/book?arrivalDate=2099-06-10&departureDate=2099-06-14&guests=2');
+  await screen.findByText('Casa Geco');
+
+  fireEvent.click(screen.getByRole('link', { name: 'View listing' }));
+
+  const stored = JSON.parse(window.localStorage.getItem('kalawala_listing_quotes') ?? '[]');
+  expect(stored[0]).toMatchObject({ home: 'geco', arrivalDate: '2099-06-10', departureDate: '2099-06-14', guests: 2, nonRefundable: false, totalCents: 51000, currency: 'USD' });
 });

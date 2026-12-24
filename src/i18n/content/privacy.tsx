@@ -160,7 +160,10 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               We also count visits with PostHog in its cookieless mode until you accept analytics cookies (and
               again if you later decline them). In this mode PostHog stores nothing on your device — no cookie, no
               local storage — and creates no profile of you. The pages you view, the links and buttons you click,
-              the referring site, and basic browser and device type are sent to PostHog. To tell how many different visitors
+              the referring site, and basic browser and device type are sent to PostHog. So are the steps of a
+              booking: the dates and number of guests you search for, the homes and prices you see, the payment
+              method you pick, and whether a step fails. We never include your name, contact details, booking
+              number or anything you type in the booking form. To tell how many different visitors
               there were in a day, PostHog's servers combine your IP address and browser details with a secret
               value that changes every day and keep only the resulting one-way hash; the IP address itself is not
               stored with the event. Because the secret changes daily, visits on different days can't be linked
@@ -402,7 +405,10 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               analíticas (y de nuevo si más adelante las rechazas). En este modo PostHog no guarda nada en tu
               dispositivo — ni cookies ni almacenamiento local — y no crea ningún perfil sobre ti. Se envían a
               PostHog las páginas que ves, los enlaces y botones en los que haces clic, el sitio de procedencia y
-              el tipo básico de navegador y dispositivo. Para saber cuántos visitantes distintos hubo en un día, los servidores de
+              el tipo básico de navegador y dispositivo. También los pasos de una reserva: las fechas y el número
+              de huéspedes que buscas, las casas y precios que ves, el método de pago que eliges y si algún paso
+              falla. Nunca incluimos tu nombre, tus datos de contacto, tu número de reserva ni nada de lo que
+              escribes en el formulario de reserva. Para saber cuántos visitantes distintos hubo en un día, los servidores de
               PostHog combinan tu dirección IP y los datos de tu navegador con un valor secreto que cambia cada
               día, y solo conservan el hash unidireccional resultante; la dirección IP en sí no se guarda con el
               evento. Como el valor secreto cambia a diario, las visitas de días distintos no se pueden vincular

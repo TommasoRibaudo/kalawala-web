@@ -65,9 +65,12 @@ import {
   trackContactWhatsappClicked,
   trackBookClicked,
   trackHoldReleased,
+  trackPaymentOptionClicked,
+  trackBookingFormRejected,
+  trackHoldFailed,
+  trackPaymentFailed,
   type PaymentType,
 } from '../services/BookingAnalytics.service';
-import { CookieConsentService } from '../services/CookieConsent.service';
 import { useExchangeRate } from '../hooks/useExchangeRate';
 import { useDisplayRates } from '../hooks/useDisplayRates';
 import { isPrerender } from '../utils/isPrerender';
@@ -139,6 +142,9 @@ function isQuoteStale(quote: BookingSearchResponse, nowMs = Date.now()): boolean
 function isApiError(error: unknown, status: number, code: string): boolean {
   return error instanceof BookingApiError && error.status === status && error.code === code;
 }
+
+/** The API's error code, for analytics; anything else (offline, say) is 'unknown'. */
+function errorReason(error: unknown): string { return error instanceof BookingApiError && error.code ? error.code : 'unknown'; }
 
 /** The server kept the hold because money may already have reached it. */
 function isHoldKeptError(error: unknown): boolean {
@@ -215,7 +221,7 @@ function defaultCheckoutMethod(property: BookingAvailableProperty, language: Boo
 
 type HoldAttemptOutcome<T> =
   | { ok: true; value: T; quote: BookingSearchResponse; property: BookingAvailableProperty }
-  | { ok: false; message: string };
+  | { ok: false; message: string; reason: string };
 
 /**
  * Mirrors `isPetFriendly` in the backend catalog: the `pet` amenity is what
@@ -830,7 +836,9 @@ const BookingPage = () => {
           navigate(confirmedBookingPath(language), { replace: true });
         })
         .catch((confirmError) => {
+          // Checkout reports this one, once it has asked what became of the money.
           if (isHoldExpiredError(confirmError)) { openExpiredHold(bookingSessionId, language); return; }
+          trackPaymentFailed({ payment_type: storedTilopay?.installments ? 'tilopay_installments' : 'tilopay', property_id: storedTilopay?.propertyId ?? '', stage: 'return', reason: errorReason(confirmError), language: confirmLanguage });
           setPayPalCaptureError(getTilopayConfirmErrorMessage(confirmError, strings));
           if (isRetryableTilopayError(confirmError)) {
             setTilopayRetrySessionId(bookingSessionId);
@@ -855,15 +863,29 @@ const BookingPage = () => {
     setIsCapturingPayPal(true); setPayPalCaptureError(null);
     capturePayPalOrder({ bookingSessionId, paypalOrderId, payerId, language: captureLanguage })
       .then((response) => { setPayPalCaptureResult(response); setBookingConfirmation(response); persistBookingConfirmationState(response); clearPayPalCheckoutState(bookingSessionId); navigate(confirmedBookingPath(language), { replace: true }); })
-      .catch((captureError) => { setPayPalCaptureError(getPayPalCaptureErrorMessage(captureError, strings)); })
+      .catch((captureError) => { trackPaymentFailed({ payment_type: 'paypal', property_id: storedCheckout?.propertyId ?? '', stage: 'return', reason: errorReason(captureError), language: captureLanguage }); setPayPalCaptureError(getPayPalCaptureErrorMessage(captureError, strings)); })
       .finally(() => { setIsCapturingPayPal(false); });
   }, [isPayPalReturnRoute, isTilopayReturn, language, location.search, navigate, searchParams, strings]);
+
+  /** How a card or PayPal hold is being paid. The server only knows "tilopay"; that it is in instalments is known here. */
+  const cardHoldPaymentType = (hold: PayPalHoldResponse): PaymentType => {
+    if (hold.booking.payment.method !== 'tilopay') return 'paypal';
+    const stored = readTilopayCheckoutState();
+    const installments = checkoutMethod === 'tilopay_installments' || (stored?.bookingSessionId === hold.booking.bookingSessionId && stored.installments === true);
+    return installments ? 'tilopay_installments' : 'tilopay';
+  };
+  const expiredTrackedRef = React.useRef<string | null>(null);
 
   // A card hold ran out: ask whether the money arrived all the same, before
   // telling the guest they weren't charged.
   React.useEffect(() => {
     if (!isHoldExpired || !holdResponse || !heldSessionId) return;
-    if (holdResponse.booking.payment.method !== 'tilopay') { setExpiredHoldPayment('unknown'); return; }
+    const trackExpired = (reason: string) => {
+      if (expiredTrackedRef.current === heldSessionId) return;
+      expiredTrackedRef.current = heldSessionId;
+      trackPaymentFailed({ payment_type: cardHoldPaymentType(holdResponse), property_id: holdResponse.booking.property?.propertyId ?? '', stage: 'hold_expired', reason, language });
+    };
+    if (holdResponse.booking.payment.method !== 'tilopay') { trackExpired('hold_expired'); setExpiredHoldPayment('unknown'); return; }
     let cancelled = false;
     setExpiredHoldPayment('checking');
     confirmTilopayPayment({ bookingSessionId: heldSessionId, returnQuery: '', language })
@@ -873,7 +895,7 @@ const BookingPage = () => {
         setBookingConfirmation(confirmation); persistBookingConfirmationState(confirmation); clearTilopayCheckoutState(heldSessionId);
         navigate(confirmedBookingPath(language), { replace: true });
       })
-      .catch((checkError) => { if (!cancelled) setExpiredHoldPayment(expiredHoldPaymentFrom(checkError)); });
+      .catch((checkError) => { if (cancelled) return; trackExpired(errorReason(checkError)); setExpiredHoldPayment(expiredHoldPaymentFrom(checkError)); });
     return () => { cancelled = true; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isHoldExpired, heldSessionId]);
@@ -886,7 +908,6 @@ const BookingPage = () => {
     if (!confirmation) return;
     const reservationId = confirmation.booking.reservationPublicId;
     if (confirmationTrackedRef.current === reservationId || wasBookingConfirmationTracked(reservationId)) return;
-    if (!CookieConsentService.hasConsent('analytics')) return;
     maybeTrackBookingConfirmation(confirmation);
     // Separate from maybeTrackBookingConfirmation, which bails out when the
     // capture response is missing property or price metadata. The funnel's last
@@ -1095,7 +1116,7 @@ const BookingPage = () => {
 
     if (isQuoteStale(currentQuote)) {
       const message = await refreshQuote();
-      if (message) return { ok: false, message };
+      if (message) return { ok: false, message, reason: message === strings.quotePriceChanged ? 'price_changed' : 'no_longer_available' };
     }
 
     for (;;) {
@@ -1110,13 +1131,13 @@ const BookingPage = () => {
           captchaTried = true;
           setHoldCaptchaRequired(true);
           try { captchaToken = await executeRecaptcha('hold'); }
-          catch { return { ok: false, message: strings.captchaError }; }
+          catch { return { ok: false, message: strings.captchaError, reason: 'captcha_failed' }; }
           finally { setHoldCaptchaRequired(false); }
           continue;
         }
         if (isApiError(holdError, 409, 'quote_expired') && !quoteRefreshed) {
           const message = await refreshQuote();
-          if (message) return { ok: false, message };
+          if (message) return { ok: false, message, reason: message === strings.quotePriceChanged ? 'price_changed' : 'no_longer_available' };
           continue;
         }
         throw holdError;
@@ -1136,7 +1157,7 @@ const BookingPage = () => {
         (quote, property, captchaToken) => createDepositHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, ...(holdForm.portalPassword ? { portalPassword: holdForm.portalPassword } : {}), termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}) }),
         setCheckoutProperty,
       );
-      if (!outcome.ok) { setHoldError(outcome.message); return; }
+      if (!outcome.ok) { trackHoldFailed({ quote_id: searchResult.quoteId, property_id: checkoutHome.propertyId, payment_type: 'manual_deposit', reason: outcome.reason, language }); setHoldError(outcome.message); return; }
       const { value: response, quote, property } = outcome;
       setDepositHoldResponse(response); setDepositProperty(property); setCheckoutProperty(null);
       // Stash the whole hold so the SINPE round-trip can rebuild this step (#308).
@@ -1150,6 +1171,7 @@ const BookingPage = () => {
       // their bank — the deposit path's equivalent of the PayPal redirect.
       trackPaymentStarted({ payment_type: 'manual_deposit', reservation_id: response.booking.reservationPublicId, booking_session_id: response.booking.bookingSessionId, property_id: property.propertyId, value_cents: property.price?.totalAmountCents ?? null, currency: property.price?.currency ?? null, language });
     } catch (error) {
+      trackHoldFailed({ quote_id: searchResult.quoteId, property_id: checkoutHome.propertyId, payment_type: 'manual_deposit', reason: errorReason(error), language });
       // 409 property_not_bookable: deleted in Smoobu since the search.
       if (isPropertyNotBookableError(error)) markNotBookable(checkoutHome.slug);
       const serverFieldErrors = getHoldFieldErrors(error, strings);
@@ -1208,7 +1230,7 @@ const BookingPage = () => {
         return;
       }
     }
-    if (released) trackHoldReleased({ reservation_id: hold.booking.reservationPublicId, booking_session_id: hold.booking.bookingSessionId, property_id: home.propertyId, payment_type: deposit ? 'manual_deposit' : hold.booking.payment.method === 'tilopay' ? 'tilopay' : 'paypal', language });
+    if (released) trackHoldReleased({ reservation_id: hold.booking.reservationPublicId, booking_session_id: hold.booking.bookingSessionId, property_id: home.propertyId, payment_type: deposit ? 'manual_deposit' : cardHoldPaymentType(hold), language });
     clearDepositCheckoutState(); clearTilopayCheckoutState(hold.booking.bookingSessionId); clearPayPalCheckoutState(hold.booking.bookingSessionId);
     setDepositHoldResponse(null); setDepositProperty(null); setReceiptState({ status: 'idle' }); setHoldResponse(null);
     paymentStartTrackedRef.current = null;
@@ -1247,6 +1269,7 @@ const BookingPage = () => {
 
   const handleCheckoutMethodChange = (method: CheckoutMethod) => {
     setCheckoutMethod(method);
+    if (result && checkoutProperty) trackPaymentOptionClicked({ quote_id: result.quoteId, property_id: checkoutProperty.propertyId, payment_type: method, methods_offered: checkoutMethodsFor(checkoutProperty, cardProviders, installmentsOffered), language });
     setHoldFieldErrors((c) => { const n = { ...c }; delete n.paymentMethod; return n; });
   };
 
@@ -1272,14 +1295,19 @@ const BookingPage = () => {
   const handleCheckoutSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!result || !checkoutProperty) { setHoldError(strings.checkoutUnavailable); return; }
-    const method = effectiveCheckoutMethod(checkoutMethod, checkoutMethodsFor(checkoutProperty, cardProviders, installmentsOffered));
+    const methodsOffered = checkoutMethodsFor(checkoutProperty, cardProviders, installmentsOffered);
+    const method = effectiveCheckoutMethod(checkoutMethod, methodsOffered);
     const validation = validatePayPalHoldForm(holdForm, strings);
     if (!method) validation.paymentMethod = strings.methodRequired;
     if (isTilopayMethod(method)) Object.assign(validation, validateBillingAddress(holdForm, language, strings));
     setHoldFieldErrors(validation); setHoldError(null); setHoldCaptchaRequired(false); setDepositError(null);
-    if (Object.keys(validation).length > 0 || !method) { setFieldErrorFocusRequest((n) => n + 1); return; }
+    if (Object.keys(validation).length > 0 || !method) {
+      trackBookingFormRejected({ quote_id: result.quoteId, property_id: checkoutProperty.propertyId, payment_type: method ?? 'unselected', fields: Object.keys(validation), language });
+      setFieldErrorFocusRequest((n) => n + 1);
+      return;
+    }
     // One per submit, with the method the hold is made with (#analytics).
-    if (checkoutProperty.price) { trackPaymentMethodSelected({ quote_id: result.quoteId, property_id: checkoutProperty.propertyId, payment_type: method, value_cents: checkoutProperty.price.totalAmountCents, currency: checkoutProperty.price.currency, language }); }
+    if (checkoutProperty.price) { trackPaymentMethodSelected({ quote_id: result.quoteId, property_id: checkoutProperty.propertyId, payment_type: method, value_cents: checkoutProperty.price.totalAmountCents, currency: checkoutProperty.price.currency, methods_offered: methodsOffered, language }); }
     if (method === 'manual_deposit') { await createDepositHoldFor(result, checkoutProperty); return; }
     await createCardHoldFor(result, checkoutProperty, method);
   };
@@ -1294,13 +1322,14 @@ const BookingPage = () => {
         (quote, property, captchaToken) => createPayPalHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, ...(holdForm.portalPassword ? { portalPassword: holdForm.portalPassword } : {}), termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}), ...(method !== 'paypal' ? { paymentMethod: 'tilopay' as const } : {}) }),
         setCheckoutProperty,
       );
-      if (!outcome.ok) { setHoldResponse(null); setHoldError(outcome.message); return; }
+      if (!outcome.ok) { trackHoldFailed({ quote_id: searchResult.quoteId, property_id: checkoutHome.propertyId, payment_type: method, reason: outcome.reason, language }); setHoldResponse(null); setHoldError(outcome.message); return; }
       const { value: response, quote, property } = outcome;
       setHoldResponse(response); setPayPalOrderError(null);
       // Persist credentials to the durable cache now that we have the reservation ID.
       if (response.booking?.reservationPublicId) { rememberPortalAccess(response.booking.reservationPublicId, holdForm.portalPassword); }
       if (property.price) { trackCheckoutStarted({ quote_id: quote.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: property.price.totalAmountCents, currency: property.price.currency, arrival_date: quote.arrivalDate, departure_date: quote.departureDate, guests: quote.guests, language }); }
     } catch (holdCreationError) {
+      trackHoldFailed({ quote_id: searchResult.quoteId, property_id: checkoutHome.propertyId, payment_type: method, reason: errorReason(holdCreationError), language });
       setHoldResponse(null);
       if (isPropertyNotBookableError(holdCreationError)) markNotBookable(checkoutHome.slug);
       const serverFieldErrors = getHoldFieldErrors(holdCreationError, strings);
@@ -1324,19 +1353,22 @@ const BookingPage = () => {
    * no hold response in memory, only the booking id.
    */
   const startTilopayPayment = async (bookingSessionId: string, reservationPublicId: string | undefined, captchaTokenOverride?: string): Promise<void> => {
+    let installments = false;
     setIsCreatingPayPalOrder(true); setPayPalOrderError(null); setPayPalCaptureError(null);
     try {
       // On the return page (a retry) the choice and the address come from the stored checkout.
       const stored = readTilopayCheckoutState();
       const storedHere = stored?.bookingSessionId === bookingSessionId ? stored : null;
       const billingAddress = billingAddressFrom(holdForm, language) ?? storedHere?.billingAddress;
+      installments = checkoutMethod === 'tilopay_installments' || storedHere?.installments === true;
       const response = await createTilopayOrder({ bookingSessionId, language, ...(billingAddress ? { billingAddress } : {}), ...(captchaTokenOverride ? { captchaToken: captchaTokenOverride } : {}) });
       if (!response.paymentUrl) { setPayPalOrderError(strings.paymentNotReady); return; }
-      const installments = checkoutMethod === 'tilopay_installments' || storedHere?.installments === true;
-      persistTilopayCheckoutState({ bookingSessionId, orderId: response.orderId, propertyId: checkoutProperty?.propertyId, language, ...(installments ? { installments: true } : {}), ...(billingAddress ? { billingAddress } : {}) });
+      // On a retry there is no home in memory, only what was stored on the first try.
+      const propertyId = checkoutProperty?.propertyId ?? storedHere?.propertyId;
+      persistTilopayCheckoutState({ bookingSessionId, orderId: response.orderId, propertyId, language, ...(installments ? { installments: true } : {}), ...(billingAddress ? { billingAddress } : {}) });
       if (paymentStartTrackedRef.current !== `tilopay:${bookingSessionId}`) {
         paymentStartTrackedRef.current = `tilopay:${bookingSessionId}`;
-        trackPaymentStarted({ payment_type: installments ? 'tilopay_installments' : 'tilopay', reservation_id: reservationPublicId ?? response.orderId, booking_session_id: bookingSessionId, property_id: checkoutProperty?.propertyId ?? '', value_cents: checkoutProperty?.price?.totalAmountCents ?? null, currency: checkoutProperty?.price?.currency ?? null, language });
+        trackPaymentStarted({ payment_type: installments ? 'tilopay_installments' : 'tilopay', reservation_id: reservationPublicId ?? response.orderId, booking_session_id: bookingSessionId, property_id: propertyId ?? '', value_cents: checkoutProperty?.price?.totalAmountCents ?? null, currency: checkoutProperty?.price?.currency ?? null, ...(isPayPalReturnRoute ? { retry: true } : {}), language });
       }
       redirectToUrl(response.paymentUrl);
     } catch (orderError) {
@@ -1347,6 +1379,7 @@ const BookingPage = () => {
           if (isPayPalReturnRoute) openExpiredHold(bookingSessionId, language); else setServerExpiredSessionId(bookingSessionId);
           return;
         }
+        trackPaymentFailed({ payment_type: installments ? 'tilopay_installments' : 'tilopay', property_id: checkoutProperty?.propertyId ?? readTilopayCheckoutState()?.propertyId ?? '', stage: 'start', reason: errorReason(orderError), language });
         const message = getTilopayConfirmErrorMessage(orderError, strings);
         setPayPalOrderError(message); setPayPalCaptureError(message);
       }
@@ -1379,7 +1412,10 @@ const BookingPage = () => {
       if (orderError instanceof BookingApiError && orderError.status === 403 && orderError.code === 'captcha_required' && !captchaTokenOverride && executeRecaptcha) {
         executeRecaptcha('paypal_order').then((token) => { void handleCreatePayPalOrder(token); }).catch(() => setPayPalOrderError(strings.captchaError));
       } else if (isHoldExpiredError(orderError)) { setServerExpiredSessionId(holdResponse.booking.bookingSessionId); }
-      else { setPayPalOrderError(getPayPalOrderErrorMessage(orderError, strings)); }
+      else {
+        trackPaymentFailed({ payment_type: 'paypal', property_id: checkoutProperty?.propertyId ?? '', stage: 'start', reason: errorReason(orderError), language });
+        setPayPalOrderError(getPayPalOrderErrorMessage(orderError, strings));
+      }
     }
     finally { setIsCreatingPayPalOrder(false); }
   };

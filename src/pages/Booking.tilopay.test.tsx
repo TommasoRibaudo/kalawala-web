@@ -245,6 +245,7 @@ test('a guest who picks card holds with Tilopay and is sent to its payment page'
   expect(within(choice).getByAltText('Tilopay').parentElement).toHaveTextContent('Secure payment with .');
   ['Visa', 'Mastercard', 'American Express'].forEach((name) => expect(within(choice).getByAltText(name)).toBeInTheDocument());
   expect(screen.getByText('Secure, encrypted payment. We never see or store your card details.')).toBeInTheDocument();
+  expect(posthog()).toHaveBeenCalledWith('payment_option_clicked', expect.objectContaining({ payment_type: 'tilopay', methods_offered: expect.arrayContaining(['tilopay', 'paypal']) }));
   // Picking a radio is not the choice yet; submitting is.
   expect(posthog()).not.toHaveBeenCalledWith('payment_method_selected', expect.anything());
   fillGuestDetails();
@@ -461,7 +462,7 @@ test('confirms the booking on return from Tilopay', async () => {
 });
 
 test('a declined card keeps the dates and lets the guest pay again', async () => {
-  window.sessionStorage.setItem('kalawala_tilopay_checkout', JSON.stringify({ bookingSessionId: SESSION_ID, orderId: 'KWL-7H3K9QPA', language: 'en', billingAddress: BILLING_ADDRESS }));
+  window.sessionStorage.setItem('kalawala_tilopay_checkout', JSON.stringify({ bookingSessionId: SESSION_ID, orderId: 'KWL-7H3K9QPA', propertyId: PROPERTY_ID, installments: true, language: 'en', billingAddress: BILLING_ADDRESS }));
   const fetchMock = mockApi({
     '/api/tilopay/confirm': json({ error: { code: 'payment_declined', message: 'The card was declined.', retryable: false } }, 402),
     '/api/tilopay/order': json({ paymentUrl: 'https://secure.tilopay.test/pay/2', orderId: 'KWL-7H3K9QPA', booking: holdResponse('tilopay').booking }),
@@ -476,6 +477,10 @@ test('a declined card keeps the dates and lets the guest pay again', async () =>
   await waitFor(() => expect(assign).toHaveBeenCalledWith('https://secure.tilopay.test/pay/2'));
   const orderCall = fetchMock.mock.calls.find(([url]) => String(url) === '/api/tilopay/order');
   expect(JSON.parse(String(orderCall?.[1]?.body))).toEqual({ bookingSessionId: SESSION_ID, billingAddress: BILLING_ADDRESS });
+
+  // Counted without cookie consent too, as Minicuotas, and with nothing that names the booking.
+  expect(posthog()).toHaveBeenCalledWith('payment_failed', { payment_type: 'tilopay_installments', property_id: PROPERTY_ID, stage: 'return', reason: 'payment_declined', language: 'en' });
+  expect(posthog()).toHaveBeenCalledWith('payment_started', { payment_type: 'tilopay_installments', property_id: PROPERTY_ID, value_cents: null, currency: null, retry: true, language: 'en' });
 });
 
 test('after a decline the guest can correct the billing address before paying again', async () => {
@@ -595,6 +600,7 @@ describe('a card hold whose time ran out', () => {
     expect(screen.queryByRole('button', { name: /continue to payment/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Choose another payment method' })).not.toBeInTheDocument();
     expect(screen.queryByText('Booking expired')).not.toBeInTheDocument();
+    expect(posthog().mock.calls.filter(([name]) => name === 'payment_failed')).toEqual([['payment_failed', expect.objectContaining({ payment_type: 'tilopay', stage: 'hold_expired', reason: 'payment_already_failed' })]]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Book these dates again' }));
     await methodChoice();

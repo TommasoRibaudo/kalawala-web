@@ -757,7 +757,9 @@ const PortalDetailPage = () => {
                             {strings.cancellationSuccess}
                           </Alert>
                           <p className="portal-request-panel__refund-note">
-                            {refundStatus === 'manual_review'
+                            {/* Bank transfers have no payment record, so the server says
+                                'not_applicable' even though the guest paid. */}
+                            {refundStatus === 'manual_review' || payment?.method === 'manual_deposit'
                               ? refundNote
                               : strings.cancellationNoRefundNote}
                           </p>

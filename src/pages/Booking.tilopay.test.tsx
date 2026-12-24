@@ -563,3 +563,106 @@ test('when the home is no longer free for those dates the guest stays on the res
   expect(screen.getByText('Casa Rana')).toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: 'Checkout' })).not.toBeInTheDocument();
 });
+
+describe('a card hold whose time ran out', () => {
+  const NOT_CHARGED = 'Your card was not charged.';
+  const FRESH_SESSION = 'aaaaaaaa-5c30-4b09-bb49-12fd1df120f1';
+  const errorBody = (code: string, status = 409) => json({ error: { code, message: 'x', retryable: false } }, status);
+
+  function endedHold(method: 'paypal' | 'tilopay' = 'tilopay', status = 'hold_expired') {
+    const hold = holdResponse(method);
+    return { ...hold, booking: { ...hold.booking, status, hold: { status: 'expired', expiresAt: '2020-01-01T00:00:00Z' } } };
+  }
+
+  /** The guest opens the ended booking again, from the email or a reload. */
+  function reopen(routes: Record<string, Response | Route> = {}, hold: unknown = endedHold()) {
+    const fetchMock = mockApi({
+      [`/api/holds/${SESSION_ID}`]: json(hold),
+      '/api/payment-methods': paymentMethods(['paypal', 'tilopay']),
+      '/api/tilopay/confirm': errorBody('payment_already_failed'),
+      [`/api/holds/${SESSION_ID}/release`]: errorBody('hold_not_releasable'),
+      '/api/search': json({ ...searchResponse, quoteId: 'qt_FRESH', bookingSessionId: FRESH_SESSION }),
+      ...routes,
+    });
+    renderAt(`/en/book?bookingSessionId=${SESSION_ID}`);
+    return fetchMock;
+  }
+
+  test('says nothing was charged and offers the same dates, not the dead payment buttons', async () => {
+    const fetchMock = reopen();
+    expect(await screen.findByText(NOT_CHARGED)).toBeInTheDocument();
+    expect(screen.getByText('Your time to pay ran out')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /continue to payment/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Choose another payment method' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Booking expired')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Book these dates again' }));
+    await methodChoice();
+    expect(screen.getByText('Casa Geco', { selector: '.booking-checkout-panel__summary strong' })).toBeInTheDocument();
+    const search = fetchMock.mock.calls.find(([url]) => String(url).endsWith('/api/search'));
+    expect(JSON.parse(String(search?.[1]?.body))).toMatchObject({ arrivalDate: '2099-06-10', departureDate: '2099-06-14', guests: 2 });
+    // The old hold is let go first, or it could make the dates look taken.
+    const urls = fetchMock.mock.calls.map(([url]) => String(url));
+    expect(urls.findIndex((url) => url.endsWith('/release'))).toBeLessThan(urls.findIndex((url) => url.endsWith('/api/search')));
+  });
+
+  test('when someone else took the dates, says so and shows the other homes', async () => {
+    reopen({ '/api/search': json({ ...searchResponse, properties: [{ ...property, propertyId: 'other', slug: 'Pitaya', name: 'Casa Pitaya' }] }) });
+    fireEvent.click(await screen.findByRole('button', { name: 'Book these dates again' }));
+    expect(await screen.findByText('This home is no longer available for those dates.')).toBeInTheDocument();
+    expect(screen.getAllByText('Casa Pitaya').length).toBeGreaterThan(0);
+  });
+
+  test.each([
+    ['payment_received_after_hold_expired', 'Your payment arrived after the hold ended. We will refund it in full; please contact us.'],
+    ['payment_not_verified', undefined],
+  ])('never offers to pay again when money may have arrived (%s)', async (code, message) => {
+    reopen({ '/api/tilopay/confirm': errorBody(code) });
+    const alert = await screen.findByRole('alert');
+    if (message) expect(alert).toHaveTextContent(message);
+    expect(alert).not.toHaveTextContent('Please reload the page');
+    expect(screen.queryByText(NOT_CHARGED)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Book these dates again' })).not.toBeInTheDocument();
+  });
+
+  test('makes no claim about the card when Tilopay cannot be asked', async () => {
+    reopen({ '/api/tilopay/confirm': errorBody('provider_unavailable', 503) });
+    expect(await screen.findByRole('button', { name: 'Book these dates again' })).toBeInTheDocument();
+    expect(screen.queryByText(NOT_CHARGED)).not.toBeInTheDocument();
+  });
+
+  test('a payment that did go through ends in the confirmation', async () => {
+    reopen({ '/api/tilopay/confirm': json({ booking: confirmedBooking, payment: { method: 'tilopay', status: 'captured', orderId: 'KWL-7H3K9QPA', transactionId: '4300' } }) }, endedHold('tilopay', 'hold_active'));
+    expect(await screen.findByText('Your stay is booked.')).toBeInTheDocument();
+  });
+
+  test('a PayPal hold offers the dates again without asking Tilopay', async () => {
+    const fetchMock = reopen({}, endedHold('paypal'));
+    expect(await screen.findByRole('button', { name: 'Book these dates again' })).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/tilopay/'))).toBe(false);
+  });
+
+  test('the server ending the hold first switches the page over too', async () => {
+    reopen({ '/api/tilopay/order': errorBody('hold_expired') }, holdResponse('tilopay'));
+    fireEvent.click(await screen.findByRole('button', { name: /continue to payment/i }));
+    expect(await screen.findByText(NOT_CHARGED)).toBeInTheDocument();
+  });
+
+  test('coming back from Tilopay too late opens the ended booking instead of an error', async () => {
+    window.sessionStorage.setItem('kalawala_tilopay_checkout', JSON.stringify({ bookingSessionId: SESSION_ID, orderId: 'KWL-7H3K9QPA', language: 'en' }));
+    mockApi({ '/api/tilopay/confirm': errorBody('hold_expired') });
+    const replace = jest.fn();
+    Object.defineProperty(window, 'location', { configurable: true, value: { ...originalLocation, replace } });
+    renderAt('/en/book/return/?code=2&order=KWL-7H3K9QPA');
+    await waitFor(() => expect(replace).toHaveBeenCalledWith(`/en/book?bookingSessionId=${SESSION_ID}`));
+  });
+
+  test('the page switches over by itself when the timer ends', async () => {
+    const ending = holdResponse('tilopay');
+    ending.booking.hold.expiresAt = new Date(Date.now() + 1500).toISOString();
+    reopen({}, ending);
+    expect(await screen.findByRole('button', { name: /continue to payment/i })).toBeInTheDocument();
+    expect(await screen.findByText(NOT_CHARGED, undefined, { timeout: 6000 })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /continue to payment/i })).not.toBeInTheDocument();
+  }, 10000);
+});

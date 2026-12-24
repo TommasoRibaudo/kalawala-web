@@ -208,3 +208,30 @@ test('a deposit booking is told its refund comes by bank transfer', async () => 
   // Promising a PayPal refund to someone who paid by bank transfer would be wrong.
   expect(await screen.findByText(/refunds by hand, by bank transfer/i)).toBeInTheDocument();
 });
+
+test('a cancelled deposit booking is not told it was never charged', async () => {
+  const fixture = reservationFixture();
+  mockResponses([
+    { body: { ...fixture, payment: { method: 'manual_deposit', status: 'paid' } } },
+    {
+      body: {
+        status: 'cancelled',
+        message: 'We cancelled your booking and released the dates.',
+        reservation: { ...fixture.reservation, status: 'cancelled', availableActions: ['request_help'] },
+        hold: { status: 'cancelled', expiresAt: '2099-06-01T12:00:00Z' },
+        // What the server really sends: transfers have no payment record to flag.
+        payment: { method: 'manual_deposit', status: 'pending' },
+        refund: { status: 'not_applicable' },
+      },
+    },
+  ]);
+  renderPortal();
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Cancel booking' }));
+  fireEvent.change(await screen.findByLabelText('Reason'), { target: { value: 'plans changed' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Yes, cancel my booking' }));
+
+  await screen.findByText('We cancelled your booking and released the dates.');
+  expect(screen.getByText(/refunds by hand, by bank transfer/i)).toBeInTheDocument();
+  expect(screen.queryByText(/never charged you/i)).not.toBeInTheDocument();
+});

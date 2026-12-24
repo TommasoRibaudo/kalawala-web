@@ -1530,6 +1530,14 @@ li.booking-result-card__amenities-toggle {
   }
 }
 
+.booking-checkout-panel__method-guarantee {
+  color: $kalawala-darker-green;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin: 0.3rem 0 0;
+  padding-inline-start: 1.5em;
+}
+
 .booking-checkout-panel__method-option--selected {
   border-color: $kalawala-darker-green;
   box-shadow: 0 0 0 1px $kalawala-darker-green;
@@ -1719,6 +1727,12 @@ li.booking-result-card__amenities-toggle {
   display: inline-block;
   font-size: 0.875rem;
   margin-top: 4px;
+  margin-inline-start: 26px;
+}
+
+.booking-terms-note {
+  font-size: 0.875rem;
+  margin: 6px 0 0;
   margin-inline-start: 26px;
 }
 

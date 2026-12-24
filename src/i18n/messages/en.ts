@@ -185,6 +185,18 @@ export const en = {
     // case, and this button has always been title case in English and full caps
     // in Spanish. Sharing the key would have quietly restyled both.
     stickyCta: 'Check Availability',
+    // The offer on a listing page opened from search results with the stay
+    // already chosen (see components/DatedStayOffer). Replaces the date picker
+    // and the sticky CTA there.
+    stayOfferTitle: 'Your stay',
+    stayOfferNights: (n: number) => n === 1 ? '1 night' : `${n} nights`,
+    stayOfferGuests: (n: number) => n === 1 ? '1 guest' : `${n} guests`,
+    stayOfferTotal: 'Total for your stay',
+    stayOfferNonRefundable: 'Non-refundable rate',
+    stayOfferPriceAtCheckout: 'You see the exact total before you pay.',
+    stayOfferBook: 'Book',
+    stayOfferChangeDates: 'Change dates',
+    stayOfferOtherHomes: 'See other homes for these dates',
     whyGuestsChoose: (propertyName: string) => `Why guests choose ${propertyName}`,
     bedrooms: (count: number) => `${count} ${count === 1 ? 'bedroom' : 'bedrooms'}`,
     bathrooms: (count: number) => `${count} ${count === 1 ? 'bathroom' : 'bathrooms'}`,

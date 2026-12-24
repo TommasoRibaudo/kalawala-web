@@ -112,7 +112,7 @@ function apiError(code: string) {
 function mockJsonResponses(responses: Array<{ body: unknown; status?: number }>) {
   const queue = [...responses];
   global.fetch = jest.fn(async (url?: unknown) => {
-    if (String(url).includes('/api/exchange-rate')) {
+    if (/\/api\/(exchange-rate|payment-methods)/.test(String(url))) {
       return new Response(JSON.stringify(apiError('exchange_rate_unavailable')), { status: 503, headers: { 'Content-Type': 'application/json' } });
     }
     const next = queue.shift();
@@ -122,7 +122,7 @@ function mockJsonResponses(responses: Array<{ body: unknown; status?: number }>)
 }
 
 function bookingApiCalls(): Array<[string, RequestInit & { body: string; headers: Record<string, string> }]> {
-  return (global.fetch as jest.Mock).mock.calls.filter(([url]) => !String(url).includes('/api/exchange-rate'));
+  return (global.fetch as jest.Mock).mock.calls.filter(([url]) => !/\/api\/(exchange-rate|payment-methods)/.test(String(url)));
 }
 
 function activeSlide() {
@@ -133,7 +133,7 @@ function activeSlide() {
   return within(el as HTMLElement);
 }
 
-async function reachCheckout(paymentButton: RegExp) {
+async function reachCheckout(paymentMethod: RegExp) {
   render(
     <MemoryRouter initialEntries={['/en/book']}>
       <BookingPage />
@@ -143,8 +143,10 @@ async function reachCheckout(paymentButton: RegExp) {
   fireEvent.change(activeSlide().getByLabelText('Check-out'), { target: { value: '2099-06-14' } });
   fireEvent.click(screen.getByRole('button', { name: /^search$/i }));
   await screen.findByText('Casa Geco');
-  fireEvent.click(screen.getByRole('button', { name: paymentButton }));
+  // One "Book" button per home; the payment method is picked in checkout.
+  fireEvent.click(screen.getByRole('button', { name: 'Book' }));
   await screen.findByRole('heading', { name: 'Checkout' });
+  fireEvent.click(screen.getByLabelText(paymentMethod));
 
   fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
@@ -154,7 +156,7 @@ async function reachCheckout(paymentButton: RegExp) {
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
 }
 
-const reachDepositCheckout = () => reachCheckout(/^bank transfer \/ sinpe$/i);
+const reachDepositCheckout = () => reachCheckout(/^Bank transfer \/ SINPE Móvil/);
 const reserveDeposit = () => fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
 
 function bodyOf(call: [string, RequestInit & { body: string }]) {
@@ -297,7 +299,7 @@ test('PayPal hold: an expired quote is refreshed and the hold retried with the n
     { body: { booking: holdBooking('paypal'), nextAction: 'create_paypal_order' } },
   ]);
 
-  await reachCheckout(/book with paypal/i);
+  await reachCheckout(/^PayPal$/);
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
 
   await screen.findByText('Your stay is on hold');

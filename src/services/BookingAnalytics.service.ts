@@ -56,6 +56,10 @@ import { CookieConsentService } from './CookieConsent.service';
 export type BookingAnalyticsLanguage = 'en' | 'es' | 'de' | 'fr' | 'it' | 'pt' | 'he' | 'hi' | 'nl';
 export type PaymentType =
   | 'paypal'
+  /** Card payment through Tilopay. */
+  | 'tilopay'
+  /** Card payment through Tilopay, in instalments (BAC Minicuotas). */
+  | 'tilopay_installments'
   /** Deposit booking that creates a real hold and awaits staff confirmation. */
   | 'manual_deposit'
   /** Legacy contact-only handoff, kept for continuity of historical events. */
@@ -119,12 +123,38 @@ export interface PaymentMethodSelectedProps {
   language: BookingAnalyticsLanguage;
 }
 
+/**
+ * The checkout form opens before the guest picks how to pay, so the form
+ * events carry the method only once one is chosen.
+ */
+export type FormPaymentType = PaymentType | 'unselected';
+
+export interface BookClickedProps {
+  quote_id: string;
+  property_id: string;
+  property_slug: string;
+  property_name: string;
+  /** Total price in cents, or null when the quote carried no price */
+  value_cents: number | null;
+  currency: string | null;
+  language: BookingAnalyticsLanguage;
+}
+
+export interface HoldReleasedProps {
+  reservation_id: string;
+  booking_session_id: string;
+  property_id: string;
+  /** The method the released hold was made with. */
+  payment_type: PaymentType;
+  language: BookingAnalyticsLanguage;
+}
+
 export interface BookingFormViewedProps {
   quote_id: string;
   property_id: string;
   property_slug: string;
   property_name: string;
-  payment_type: PaymentType;
+  payment_type: FormPaymentType;
   /** Total price in cents, or null when the quote carried no price */
   value_cents: number | null;
   currency: string | null;
@@ -135,7 +165,7 @@ export interface BookingFormStartedProps {
   quote_id: string;
   property_id: string;
   property_slug: string;
-  payment_type: PaymentType;
+  payment_type: FormPaymentType;
   /** Which field the guest touched first — shows where the form invites entry. */
   first_field: string;
   language: BookingAnalyticsLanguage;
@@ -438,7 +468,29 @@ export function trackPropertyViewed(props: PropertyViewedProps): void {
 }
 
 /**
- * Guest opens the guest-details form for a property (either payment path).
+ * Guest clicks a home's single "Book" button, before choosing how to pay.
+ * Keeps results → checkout measurable now that the payment method is picked
+ * in checkout rather than on the results card.
+ * PostHog only.
+ */
+export function trackBookClicked(props: BookClickedProps): void {
+  if (!canTrack()) return;
+
+  PostHog.capture('book_clicked', props);
+}
+
+/**
+ * Guest let go of their own unpaid hold to pick another payment method.
+ * PostHog only.
+ */
+export function trackHoldReleased(props: HoldReleasedProps): void {
+  if (!canTrack()) return;
+
+  PostHog.capture('hold_released', props);
+}
+
+/**
+ * Guest opens the guest-details form for a property (payment method not yet chosen).
  * Funnel step 4 — the gap between "saw results" and "reserved dates".
  * PostHog only.
  */
@@ -483,7 +535,9 @@ export function trackCheckoutStarted(props: CheckoutStartedProps): void {
 }
 
 /**
- * Guest selects a payment method (PayPal or manual deposit handoff).
+ * Guest commits to a payment method: fires when they submit the checkout form
+ * with it (the hold is created with that method), not when a radio is clicked,
+ * so it counts one choice per booking attempt.
  * PostHog: payment_method_selected | GA4: add_payment_info | Meta: AddPaymentInfo
  */
 export function trackPaymentMethodSelected(props: PaymentMethodSelectedProps): void {
@@ -584,7 +638,9 @@ export function trackBookingConfirmed(props: BookingConfirmedProps): void {
 }
 
 /**
- * Guest clicks a contact/deposit handoff link.
+ * Guest commits to paying by bank transfer / SINPE: fired when the deposit
+ * hold is created (contact_method 'deposit_checkout'), so Meta's Lead counts
+ * real held bookings, not clicks.
  * PostHog: manual_deposit_handoff_clicked | GA4: custom | Meta: Lead (optional)
  *
  * NOTE: This replaces the inline captureManualDepositHandoffClick in Booking.page.tsx.

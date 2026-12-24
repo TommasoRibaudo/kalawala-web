@@ -17,6 +17,7 @@ import ListingMarketingSection from "../../../components/ListingMarketingSection
 import SocialStatement from "../../../components/SocialStatement/SocialStatement.component";
 import FeatureHighlights from "../../../components/FeatureHighlights/FeatureHighlights.component";
 import PriceConfirmationSection from "../../../components/PriceConfirmationSection/PriceConfirmationSection.component";
+import { DatedStayOffer, DatedStayStickyBar, useDatedStay } from "../../../components/DatedStayOffer/DatedStayOffer.component";
 import GuestReviews from "../../../components/GuestReviews/GuestReviews.component";
 import { useLocale, useMessages } from "../../../i18n";
 import { localeSuffix } from "../../../i18n/paths";
@@ -57,6 +58,9 @@ const ListingVillaCoral = () => {
     // False once the booking engine reports this home deleted in Smoobu: the
     // page stays (it may come back) but offers no dates, price or Book button.
     const bookable = useIsBookable('VillaCoral');
+    // Set when the page was opened from search results with a stay already
+    // chosen: the page then offers that stay instead of the date picker.
+    const datedStay = useDatedStay('VillaCoral');
     const [show, setShow] = useState(false);
 
     const handleClose = () => setShow(false);
@@ -97,7 +101,8 @@ const ListingVillaCoral = () => {
                 <script type="application/ld+json">{JSON.stringify(vacationRentalJsonLd('VillaCoral', locale))}</script>
             </Helmet>
             <FixedNavigation isBlog={false} />
-            {isScreenSmall && bookable && (
+            {isScreenSmall && bookable && datedStay && <DatedStayStickyBar offer={datedStay} locale={locale} apartmentSlug="VillaCoral" />}
+            {isScreenSmall && bookable && !datedStay && (
                 <div className="button-hold fixed-bottom sticky-cta-mobile" style={{ paddingBottom: "env(safe-area-inset-bottom);" }}><Button className='btn-darker sticky-cta-button' href="#smoobuComp" onClick={(e) => { if (widgetRef.current?.hasSelectedDates()) { e.preventDefault(); widgetRef.current.submit(); } }}>{m.property.stickyCta}</Button></div>)}
 
             <Row className="subContainer">
@@ -148,8 +153,14 @@ const ListingVillaCoral = () => {
                 <Col id="smoobuComp" className="book col" lg={2} md={{ span: 12 }} sm={{ span: 12 }} xs={{ span: 12 }}>
                     {bookable ? (
                         <>
-                            <PriceConfirmationSection propertyKey="VillaCoral" locale={locale} />
-                            <BookingSearchWidget ref={widgetRef} locale={locale} defaultGuests={houseData!.guestNumber} variant="sidebar" apartmentSlug="VillaCoral" />
+                            {datedStay ? (
+                                <DatedStayOffer offer={datedStay} locale={locale} apartmentSlug="VillaCoral" />
+                            ) : (
+                                <>
+                                    <PriceConfirmationSection propertyKey="VillaCoral" locale={locale} />
+                                    <BookingSearchWidget ref={widgetRef} locale={locale} defaultGuests={houseData!.guestNumber} variant="sidebar" apartmentSlug="VillaCoral" />
+                                </>
+                            )}
                         </>
                     ) : (
                         <PropertyNotBookableNotice propertyKey="VillaCoral" locale={locale} />

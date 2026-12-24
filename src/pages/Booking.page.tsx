@@ -3,7 +3,13 @@ import { Alert, Button, Col, Container, Form, Row, Spinner } from 'react-bootstr
 import { Helmet } from 'react-helmet';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCalendarDays, faUser, faWifi, faSnowflake, faCar, faKitchenSet, faArrowLeft, faCheck, faPlus, faLocationDot, faBath, faPaw, faSwimmingPool, faChevronLeft, faChevronRight, faChevronUp, faChevronDown, faFilter } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faBath, faBuildingColumns, faCalendarDays, faCar, faCheck, faChevronDown, faChevronLeft, faChevronRight, faChevronUp, faFilter, faKitchenSet, faLocationDot, faLock, faMobileScreen, faPaw, faPlus, faSnowflake, faSwimmingPool, faUser, faWifi } from '@fortawesome/free-solid-svg-icons';
+import { countryCodeFromText, countryOptions } from './Booking.countries';
+import amexLogo from '../assets/images/payments/amex.svg';
+import mastercardLogo from '../assets/images/payments/mastercard.svg';
+import paypalLogo from '../assets/images/payments/paypal.svg';
+import tilopayLogo from '../assets/images/payments/tilopay.svg';
+import visaLogo from '../assets/images/payments/visa.svg';
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import FixedNavigation from '../components/FixedNavigation/FixedNavigation.component';
 import { bookingLanguage, useLocale } from '../i18n';
@@ -20,11 +26,20 @@ import {
   PayPalCaptureResponse,
   DepositHoldResponse,
   PayPalHoldResponse,
+  CardPaymentProvider,
+  TilopayConfirmResponse,
   capturePayPalOrder,
+  cardProvidersFrom,
+  confirmTilopayPayment,
+  TilopayBillingAddress,
   createDepositHold,
   createPayPalHold,
   createPayPalOrder,
+  createTilopayOrder,
   fetchHoldState,
+  getPaymentMethods,
+  installmentsOfferedFrom,
+  releaseHold,
   getDepositHandoff,
   portalLogin,
   recordDepositHandoffEvent,
@@ -48,6 +63,9 @@ import {
   trackPaymentCompleted,
   trackPaypalApproved,
   trackContactWhatsappClicked,
+  trackBookClicked,
+  trackHoldReleased,
+  type PaymentType,
 } from '../services/BookingAnalytics.service';
 import { CookieConsentService } from '../services/CookieConsent.service';
 import { useExchangeRate } from '../hooks/useExchangeRate';
@@ -77,6 +95,7 @@ import { isAvailabilityShortcut, parseShortcut, resolveFixedShortcut, type Parse
 import { resolveAvailabilityShortcut } from '../services/availabilityShortcuts';
 import './Booking.style.scss';
 import { pathForKey, routeKeyForSlug } from '../routes.config';
+import { datedListingUrl, saveStayQuote } from '../components/DatedStayOffer/datedStay';
 import { canonicalUrl } from '../i18n/seo';
 
 type WizardStep = 'search' | 'results' | 'checkout' | 'deposit' | 'confirmation';
@@ -119,6 +138,44 @@ function isQuoteStale(quote: BookingSearchResponse, nowMs = Date.now()): boolean
 
 function isApiError(error: unknown, status: number, code: string): boolean {
   return error instanceof BookingApiError && error.status === status && error.code === code;
+}
+
+/** The server kept the hold because money may already have reached it. */
+function isHoldKeptError(error: unknown): boolean {
+  return error instanceof BookingApiError && error.status === 409 && (error.code === 'payment_may_be_complete' || error.code === 'deposit_under_review' || error.code === 'booking_already_confirmed');
+}
+
+/**
+ * How a guest can pay, in checkout. One "Book" button per home opens checkout
+ * and the guest picks one of these after their details.
+ */
+type CheckoutMethod = 'manual_deposit' | 'tilopay' | 'tilopay_installments' | 'paypal';
+
+/** The methods this home can be booked with now, bank transfer / SINPE first. */
+function checkoutMethodsFor(property: BookingAvailableProperty, cardProviders: CardPaymentProvider[], installmentsOffered: boolean): CheckoutMethod[] {
+  const methods: CheckoutMethod[] = [];
+  if (property.actions?.canUseManualDepositHandoff !== false) methods.push('manual_deposit');
+  if (property.actions?.canCreatePayPalHold !== false) {
+    if (cardProviders.includes('tilopay')) methods.push('tilopay');
+    if (installmentsOffered && cardProviders.includes('tilopay')) methods.push('tilopay_installments');
+    if (cardProviders.includes('paypal')) methods.push('paypal');
+  }
+  return methods;
+}
+
+/** The guest's pick, or the only method there is. */
+function effectiveCheckoutMethod(selected: CheckoutMethod | null, available: CheckoutMethod[]): CheckoutMethod | null {
+  if (selected && available.includes(selected)) return selected;
+  return available.length === 1 ? available[0] : null;
+}
+
+/**
+ * Nothing is preselected: the hold is made with the method, and a silent
+ * default sends guests who can't use it into a hold they can't pay. Spanish
+ * visitors are the exception, bank transfer / SINPE being the local norm.
+ */
+function defaultCheckoutMethod(property: BookingAvailableProperty, language: BookingLanguage): CheckoutMethod | null {
+  return language === 'es' && property.actions?.canUseManualDepositHandoff !== false ? 'manual_deposit' : null;
 }
 
 type HoldAttemptOutcome<T> =
@@ -232,10 +289,18 @@ interface PayPalHoldFormState {
   message: string;
   portalPassword: string;
   termsAccepted: boolean;
+  /** The cardholder's address, asked only of guests paying by card with Tilopay. */
+  billingStreet: string;
+  billingCity: string;
+  billingRegion: string;
+  billingPostalCode: string;
+  /** ISO code; empty until picked, then the guest's own country is suggested. */
+  billingCountry: string;
 }
 
 const initialPayPalHoldForm: PayPalHoldFormState = {
   firstName: '', lastName: '', email: '', phone: '', country: '', message: '', portalPassword: '', termsAccepted: false,
+  billingStreet: '', billingCity: '', billingRegion: '', billingPostalCode: '', billingCountry: '',
 };
 
 /** A fresh checkout form, with the phone already holding the page language's country code. */
@@ -262,6 +327,19 @@ interface StoredPayPalCheckout {
 }
 
 const paypalCheckoutStorageKey = 'kalawala_paypal_checkout';
+
+/** What the Tilopay round trip needs on return: Tilopay's return URL carries only its own parameters. */
+interface StoredTilopayCheckout {
+  bookingSessionId: string;
+  orderId: string;
+  propertyId?: string;
+  language: BookingLanguage;
+  /** The guest chose to pay in instalments (BAC Minicuotas). */
+  installments?: boolean;
+  /** Kept for a retry from the return page, and cleared with the rest once paid. */
+  billingAddress?: TilopayBillingAddress;
+}
+const tilopayCheckoutStorageKey = 'kalawala_tilopay_checkout';
 const depositCheckoutStorageKey = 'kalawala_deposit_checkout';
 const bookingConfirmationStorageKey = 'kalawala_booking_confirmation';
 const bookingConfirmationTrackedPrefix = 'kalawala_booking_confirmation_tracked_';
@@ -319,7 +397,8 @@ const WizardAlert = ({ message, strings, className, variant = 'danger', language
         </p>
       )}
       <p className="booking-wizard-alert__help">
-        {strings.errorRecoveryHelp}{' '}
+        {/* "Try again" would contradict "do not pay again". */}
+        {message !== strings.cardNotVerified && <>{strings.errorRecoveryHelp}{' '}</>}
         <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">{strings.contactByWhatsapp}</a>
         {' · '}
         <a href="mailto:reservas.kalawala@gmail.com">{strings.contactByEmail}</a>
@@ -422,6 +501,10 @@ const BookingPage = () => {
   // Set when the guest arrived from a listing page. It only promotes that home
   // to the top of the results — the search itself stays portfolio-wide.
   const [featuredSlug] = React.useState(() => sanitiseSlug(searchParams.get('property')));
+  // Book on a listing page's stay offer (book=1): the guest already chose this
+  // home and these dates, so once the search returns a fresh quote the page
+  // goes straight to checkout for it, without stopping on the results.
+  const [bookIntent, setBookIntent] = React.useState(() => searchParams.get('book') === '1' && sanitiseSlug(searchParams.get('property')) !== null);
   // The listing link brought the guest here for a home that has since been
   // taken off the market (deleted in Smoobu): say so up front.
   const propertyCatalog = usePropertyCatalog();
@@ -433,7 +516,6 @@ const BookingPage = () => {
   const [depositLoadingPropertyId, setDepositLoadingPropertyId] = React.useState<string | null>(null);
   const [depositProperty, setDepositProperty] = React.useState<BookingAvailableProperty | null>(() => resumedDeposit ? depositPropertyFromHold(resumedDeposit) : null);
   const [depositHoldResponse, setDepositHoldResponse] = React.useState<DepositHoldResponse | null>(resumedDeposit ?? null);
-  const [isCreatingDepositHold, setIsCreatingDepositHold] = React.useState(false);
   const [receiptState, setReceiptState] = React.useState<DepositReceiptState>({ status: 'idle' });
   const [checkoutProperty, setCheckoutProperty] = React.useState<BookingAvailableProperty | null>(null);
   const [holdForm, setHoldForm] = React.useState<PayPalHoldFormState>(() => initialHoldFormFor(language));
@@ -459,6 +541,21 @@ const BookingPage = () => {
   const [paypalOrderError, setPayPalOrderError] = React.useState<string | null>(null);
   const [isCreatingPayPalOrder, setIsCreatingPayPalOrder] = React.useState(false);
   const [paypalCaptureResult, setPayPalCaptureResult] = React.useState<PayPalCaptureResponse | null>(null);
+  // Card providers the server offers now. Tilopay appears only once it is
+  // switched on server-side; until the answer arrives (or if it fails) the
+  // checkout is PayPal-only, exactly as before.
+  const [cardProviders, setCardProviders] = React.useState<CardPaymentProvider[]>(['paypal']);
+  const [installmentsOffered, setInstallmentsOffered] = React.useState(false);
+  // How the guest chose to pay, in checkout. Null until they pick (the hold is
+  // made with it, so it is never silently defaulted except for Spanish, where
+  // bank transfer / SINPE is the local norm).
+  const [checkoutMethod, setCheckoutMethod] = React.useState<CheckoutMethod | null>(null);
+  const [isReleasingHold, setIsReleasingHold] = React.useState(false);
+  // Set on the return page when a Tilopay payment can be tried again.
+  const [tilopayRetrySessionId, setTilopayRetrySessionId] = React.useState<string | null>(null);
+  // Tilopay comes back to the same return page as PayPal, with its own
+  // parameters and without PayPal's `token`.
+  const isTilopayReturn = isPayPalReturnRoute && !searchParams.get('token') && (Boolean(searchParams.get('order')) || Boolean(readTilopayCheckoutState()));
   const [paypalCaptureError, setPayPalCaptureError] = React.useState<string | null>(null);
   const [isCapturingPayPal, setIsCapturingPayPal] = React.useState(isPayPalReturnRoute);
   const [bookingConfirmation, setBookingConfirmation] = React.useState<PayPalCaptureResponse | null>(() => isConfirmationRoute ? readBookingConfirmationState() : null);
@@ -650,10 +747,55 @@ const BookingPage = () => {
     setSearchParams(nextParams, { replace: true });
   };
 
-  // PayPal return capture
+  // Asked once, when a guest first opens the card checkout, not on every page view.
+  const cardProvidersRequestedRef = React.useRef(false);
+  const loadCardProviders = React.useCallback(() => {
+    if (cardProvidersRequestedRef.current) return;
+    cardProvidersRequestedRef.current = true;
+    getPaymentMethods()
+      .then((response) => {
+        const providers = cardProvidersFrom(response);
+        // PayPal stays on the page whatever the answer: the server answers its
+        // own refusal if it is ever switched off.
+        setCardProviders(providers.includes('paypal') ? providers : ['paypal', ...providers]);
+        setInstallmentsOffered(installmentsOfferedFrom(response));
+      })
+      .catch(() => { cardProvidersRequestedRef.current = false; /* keep PayPal only; ask again next time */ });
+  }, []);
+
+  // Once there are homes to book, ask which card providers are on, so the
+  // results already say "card or PayPal" when Tilopay is.
+  React.useEffect(() => { if (result) loadCardProviders(); }, [result, loadCardProviders]);
+
+  // PayPal return capture. Tilopay sends the guest back to the same page with
+  // its own parameters (`order`, `code`, no `token`), handled by its own branch.
   React.useEffect(() => {
     if (!isPayPalReturnRoute || paypalReturnAttemptedRef.current) return;
     paypalReturnAttemptedRef.current = true;
+    const storedTilopay = readTilopayCheckoutState();
+    if (isTilopayReturn) {
+      const bookingSessionId = storedTilopay?.bookingSessionId ?? '';
+      const confirmLanguage = storedTilopay?.language ?? language;
+      if (!bookingSessionId) { setIsCapturingPayPal(false); setPayPalCaptureError(strings.cardReturnMissing); return; }
+      setIsCapturingPayPal(true); setPayPalCaptureError(null); setTilopayRetrySessionId(null);
+      confirmTilopayPayment({ bookingSessionId, returnQuery: location.search, language: confirmLanguage })
+        .then((response) => {
+          const confirmation = confirmationFromTilopay(response, storedTilopay?.installments === true);
+          setPayPalCaptureResult(confirmation); setBookingConfirmation(confirmation); persistBookingConfirmationState(confirmation); clearTilopayCheckoutState(bookingSessionId);
+          navigate(confirmedBookingPath(language), { replace: true });
+        })
+        .catch((confirmError) => {
+          setPayPalCaptureError(getTilopayConfirmErrorMessage(confirmError, strings));
+          if (isRetryableTilopayError(confirmError)) {
+            setTilopayRetrySessionId(bookingSessionId);
+            // So the guest can correct the address before paying again: a typo can be why the bank declined.
+            const address = storedTilopay?.billingAddress;
+            if (address) setHoldForm((current) => ({ ...current, billingStreet: address.address, billingCity: address.city, billingRegion: address.state, billingPostalCode: address.postalCode ?? '', billingCountry: address.country }));
+          }
+        })
+        .finally(() => { setIsCapturingPayPal(false); });
+      return;
+    }
     const paypalOrderId = searchParams.get('token')?.trim() ?? '';
     const payerId = searchParams.get('PayerID')?.trim() ?? searchParams.get('payerId')?.trim() ?? '';
     const storedCheckout = readPayPalCheckoutState();
@@ -669,7 +811,7 @@ const BookingPage = () => {
       .then((response) => { setPayPalCaptureResult(response); setBookingConfirmation(response); persistBookingConfirmationState(response); clearPayPalCheckoutState(bookingSessionId); navigate(confirmedBookingPath(language), { replace: true }); })
       .catch((captureError) => { setPayPalCaptureError(getPayPalCaptureErrorMessage(captureError, strings)); })
       .finally(() => { setIsCapturingPayPal(false); });
-  }, [isPayPalReturnRoute, language, navigate, searchParams, strings]);
+  }, [isPayPalReturnRoute, isTilopayReturn, language, location.search, navigate, searchParams, strings]);
 
   // Confirmation analytics
   React.useEffect(() => {
@@ -685,7 +827,7 @@ const BookingPage = () => {
     // capture response is missing property or price metadata. The funnel's last
     // step must not disappear just because the revenue fields did.
     trackPaymentCompleted({
-      payment_type: 'paypal',
+      payment_type: confirmationPaymentType(confirmation),
       reservation_id: reservationId,
       property_id: confirmation.booking.property?.propertyId ?? '',
       value_cents: confirmation.booking.price?.totalAmountCents ?? null,
@@ -786,6 +928,8 @@ const BookingPage = () => {
     const nextParams = new URLSearchParams(searchParams.toString());
     nextParams.delete('autoSearch');
     nextParams.delete('src');
+    // One-shot: a refresh or Back after checkout must not reopen it.
+    nextParams.delete('book');
     // A shortcut becomes the dates it stood for, so a copied link keeps them.
     if (linkStay) {
       ['when', 'nights', 'month'].forEach((key) => nextParams.delete(key));
@@ -811,19 +955,32 @@ const BookingPage = () => {
     doSearch();
   };
 
-  // Opens the deposit checkout. The old behaviour — fetching contact details and
-  // reserving nothing — is gone; the guest now fills in the same form as the
-  // PayPal path and gets real dates held.
-  const handleStartDepositCheckout = (property: BookingAvailableProperty) => {
+  // A home's single "Book" button: opens checkout, where the guest gives their
+  // details and then picks how to pay. No hold exists until they submit.
+  const handleBook = (property: BookingAvailableProperty) => {
+    // A stale or missing quote is reported on the results step the guest is
+    // looking at; the checkout panel isn't mounted yet (#333).
     if (!result?.quoteId || !result.bookingSessionId) { setDepositError(strings.checkoutUnavailable); return; }
-    setDepositError(null); setCheckoutProperty(null); setHoldError(null); setHoldResponse(null); setPayPalOrderError(null);
-    setDepositProperty(property); setDepositHoldResponse(null); setReceiptState({ status: 'idle' });
-    setHoldForm(initialHoldFormFor(language)); setHoldFieldErrors({});
-    if (property.price) { trackPaymentMethodSelected({ quote_id: result.quoteId, property_id: property.propertyId, payment_type: 'manual_deposit', value_cents: property.price.totalAmountCents, currency: property.price.currency, language }); }
-    trackManualDepositHandoffClicked({ contact_method: 'deposit_checkout', quote_id: result.quoteId, property_id: property.propertyId, property_slug: property.slug, language });
+    setDepositError(null); setDepositProperty(null); setDepositHoldResponse(null); setReceiptState({ status: 'idle' });
+    setCheckoutProperty(property); setHoldForm(initialHoldFormFor(language)); setHoldFieldErrors({}); setHoldError(null); setHoldResponse(null); setPayPalOrderError(null);
+    const preselected = defaultCheckoutMethod(property, language);
+    setCheckoutMethod(preselected); loadCardProviders();
+    trackBookClicked({ quote_id: result.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: property.price?.totalAmountCents ?? null, currency: property.price?.currency ?? null, language });
     formStartTrackedRef.current = false;
-    trackBookingFormViewed({ quote_id: result.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, payment_type: 'manual_deposit', value_cents: property.price?.totalAmountCents ?? null, currency: property.price?.currency ?? null, language });
+    trackBookingFormViewed({ quote_id: result.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, payment_type: preselected ?? 'unselected', value_cents: property.price?.totalAmountCents ?? null, currency: property.price?.currency ?? null, language });
   };
+
+  // Layout effect so the results step is never painted on the way to checkout.
+  // If the home is no longer free (or not bookable, or not pet-friendly with
+  // pets on), the guest stays on the results, which say so and show the rest.
+  React.useLayoutEffect(() => {
+    if (!bookIntent || !result || !featuredSlug) return;
+    setBookIntent(false);
+    const home = result.properties.find((p) => p.slug.toLowerCase() === featuredSlug.toLowerCase());
+    if (!home || !propertyCatalog.isBookable(home.slug) || (withPet && !isPetFriendly(home))) return;
+    handleBook(home);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bookIntent, result]);
 
   /**
    * Runs a hold-create call with the two recoveries a guest can't do on their
@@ -902,43 +1059,39 @@ const BookingPage = () => {
     }
   };
 
-  const handleCreateDepositHold = async (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!result || !depositProperty) { setDepositError(strings.checkoutUnavailable); return; }
-
-    const validation = validatePayPalHoldForm(holdForm, strings);
-    setHoldFieldErrors(validation); setDepositError(null);
-    if (Object.keys(validation).length > 0) { setFieldErrorFocusRequest((n) => n + 1); return; }
-
+  // The bank transfer / SINPE hold, from the checkout form. On success the
+  // wizard moves to the deposit step, which shows the bank details.
+  const createDepositHoldFor = async (searchResult: BookingSearchResponse, checkoutHome: BookingAvailableProperty) => {
     stashPortalAutoLogin(holdForm.portalPassword);
-    setIsCreatingDepositHold(true);
+    setIsCreatingHold(true);
     try {
       const outcome = await createHoldWithRecovery(
-        result,
-        depositProperty,
+        searchResult,
+        checkoutHome,
         (quote, property, captchaToken) => createDepositHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, ...(holdForm.portalPassword ? { portalPassword: holdForm.portalPassword } : {}), termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}) }),
-        setDepositProperty,
+        setCheckoutProperty,
       );
-      if (!outcome.ok) { setDepositError(outcome.message); return; }
+      if (!outcome.ok) { setHoldError(outcome.message); return; }
       const { value: response, quote, property } = outcome;
-      setDepositHoldResponse(response);
+      setDepositHoldResponse(response); setDepositProperty(property); setCheckoutProperty(null);
       // Stash the whole hold so the SINPE round-trip can rebuild this step (#308).
       persistDepositCheckoutState(response);
       // The booking is not confirmed yet, but the guest will need these to log in
       // once staff verify the transfer.
       if (response.booking?.reservationPublicId) { rememberPortalAccess(response.booking.reservationPublicId, holdForm.portalPassword); }
       if (property.price) { trackCheckoutStarted({ quote_id: quote.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: property.price.totalAmountCents, currency: property.price.currency, arrival_date: quote.arrivalDate, departure_date: quote.departureDate, guests: quote.guests, language }); }
+      trackManualDepositHandoffClicked({ contact_method: 'deposit_checkout', quote_id: quote.quoteId, property_id: property.propertyId, property_slug: property.slug, language });
       // The hold response renders the bank details, so the guest is now off to
       // their bank — the deposit path's equivalent of the PayPal redirect.
       trackPaymentStarted({ payment_type: 'manual_deposit', reservation_id: response.booking.reservationPublicId, booking_session_id: response.booking.bookingSessionId, property_id: property.propertyId, value_cents: property.price?.totalAmountCents ?? null, currency: property.price?.currency ?? null, language });
     } catch (error) {
       // 409 property_not_bookable: deleted in Smoobu since the search.
-      if (isPropertyNotBookableError(error)) markNotBookable(depositProperty.slug);
+      if (isPropertyNotBookableError(error)) markNotBookable(checkoutHome.slug);
       const serverFieldErrors = getHoldFieldErrors(error, strings);
       if (serverFieldErrors) { setHoldFieldErrors(serverFieldErrors); setFieldErrorFocusRequest((n) => n + 1); }
-      else setDepositError(getHoldErrorMessage(error, strings));
+      else setHoldError(getHoldErrorMessage(error, strings));
     } finally {
-      setIsCreatingDepositHold(false);
+      setIsCreatingHold(false);
     }
   };
 
@@ -957,18 +1110,66 @@ const BookingPage = () => {
     }
   };
 
-  const handleStartPayPalHold = (property: BookingAvailableProperty) => {
-    // Guards a stale/missing quote before the wizard ever advances to the
-    // checkout step, so `holdError` has nowhere to render yet — PayPalCheckoutPanel
-    // only mounts once checkoutProperty is set below, which this path never
-    // reaches. Routing it through depositError instead surfaces it on the results
-    // step the guest is actually looking at (#333) — clicking the property card
-    // would otherwise do nothing visible at all.
-    if (!result?.quoteId || !result.bookingSessionId) { setDepositError(strings.checkoutUnavailable); return; }
-    setDepositError(null); setCheckoutProperty(property); setHoldForm(initialHoldFormFor(language)); setHoldFieldErrors({}); setHoldError(null); setHoldResponse(null); setPayPalOrderError(null);
-    if (property.price) { trackPaymentMethodSelected({ quote_id: result.quoteId, property_id: property.propertyId, payment_type: 'paypal', value_cents: property.price.totalAmountCents, currency: property.price.currency, language }); }
-    formStartTrackedRef.current = false;
-    trackBookingFormViewed({ quote_id: result.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, payment_type: 'paypal', value_cents: property.price?.totalAmountCents ?? null, currency: property.price?.currency ?? null, language });
+  /**
+   * Lets go of the guest's own unpaid hold (POST /holds/:id/release), then
+   * searches the same dates again: the released booking session can't be
+   * held twice, so the next hold needs a fresh quote. `then` says where the
+   * guest goes: back to the checkout form to pick another method, or back to
+   * the results. If the server keeps the hold (money may have reached it) the
+   * guest stays where they are with a message.
+   */
+  const handleReleaseHold = async (then: 'change_method' | 'results') => {
+    const deposit = depositHoldResponse;
+    const hold = deposit ?? holdResponse;
+    const home = depositProperty ?? checkoutProperty;
+    if (!hold || !result || !home) { handleBackToResults(); return; }
+    const showError = (message: string) => { if (deposit) setDepositError(message); else setPayPalOrderError(message); };
+    setIsReleasingHold(true); setDepositError(null); setPayPalOrderError(null); setHoldError(null);
+    try {
+      await releaseHold({ bookingSessionId: hold.booking.bookingSessionId, depositAccessToken: deposit?.depositAccessToken, language });
+    } catch (releaseError) {
+      setIsReleasingHold(false);
+      showError(isHoldKeptError(releaseError) ? strings.changeMethodPaid : strings.changeMethodError);
+      return;
+    }
+    trackHoldReleased({ reservation_id: hold.booking.reservationPublicId, booking_session_id: hold.booking.bookingSessionId, property_id: home.propertyId, payment_type: deposit ? 'manual_deposit' : hold.booking.payment.method === 'tilopay' ? 'tilopay' : 'paypal', language });
+    clearDepositCheckoutState(); clearTilopayCheckoutState(hold.booking.bookingSessionId); clearPayPalCheckoutState(hold.booking.bookingSessionId);
+    setDepositHoldResponse(null); setDepositProperty(null); setReceiptState({ status: 'idle' }); setHoldResponse(null);
+    paymentStartTrackedRef.current = null;
+    let fresh: BookingSearchResponse | null = null;
+    try {
+      const request = { arrivalDate: result.arrivalDate, departureDate: result.departureDate, guests: result.guests, language };
+      try { fresh = await searchAvailability(request); }
+      catch (searchError) {
+        if (!isApiError(searchError, 403, 'captcha_required') || !executeRecaptcha) throw searchError;
+        fresh = await searchAvailability({ ...request, captchaToken: await executeRecaptcha('search') });
+      }
+      setResult(fresh);
+    } catch {
+      // The dates are free again; the guest searches again from the start.
+      setIsReleasingHold(false); handleBackToSearch(); return;
+    }
+    setIsReleasingHold(false);
+    const freshHome = fresh.properties.find((p) => p.propertyId === home.propertyId);
+    if (then === 'results' || !freshHome) {
+      setCheckoutProperty(null); setHoldError(null);
+      if (then === 'change_method') setDepositError(strings.propertyNoLongerAvailable);
+      return;
+    }
+    setCheckoutProperty(freshHome); setCheckoutMethod(null); setHoldFieldErrors({});
+    if (freshHome.price?.totalAmountCents !== home.price?.totalAmountCents) setHoldError(strings.quotePriceChanged);
+  };
+
+  // "Back" from checkout. Once a hold exists it is released first, so the
+  // dates aren't left blocked until the hold runs out.
+  const handleBackFromCheckout = () => {
+    if (holdResponse || depositHoldResponse) { void handleReleaseHold('results'); return; }
+    handleBackToResults();
+  };
+
+  const handleCheckoutMethodChange = (method: CheckoutMethod) => {
+    setCheckoutMethod(method);
+    setHoldFieldErrors((c) => { const n = { ...c }; delete n.paymentMethod; return n; });
   };
 
   const updateHoldForm = (updates: Partial<PayPalHoldFormState>) => {
@@ -978,7 +1179,7 @@ const BookingPage = () => {
     const formProperty = checkoutProperty ?? depositProperty;
     if (!formStartTrackedRef.current && result?.quoteId && formProperty) {
       formStartTrackedRef.current = true;
-      trackBookingFormStarted({ quote_id: result.quoteId, property_id: formProperty.propertyId, property_slug: formProperty.slug, payment_type: checkoutProperty ? 'paypal' : 'manual_deposit', first_field: Object.keys(updates)[0] ?? 'unknown', language });
+      trackBookingFormStarted({ quote_id: result.quoteId, property_id: formProperty.propertyId, property_slug: formProperty.slug, payment_type: checkoutMethod ?? 'unselected', first_field: Object.keys(updates)[0] ?? 'unknown', language });
     }
     setHoldForm((c) => ({ ...c, ...updates }));
     setHoldFieldErrors((c) => { const n = { ...c }; Object.keys(updates).forEach((k) => { delete n[k]; }); return n; });
@@ -987,19 +1188,32 @@ const BookingPage = () => {
   const handleBackToResults = () => { setCheckoutProperty(null); setHoldError(null); setHoldResponse(null); setHoldFieldErrors({}); setPayPalOrderError(null); setHoldCaptchaRequired(false); setDepositError(null); setDepositProperty(null); setDepositHoldResponse(null); setReceiptState({ status: 'idle' }); clearDepositCheckoutState(); };
   const handleBackToSearch = () => { setResult(null); setError(null); handleBackToResults(); };
 
-  const handleCreatePayPalHold = async (event: React.FormEvent) => {
+  // Submit of the checkout form: guest details plus the chosen payment method.
+  // The hold is created with that method, which can't change afterwards
+  // except by releasing the hold (handleReleaseHold).
+  const handleCheckoutSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!result || !checkoutProperty) { setHoldError(strings.checkoutUnavailable); return; }
+    const method = effectiveCheckoutMethod(checkoutMethod, checkoutMethodsFor(checkoutProperty, cardProviders, installmentsOffered));
     const validation = validatePayPalHoldForm(holdForm, strings);
-    setHoldFieldErrors(validation); setHoldError(null); setHoldCaptchaRequired(false);
-    if (Object.keys(validation).length > 0) { setFieldErrorFocusRequest((n) => n + 1); return; }
+    if (!method) validation.paymentMethod = strings.methodRequired;
+    if (isTilopayMethod(method)) Object.assign(validation, validateBillingAddress(holdForm, language, strings));
+    setHoldFieldErrors(validation); setHoldError(null); setHoldCaptchaRequired(false); setDepositError(null);
+    if (Object.keys(validation).length > 0 || !method) { setFieldErrorFocusRequest((n) => n + 1); return; }
+    // One per submit, with the method the hold is made with (#analytics).
+    if (checkoutProperty.price) { trackPaymentMethodSelected({ quote_id: result.quoteId, property_id: checkoutProperty.propertyId, payment_type: method, value_cents: checkoutProperty.price.totalAmountCents, currency: checkoutProperty.price.currency, language }); }
+    if (method === 'manual_deposit') { await createDepositHoldFor(result, checkoutProperty); return; }
+    await createCardHoldFor(result, checkoutProperty, method);
+  };
+
+  const createCardHoldFor = async (searchResult: BookingSearchResponse, checkoutHome: BookingAvailableProperty, method: Exclude<CheckoutMethod, 'manual_deposit'>) => {
     stashPortalAutoLogin(holdForm.portalPassword);
     setIsCreatingHold(true);
     try {
       const outcome = await createHoldWithRecovery(
-        result,
-        checkoutProperty,
-        (quote, property, captchaToken) => createPayPalHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, ...(holdForm.portalPassword ? { portalPassword: holdForm.portalPassword } : {}), termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}) }),
+        searchResult,
+        checkoutHome,
+        (quote, property, captchaToken) => createPayPalHold({ quoteId: quote.quoteId, bookingSessionId: quote.bookingSessionId, propertyId: property.propertyId, language, guest: { firstName: holdForm.firstName, lastName: holdForm.lastName, email: holdForm.email, phone: holdForm.phone, country: holdForm.country, message: holdForm.message }, ...(holdForm.portalPassword ? { portalPassword: holdForm.portalPassword } : {}), termsAccepted: holdForm.termsAccepted, ...(nonRefundable ? { nonRefundable: true } : {}), ...(withPet ? { withPet: true } : {}), ...(captchaToken ? { captchaToken } : {}), ...(method !== 'paypal' ? { paymentMethod: 'tilopay' as const } : {}) }),
         setCheckoutProperty,
       );
       if (!outcome.ok) { setHoldResponse(null); setHoldError(outcome.message); return; }
@@ -1010,15 +1224,59 @@ const BookingPage = () => {
       if (property.price) { trackCheckoutStarted({ quote_id: quote.quoteId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: property.price.totalAmountCents, currency: property.price.currency, arrival_date: quote.arrivalDate, departure_date: quote.departureDate, guests: quote.guests, language }); }
     } catch (holdCreationError) {
       setHoldResponse(null);
-      if (isPropertyNotBookableError(holdCreationError)) markNotBookable(checkoutProperty.slug);
+      if (isPropertyNotBookableError(holdCreationError)) markNotBookable(checkoutHome.slug);
       const serverFieldErrors = getHoldFieldErrors(holdCreationError, strings);
       if (serverFieldErrors) { setHoldFieldErrors(serverFieldErrors); setFieldErrorFocusRequest((n) => n + 1); }
       else setHoldError(getHoldErrorMessage(holdCreationError, strings));
     } finally { setIsCreatingHold(false); }
   };
 
+  const [isEditingBilling, setIsEditingBilling] = React.useState(false);
+  /** "Try the card payment again" on the return page, with the address checked if the guest opened it. */
+  const handleRetryTilopay = (bookingSessionId: string) => {
+    const errors = isEditingBilling ? validateBillingAddress(holdForm, language, strings) : {};
+    setHoldFieldErrors(errors);
+    if (Object.keys(errors).length > 0) { setFieldErrorFocusRequest((n) => n + 1); return; }
+    void startTilopayPayment(bookingSessionId, undefined);
+  };
+
+  /**
+   * Sends the guest to Tilopay's card page for a Tilopay hold. Also the retry
+   * from the return page after a declined or cancelled card, where there is
+   * no hold response in memory, only the booking id.
+   */
+  const startTilopayPayment = async (bookingSessionId: string, reservationPublicId: string | undefined, captchaTokenOverride?: string): Promise<void> => {
+    setIsCreatingPayPalOrder(true); setPayPalOrderError(null); setPayPalCaptureError(null);
+    try {
+      // On the return page (a retry) the choice and the address come from the stored checkout.
+      const stored = readTilopayCheckoutState();
+      const storedHere = stored?.bookingSessionId === bookingSessionId ? stored : null;
+      const billingAddress = billingAddressFrom(holdForm, language) ?? storedHere?.billingAddress;
+      const response = await createTilopayOrder({ bookingSessionId, language, ...(billingAddress ? { billingAddress } : {}), ...(captchaTokenOverride ? { captchaToken: captchaTokenOverride } : {}) });
+      if (!response.paymentUrl) { setPayPalOrderError(strings.paymentNotReady); return; }
+      const installments = checkoutMethod === 'tilopay_installments' || storedHere?.installments === true;
+      persistTilopayCheckoutState({ bookingSessionId, orderId: response.orderId, propertyId: checkoutProperty?.propertyId, language, ...(installments ? { installments: true } : {}), ...(billingAddress ? { billingAddress } : {}) });
+      if (paymentStartTrackedRef.current !== `tilopay:${bookingSessionId}`) {
+        paymentStartTrackedRef.current = `tilopay:${bookingSessionId}`;
+        trackPaymentStarted({ payment_type: installments ? 'tilopay_installments' : 'tilopay', reservation_id: reservationPublicId ?? response.orderId, booking_session_id: bookingSessionId, property_id: checkoutProperty?.propertyId ?? '', value_cents: checkoutProperty?.price?.totalAmountCents ?? null, currency: checkoutProperty?.price?.currency ?? null, language });
+      }
+      redirectToUrl(response.paymentUrl);
+    } catch (orderError) {
+      if (orderError instanceof BookingApiError && orderError.status === 403 && orderError.code === 'captcha_required' && !captchaTokenOverride && executeRecaptcha) {
+        executeRecaptcha('tilopay_order').then((token) => { void startTilopayPayment(bookingSessionId, reservationPublicId, token); }).catch(() => setPayPalOrderError(strings.captchaError));
+      } else {
+        const message = getTilopayConfirmErrorMessage(orderError, strings);
+        setPayPalOrderError(message); setPayPalCaptureError(message);
+      }
+    } finally { setIsCreatingPayPalOrder(false); }
+  };
+
   const handleCreatePayPalOrder = async (captchaTokenOverride?: string) => {
     if (!holdResponse) { setPayPalOrderError(strings.paymentNotReady); return; }
+    if (holdResponse.booking.payment.method === 'tilopay') {
+      await startTilopayPayment(holdResponse.booking.bookingSessionId, holdResponse.booking.reservationPublicId, captchaTokenOverride);
+      return;
+    }
     setIsCreatingPayPalOrder(true); setPayPalOrderError(null);
     try {
       const response = await createPayPalOrder({ bookingSessionId: holdResponse.booking.bookingSessionId, language, ...(captchaTokenOverride ? { captchaToken: captchaTokenOverride } : {}) });
@@ -1063,10 +1321,12 @@ const BookingPage = () => {
   if (isPayPalReturnRoute && !bookingConfirmation) {
     return (
       <div id="body" className="booking-page">
-        <Helmet><title>{strings.paypalReturnTitle} | {strings.siteTitle}</title><meta name="description" content={strings.metaDescription} /><link rel="canonical" href={canonicalUrl('bookReturn', language)} /></Helmet>
+        <Helmet><title>{isTilopayReturn ? strings.cardReturnTitle : strings.paypalReturnTitle} | {strings.siteTitle}</title><meta name="description" content={strings.metaDescription} /><link rel="canonical" href={canonicalUrl('bookReturn', language)} /></Helmet>
         <FixedNavigation isBlog={false} locale={language} />
         <main className="booking-wizard"><Container><Row className="justify-content-center"><Col lg={8} xl={7}>
-          <PayPalReturnPanel strings={strings} language={language} isProcessing={isCapturingPayPal} error={paypalCaptureError} result={paypalCaptureResult} />
+          <PayPalReturnPanel strings={strings} language={language} isProcessing={isCapturingPayPal} error={paypalCaptureError} result={paypalCaptureResult} isCard={isTilopayReturn} onRetry={tilopayRetrySessionId ? () => handleRetryTilopay(tilopayRetrySessionId) : undefined} beforeRetry={isEditingBilling
+            ? <BillingAddressFields form={holdForm} fieldErrors={holdFieldErrors} strings={strings} language={language} onChange={updateHoldForm} />
+            : <Button type="button" variant="link" className="booking-return-panel__edit-billing" onClick={() => setIsEditingBilling(true)}>{strings.changeBillingAddress}</Button>} isRetrying={isCreatingPayPalOrder} />
         </Col></Row></Container></main>
       </div>
     );
@@ -1104,7 +1364,7 @@ const BookingPage = () => {
                         one live copy of this alert on screen at a time, so
                         its scroll/focus effect doesn't fight a hidden twin
                         for focus. */}
-                    {wizardStep === 'search' && <WizardAlert message={error} strings={strings} className="booking-search-alert" />}
+                    {wizardStep === 'search' && <WizardAlert message={error} strings={strings} language={language} className="booking-search-alert" />}
                   </>
                 )}
               </Col></Row>
@@ -1113,17 +1373,17 @@ const BookingPage = () => {
             <div className={`booking-wizard-slide${wizardStep === 'results' ? ' booking-wizard-slide--active' : stepIndex(wizardStep) > stepIndex('results') ? ' booking-wizard-slide--left' : ' booking-wizard-slide--right'}`} aria-hidden={wizardStep !== 'results'}>
               <Row className="justify-content-center"><Col lg={10} xl={9}>
                 <SearchForm arrivalDate={arrivalDate} departureDate={departureDate} guests={guests} today={today} minDepartureDate={minDepartureDate} fieldErrors={fieldErrors} isSubmitting={isSubmitting} searchCaptchaRequired={searchCaptchaRequired} strings={strings} compact={true} onArrivalChange={handleArrivalChange} onDepartureChange={(v) => { setDepartureDate(v); setSearchCaptchaRequired(false); updateBookingQuery({ departureDate: v }); }} onGuestInputChange={handleGuestInputChange} onGuestStepChange={handleGuestStepChange} onSubmit={handleSubmit} onBack={handleBackToSearch} />
-                {wizardStep === 'results' && <WizardAlert message={error} strings={strings} className="booking-search-alert" />}
-                {wizardStep === 'results' && <WizardAlert message={depositError} strings={strings} className="booking-search-alert" />}
+                {wizardStep === 'results' && <WizardAlert message={error} strings={strings} language={language} className="booking-search-alert" />}
+                {wizardStep === 'results' && <WizardAlert message={depositError} strings={strings} language={language} className="booking-search-alert" />}
                 <div ref={resultsAnchorRef} className="booking-results-anchor" />
-                {result && <BookingSearchResults result={result} strings={strings} language={language} nonRefundable={nonRefundable} onNonRefundableChange={handleNonRefundableChange} withPet={withPet} onWithPetChange={handleWithPetChange} poolOnly={poolOnly} fencedParkingOnly={fencedParkingOnly} locationFilter={locationFilter} sortOption={sortOption} onPoolChange={handlePoolChange} onFencedParkingChange={handleFencedParkingChange} onLocationChange={handleLocationChange} onSortChange={handleSortChange} onClearFilters={handleClearFilters} onManualDepositHandoff={handleStartDepositCheckout} onStartPayPalHold={handleStartPayPalHold} selectedPropertyId={checkoutProperty?.propertyId ?? null} featuredSlug={featuredSlug} onSelectNearbyStay={handleSelectNearbyStay} />}
+                {result && <BookingSearchResults result={result} strings={strings} language={language} nonRefundable={nonRefundable} onNonRefundableChange={handleNonRefundableChange} withPet={withPet} onWithPetChange={handleWithPetChange} poolOnly={poolOnly} fencedParkingOnly={fencedParkingOnly} locationFilter={locationFilter} sortOption={sortOption} onPoolChange={handlePoolChange} onFencedParkingChange={handleFencedParkingChange} onLocationChange={handleLocationChange} onSortChange={handleSortChange} onClearFilters={handleClearFilters} onBook={handleBook} offersCard={cardProviders.includes('tilopay')} selectedPropertyId={checkoutProperty?.propertyId ?? null} featuredSlug={featuredSlug} onSelectNearbyStay={handleSelectNearbyStay} />}
               </Col></Row>
             </div>
             {/* Step 3: Checkout / Deposit */}
             <div className={`booking-wizard-slide${wizardStep === 'checkout' || wizardStep === 'deposit' ? ' booking-wizard-slide--active' : stepIndex(wizardStep) > 2 ? ' booking-wizard-slide--left' : ' booking-wizard-slide--right'}`} aria-hidden={wizardStep !== 'checkout' && wizardStep !== 'deposit'}>
               <Row className="justify-content-center"><Col lg={8} xl={7}>
-                {result && depositProperty && <DepositCheckoutPanel result={result} property={depositProperty} strings={strings} language={language} withPet={withPet} nonRefundable={nonRefundable} form={holdForm} fieldErrors={holdFieldErrors} holdError={depositError} holdResponse={depositHoldResponse} isCreatingHold={isCreatingDepositHold} receiptState={receiptState} onChange={updateHoldForm} onSubmit={handleCreateDepositHold} onUploadReceipt={handleUploadReceipt} onBack={handleBackToResults} />}
-                {result && checkoutProperty && <PayPalCheckoutPanel result={result} property={checkoutProperty} strings={strings} language={language} withPet={withPet} nonRefundable={nonRefundable} form={holdForm} fieldErrors={holdFieldErrors} holdError={holdError} holdResponse={holdResponse} paypalOrderError={paypalOrderError} isCreatingHold={isCreatingHold} isCreatingPayPalOrder={isCreatingPayPalOrder} onChange={updateHoldForm} onSubmit={handleCreatePayPalHold} onCreatePayPalOrder={handleCreatePayPalOrder} holdCaptchaRequired={holdCaptchaRequired} onBack={handleBackToResults} />}
+                {result && depositProperty && <DepositCheckoutPanel result={result} property={depositProperty} strings={strings} language={language} withPet={withPet} nonRefundable={nonRefundable} holdError={depositError} holdResponse={depositHoldResponse} receiptState={receiptState} onUploadReceipt={handleUploadReceipt} onBack={handleBackFromCheckout} onChangeMethod={() => { void handleReleaseHold('change_method'); }} isReleasingHold={isReleasingHold} />}
+                {result && checkoutProperty && <PayPalCheckoutPanel result={result} property={checkoutProperty} strings={strings} language={language} withPet={withPet} nonRefundable={nonRefundable} form={holdForm} fieldErrors={holdFieldErrors} holdError={holdError} holdResponse={holdResponse} paypalOrderError={paypalOrderError} isCreatingHold={isCreatingHold} isCreatingPayPalOrder={isCreatingPayPalOrder} onChange={updateHoldForm} onSubmit={handleCheckoutSubmit} onCreatePayPalOrder={handleCreatePayPalOrder} holdCaptchaRequired={holdCaptchaRequired} onBack={handleBackFromCheckout} methods={checkoutMethodsFor(checkoutProperty, cardProviders, installmentsOffered)} method={checkoutMethod} onMethodChange={handleCheckoutMethodChange} onChangeMethod={() => { void handleReleaseHold('change_method'); }} isReleasingHold={isReleasingHold} />}
               </Col></Row>
             </div>
             {/* Step 4: Confirmation */}
@@ -1131,7 +1391,7 @@ const BookingPage = () => {
               <Row className="justify-content-center"><Col lg={8} xl={7}>
                 <BookingConfirmationPanel
                   result={bookingConfirmation ?? (depositHoldResponse?.booking.status === 'booking_confirmed' ? depositHoldResponse : null)}
-                  kicker={bookingConfirmation ? strings.paypalTitle : strings.manualDepositTitle}
+                  kicker={bookingConfirmation ? (bookingConfirmation.payment.method === 'tilopay' ? (bookingConfirmation.payment.plan === 'installments' ? strings.installmentsTitle : strings.cardTitle) : strings.paypalTitle) : strings.manualDepositTitle}
                   strings={strings} language={language} onManageBooking={handleManageBooking}
                 />
               </Col></Row>
@@ -1343,12 +1603,12 @@ interface BookingSearchResultsProps {
   poolOnly: boolean; fencedParkingOnly: boolean; locationFilter: LocationFilter; sortOption: SortOption | null;
   onPoolChange: (v: boolean) => void; onFencedParkingChange: (v: boolean) => void;
   onLocationChange: (v: LocationFilter) => void; onSortChange: (v: SortOption | null) => void; onClearFilters: () => void;
-  onManualDepositHandoff: (p: BookingAvailableProperty) => void; onStartPayPalHold: (p: BookingAvailableProperty) => void;
+  onBook: (p: BookingAvailableProperty) => void; offersCard?: boolean;
   selectedPropertyId: string | null; featuredSlug: string | null;
   onSelectNearbyStay: (stay: NearbyStay) => void;
 }
 
-const BookingSearchResults = ({ result: searchResult, strings, language, nonRefundable, onNonRefundableChange, withPet, onWithPetChange, poolOnly, fencedParkingOnly, locationFilter, sortOption, onPoolChange, onFencedParkingChange, onLocationChange, onSortChange, onClearFilters, onManualDepositHandoff, onStartPayPalHold, selectedPropertyId, featuredSlug, onSelectNearbyStay }: BookingSearchResultsProps) => {
+const BookingSearchResults = ({ result: searchResult, strings, language, nonRefundable, onNonRefundableChange, withPet, onWithPetChange, poolOnly, fencedParkingOnly, locationFilter, sortOption, onPoolChange, onFencedParkingChange, onLocationChange, onSortChange, onClearFilters, onBook, selectedPropertyId, featuredSlug, onSelectNearbyStay, offersCard = false }: BookingSearchResultsProps) => {
   // Filtering here rather than in the search request keeps every control instant
   // on this step: flipping one re-renders the same quote instead of spending
   // another search. The hold route re-checks the home server-side before
@@ -1374,6 +1634,8 @@ const BookingSearchResults = ({ result: searchResult, strings, language, nonRefu
   const hasAvailability = result.properties.length > 0;
   const warnings = result.availabilityWarnings.map((w) => warningMessages[w.code]).filter((k): k is WarningStringKey => Boolean(k));
 
+  // The searched stay, carried onto each listing link so the listing can offer it.
+  const stay: CardStay = { arrivalDate: result.arrivalDate, departureDate: result.departureDate, guests: result.guests, nonRefundable, withPet };
   const featured = featuredSlug ? petFiltered.find((p) => p.slug.toLowerCase() === featuredSlug.toLowerCase()) ?? null : null;
   const featuredMissing = Boolean(featuredSlug) && !featured;
   const featuredName = featuredSlug ? displayNameForSlug(featuredSlug, result.properties) : '';
@@ -1455,7 +1717,7 @@ const BookingSearchResults = ({ result: searchResult, strings, language, nonRefu
               <h3 className="booking-results-section-title">{strings.featuredTitle}</h3>
               <Row className="booking-results-grid g-4">
                 <Col className="booking-results-col" md={8} xl={6}>
-                  <BookingPropertyCard property={featured} strings={strings} language={language} nonRefundable={nonRefundable} onManualDepositHandoff={onManualDepositHandoff} onStartPayPalHold={onStartPayPalHold} isSelectedForCheckout={selectedPropertyId === featured.propertyId} isFeatured />
+                  <BookingPropertyCard property={featured} strings={strings} language={language} nonRefundable={nonRefundable} onBook={onBook} isSelectedForCheckout={selectedPropertyId === featured.propertyId} isFeatured offersCard={offersCard} stay={stay} />
                 </Col>
               </Row>
             </div>
@@ -1479,7 +1741,7 @@ const BookingSearchResults = ({ result: searchResult, strings, language, nonRefu
                 </div>
               )}
               <Row className="booking-results-grid g-4">
-                {others.map((property) => (<Col className="booking-results-col" key={property.propertyId} md={6} xl={4}><BookingPropertyCard property={property} strings={strings} language={language} nonRefundable={nonRefundable} onManualDepositHandoff={onManualDepositHandoff} onStartPayPalHold={onStartPayPalHold} isSelectedForCheckout={selectedPropertyId === property.propertyId} /></Col>))}
+                {others.map((property) => (<Col className="booking-results-col" key={property.propertyId} md={6} xl={4}><BookingPropertyCard property={property} strings={strings} language={language} nonRefundable={nonRefundable} onBook={onBook} isSelectedForCheckout={selectedPropertyId === property.propertyId} offersCard={offersCard} stay={stay} /></Col>))}
               </Row>
             </>
           )}
@@ -1554,8 +1816,12 @@ const WarningList = ({ warnings, strings, title }: { warnings: WarningStringKey[
 };
 
 // BookingPropertyCard
-const BookingPropertyCard = ({ property, strings, language, nonRefundable, onManualDepositHandoff, onStartPayPalHold, isSelectedForCheckout, isFeatured = false }: { property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; nonRefundable: boolean; onManualDepositHandoff: (p: BookingAvailableProperty) => void; onStartPayPalHold: (p: BookingAvailableProperty) => void; isSelectedForCheckout: boolean; isFeatured?: boolean }) => {
-  const listingUrl = buildListingUrl(property.slug, language);
+interface CardStay { arrivalDate: string; departureDate: string; guests: number; nonRefundable: boolean; withPet: boolean }
+
+const BookingPropertyCard = ({ property, strings, language, nonRefundable, onBook, isSelectedForCheckout, isFeatured = false, offersCard = false, stay }: { property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; nonRefundable: boolean; onBook: (p: BookingAvailableProperty) => void; isSelectedForCheckout: boolean; isFeatured?: boolean; offersCard?: boolean; stay?: CardStay }) => {
+  // The listing gets the stay in its URL and offers it with a Book button that
+  // leads straight back into checkout, so the guest never searches again.
+  const listingUrl = stay ? datedListingUrl(buildListingUrl(property.slug, language), stay) : buildListingUrl(property.slug, language);
   const titleId = `booking-result-title-${property.propertyId}`;
   const canCreatePayPalHold = property.actions?.canCreatePayPalHold !== false;
   const canUseManualDeposit = property.actions?.canUseManualDepositHandoff !== false;
@@ -1565,6 +1831,9 @@ const BookingPropertyCard = ({ property, strings, language, nonRefundable, onMan
   // chance to report the view back to this session — fire view_item / ViewContent
   // from the click instead.
   const handleListingOpen = () => {
+    if (stay && property.price) {
+      saveStayQuote({ slug: property.slug, arrivalDate: stay.arrivalDate, departureDate: stay.departureDate, guests: stay.guests, nonRefundable: stay.nonRefundable, totalCents: resolveDisplayPrice(property.price, strings, { nonRefundablePreview: stay.nonRefundable }).finalCents, currency: property.price.currency });
+    }
     trackPropertyViewed({
       property_id: property.propertyId,
       property_slug: property.slug,
@@ -1644,14 +1913,15 @@ const BookingPropertyCard = ({ property, strings, language, nonRefundable, onMan
           </li>
         </ul>
         {property.price && <PropertyPrice price={property.price} strings={strings} language={language} nonRefundable={nonRefundable} />}
-        {/* Three-tier hierarchy: SINPE/bank-transfer books directly with no
-            processor fees, so it carries the solid primary treatment; PayPal
-            is the outline secondary next to it; "view listing" is a plain
-            link, not a button — it just opens the gallery page, it doesn't
-            book anything (#334). */}
+        {/* One "Book" button per home; the guest picks how to pay in checkout,
+            after their details, where bank transfer / SINPE is listed first
+            and marked recommended (#334's nudge, moved off the grid). "View
+            listing" stays a plain link: it opens the gallery, it books nothing. */}
         <a className="booking-result-card__link" href={listingUrl} target="_blank" rel="noopener noreferrer" onClick={handleListingOpen}>{strings.viewListing}</a>
-        {canUseManualDeposit && <Button className="booking-result-card__deposit-button" type="button" variant="primary" onClick={() => onManualDepositHandoff(property)}>{strings.manualDepositButton}</Button>}
-        {canCreatePayPalHold && <Button className="booking-result-card__book-button" type="button" variant="outline-secondary" aria-pressed={isSelectedForCheckout} onClick={() => onStartPayPalHold(property)}>{strings.bookNow}</Button>}
+        {(canCreatePayPalHold || canUseManualDeposit) && <>
+          <Button className="booking-result-card__book-button" type="button" variant="primary" aria-pressed={isSelectedForCheckout} onClick={() => onBook(property)}>{strings.bookButton}</Button>
+          <p className="booking-result-card__pays-with">{!canCreatePayPalHold ? strings.methodSinpe : !canUseManualDeposit ? (offersCard ? strings.paymentMethodCard : strings.paymentMethodPayPal) : offersCard ? strings.paysWithLineCard : strings.paysWithLine}</p>
+        </>}
       </div>
     </article>
   );
@@ -1680,34 +1950,99 @@ const GuestDetailsFields = ({ idPrefix, form, fieldErrors, strings, language, on
   </Row>
 );
 
-// PayPalCheckoutPanel
-const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, nonRefundable, form, fieldErrors, holdError, holdResponse, paypalOrderError, isCreatingHold, isCreatingPayPalOrder, onChange, onSubmit, onCreatePayPalOrder, holdCaptchaRequired, onBack }: { result: BookingSearchResponse; property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; withPet: boolean; nonRefundable: boolean; form: PayPalHoldFormState; fieldErrors: Record<string, string>; holdError: string | null; holdResponse: PayPalHoldResponse | null; paypalOrderError: string | null; isCreatingHold: boolean; isCreatingPayPalOrder: boolean; onChange: (u: Partial<PayPalHoldFormState>) => void; onSubmit: (e: React.FormEvent) => void; onCreatePayPalOrder: () => void; holdCaptchaRequired: boolean; onBack: () => void }) => {
+// PayPalCheckoutPanel: the checkout step for every method. Before the hold
+// it is the guest-details form plus the choice of how to pay; once a card or
+// PayPal hold exists it is the "continue to payment" step. A bank transfer /
+// SINPE hold moves on to DepositCheckoutPanel instead.
+const methodTitle = (method: CheckoutMethod, strings: BookingStrings): string => method === 'manual_deposit' ? strings.manualDepositTitle : method === 'tilopay' ? strings.cardTitle : method === 'tilopay_installments' ? strings.installmentsTitle : strings.paypalTitle;
+const methodLabel = (method: CheckoutMethod, strings: BookingStrings): string => method === 'manual_deposit' ? strings.methodSinpe : method === 'tilopay' ? strings.paymentMethodCard : method === 'tilopay_installments' ? strings.methodInstallments : strings.paymentMethodPayPal;
+const methodHelp = (method: CheckoutMethod, strings: BookingStrings): string => method === 'manual_deposit' ? strings.methodSinpeHelp : method === 'tilopay' ? strings.paymentMethodCardHelp : method === 'tilopay_installments' ? strings.methodInstallmentsHelp : strings.paypalDescription;
+
+/** The copy with every "Tilopay" shown as its logo; the alt text keeps the sentence whole for screen readers. */
+const withTilopayLogo = (text: string): React.ReactNode =>
+  text.split('Tilopay').map((part, i) => <React.Fragment key={i}>{i > 0 && <img className="booking-tilopay-logo" src={tilopayLogo} alt="Tilopay" />}{part}</React.Fragment>);
+
+const cardLogos = [{ src: visaLogo, alt: 'Visa' }, { src: mastercardLogo, alt: 'Mastercard' }, { src: amexLogo, alt: 'American Express' }];
+/** Logos beside each way to pay. SINPE has no official logo file, so bank transfer gets plain icons. */
+const MethodMarks = ({ method }: { method: CheckoutMethod }) => (
+  <span className="booking-checkout-panel__method-marks">
+    {method === 'manual_deposit'
+      ? [faBuildingColumns, faMobileScreen].map((icon) => <span key={icon.iconName} className="booking-checkout-panel__method-mark-icon"><FontAwesomeIcon icon={icon} /></span>)
+      : (method === 'paypal' ? [{ src: paypalLogo, alt: '' }] : cardLogos).map(({ src, alt }) => <img key={src} src={src} alt={alt} width={33} height={21} />)}
+  </span>
+);
+
+const BillingAddressFields = ({ form, fieldErrors, strings, language, onChange }: { form: PayPalHoldFormState; fieldErrors: Record<string, string>; strings: BookingStrings; language: BookingLanguage; onChange: (u: Partial<PayPalHoldFormState>) => void }) => {
+  const text = (field: 'billingStreet' | 'billingCity' | 'billingRegion' | 'billingPostalCode', autoComplete: string, maxLength: number) => (
+    <Form.Group controlId={field}><Form.Label>{strings[field]}</Form.Label><Form.Control autoComplete={`billing ${autoComplete}`} maxLength={maxLength} value={form[field]} isInvalid={Boolean(fieldErrors[field])} onChange={(e) => onChange({ [field]: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors[field]}</Form.Control.Feedback></Form.Group>
+  );
+  return (
+    <div className="booking-billing-address" role="group" aria-labelledby="billingAddressTitle">
+      <strong id="billingAddressTitle">{strings.billingAddressTitle}</strong><small>{strings.billingAddressHelp}</small>
+      <Row className="g-2">
+        <Col xs={12}><Form.Group controlId="billingCountry"><Form.Label>{strings.country}</Form.Label><Form.Select autoComplete="billing country" value={billingCountryOf(form, language)} isInvalid={Boolean(fieldErrors.billingCountry)} onChange={(e) => onChange({ billingCountry: e.target.value })}><option value="" />{countryOptions(language).map(({ code, name }) => <option key={code} value={code}>{name}</option>)}</Form.Select><Form.Control.Feedback type="invalid">{fieldErrors.billingCountry}</Form.Control.Feedback></Form.Group></Col>
+        <Col xs={12}>{text('billingStreet', 'street-address', 200)}</Col>
+        <Col xs={12} sm={6}>{text('billingCity', 'address-level2', 100)}</Col>
+        <Col xs={12} sm={6}>{text('billingRegion', 'address-level1', 100)}</Col>
+        <Col xs={12}>{text('billingPostalCode', 'postal-code', 20)}</Col>
+      </Row>
+    </div>
+  );
+};
+
+const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, nonRefundable, form, fieldErrors, holdError, holdResponse, paypalOrderError, isCreatingHold, isCreatingPayPalOrder, onChange, onSubmit, onCreatePayPalOrder, holdCaptchaRequired, onBack, methods, method, onMethodChange, onChangeMethod, isReleasingHold = false }: { result: BookingSearchResponse; property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; withPet: boolean; nonRefundable: boolean; form: PayPalHoldFormState; fieldErrors: Record<string, string>; holdError: string | null; holdResponse: PayPalHoldResponse | null; paypalOrderError: string | null; isCreatingHold: boolean; isCreatingPayPalOrder: boolean; onChange: (u: Partial<PayPalHoldFormState>) => void; onSubmit: (e: React.FormEvent) => void; onCreatePayPalOrder: () => void; holdCaptchaRequired: boolean; onBack: () => void; methods: CheckoutMethod[]; method: CheckoutMethod | null; onMethodChange: (m: CheckoutMethod) => void; onChangeMethod: () => void; isReleasingHold?: boolean }) => {
   const price = property.price ?? holdResponse?.booking.price;
+  const selected = effectiveCheckoutMethod(method, methods);
+  // Once the hold exists its method is fixed; before that, the guest's pick.
+  const activeMethod: CheckoutMethod | null = holdResponse
+    ? (holdResponse.booking.payment.method === 'tilopay' ? (method === 'tilopay_installments' ? 'tilopay_installments' : 'tilopay') : 'paypal')
+    : selected;
+  const isCard = activeMethod === 'tilopay' || activeMethod === 'tilopay_installments';
+  const busy = isCreatingPayPalOrder || isReleasingHold;
   return (
     <section className="booking-checkout-panel" aria-labelledby="booking-checkout-title">
-      <Button type="button" variant="link" className="booking-wizard-back" onClick={onBack}><FontAwesomeIcon icon={faArrowLeft} /> {strings.backToResults}</Button>
-      <div className="booking-checkout-panel__header"><p className="booking-results-kicker">{strings.paypalTitle}</p><h2 id="booking-checkout-title">{strings.checkoutTitle}</h2><p>{strings.paypalDescription}</p></div>
+      <Button type="button" variant="link" className="booking-wizard-back" onClick={onBack} disabled={isReleasingHold}><FontAwesomeIcon icon={faArrowLeft} /> {strings.backToResults}</Button>
+      <div className="booking-checkout-panel__header">{activeMethod && <p className="booking-results-kicker">{methodTitle(activeMethod, strings)}</p>}<h2 id="booking-checkout-title">{strings.checkoutTitle}</h2>{holdResponse && <p>{isCard ? withTilopayLogo(strings.cardDescription) : strings.paypalDescription}</p>}</div>
       <div className="booking-checkout-panel__summary" aria-label={strings.checkoutSummary}>
         <div><span>{strings.depositContextTitle}</span><strong>{property.name}</strong><small>{strings.depositDates(formatDate(result.arrivalDate, language), formatDate(result.departureDate, language))}</small></div>
         {price && <CheckoutPrice price={price} strings={strings} language={language} nonRefundablePreview={nonRefundable} finalOverrideCents={holdResponse?.booking.price?.totalAmountCents} />}
         {withPet && <div><span>{strings.petSummaryLabel}</span><strong><FontAwesomeIcon icon={faPaw} /> {strings.petSummaryValue}</strong></div>}
       </div>
-      <PriceEstimateNote strings={strings} language={language} chargedInDollars />
+      <PriceEstimateNote strings={strings} language={language} chargedInDollars={activeMethod !== 'manual_deposit'} />
       <WizardAlert message={holdError} strings={strings} language={language} className="booking-search-alert" />
       {holdResponse ? (
         <div className="booking-checkout-panel__hold" aria-live="polite">
-          <h3>{strings.holdActiveTitle}</h3><p>{strings.holdActiveBody}</p>
+          <h3>{strings.holdActiveTitle}</h3><p>{isCard ? strings.cardHoldActiveBody : strings.holdActiveBody}</p>
           <div className="booking-checkout-panel__timer"><span>{strings.holdExpiring}</span><HoldCountdown expiresAt={holdResponse.booking.hold.expiresAt} /><small>{strings.holdExpiresAt(formatDateTime(holdResponse.booking.hold.expiresAt, language))}</small></div>
           <p className="booking-checkout-panel__reservation">{strings.reservationId}: <strong>{holdResponse.booking.reservationPublicId}</strong></p>
-          <WizardAlert message={paypalOrderError} strings={strings} className="booking-checkout-panel__notice" />
-          <div className="booking-checkout-panel__actions"><Button className="booking-search-submit" type="button" disabled={isCreatingPayPalOrder} onClick={() => onCreatePayPalOrder()}>{isCreatingPayPalOrder ? <><Spinner animation="border" size="sm" /> {strings.creatingPayPalOrder}</> : strings.continueToPayment}</Button></div>
+          <WizardAlert message={paypalOrderError} strings={strings} language={language} className="booking-checkout-panel__notice" />
+          <div className="booking-checkout-panel__actions"><Button className="booking-search-submit" type="button" disabled={busy} onClick={() => onCreatePayPalOrder()}>{isCreatingPayPalOrder ? <><Spinner animation="border" size="sm" /> {isCard ? strings.creatingCardPayment : strings.creatingPayPalOrder}</> : strings.continueToPayment}</Button></div>
+          <ChangeMethodButton strings={strings} isReleasing={isReleasingHold} disabled={busy} onClick={onChangeMethod} />
         </div>
       ) : (
         <Form className="booking-checkout-panel__form" onSubmit={onSubmit} noValidate>
           <h3>{strings.guestDetails}</h3>
           <GuestDetailsFields idPrefix="paypalHold" form={form} fieldErrors={fieldErrors} strings={strings} language={language} onChange={onChange} />
+          {methods.length > 0 && (
+            <fieldset className="booking-checkout-panel__method">
+              <legend>{strings.paymentMethodLabel}</legend>
+              {methods.map((option) => (
+                <div key={option} className={`booking-checkout-panel__method-option${selected === option ? ' booking-checkout-panel__method-option--selected' : ''}`}>
+                  <div className="booking-checkout-panel__method-head">
+                  <Form.Check type="radio" id={`checkoutMethod-${option}`} name="checkoutMethod" checked={selected === option} isInvalid={Boolean(fieldErrors.paymentMethod)} onChange={() => onMethodChange(option)}
+                    label={<>{methodLabel(option, strings)}{option === 'manual_deposit' && methods.length > 1 && <span className="booking-checkout-panel__method-badge">{strings.recommendedBadge}</span>}</>} />
+                  <MethodMarks method={option} />
+                  </div>
+                  <Form.Text>{option !== 'manual_deposit' && <FontAwesomeIcon icon={faLock} className="booking-checkout-panel__lock" />}{withTilopayLogo(methodHelp(option, strings))}</Form.Text>
+                  {selected === option && isTilopayMethod(option) && <BillingAddressFields form={form} fieldErrors={fieldErrors} strings={strings} language={language} onChange={onChange} />}
+                </div>
+              ))}
+              {fieldErrors.paymentMethod && <div className="invalid-feedback d-block" role="alert">{fieldErrors.paymentMethod}</div>}
+            </fieldset>
+          )}
           {holdCaptchaRequired && <div className="booking-captcha-widget" aria-live="polite"><Spinner animation="border" size="sm" /> {strings.searching}</div>}
-          <div className="booking-checkout-panel__actions"><Button type="submit" className="booking-search-submit" disabled={isCreatingHold || holdCaptchaRequired}>{isCreatingHold ? <><Spinner animation="border" size="sm" /> {strings.creatingHold}</> : strings.continueToPayment}</Button></div>
+          <div className="booking-checkout-panel__actions"><Button type="submit" className="booking-search-submit" disabled={isCreatingHold || holdCaptchaRequired}>{isCreatingHold ? <><Spinner animation="border" size="sm" /> {strings.creatingHold}</> : selected === 'manual_deposit' ? strings.depositReserveDates : strings.continueToPayment}</Button></div>
+          <p className="booking-checkout-panel__secure"><FontAwesomeIcon icon={faLock} /> {strings.securePaymentNote}</p>
         </Form>
       )}
       <div className="booking-checkout-panel__contacts">
@@ -1721,6 +2056,38 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
   );
 };
 
+/** Lets go of the unpaid hold and goes back to choosing how to pay. */
+const ChangeMethodButton = ({ strings, isReleasing, disabled, onClick }: { strings: BookingStrings; isReleasing: boolean; disabled: boolean; onClick: () => void }) => (
+  <div className="booking-checkout-panel__change-method">
+    <Button type="button" variant="link" disabled={disabled} onClick={onClick}>{isReleasing ? <><Spinner animation="border" size="sm" /> {strings.changeMethod}</> : strings.changeMethod}</Button>
+  </div>
+);
+
+/**
+ * The bank transfer / SINPE deadline. Before the receipt is in, the guest is
+ * asked to send it within an hour of holding the dates (shown only: the hold
+ * itself lasts its full window). After that hour, or once the receipt is
+ * uploaded, the real hold time shows.
+ */
+const RECEIPT_WINDOW_MS = 60 * 60 * 1000;
+const DepositDeadline = ({ hold, receiptUploaded, strings, language }: { hold: { createdAt?: string; expiresAt: string }; receiptUploaded: boolean; strings: BookingStrings; language: BookingLanguage }) => {
+  const [nowMs, setNowMs] = React.useState(() => Date.now());
+  React.useEffect(() => { const id = window.setInterval(() => setNowMs(Date.now()), 1000); return () => window.clearInterval(id); }, []);
+  const expiresMs = Date.parse(hold.expiresAt);
+  const createdMs = hold.createdAt ? Date.parse(hold.createdAt) : NaN;
+  const receiptDueMs = Number.isFinite(createdMs) && Number.isFinite(expiresMs) ? Math.min(createdMs + RECEIPT_WINDOW_MS, expiresMs) : NaN;
+  if (!receiptUploaded && Number.isFinite(receiptDueMs) && receiptDueMs > nowMs) {
+    return <div className="booking-checkout-panel__timer"><span>{strings.receiptDeadline}</span><strong>{formatDuration(receiptDueMs - nowMs)}</strong></div>;
+  }
+  return (
+    <div className="booking-checkout-panel__timer">
+      <span>{receiptUploaded ? strings.confirmWithin : strings.holdExpiring}</span>
+      <strong>{formatDuration(Number.isFinite(expiresMs) ? expiresMs - nowMs : 0)}</strong>
+      {!receiptUploaded && <small>{strings.holdExpiresAt(formatDateTime(hold.expiresAt, language))}</small>}
+    </div>
+  );
+};
+
 const HoldCountdown = ({ expiresAt }: { expiresAt: string }) => {
   const [nowMs, setNowMs] = React.useState(() => Date.now());
   const expiresAtMs = Date.parse(expiresAt);
@@ -1728,13 +2095,15 @@ const HoldCountdown = ({ expiresAt }: { expiresAt: string }) => {
   return <strong>{formatDuration(Number.isFinite(expiresAtMs) ? expiresAtMs - nowMs : 0)}</strong>;
 };
 
-const PayPalReturnPanel = ({ strings, language, isProcessing, error, result }: { strings: BookingStrings; language: BookingLanguage; isProcessing: boolean; error: string | null; result: PayPalCaptureResponse | null }) => {
+const PayPalReturnPanel = ({ strings, language, isProcessing, error, result, isCard = false, onRetry, beforeRetry, isRetrying = false }: { strings: BookingStrings; language: BookingLanguage; isProcessing: boolean; error: string | null; result: PayPalCaptureResponse | null; isCard?: boolean; onRetry?: () => void; beforeRetry?: React.ReactNode; isRetrying?: boolean }) => {
   const propertyName = result?.booking.property?.name;
   return (
     <section className="booking-return-panel" aria-labelledby="booking-return-title" aria-live="polite">
-      <p className="booking-results-kicker">{strings.paypalTitle}</p><h1 id="booking-return-title">{strings.paypalReturnTitle}</h1>
-      {isProcessing && <div className="booking-return-panel__status"><Spinner animation="border" role="status" /><div><h2>{strings.paypalReturnProcessing}</h2><p>{strings.paypalReturnProcessingBody}</p></div></div>}
-      {!isProcessing && <WizardAlert message={error} strings={strings} className="booking-return-panel__notice" />}
+      <p className="booking-results-kicker">{isCard ? strings.cardTitle : strings.paypalTitle}</p><h1 id="booking-return-title">{isCard ? strings.cardReturnTitle : strings.paypalReturnTitle}</h1>
+      {isProcessing && <div className="booking-return-panel__status"><Spinner animation="border" role="status" /><div><h2>{isCard ? strings.cardReturnProcessing : strings.paypalReturnProcessing}</h2><p>{isCard ? strings.cardReturnProcessingBody : strings.paypalReturnProcessingBody}</p></div></div>}
+      {!isProcessing && <WizardAlert message={error} strings={strings} language={language} className="booking-return-panel__notice" />}
+      {!isProcessing && error && onRetry && beforeRetry}
+      {!isProcessing && error && onRetry && <div className="booking-checkout-panel__actions"><Button className="booking-search-submit" type="button" disabled={isRetrying} onClick={onRetry}>{isRetrying ? <><Spinner animation="border" size="sm" /> {strings.creatingCardPayment}</> : strings.tryCardAgain}</Button></div>}
       {!isProcessing && result && <div className="booking-return-panel__confirmed"><h2>{strings.confirmationTitle}</h2><p>{strings.paypalReturnSuccessBody}</p><dl><div><dt>{strings.reservationId}</dt><dd>{result.booking.reservationPublicId}</dd></div>{propertyName && <div><dt>{strings.depositContextTitle}</dt><dd>{propertyName}</dd></div>}<div><dt>{strings.status}</dt><dd>{formatPaymentStatus(result.payment.status, strings)}</dd></div><div><dt>{strings.depositDates(formatDate(result.booking.arrivalDate, language), formatDate(result.booking.departureDate, language))}</dt><dd>{strings.depositGuests(result.booking.guests)}</dd></div></dl></div>}
     </section>
   );
@@ -1779,7 +2148,7 @@ const BookingConfirmationPanel = ({ result, kicker, strings, language, onManageB
  * This replaces the old contact-only handoff, which told guests to get in touch
  * and reserved nothing.
  */
-const DepositCheckoutPanel = ({ result, property, strings, language, withPet, nonRefundable, form, fieldErrors, holdError, holdResponse, isCreatingHold, receiptState, onChange, onSubmit, onUploadReceipt, onBack }: { result: BookingSearchResponse; property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; withPet: boolean; nonRefundable: boolean; form: PayPalHoldFormState; fieldErrors: Record<string, string>; holdError: string | null; holdResponse: DepositHoldResponse | null; isCreatingHold: boolean; receiptState: DepositReceiptState; onChange: (u: Partial<PayPalHoldFormState>) => void; onSubmit: (e: React.FormEvent) => void; onUploadReceipt: (file: File) => void; onBack: () => void }) => {
+const DepositCheckoutPanel = ({ result, property, strings, language, withPet, nonRefundable, holdError, holdResponse, receiptState, onUploadReceipt, onBack, onChangeMethod, isReleasingHold = false }: { result: BookingSearchResponse; property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; withPet: boolean; nonRefundable: boolean; holdError: string | null; holdResponse: DepositHoldResponse | null; receiptState: DepositReceiptState; onUploadReceipt: (file: File) => void; onBack: () => void; onChangeMethod: () => void; isReleasingHold?: boolean }) => {
   const price = property.price ?? holdResponse?.booking.price;
   const bankInfo = holdResponse?.bankInfo;
 
@@ -1817,17 +2186,7 @@ const DepositCheckoutPanel = ({ result, property, strings, language, withPet, no
             <span>{strings.depositNotConfirmed}</span>
           </Alert>
 
-          {/* Once the receipt is uploaded the guest has nothing left to do
-              before their deadline — the wait is on staff review, which has
-              no deadline of its own, so a ticking countdown here would just
-              pressure the guest over something no longer theirs to act on. */}
-          {receiptState.status !== 'uploaded' && (
-            <div className="booking-checkout-panel__timer">
-              <span>{strings.holdExpiring}</span>
-              <HoldCountdown expiresAt={holdResponse.booking.hold.expiresAt} />
-              <small>{strings.holdExpiresAt(formatDateTime(holdResponse.booking.hold.expiresAt, language))}</small>
-            </div>
-          )}
+          <DepositDeadline hold={holdResponse.booking.hold} receiptUploaded={receiptState.status === 'uploaded'} strings={strings} language={language} />
 
           <p className="booking-checkout-panel__reservation">{strings.reservationId}: <strong>{holdResponse.booking.reservationPublicId}</strong></p>
 
@@ -1873,23 +2232,14 @@ const DepositCheckoutPanel = ({ result, property, strings, language, withPet, no
                   }}
                 />
                 {receiptState.status === 'uploading' && <p className="booking-deposit-checkout__uploading"><Spinner animation="border" size="sm" /> {strings.depositUploading}</p>}
-                {receiptState.status === 'error' && <WizardAlert message={receiptState.message} strings={strings} />}
+                {receiptState.status === 'error' && <WizardAlert message={receiptState.message} strings={strings} language={language} />}
               </>
             )}
             <p className="booking-deposit-checkout__staff-note">{strings.depositStaffWillConfirm}</p>
           </div>
+          {receiptState.status !== 'uploaded' && receiptState.status !== 'uploading' && <ChangeMethodButton strings={strings} isReleasing={isReleasingHold} disabled={isReleasingHold} onClick={onChangeMethod} />}
         </div>
-      ) : (
-        <Form className="booking-checkout-panel__form" onSubmit={onSubmit} noValidate>
-          <h3>{strings.guestDetails}</h3>
-          <GuestDetailsFields idPrefix="depositHold" form={form} fieldErrors={fieldErrors} strings={strings} language={language} onChange={onChange} />
-          <div className="booking-checkout-panel__actions">
-            <Button type="submit" className="booking-search-submit" disabled={isCreatingHold}>
-              {isCreatingHold ? <><Spinner animation="border" size="sm" /> {strings.creatingHold}</> : strings.depositReserveDates}
-            </Button>
-          </div>
-        </Form>
-      )}
+      ) : null}
 
       <div className="booking-checkout-panel__contacts">
         <h3>{strings.needHelp}</h3>
@@ -2105,6 +2455,22 @@ function isInternationalPhone(value: string): boolean {
   return digits >= 8 && digits <= 15;
 }
 
+function isTilopayMethod(method: CheckoutMethod | null): boolean { return method === 'tilopay' || method === 'tilopay_installments'; }
+/** The billing country picked, or the guest's own country when they typed one we recognise. */
+function billingCountryOf(form: PayPalHoldFormState, language: BookingLanguage): string { return form.billingCountry || countryCodeFromText(form.country, language); }
+function validateBillingAddress(form: PayPalHoldFormState, language: BookingLanguage, strings: BookingStrings): Record<string, string> {
+  const errors: Record<string, string> = {};
+  (['billingStreet', 'billingCity', 'billingRegion'] as const).forEach((field) => { if (!form[field].trim()) errors[field] = strings.validationRequired; });
+  if (!billingCountryOf(form, language)) errors.billingCountry = strings.validationRequired;
+  return errors;
+}
+/** The address for Tilopay, or null while it is incomplete (after a reload the form is empty; Tilopay then asks itself). */
+function billingAddressFrom(form: PayPalHoldFormState, language: BookingLanguage): TilopayBillingAddress | null {
+  const country = billingCountryOf(form, language);
+  const [address, city, state, postalCode] = [form.billingStreet, form.billingCity, form.billingRegion, form.billingPostalCode].map((value) => value.trim());
+  return address && city && state && country ? { address, city, state, country, ...(postalCode ? { postalCode } : {}) } : null;
+}
+
 function validatePayPalHoldForm(form: PayPalHoldFormState, strings: BookingStrings): Record<string, string> {
   const errors: Record<string, string> = {};
   if (!form.firstName.trim()) errors.firstName = strings.validationRequired;
@@ -2203,6 +2569,35 @@ function confirmedBookingPath(language: BookingLanguage): string { return pathFo
 function persistPayPalCheckoutState(state: StoredPayPalCheckout): void { try { window.sessionStorage.setItem(paypalCheckoutStorageKey, JSON.stringify(state)); } catch { /* non-critical */ } }
 function readPayPalCheckoutState(): StoredPayPalCheckout | null { try { const raw = window.sessionStorage.getItem(paypalCheckoutStorageKey); if (!raw) return null; const p = JSON.parse(raw) as Partial<StoredPayPalCheckout>; if (typeof p.bookingSessionId !== 'string' || typeof p.paypalOrderId !== 'string' || (p.language !== 'en' && p.language !== 'es')) return null; return { bookingSessionId: p.bookingSessionId, paypalOrderId: p.paypalOrderId, reservationPublicId: typeof p.reservationPublicId === 'string' ? p.reservationPublicId : undefined, language: p.language }; } catch { return null; } }
 function clearPayPalCheckoutState(bookingSessionId: string): void { try { const s = readPayPalCheckoutState(); if (!s || s.bookingSessionId === bookingSessionId) window.sessionStorage.removeItem(paypalCheckoutStorageKey); } catch { /* non-critical */ } }
+function persistTilopayCheckoutState(state: StoredTilopayCheckout): void { try { window.sessionStorage.setItem(tilopayCheckoutStorageKey, JSON.stringify(state)); } catch { /* non-critical */ } }
+function readTilopayCheckoutState(): StoredTilopayCheckout | null { try { const raw = window.sessionStorage.getItem(tilopayCheckoutStorageKey); if (!raw) return null; const p = JSON.parse(raw) as Partial<StoredTilopayCheckout>; if (typeof p.bookingSessionId !== 'string' || typeof p.orderId !== 'string' || typeof p.language !== 'string') return null; return { bookingSessionId: p.bookingSessionId, orderId: p.orderId, propertyId: typeof p.propertyId === 'string' ? p.propertyId : undefined, language: p.language as BookingLanguage, ...(p.installments === true ? { installments: true } : {}), ...(p.billingAddress && typeof p.billingAddress === 'object' ? { billingAddress: p.billingAddress } : {}) }; } catch { return null; } }
+function clearTilopayCheckoutState(bookingSessionId: string): void { try { const s = readTilopayCheckoutState(); if (!s || s.bookingSessionId === bookingSessionId) window.sessionStorage.removeItem(tilopayCheckoutStorageKey); } catch { /* non-critical */ } }
+/**
+ * A confirmed Tilopay booking in the shape the confirmation page and its
+ * storage already use. The `paypal…` fields carry Tilopay's order number and
+ * transaction id; `payment.method` says which provider it was.
+ */
+function confirmationFromTilopay(response: TilopayConfirmResponse, installments = false): PayPalCaptureResponse {
+  return { booking: response.booking, payment: { method: 'tilopay', ...(installments ? { plan: 'installments' as const } : {}), status: response.payment.status, paypalOrderId: response.payment.orderId, ...(response.payment.transactionId ? { paypalCaptureId: response.payment.transactionId } : {}), ...(response.payment.capturedAt ? { capturedAt: response.payment.capturedAt } : {}) } };
+}
+/** Card outcomes where the dates are still held and paying again is the right next step. */
+function isRetryableTilopayError(error: unknown): boolean { return error instanceof BookingApiError && (error.code === 'payment_declined' || error.code === 'payment_cancelled' || error.code === 'payment_not_completed'); }
+function getTilopayConfirmErrorMessage(error: unknown, strings: BookingStrings): string {
+  if (error instanceof BookingApiError) {
+    switch (error.code) {
+      case 'payment_declined': return strings.cardDeclined;
+      case 'payment_cancelled': return strings.cardCancelled;
+      case 'payment_not_completed': return strings.cardNotCompleted;
+      case 'payment_not_verified': return strings.cardNotVerified;
+      case 'payment_received_after_hold_expired': return strings.cardPaidTooLate;
+      case 'hold_expired': case 'payment_already_failed': return strings.bookingExpired;
+      case 'booking_already_confirmed': return strings.paymentConfirmed;
+      default: break;
+    }
+    if (error.status === 503 || error.retryable) return strings.providerUnavailable;
+  }
+  return strings.cardConfirmError;
+}
 // Deposit/SINPE resume (#308). Unlike PayPal there is no redirect back, so the
 // guest returns by reopening the site — which tears down the tab. localStorage
 // (not sessionStorage) is what survives that, and the depositAccessToken it
@@ -2248,7 +2643,12 @@ function searchResultFromHold(hold: PayPalHoldResponse): BookingSearchResponse {
 }
 function persistBookingConfirmationState(state: PayPalCaptureResponse): void { try { window.sessionStorage.setItem(bookingConfirmationStorageKey, JSON.stringify(state)); } catch { /* non-critical */ } }
 function readBookingConfirmationState(): PayPalCaptureResponse | null { try { const raw = window.sessionStorage.getItem(bookingConfirmationStorageKey); if (!raw) return null; const p = JSON.parse(raw) as PayPalCaptureResponse; if (!p?.booking?.reservationPublicId || !p.booking.bookingSessionId || p.booking.status !== 'booking_confirmed' || !p.payment?.paypalOrderId) return null; return p; } catch { return null; } }
-function maybeTrackBookingConfirmation(result: PayPalCaptureResponse): void { const property = result.booking.property; const price = result.booking.price; if (!property?.propertyId || !property.slug || !property.name || !price?.currency || typeof price.totalAmountCents !== 'number') return; trackBookingConfirmed({ reservation_id: result.booking.reservationPublicId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: price.totalAmountCents, currency: price.currency, arrival_date: result.booking.arrivalDate, departure_date: result.booking.departureDate, payment_method: 'paypal', language: result.booking.language }); }
+function maybeTrackBookingConfirmation(result: PayPalCaptureResponse): void { const property = result.booking.property; const price = result.booking.price; if (!property?.propertyId || !property.slug || !property.name || !price?.currency || typeof price.totalAmountCents !== 'number') return; trackBookingConfirmed({ reservation_id: result.booking.reservationPublicId, property_id: property.propertyId, property_slug: property.slug, property_name: property.name, value_cents: price.totalAmountCents, currency: price.currency, arrival_date: result.booking.arrivalDate, departure_date: result.booking.departureDate, payment_method: confirmationPaymentType(result), language: result.booking.language }); }
+/** The analytics payment type of a confirmed card booking. */
+function confirmationPaymentType(result: PayPalCaptureResponse): PaymentType {
+  if (result.payment.method !== 'tilopay') return 'paypal';
+  return result.payment.plan === 'installments' ? 'tilopay_installments' : 'tilopay';
+}
 function wasBookingConfirmationTracked(reservationPublicId: string): boolean { try { return window.sessionStorage.getItem(`${bookingConfirmationTrackedPrefix}${reservationPublicId}`) === '1'; } catch { return false; } }
 function markBookingConfirmationTracked(reservationPublicId: string): void { try { window.sessionStorage.setItem(`${bookingConfirmationTrackedPrefix}${reservationPublicId}`, '1'); } catch { /* non-critical */ } }
 function buildListingUrl(slug: string, language: BookingLanguage): string {

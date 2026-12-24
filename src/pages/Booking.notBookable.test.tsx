@@ -82,7 +82,7 @@ const notBookable = { error: { code: 'property_not_bookable', message: 'This hom
 function mockJsonResponses(responses: Array<{ body: unknown; status?: number }>) {
   const queue = [...responses];
   global.fetch = jest.fn(async (url?: unknown) => {
-    if (String(url).includes('/api/exchange-rate')) {
+    if (/\/api\/(exchange-rate|payment-methods)/.test(String(url))) {
       return new Response(JSON.stringify({ error: { code: 'exchange_rate_unavailable' } }), { status: 503, headers: { 'Content-Type': 'application/json' } });
     }
     const next = queue.shift();
@@ -98,7 +98,7 @@ function activeSlide() {
   return within(el as HTMLElement);
 }
 
-async function reachCheckout(paymentButton: RegExp) {
+async function reachCheckout(paymentMethod: RegExp) {
   render(
     <MemoryRouter initialEntries={['/en/book']}>
       <BookingPage />
@@ -108,8 +108,10 @@ async function reachCheckout(paymentButton: RegExp) {
   fireEvent.change(activeSlide().getByLabelText('Check-out'), { target: { value: '2099-06-14' } });
   fireEvent.click(screen.getByRole('button', { name: /^search$/i }));
   await screen.findByText('Casa Geco');
-  fireEvent.click(screen.getByRole('button', { name: paymentButton }));
+  // One "Book" button per home; the payment method is picked in checkout.
+  fireEvent.click(screen.getByRole('button', { name: 'Book' }));
   await screen.findByRole('heading', { name: 'Checkout' });
+  fireEvent.click(screen.getByLabelText(paymentMethod));
 
   fireEvent.change(screen.getByLabelText('First name'), { target: { value: 'Ana' } });
   fireEvent.change(screen.getByLabelText('Last name'), { target: { value: 'Guest' } });
@@ -124,7 +126,7 @@ const NOTICE = 'This home is not available for booking right now. Please choose 
 test('PayPal hold: 409 property_not_bookable shows the not-bookable notice and drops the home', async () => {
   mockJsonResponses([{ body: searchResult() }, { body: notBookable, status: 409 }]);
 
-  await reachCheckout(/book with paypal/i);
+  await reachCheckout(/^PayPal$/);
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
 
   expect(await screen.findByText(NOTICE)).toBeInTheDocument();
@@ -135,7 +137,7 @@ test('PayPal hold: 409 property_not_bookable shows the not-bookable notice and d
 test('deposit hold: 409 property_not_bookable shows the not-bookable notice', async () => {
   mockJsonResponses([{ body: searchResult() }, { body: notBookable, status: 409 }]);
 
-  await reachCheckout(/^bank transfer \/ sinpe$/i);
+  await reachCheckout(/^Bank transfer \/ SINPE Móvil/);
   fireEvent.click(screen.getByRole('button', { name: 'Reserve these dates' }));
 
   expect(await screen.findByText(NOTICE)).toBeInTheDocument();

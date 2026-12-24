@@ -1,7 +1,12 @@
 import { bookingStrings } from './Booking.i18n';
 
 const bookingFlowKeys = [
-  'bookNow',
+  'bookButton',
+  'methodSinpe',
+  'methodRequired',
+  'changeMethod',
+  'receiptDeadline',
+  'confirmWithin',
   'checkoutTitle',
   'guestDetails',
   'portalPassword',
@@ -12,6 +17,7 @@ const bookingFlowKeys = [
   'paypalReturnTitle',
   'paypalReturnProcessing',
   'paypalReturnProcessingBody',
+  'cardReturnProcessingBody',
   'paypalReturnSuccessBody',
   'paypalReturnMissing',
   'paypalCaptureError',

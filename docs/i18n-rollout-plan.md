@@ -3760,6 +3760,8 @@ setup forces it); the booking server was not part of this review.
 - Tilopay panel: SINPE Móvil off, BAC Minicuotas 12/18/24/36 months on with no
   minimum amounts. The site's Minicuotas option is live with booking-server#43.
   No instalment payment was made: the owner chose not to test one.
+- `feat/minicuotas-clearer` (PR into `dev` open): the Minicuotas choice gets its
+  own title and tag instead of the card logos, in nine languages.
 - Open: "State or region" is free text. When Tilopay doesn't know the region
   (a town instead of a Costa Rican province), its page asks for the whole
   address again. Province names, with or without accents, work.

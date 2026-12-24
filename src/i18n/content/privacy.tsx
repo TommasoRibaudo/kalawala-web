@@ -69,8 +69,10 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
             </p>
             <p>
               <strong>Payment information.</strong> If you pay by PayPal, PayPal handles your card or account
-              details directly — we never see or store your full card number. We keep a record of the payment
-              reference and amount for our own accounting. If you pay by bank transfer, we ask you to upload a
+              details directly. If you pay by card or in instalments (Minicuotas BAC), you enter your card details on
+              Tilopay's secure page, and we send Tilopay your name, email address, phone number, billing address and
+              the amount so it can process the payment. Either way, we never see or store your full card number. We
+              keep a record of the payment reference and amount for our own accounting. If you pay by bank transfer, we ask you to upload a
               deposit receipt, which is stored securely and used only to confirm your payment.
             </p>
             <p>
@@ -184,6 +186,7 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
                 manage reservations across our properties.
               </li>
               <li><strong>PayPal</strong>, to process card and PayPal payments.</li>
+              <li><strong>Tilopay</strong>, to process card payments, including instalments.</li>
               <li><strong>Amazon Web Services (AWS)</strong>, which hosts our booking system and website infrastructure.</li>
               <li><strong>Google and Meta</strong>, for analytics and advertising — only if you've given consent.</li>
               <li>
@@ -311,8 +314,10 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
             </p>
             <p>
               <strong>Información de pago.</strong> Si pagas con PayPal, PayPal maneja directamente los datos de tu
-              tarjeta o cuenta — nunca vemos ni almacenamos tu número de tarjeta completo. Guardamos un registro de
-              la referencia y el monto del pago para nuestra propia contabilidad. Si pagas por transferencia
+              tarjeta o cuenta. Si pagas con tarjeta o en cuotas (Minicuotas BAC), ingresas los datos de tu tarjeta en
+              la página segura de Tilopay, y le enviamos a Tilopay tu nombre, correo electrónico, número de teléfono,
+              dirección de facturación y el monto para que procese el pago. En ambos casos, nunca vemos ni almacenamos
+              tu número de tarjeta completo. Guardamos un registro de la referencia y el monto del pago para nuestra propia contabilidad. Si pagas por transferencia
               bancaria, te pedimos subir un comprobante de depósito, que se almacena de forma segura y se usa
               únicamente para confirmar tu pago.
             </p>
@@ -429,6 +434,7 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
                 disponibilidad y administrar reservas en nuestras propiedades.
               </li>
               <li><strong>PayPal</strong>, para procesar pagos con tarjeta o PayPal.</li>
+              <li><strong>Tilopay</strong>, para procesar pagos con tarjeta, incluidas las cuotas.</li>
               <li><strong>Amazon Web Services (AWS)</strong>, que aloja nuestro sistema de reservas e infraestructura web.</li>
               <li><strong>Google y Meta</strong>, para analítica y publicidad — solo si has dado tu consentimiento.</li>
               <li>

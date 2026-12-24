@@ -125,11 +125,11 @@ test.describe('Booking Flow', () => {
     );
     await expect(resultsSlide).toBeVisible({ timeout: 15_000 });
 
-    // Click "Book with PayPal" on the first property card (Casa Geco)
+    // Click "Book" on the first property card (Casa Geco)
     const bookButton = resultsSlide
       .locator('.booking-result-card')
       .first()
-      .getByRole('button', { name: /Book with PayPal/i });
+      .getByRole('button', { name: 'Book', exact: true });
     await bookButton.click();
 
     // The checkout slide should now be active
@@ -166,11 +166,12 @@ test.describe('Booking Flow', () => {
     const bookButton = appPage
       .locator('.booking-wizard-slide--active .booking-result-card')
       .first()
-      .getByRole('button', { name: /Book with PayPal/i });
+      .getByRole('button', { name: 'Book', exact: true });
     await bookButton.click();
 
     // Fill in the checkout form
     const checkoutSlide = appPage.locator('.booking-wizard-slide--active');
+    await checkoutSlide.locator('#checkoutMethod-paypal').check();
     await checkoutSlide.getByLabel('First name').fill('John');
     await checkoutSlide.getByLabel('Last name').fill('Doe');
     await checkoutSlide.getByLabel('Email').fill('john.doe@example.com');
@@ -221,10 +222,11 @@ test.describe('Booking Flow', () => {
     const bookButton = appPage
       .locator('.booking-wizard-slide--active .booking-result-card')
       .first()
-      .getByRole('button', { name: /Book with PayPal/i });
+      .getByRole('button', { name: 'Book', exact: true });
     await bookButton.click();
 
     const checkoutSlide = appPage.locator('.booking-wizard-slide--active');
+    await checkoutSlide.locator('#checkoutMethod-paypal').check();
     await checkoutSlide.getByLabel('First name').fill('John');
     await checkoutSlide.getByLabel('Last name').fill('Doe');
     await checkoutSlide.getByLabel('Email').fill('john.doe@example.com');
@@ -291,10 +293,11 @@ test.describe('Booking Flow', () => {
     const bookButton = appPage
       .locator('.booking-wizard-slide--active .booking-result-card')
       .first()
-      .getByRole('button', { name: /Book with PayPal/i });
+      .getByRole('button', { name: 'Book', exact: true });
     await bookButton.click();
 
     const checkoutSlide = appPage.locator('.booking-wizard-slide--active');
+    await checkoutSlide.locator('#checkoutMethod-paypal').check();
     await checkoutSlide.getByLabel('First name').fill('John');
     await checkoutSlide.getByLabel('Last name').fill('Doe');
     await checkoutSlide.getByLabel('Email').fill('john.doe@example.com');

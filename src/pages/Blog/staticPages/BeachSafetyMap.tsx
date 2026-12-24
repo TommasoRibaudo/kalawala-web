@@ -14,6 +14,10 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { beachSafetyMapContent, caribbeanGuardBeachUrl, CARIBBEAN_GUARD_MAP_URL } from "../../../i18n/content/blog";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/BeachSafetyMap";
 
 // Punta Uva, the calm-water beach the article points swimmers to.
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Playa_de_Punta_Uva%2C_Costa_Rica.jpg/1280px-Playa_de_Punta_Uva%2C_Costa_Rica.jpg";
@@ -27,6 +31,14 @@ const BeachSafetyMap = () => {
     const m = useMessages();
     const content = beachSafetyMapContent(locale);
     const mapUrl = CARIBBEAN_GUARD_MAP_URL;
+    const headings = [
+        content.readHeading,
+        content.beachesHeading,
+        content.limitsHeading,
+        content.ripHeading,
+        content.phoneHeading,
+        content.guardHeading,
+    ];
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -65,18 +77,22 @@ const BeachSafetyMap = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        {content.introParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <BlogSummary locale={locale} blogSlug="puerto-viejo-beach-safety-map" title={content.heading} facts={pickLocale(summary, locale)} />
+
+                        <ProseList items={content.introParagraphs} />
                         <p>
                             <a href={mapUrl} {...external}><strong>{content.mapButtonText}</strong></a>
                         </p>
+
+                        <BlogToc locale={locale} headings={headings} />
                         <br />
 
-                        <h2>{content.readHeading}</h2>
-                        {content.readParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.readHeading)}>{content.readHeading}</h2>
+                        <ProseList items={content.readParagraphs} />
                         <br />
 
-                        <h2>{content.beachesHeading}</h2>
-                        <p>{content.beachesIntro}</p>
+                        <h2 id={headingId(content.beachesHeading)}>{content.beachesHeading}</h2>
+                        <Prose text={content.beachesIntro} />
                         <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
                                 <thead>
@@ -99,22 +115,25 @@ const BeachSafetyMap = () => {
                                 </tbody>
                             </table>
                         </div>
-                        {content.beachesAfter.map((p, i) => <p key={i}>{p}</p>)}
+                        <Prose text={content.beachesAfter[0]} />
+                        <BlogFigure locale={locale} photo={photos.playaNegra} />
+                        <Prose text={content.beachesAfter[1]} />
                         <p>
                             <Link to={pathForKey('blogBeaches', locale)}><strong>{internalLinkLabel('blogBeaches', locale)}</strong></Link>
                         </p>
                         <br />
 
-                        <h2>{content.limitsHeading}</h2>
-                        {content.limitsParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.limitsHeading)}>{content.limitsHeading}</h2>
+                        <Prose text={content.limitsParagraphs[0]} />
+                        <TipBox locale={locale}>{content.limitsParagraphs[1]}</TipBox>
                         <br />
 
-                        <h2>{content.ripHeading}</h2>
-                        {content.ripParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.ripHeading)}>{content.ripHeading}</h2>
+                        <TipBox locale={locale}>{content.ripParagraphs}</TipBox>
                         <br />
 
-                        <h2>{content.phoneHeading}</h2>
-                        {content.phoneParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.phoneHeading)}>{content.phoneHeading}</h2>
+                        <ProseList items={content.phoneParagraphs} />
                         <p>
                             <a href={mapUrl} {...external}><strong>{content.mapButtonText}</strong></a>
                         </p>
@@ -126,8 +145,8 @@ const BeachSafetyMap = () => {
                         />
                         <br />
 
-                        <h2>{content.guardHeading}</h2>
-                        {content.guardParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.guardHeading)}>{content.guardHeading}</h2>
+                        <ProseList items={content.guardParagraphs} />
                         <p>
                             <a href={DONATE_URL} {...external}><strong>{content.donateLinkText}</strong></a>
                         </p>

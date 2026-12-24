@@ -18,6 +18,10 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { tenHoursInPuertoContent } from "../../../i18n/content/blog";
+import { Prose } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, TipBox } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/TenHoursInPuerto";
 
 const HERO_IMAGE =
   'https://lh3.googleusercontent.com/d/1H81sxVh2z1VmcbZvVTlhdEINmQ0tQ5Es=w1000';
@@ -80,10 +84,13 @@ const TenHoursInPuerto = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000, }}>
+                        <BlogSummary locale={locale} blogSlug="tenhoursinpuerto" title={content.heading} facts={pickLocale(summary, locale)} />
                         {content.paragraphsBeforeStay.map((paragraph, i) => (
                             <React.Fragment key={i}>
-                                <p>{paragraph}</p>
-                                <br />
+                                {/* The park opens before we get there: show it as we arrive. */}
+                                {i === 3 && <BlogFigure locale={locale} photo={photos.parkBeach} />}
+                                {/* Which of the two bus stops to use is the practical aside. */}
+                                {i === 1 ? <TipBox locale={locale}>{paragraph}</TipBox> : <Prose text={paragraph} />}
                             </React.Fragment>
                         ))}
                         <p>
@@ -103,8 +110,9 @@ const TenHoursInPuerto = () => {
 
                         {content.paragraphsAfterStay.map((paragraph, i) => (
                             <React.Fragment key={i}>
-                                <p>{paragraph}</p>
-                                <br />
+                                <Prose text={paragraph} />
+                                {/* The guided hike, where the howler monkeys show up. */}
+                                {i === 0 && <BlogFigure locale={locale} photo={photos.howler} />}
                             </React.Fragment>
                         ))}
                         <br />

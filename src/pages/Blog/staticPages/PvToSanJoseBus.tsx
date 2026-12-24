@@ -18,10 +18,15 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { pvToSanJoseBusContent } from "../../../i18n/content/blog";
+import { leadIn } from "../Components/leadIn";
 import {
     PUERTO_VIEJO_TO_SAN_JOSE, SAN_JOSE_TO_PUERTO_VIEJO, SCHEDULES_CHECKED,
     departureLabels, withScheduleYear,
 } from "../busSchedules";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, TipBox, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/PvToSanJoseBus";
 
 // Same MEPE route photo the bus-hours and transport guides use.
 const HERO_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg/960px-Lim%C3%B3n_Province%2C_Sixaola%2C_Costa_Rica_-_panoramio_%282%29.jpg";
@@ -86,10 +91,12 @@ const PvToSanJoseBus = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        {content.introParagraphs.map((p, i) => <p key={i}>{p}</p>)}
-                        <br />
+                        {/* No WhatsApp button: readers would write to us about MEPE buses. */}
+                        <BlogSummary locale={locale} blogSlug="puerto-viejo-to-san-jose-bus" title={content.heading} facts={pickLocale(summary, locale)} contact={false} />
+                        <ProseList items={content.introParagraphs} />
+                        <BlogToc locale={locale} headings={[content.quickFactsHeading, content.timetableHeading, content.stopHeading, content.arrivalHeading, content.flightHeading, content.fasterHeading, content.tipsHeading, content.faqHeading, content.contactHeading]} />
 
-                        <h2>{content.quickFactsHeading}</h2>
+                        <h2 id={headingId(content.quickFactsHeading)}>{content.quickFactsHeading}</h2>
                         <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
                                 <tbody>
@@ -104,8 +111,8 @@ const PvToSanJoseBus = () => {
                         </div>
                         <br />
 
-                        <h2>{content.timetableHeading}</h2>
-                        <p>{content.timetableIntro}</p>
+                        <h2 id={headingId(content.timetableHeading)}>{content.timetableHeading}</h2>
+                        <Prose text={content.timetableIntro} />
                         <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
                                 <thead>
@@ -126,14 +133,14 @@ const PvToSanJoseBus = () => {
                                 </tbody>
                             </table>
                         </div>
-                        <p>{content.timetableNote}</p>
+                        <TipBox locale={locale}>{content.timetableNote}</TipBox>
                         <p>
                             <Link to={pathForKey('blogBushours', locale)}><strong>{internalLinkLabel('blogBushours', locale)}</strong></Link>
                         </p>
                         <br />
 
-                        <h2>{content.stopHeading}</h2>
-                        {content.stopParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.stopHeading)}>{content.stopHeading}</h2>
+                        <ProseList items={content.stopParagraphs} />
                         <br />
 
                         <BlogBookingPrompt locale={locale} topic="trip" />
@@ -143,16 +150,17 @@ const PvToSanJoseBus = () => {
                         />
                         <br />
 
-                        <h2>{content.arrivalHeading}</h2>
-                        {content.arrivalParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.arrivalHeading)}>{content.arrivalHeading}</h2>
+                        <ProseList items={content.arrivalParagraphs} />
                         <br />
 
-                        <h2>{content.flightHeading}</h2>
-                        {content.flightParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <BlogFigure locale={locale} photo={photos.sjo} />
+                        <h2 id={headingId(content.flightHeading)}>{content.flightHeading}</h2>
+                        <ProseList items={content.flightParagraphs} />
                         <br />
 
-                        <h2>{content.fasterHeading}</h2>
-                        {content.fasterParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.fasterHeading)}>{content.fasterHeading}</h2>
+                        <ProseList items={content.fasterParagraphs} />
                         <PartnerOffers locale={locale} blogSlug="puerto-viejo-to-san-jose-bus" offers={["transfer"]} transferFrom="puerto_viejo" transferTo="san_jose" />
                         <p>
                             <Link to={pathForKey('blogPrivateTransfers', locale)}><strong>{internalLinkLabel('blogPrivateTransfers', locale)}</strong></Link>
@@ -165,9 +173,10 @@ const PvToSanJoseBus = () => {
                         </p>
                         <br />
 
-                        <h2>{content.tipsHeading}</h2>
+                        <BlogFigure locale={locale} photo={photos.route32} />
+                        <h2 id={headingId(content.tipsHeading)}>{content.tipsHeading}</h2>
                         <ul>
-                            {content.tipsItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.tipsItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <br />
 
@@ -176,17 +185,17 @@ const PvToSanJoseBus = () => {
                         </div>
                         <br />
 
-                        <h2>{content.faqHeading}</h2>
+                        <h2 id={headingId(content.faqHeading)}>{content.faqHeading}</h2>
                         {content.faqItems.map(({ q, a }) => (
                             <React.Fragment key={q}>
                                 <h3 style={{ fontSize: '1.15rem', marginTop: '1.25rem' }}>{q}</h3>
-                                <p>{a}</p>
+                                <Prose text={a} />
                             </React.Fragment>
                         ))}
                         <br />
 
-                        <h2>{content.contactHeading}</h2>
-                        <p>{content.contactIntro}</p>
+                        <h2 id={headingId(content.contactHeading)}>{content.contactHeading}</h2>
+                        <Prose text={content.contactIntro} />
                         <p><strong>WhatsApp: <a href="https://wa.me/50672852592" target="_blank" rel="noopener noreferrer">+(506) 7285-2592</a></strong></p>
                     </div>
 

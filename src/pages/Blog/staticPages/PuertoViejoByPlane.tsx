@@ -19,6 +19,10 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey } from "../../../routes.config";
 import { internalLinkLabel } from "../../../i18n/content/internalLinks";
 import { puertoViejoByPlaneContent } from "../../../i18n/content/blog";
+import { Prose, ProseList } from "../Components/readability/Prose";
+import { BlogFigure, BlogSummary, BlogToc, headingId } from "../Components/readability/Readability";
+import { pickLocale } from "../../../i18n/content/blogReadability";
+import { photos, summary } from "../../../i18n/content/blogExtras/PuertoViejoByPlane";
 
 // The pre-merge English page pointed this at a placeholder id
 // ("1example-plane-image") that 404s. This is the real photo — the one the
@@ -88,10 +92,11 @@ const PuertoViejoByPlane = () => {
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000, }}>
-                        <p>{content.intro}</p>
-                        <br />
+                        <BlogSummary locale={locale} blogSlug="puertoviejobyplane" title={content.heading} facts={pickLocale(summary, locale)} />
+                        <Prose text={content.intro} />
+                        <BlogToc locale={locale} headings={[content.quickFactsHeading, content.airportHeading, ...content.bodyHeadings, content.compareHeading, content.faqHeading]} />
 
-                        <h2>{content.quickFactsHeading}</h2>
+                        <h2 id={headingId(content.quickFactsHeading)}>{content.quickFactsHeading}</h2>
                         <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
                                 <tbody>
@@ -106,8 +111,8 @@ const PuertoViejoByPlane = () => {
                         </div>
                         <br />
 
-                        <h2>{content.airportHeading}</h2>
-                        {content.airportParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.airportHeading)}>{content.airportHeading}</h2>
+                        <ProseList items={content.airportParagraphs} />
                         <p>
                             <Link to={pathForKey('blogBocas', locale)}><strong>{internalLinkLabel('blogBocas', locale)}</strong></Link>
                         </p>
@@ -122,8 +127,10 @@ const PuertoViejoByPlane = () => {
 
                         {content.bodyParagraphs.map((paragraph, i) => (
                             <React.Fragment key={i}>
-                                {content.bodyHeadings[i] && <h2>{content.bodyHeadings[i]}</h2>}
-                                <p>{paragraph}</p>
+                                {i === 1 && <BlogFigure locale={locale} photo={photos.sjo} />}
+                                {i === 3 && <BlogFigure locale={locale} photo={photos.limonAirport} />}
+                                {content.bodyHeadings[i] && <h2 id={headingId(content.bodyHeadings[i])}>{content.bodyHeadings[i]}</h2>}
+                                <Prose text={paragraph} />
                                 <br />
                             </React.Fragment>
                         ))}
@@ -136,8 +143,8 @@ const PuertoViejoByPlane = () => {
                         </p>
                         <br />
 
-                        <h2>{content.compareHeading}</h2>
-                        <p>{content.compareParagraph}</p>
+                        <h2 id={headingId(content.compareHeading)}>{content.compareHeading}</h2>
+                        <Prose text={content.compareParagraph} />
                         <p>
                             <Link to={pathForKey('blogBushours', locale)}><strong>{internalLinkLabel('blogBushours', locale)}</strong></Link>
                         </p>
@@ -152,18 +159,18 @@ const PuertoViejoByPlane = () => {
                         </div>
                         <br />
 
-                        <h2>{content.faqHeading}</h2>
+                        <h2 id={headingId(content.faqHeading)}>{content.faqHeading}</h2>
                         {content.faqItems.map(({ q, a }) => (
                             <React.Fragment key={q}>
                                 <h3 style={{ fontSize: '1.15rem', marginTop: '1.25rem' }}>{q}</h3>
-                                <p>{a}</p>
+                                <Prose text={a} />
                             </React.Fragment>
                         ))}
                         <br />
 
                         {content.closingParagraphs.map((paragraph, i) => (
                             <React.Fragment key={i}>
-                                <p>{paragraph}</p>
+                                <Prose text={paragraph} />
                                 <br />
                             </React.Fragment>
                         ))}

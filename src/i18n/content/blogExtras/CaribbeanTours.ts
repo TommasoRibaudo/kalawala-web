@@ -1,0 +1,126 @@
+import type { BlogPhoto, SummaryFact } from '../blogReadability';
+import type { Locale } from '../../locales';
+
+export const summary: Partial<Record<Locale, SummaryFact[]>> & { en: SummaryFact[] } = {
+  en: [
+    { label: 'Half-day tour', value: '$65 + IVA per person' },
+    { label: '3-in-1 (three activities in one day)', value: '$99 + IVA per person' },
+    { label: 'Full day with a rescue centre', value: '$129 + IVA per person' },
+    { label: 'Children', value: 'Welcome from age 5' },
+    { label: 'Calmest sea for snorkeling', value: 'September and October' },
+  ],
+  es: [
+    { label: 'Tour de medio día', value: '$65 + IVA por persona' },
+    { label: '3 en 1 (tres actividades en un día)', value: '$99 + IVA por persona' },
+    { label: 'Día completo con centro de rescate', value: '$129 + IVA por persona' },
+    { label: 'Niños', value: 'Desde los 5 años' },
+    { label: 'Mar más calmo para snorkel', value: 'Septiembre y octubre' },
+  ],
+  de: [
+    { label: 'Halbtagestour', value: '$65 + IVA pro Person' },
+    { label: '3-in-1 (drei Aktivitäten an einem Tag)', value: '$99 + IVA pro Person' },
+    { label: 'Tagestour mit Auffangstation', value: '$129 + IVA pro Person' },
+    { label: 'Kinder', value: 'Willkommen ab 5 Jahren' },
+    { label: 'Ruhigstes Meer zum Schnorcheln', value: 'September und Oktober' },
+  ],
+  fr: [
+    { label: 'Excursion d’une demi-journée', value: '$65 + IVA par personne' },
+    { label: '3 en 1 (trois activités dans la journée)', value: '$99 + IVA par personne' },
+    { label: 'Journée avec un centre de sauvetage', value: '$129 + IVA par personne' },
+    { label: 'Enfants', value: 'Bienvenus dès 5 ans' },
+    { label: 'Mer la plus calme pour le snorkeling', value: 'Septembre et octobre' },
+  ],
+  it: [
+    { label: 'Tour di mezza giornata', value: '$65 + IVA a persona' },
+    { label: '3 in 1 (tre attività in un giorno)', value: '$99 + IVA a persona' },
+    { label: 'Giornata intera con un centro di recupero', value: '$129 + IVA a persona' },
+    { label: 'Bambini', value: 'Benvenuti dai 5 anni' },
+    { label: 'Mare più calmo per lo snorkeling', value: 'Settembre e ottobre' },
+  ],
+  pt: [
+    { label: 'Passeio de meio dia', value: '$65 + IVA por pessoa' },
+    { label: '3 em 1 (três atividades em um dia)', value: '$99 + IVA por pessoa' },
+    { label: 'Dia inteiro com centro de resgate', value: '$129 + IVA por pessoa' },
+    { label: 'Crianças', value: 'Bem-vindas a partir dos 5 anos' },
+    { label: 'Mar mais calmo para snorkel', value: 'Setembro e outubro' },
+  ],
+  he: [
+    { label: 'סיור חצי יום', value: '$65 + IVA לאדם' },
+    { label: '3 ב-1 (שלוש פעילויות ביום אחד)', value: '$99 + IVA לאדם' },
+    { label: 'יום מלא עם מרכז הצלה', value: '$129 + IVA לאדם' },
+    { label: 'ילדים', value: 'מוזמנים מגיל 5' },
+    { label: 'הים הכי שקט לשנורקלינג', value: 'ספטמבר ואוקטובר' },
+  ],
+  hi: [
+    { label: 'आधे दिन का टूर', value: '$65 + IVA प्रति व्यक्ति' },
+    { label: '3-इन-1 (एक दिन में तीन गतिविधियाँ)', value: '$99 + IVA प्रति व्यक्ति' },
+    { label: 'रेस्क्यू सेंटर के साथ पूरे दिन का टूर', value: '$129 + IVA प्रति व्यक्ति' },
+    { label: 'बच्चे', value: '5 साल और उससे बड़े बच्चे आ सकते हैं' },
+    { label: 'स्नॉर्कलिंग के लिए सबसे शांत समुद्र', value: 'सितंबर और अक्टूबर' },
+  ],
+  nl: [
+    { label: 'Halvedagtour', value: '$65 + IVA per persoon' },
+    { label: '3-in-1 (drie activiteiten op één dag)', value: '$99 + IVA per persoon' },
+    { label: 'Hele dag met een opvangcentrum', value: '$129 + IVA per persoon' },
+    { label: 'Kinderen', value: 'Welkom vanaf 5 jaar' },
+    { label: 'Rustigste zee om te snorkelen', value: 'September en oktober' },
+  ],
+};
+
+/** Keyed by the index of the section the photo sits above. */
+export const photos: Record<number, BlogPhoto> = {
+  1: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Cahuita_%286216305626%29.jpg/960px-Cahuita_%286216305626%29.jpg',
+    width: 960,
+    height: 660,
+    credit: 'Bernal Saborio from Costa Rica, CC BY-SA 2.0, via Wikimedia Commons',
+    creditHref: 'https://commons.wikimedia.org/wiki/File:Cahuita_(6216305626).jpg',
+    alt: {
+      en: 'Cahuita Point from the air: forest down to the beach and the coral reef in the shallow water around it',
+      es: 'La punta de Cahuita desde el aire: bosque hasta la playa y el arrecife de coral en el agua baja alrededor',
+      de: 'Die Landspitze von Cahuita aus der Luft: Wald bis an den Strand und das Korallenriff im flachen Wasser rundherum',
+      fr: 'La pointe de Cahuita vue du ciel : la forêt jusqu’à la plage et le récif de corail dans l’eau peu profonde autour',
+      it: 'La punta di Cahuita dall’alto: la foresta fino alla spiaggia e la barriera corallina nell’acqua bassa tutto intorno',
+      pt: 'A ponta de Cahuita vista do alto: floresta até a praia e o recife de coral na água rasa ao redor',
+      he: 'הכף של Cahuita מהאוויר: יער שיורד עד החוף ושונית האלמוגים במים הרדודים סביבו',
+      hi: 'ऊपर से Cahuita का सिरा: समुद्र तट तक फैला जंगल और आसपास के उथले पानी में कोरल रीफ',
+      nl: 'De landtong van Cahuita vanuit de lucht: bos tot aan het strand en het koraalrif in het ondiepe water eromheen',
+    },
+  },
+  2: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Two-toed_sloth_at_JRC%2C_Costa_Rica_01.jpg/960px-Two-toed_sloth_at_JRC%2C_Costa_Rica_01.jpg',
+    width: 960,
+    height: 720,
+    credit: 'Wawewo, CC BY-SA 4.0, via Wikimedia Commons',
+    creditHref: 'https://commons.wikimedia.org/wiki/File:Two-toed_sloth_at_JRC,_Costa_Rica_01.jpg',
+    alt: {
+      en: 'A two-toed sloth eating leaves at the Jaguar Rescue Center',
+      es: 'Un perezoso de dos dedos comiendo hojas en el Jaguar Rescue Center',
+      de: 'Ein Zweifingerfaultier frisst Blätter im Jaguar Rescue Center',
+      fr: 'Un paresseux à deux doigts qui mange des feuilles au Jaguar Rescue Center',
+      it: 'Un bradipo didattilo che mangia foglie al Jaguar Rescue Center',
+      pt: 'Uma preguiça-real comendo folhas no Jaguar Rescue Center',
+      he: 'עצלן דו-אצבעי אוכל עלים ב-Jaguar Rescue Center',
+      hi: 'Jaguar Rescue Center में पत्तियाँ खाता हुआ दो उँगलियों वाला स्लॉथ',
+      nl: 'Een tweevingerige luiaard die bladeren eet in het Jaguar Rescue Center',
+    },
+  },
+  3: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/A_walking_bridge_in_the_Cahuita_natural_reserve.jpg/960px-A_walking_bridge_in_the_Cahuita_natural_reserve.jpg',
+    width: 960,
+    height: 638,
+    credit: 'Armando Maynez from Lausanne, Switzerland, CC BY 2.0, via Wikimedia Commons',
+    creditHref: 'https://commons.wikimedia.org/wiki/File:A_walking_bridge_in_the_Cahuita_natural_reserve.jpg',
+    alt: {
+      en: 'A wooden boardwalk through the forest on the trail in Cahuita National Park',
+      es: 'Una pasarela de madera entre el bosque en el sendero del Parque Nacional Cahuita',
+      de: 'Ein Holzsteg durch den Wald auf dem Pfad im Nationalpark Cahuita',
+      fr: 'Une passerelle en bois à travers la forêt sur le sentier du parc national de Cahuita',
+      it: 'Una passerella di legno nella foresta sul sentiero del Parco Nazionale Cahuita',
+      pt: 'Uma passarela de madeira pela floresta na trilha do Parque Nacional Cahuita',
+      he: 'שביל עץ מוגבה בתוך היער במסלול של הפארק הלאומי Cahuita',
+      hi: 'Cahuita नेशनल पार्क की पगडंडी पर जंगल के बीच से गुज़रता लकड़ी का रास्ता',
+      nl: 'Een houten vlonderpad door het bos op het wandelpad in Nationaal Park Cahuita',
+    },
+  },
+};

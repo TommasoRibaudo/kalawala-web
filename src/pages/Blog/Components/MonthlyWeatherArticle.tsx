@@ -10,6 +10,7 @@ import RainyCaribbean from "./RainyCaribbean";
 import BookingSearchWidget from "../../../components/BookingSearchWidget/BookingSearchWidget.component";
 import StayRecommendation from "../../../components/StayRecommendation/StayRecommendation.component";
 import BlogBookingPrompt from "../../../components/BlogBookingPrompt/BlogBookingPrompt.component";
+import PartnerOffers from "../../../components/PartnerOffers/PartnerOffers.component";
 import WhyStayWithUs from "../../../components/WhyStayWithUs/WhyStayWithUs.component";
 import { generalPuertoViejoRecommendations } from "../../../utils/constants";
 import { useLocale, useMessages } from "../../../i18n";
@@ -18,6 +19,12 @@ import { canonicalUrl, hreflangLinks } from "../../../i18n/seo";
 import { pathForKey, RouteKey } from "../../../routes.config";
 import { monthlyWeatherContent, resolveMonthlyWeatherYear, MonthKey } from "../../../i18n/content/blog";
 import { internalLinkLabel, RAINY_DAY_LINK_TARGET } from "../../../i18n/content/internalLinks";
+import { leadIn } from "./leadIn";
+import { Prose, ProseList } from "./readability/Prose";
+import { BlogSummary, BlogToc, TipBox, headingId } from "./readability/Readability";
+
+/** Months the site describes as low rain with an often calm sea (weather hub table). */
+const DRY_MONTHS: readonly MonthKey[] = ['february', 'march', 'april', 'september', 'october'];
 
 interface IMonthlyWeatherArticle {
     /** Which month's content to render. */
@@ -49,9 +56,7 @@ const MonthlyWeatherArticle: FC<IMonthlyWeatherArticle> = ({ month, routeKey, sl
         window.scrollTo(0, 0);
     }, []);
 
-    const cell: React.CSSProperties = { border: '1px solid #ddd', padding: '10px 12px', verticalAlign: 'top' };
-
-    return (
+        return (
         <div className={`listingContainer`}>
             <Helmet>
                 <meta charSet="utf-8" />
@@ -97,31 +102,20 @@ const MonthlyWeatherArticle: FC<IMonthlyWeatherArticle> = ({ month, routeKey, sl
                     </div>
 
                     <div className="description" style={{ maxWidth: 1000 }}>
-                        <p style={{ background: '#f7f6f3', border: '1px solid #e6e2d8', padding: '10px 14px', fontStyle: 'italic', borderRadius: '6px', color: '#5a5348' }}>
-                            {m.blog.weatherVariabilityNote}
-                        </p>
-                        <br />
+                        {/* The month at a glance: the snapshot rows as the summary box. */}
+                        <BlogSummary locale={locale} blogSlug={slug} title={heading} facts={content.snapshot} />
+                        <TipBox locale={locale}>{m.blog.weatherVariabilityNote}</TipBox>
 
-                        {/* Snapshot table */}
-                        <h2>{content.snapshotHeading}</h2>
-                        <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
-                            <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
-                                <tbody>
-                                    {content.snapshot.map((r, i) => (
-                                        <tr key={r.label} style={i % 2 === 1 ? { backgroundColor: '#f9f9f9' } : undefined}>
-                                            <td style={{ ...cell, width: '35%' }}><strong>{r.label}</strong></td>
-                                            <td style={cell}>{r.value}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                        <br />
+                        <BlogToc
+                            locale={locale}
+                            headings={[content.whatItsLikeHeading, content.rainHeading, content.crowdsHeading, content.verdictHeading, content.takeawaysHeading]}
+                        />
 
                         <BlogBookingPrompt locale={locale} topic="weather" month={month} />
 
-                        <h2>{content.whatItsLikeHeading}</h2>
-                        {content.whatItsLikeParagraphs.map((p, i) => <p key={i}>{p}</p>)}
+                        <h2 id={headingId(content.whatItsLikeHeading)}>{content.whatItsLikeHeading}</h2>
+                        <ProseList items={content.whatItsLikeParagraphs} />
+                        <PartnerOffers locale={locale} blogSlug={slug} offers={["activity"]} weather={DRY_MONTHS.includes(month) ? 'dry' : 'rainy'} />
                         <br />
 
                         {/* Stay Recommendation Component - positioned in middle of article */}
@@ -131,11 +125,11 @@ const MonthlyWeatherArticle: FC<IMonthlyWeatherArticle> = ({ month, routeKey, sl
                         />
                         <br />
 
-                        <h2>{content.rainHeading}</h2>
-                        <p>{content.rainParagraph}</p>
+                        <h2 id={headingId(content.rainHeading)}>{content.rainHeading}</h2>
+                        <Prose text={content.rainParagraph} />
                         <p>{content.rainyDayIntro}</p>
                         <ul>
-                            {content.rainyDayItems.map((item, i) => <li key={i}>{item}</li>)}
+                            {content.rainyDayItems.map((item, i) => <li key={i}>{leadIn(item)}</li>)}
                         </ul>
                         <p>
                             <Link to={pathForKey(rainyDayLinkTarget, locale)}><strong>{internalLinkLabel(rainyDayLinkTarget, locale)}</strong></Link>
@@ -144,8 +138,8 @@ const MonthlyWeatherArticle: FC<IMonthlyWeatherArticle> = ({ month, routeKey, sl
 
                         <RainyCaribbean locale={locale} />
 
-                        <h2>{content.crowdsHeading}</h2>
-                        <p>{content.crowdsParagraph}</p>
+                        <h2 id={headingId(content.crowdsHeading)}>{content.crowdsHeading}</h2>
+                        <Prose text={content.crowdsParagraph} />
                         <br />
 
                         {/* Why Stay With Us Component - after main content, before OtherBlogs */}
@@ -154,12 +148,12 @@ const MonthlyWeatherArticle: FC<IMonthlyWeatherArticle> = ({ month, routeKey, sl
                         </div>
                         <br />
 
-                        <h2>{content.verdictHeading}</h2>
-                        <p>{content.verdictParagraph}</p>
+                        <h2 id={headingId(content.verdictHeading)}>{content.verdictHeading}</h2>
+                        <Prose text={content.verdictParagraph} />
                         <br />
 
-                        <h2>{content.takeawaysHeading}</h2>
-                        <p>{content.takeawaysParagraph}</p>
+                        <h2 id={headingId(content.takeawaysHeading)}>{content.takeawaysHeading}</h2>
+                        <Prose text={content.takeawaysParagraph} />
                         <br />
 
                         <p>

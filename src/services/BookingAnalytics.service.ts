@@ -242,13 +242,15 @@ export type WhatsappClickLocation =
   | 'call_to_action'
   | 'booking_checkout_paypal'
   | 'booking_checkout_deposit'
+  | 'booking_hold_limit'
   | 'portal_detail_cancellation_blocked'
   | 'portal_detail_contacts'
   | 'blog_transfer'
   | 'blog_transfer_float'
   | 'blog_rental'
   | 'blog_tour'
-  | 'blog_tour_float';
+  | 'blog_tour_float'
+  | 'blog_summary';
 
 /**
  * The Exploradores Outdoors day trips and transfers the tour guides offer,
@@ -293,7 +295,7 @@ export interface ContactWhatsappClickedProps {
   /** On the blog transfer locations: the guide the click came from. */
   blog_slug?: string;
   /** On a tour guide's offer or float: the day trip or transfer option asked about. */
-  tour_option?: TourOption;
+  tour_option?: TourOption | 'help_me_choose';
 }
 
 // ---------------------------------------------------------------------------

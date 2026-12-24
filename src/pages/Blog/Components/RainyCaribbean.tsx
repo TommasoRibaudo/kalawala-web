@@ -1,4 +1,5 @@
 import React, { FC } from "react";
+import { Prose, ProseList } from "./readability/Prose";
 import type { Locale } from "../../../i18n/locales";
 import { rainyCaribbeanContent } from "../../../i18n/content/blog";
 
@@ -14,10 +15,10 @@ const RainyCaribbean: FC<IRainyCaribbean> = ({ locale, showForecastApp = true })
     return (
         <>
             <h2>{content.heading}</h2>
-            {content.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+            <ProseList items={content.paragraphs} />
             <h3>{content.forecastHeading}</h3>
             {showForecastApp && <p>{content.appParagraph}</p>}
-            <p>{content.patternParagraph}</p>
+            <Prose text={content.patternParagraph} />
             <br />
         </>
     );

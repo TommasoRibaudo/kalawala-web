@@ -78,9 +78,10 @@ test.describe('Manual deposit full flow (real API, mock Smoobu + S3Mock)', () =>
     await expect(firstCard).toBeVisible();
 
     // ── 2. Deposit checkout form ──────────────────────────────────────────────
-    await firstCard.getByRole('button', { name: 'Bank transfer / SINPE' }).click();
+    await firstCard.getByRole('button', { name: 'Book', exact: true }).click();
 
     const panel = page.locator('.booking-wizard-slide--active');
+    await panel.locator('#checkoutMethod-manual_deposit').check();
     await panel.locator('#depositHoldFirstName').fill(GUEST.firstName);
     await panel.locator('#depositHoldLastName').fill(GUEST.lastName);
     await panel.locator('#depositHoldEmail').fill(GUEST.email);

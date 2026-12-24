@@ -414,6 +414,10 @@
 // in Booking.page.tsx) — a lighter weight than the error text itself since
 // it's instructional, not the error, but still legible against the alert's
 // own background rather than a low-contrast muted gray.
+.booking-wizard-alert__whatsapp {
+  margin: 0.75rem 0 0;
+}
+
 .booking-wizard-alert__help {
   margin: 8px 0 0;
   font-size: 0.9rem;

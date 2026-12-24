@@ -15,6 +15,12 @@ on:
   # after rotating an FTP or Smoobu secret.
   workflow_dispatch:
 
+# The workflow token only needs to read the repository. Without this block it
+# gets the repository default, which can be read/write: a compromised action or
+# dependency running in any job could then push to the repo.
+permissions:
+  contents: read
+
 jobs:
   secret-scan:
     name: Secret Scan
@@ -25,7 +31,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Gitleaks
-        uses: gitleaks/gitleaks-action@v2
+        # Third-party action, pinned to the commit behind v2 rather than the
+        # tag: a tag can be moved to different code, a commit cannot.
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -202,15 +210,8 @@ jobs:
           REACT_APP_BOOKING_API_BASE_URL: ${{ vars.REACT_APP_BOOKING_API_BASE_URL || 'https://ell3fvgw54.execute-api.us-east-2.amazonaws.com/prod' }}
       - name: Generate PHP config from secrets
         run: |
-          cat > build/smoobu-config.php << 'PHPEOF'
-          <?php
-          define('WEBHOOK_SECRET', getenv('SMOOBU_WEBHOOK_SECRET'));
-          define('POSTHOG_API_KEY', getenv('POSTHOG_API_KEY'));
-          define('POSTHOG_HOST',    'https://us.i.posthog.com');
-          PHPEOF
-          # Inject actual secret values
-          sed -i "s|getenv('SMOOBU_WEBHOOK_SECRET')|'$SMOOBU_WEBHOOK_SECRET'|g" build/smoobu-config.php
-          sed -i "s|getenv('POSTHOG_API_KEY')|'$POSTHOG_API_KEY'|g" build/smoobu-config.php
+          # See the script for why this is no longer done with sed.
+          node scripts/generate-smoobu-config.js
         env:
           SMOOBU_WEBHOOK_SECRET: ${{ secrets.SMOOBU_WEBHOOK_SECRET }}
           POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
@@ -233,7 +234,7 @@ jobs:
       - name: Upload to cPanel
         id: upload
         continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        uses: SamKirkland/FTP-Deploy-Action@8a24039354ee91000cb948cb4a1dbdf1a1b94a3c # v4.3.4 (pinned: this action is handed the FTP password)
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
@@ -262,7 +263,7 @@ jobs:
       # genuinely broken and the job should go red.
       - name: Upload to cPanel (retry)
         if: steps.upload.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        uses: SamKirkland/FTP-Deploy-Action@8a24039354ee91000cb948cb4a1dbdf1a1b94a3c # v4.3.4 (pinned: this action is handed the FTP password)
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}

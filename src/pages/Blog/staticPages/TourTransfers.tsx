@@ -1,5 +1,6 @@
 import React from "react";
 import TourGuidePage from "../Components/TourGuidePage";
+import { photos, summary } from "../../../i18n/content/blogExtras/TourTransfers";
 import { tourTransfersContent } from "../../../i18n/content/blog";
 
 /**
@@ -14,6 +15,8 @@ const TourTransfers = () => (
         content={tourTransfersContent}
         offers={['shuttle', 'private_transfer']}
         guides={['blogPrivateTransfers', 'blogPvToSanJoseBus', 'blogPacuareRafting']}
+        summary={summary}
+        photos={photos}
         hero={{
             src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/A_Tortuguero_canal_-_Flickr_-_S._Rae.jpg/960px-A_Tortuguero_canal_-_Flickr_-_S._Rae.jpg",
             width: 960,

@@ -1,5 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import PartnerOffers from '../PartnerOffers.component';
+import { ACTIVITY_OFFER_COPY } from '../../../i18n/content/activityOffer';
+import { tourOffersCopy } from '../../../i18n/content/tourOffers';
+import { RELEASED_LOCALES } from '../../../i18n/locales';
 import { trackContactWhatsappClicked } from '../../../services/BookingAnalytics.service';
 
 jest.mock('../../../services/BookingAnalytics.service', () => ({
@@ -89,5 +92,28 @@ describe('PartnerOffers', () => {
       blog_slug: 'transfers-from-puerto-viejo-arenal-tortuguero',
       tour_option: 'private_transfer',
     });
+  });
+
+  test('the activity offer follows the weather, asks for a tour and shows no floating icon', () => {
+    const { rerender } = render(<PartnerOffers locale="en" blogSlug="weather-puerto-viejo-september" offers={['activity']} weather="dry" />);
+    expect(screen.getByRole('link')).toHaveTextContent('Kayak or snorkel when the sea is calm');
+    rerender(<PartnerOffers locale="en" blogSlug="weather-puerto-viejo-december" offers={['activity']} weather="rainy" />);
+    const links = screen.getAllByRole('link');
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveTextContent('A chocolate tour or a rescue centre on a wet day');
+    fireEvent.click(links[0]);
+    expect(trackContactWhatsappClicked).toHaveBeenCalledWith({
+      location: 'blog_tour',
+      language: 'en',
+      blog_slug: 'weather-puerto-viejo-december',
+      tour_option: 'help_me_choose',
+    });
+  });
+
+  test.each(RELEASED_LOCALES)('the activity offer in %s has its own copy and opens like a tour request', (locale) => {
+    expect(ACTIVITY_OFFER_COPY[locale]).toBeDefined();
+    render(<PartnerOffers locale={locale} blogSlug="weather-puerto-viejo" offers={['activity']} />);
+    const opener = (text: string) => text.split('\n')[0];
+    expect(opener(prefillOf(screen.getByRole('link')))).toBe(opener(tourOffersCopy(locale).options.pacuare.prefill));
   });
 });

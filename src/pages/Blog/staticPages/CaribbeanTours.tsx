@@ -1,5 +1,6 @@
 import React from "react";
 import TourGuidePage from "../Components/TourGuidePage";
+import { photos, summary } from "../../../i18n/content/blogExtras/CaribbeanTours";
 import { caribbeanToursContent } from "../../../i18n/content/blog";
 
 /**
@@ -12,6 +13,8 @@ const CaribbeanTours = () => (
         content={caribbeanToursContent}
         offers={['caribbean_half_day', 'caribbean_3in1', 'caribbean_full_day']}
         guides={['blogPacuareRafting', 'blogRaftingCompare', 'blogTourTransfers']}
+        summary={summary}
+        photos={photos}
         hero={{
             src: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Playa_de_Punta_Uva%2C_Costa_Rica.jpg/960px-Playa_de_Punta_Uva%2C_Costa_Rica.jpg",
             width: 960,

@@ -13,7 +13,8 @@ import visaLogo from '../assets/images/payments/visa.svg';
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import FixedNavigation from '../components/FixedNavigation/FixedNavigation.component';
 import { bookingLanguage, useLocale } from '../i18n';
-import { persistPortalSession, savePortalCredentials, readPortalCredentials, removePortalCredentials, markNoPortalAccess, hasNoPortalAccess } from '../services/PortalSession.service';
+import { readStashedDepositToken } from '../utils/depositLinkToken';
+import { persistPortalSession, markNoPortalAccess, hasNoPortalAccess } from '../services/PortalSession.service';
 import { PHONE_PLACEHOLDER, initialPhoneValue } from '../utils/phonePrefix';
 import {
   BookingApiError,
@@ -368,7 +369,7 @@ function stepIndex(step: WizardStep): number {
  * and retry, then contact us — since by the time a guest sees any of these
  * they're already stuck, whatever the underlying cause.
  */
-const WizardAlert = ({ message, strings, className, variant = 'danger' }: { message: string | null | undefined; strings: BookingStrings; className?: string; variant?: 'danger' | 'warning' }) => {
+const WizardAlert = ({ message, strings, className, variant = 'danger', language = 'en' }: { message: string | null | undefined; strings: BookingStrings; className?: string; variant?: 'danger' | 'warning'; language?: BookingLanguage }) => {
   const ref = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
@@ -383,9 +384,18 @@ const WizardAlert = ({ message, strings, className, variant = 'danger' }: { mess
 
   if (!message) return null;
 
+  // The booking limits (too many unpaid holds) can only be resolved by talking
+  // to staff, so those messages carry a WhatsApp button, not just the link below.
+  const needsStaff = [strings.cardBookingsPaused, strings.depositBookingsPaused, strings.tooManyPendingCardBookings, strings.tooManyPendingDepositBookings].includes(message);
+
   return (
     <Alert ref={ref} tabIndex={-1} className={className} variant={variant} role="alert">
       <span>{message}</span>
+      {needsStaff && (
+        <p className="booking-wizard-alert__whatsapp">
+          <a className="btn btn-success" href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer" onClick={() => trackContactWhatsappClicked({ location: 'booking_hold_limit', language })}>{strings.messageUsOnWhatsapp}</a>
+        </p>
+      )}
       <p className="booking-wizard-alert__help">
         {/* "Try again" would contradict "do not pay again". */}
         {message !== strings.cardNotVerified && <>{strings.errorRecoveryHelp}{' '}</>}
@@ -468,7 +478,7 @@ const BookingPage = () => {
   if (resumeFromUrlRef.current === undefined) {
     const paramBookingSessionId = searchParams.get('bookingSessionId');
     resumeFromUrlRef.current = (!resumedDeposit && !isPayPalReturnRoute && !isConfirmationRoute && paramBookingSessionId)
-      ? { bookingSessionId: paramBookingSessionId, depositAccessToken: searchParams.get('depositAccessToken') ?? undefined }
+      ? { bookingSessionId: paramBookingSessionId, depositAccessToken: searchParams.get('depositAccessToken') ?? readStashedDepositToken(paramBookingSessionId) }
       : null;
   }
   const [isResumingHold, setIsResumingHold] = React.useState(() => resumeFromUrlRef.current !== null);
@@ -1271,7 +1281,7 @@ const BookingPage = () => {
     try {
       const response = await createPayPalOrder({ bookingSessionId: holdResponse.booking.bookingSessionId, language, ...(captchaTokenOverride ? { captchaToken: captchaTokenOverride } : {}) });
       const paypalOrder = response.paypal;
-      if (!paypalOrder?.approvalUrl) { setPayPalOrderError(strings.paymentNotReady); return; }
+      if (!paypalOrder?.approvalUrl || !isTrustedPaymentUrl(paypalOrder.approvalUrl)) { setPayPalOrderError(strings.paymentNotReady); return; }
       persistPayPalCheckoutState({ bookingSessionId: holdResponse.booking.bookingSessionId, paypalOrderId: paypalOrder.orderId, reservationPublicId: holdResponse.booking.reservationPublicId, propertyId: checkoutProperty?.propertyId, language });
       // Fire before the redirect, not after — window.location.assign() tears
       // down the page and anything queued behind it is lost. PostHog sends
@@ -1292,9 +1302,10 @@ const BookingPage = () => {
   };
 
   const handleManageBooking = async (reservationPublicId: string) => {
-    // Try the durable credential cache first, then fall back to the session-only auto-login.
-    const cached = readPortalCredentials(reservationPublicId);
-    const storedPassword = cached?.password ?? readPortalAutoLogin();
+    // The password typed at checkout, kept for this tab only (see the portal
+    // auto-login helpers). Any other visit goes to the login form, which the
+    // browser's password manager fills.
+    const storedPassword = readPortalAutoLogin();
     const base = pathForKey('portal', language);
     const detailPath = (id: string) => pathForKey('portalDetail', language).replace(':reservationPublicId', encodeURIComponent(id));
     if (!storedPassword) { navigate(`${base}?reservationId=${encodeURIComponent(reservationPublicId)}`); return; }
@@ -1303,7 +1314,7 @@ const BookingPage = () => {
       persistPortalSession(response.token, response.reservationPublicId);
       clearPortalAutoLogin();
       navigate(detailPath(response.reservationPublicId));
-    } catch { removePortalCredentials(reservationPublicId); clearPortalAutoLogin(); navigate(`${base}?reservationId=${encodeURIComponent(reservationPublicId)}`); }
+    } catch { clearPortalAutoLogin(); navigate(`${base}?reservationId=${encodeURIComponent(reservationPublicId)}`); }
   };
 
   // PayPal return — transient processing state
@@ -1353,7 +1364,7 @@ const BookingPage = () => {
                         one live copy of this alert on screen at a time, so
                         its scroll/focus effect doesn't fight a hidden twin
                         for focus. */}
-                    {wizardStep === 'search' && <WizardAlert message={error} strings={strings} className="booking-search-alert" />}
+                    {wizardStep === 'search' && <WizardAlert message={error} strings={strings} language={language} className="booking-search-alert" />}
                   </>
                 )}
               </Col></Row>
@@ -1362,8 +1373,8 @@ const BookingPage = () => {
             <div className={`booking-wizard-slide${wizardStep === 'results' ? ' booking-wizard-slide--active' : stepIndex(wizardStep) > stepIndex('results') ? ' booking-wizard-slide--left' : ' booking-wizard-slide--right'}`} aria-hidden={wizardStep !== 'results'}>
               <Row className="justify-content-center"><Col lg={10} xl={9}>
                 <SearchForm arrivalDate={arrivalDate} departureDate={departureDate} guests={guests} today={today} minDepartureDate={minDepartureDate} fieldErrors={fieldErrors} isSubmitting={isSubmitting} searchCaptchaRequired={searchCaptchaRequired} strings={strings} compact={true} onArrivalChange={handleArrivalChange} onDepartureChange={(v) => { setDepartureDate(v); setSearchCaptchaRequired(false); updateBookingQuery({ departureDate: v }); }} onGuestInputChange={handleGuestInputChange} onGuestStepChange={handleGuestStepChange} onSubmit={handleSubmit} onBack={handleBackToSearch} />
-                {wizardStep === 'results' && <WizardAlert message={error} strings={strings} className="booking-search-alert" />}
-                {wizardStep === 'results' && <WizardAlert message={depositError} strings={strings} className="booking-search-alert" />}
+                {wizardStep === 'results' && <WizardAlert message={error} strings={strings} language={language} className="booking-search-alert" />}
+                {wizardStep === 'results' && <WizardAlert message={depositError} strings={strings} language={language} className="booking-search-alert" />}
                 <div ref={resultsAnchorRef} className="booking-results-anchor" />
                 {result && <BookingSearchResults result={result} strings={strings} language={language} nonRefundable={nonRefundable} onNonRefundableChange={handleNonRefundableChange} withPet={withPet} onWithPetChange={handleWithPetChange} poolOnly={poolOnly} fencedParkingOnly={fencedParkingOnly} locationFilter={locationFilter} sortOption={sortOption} onPoolChange={handlePoolChange} onFencedParkingChange={handleFencedParkingChange} onLocationChange={handleLocationChange} onSortChange={handleSortChange} onClearFilters={handleClearFilters} onBook={handleBook} offersCard={cardProviders.includes('tilopay')} selectedPropertyId={checkoutProperty?.propertyId ?? null} featuredSlug={featuredSlug} onSelectNearbyStay={handleSelectNearbyStay} />}
               </Col></Row>
@@ -1998,13 +2009,13 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
         {withPet && <div><span>{strings.petSummaryLabel}</span><strong><FontAwesomeIcon icon={faPaw} /> {strings.petSummaryValue}</strong></div>}
       </div>
       <PriceEstimateNote strings={strings} language={language} chargedInDollars={activeMethod !== 'manual_deposit'} />
-      <WizardAlert message={holdError} strings={strings} className="booking-search-alert" />
+      <WizardAlert message={holdError} strings={strings} language={language} className="booking-search-alert" />
       {holdResponse ? (
         <div className="booking-checkout-panel__hold" aria-live="polite">
           <h3>{strings.holdActiveTitle}</h3><p>{isCard ? strings.cardHoldActiveBody : strings.holdActiveBody}</p>
           <div className="booking-checkout-panel__timer"><span>{strings.holdExpiring}</span><HoldCountdown expiresAt={holdResponse.booking.hold.expiresAt} /><small>{strings.holdExpiresAt(formatDateTime(holdResponse.booking.hold.expiresAt, language))}</small></div>
           <p className="booking-checkout-panel__reservation">{strings.reservationId}: <strong>{holdResponse.booking.reservationPublicId}</strong></p>
-          <WizardAlert message={paypalOrderError} strings={strings} className="booking-checkout-panel__notice" />
+          <WizardAlert message={paypalOrderError} strings={strings} language={language} className="booking-checkout-panel__notice" />
           <div className="booking-checkout-panel__actions"><Button className="booking-search-submit" type="button" disabled={busy} onClick={() => onCreatePayPalOrder()}>{isCreatingPayPalOrder ? <><Spinner animation="border" size="sm" /> {isCard ? strings.creatingCardPayment : strings.creatingPayPalOrder}</> : strings.continueToPayment}</Button></div>
           <ChangeMethodButton strings={strings} isReleasing={isReleasingHold} disabled={busy} onClick={onChangeMethod} />
         </div>
@@ -2090,7 +2101,7 @@ const PayPalReturnPanel = ({ strings, language, isProcessing, error, result, isC
     <section className="booking-return-panel" aria-labelledby="booking-return-title" aria-live="polite">
       <p className="booking-results-kicker">{isCard ? strings.cardTitle : strings.paypalTitle}</p><h1 id="booking-return-title">{isCard ? strings.cardReturnTitle : strings.paypalReturnTitle}</h1>
       {isProcessing && <div className="booking-return-panel__status"><Spinner animation="border" role="status" /><div><h2>{isCard ? strings.cardReturnProcessing : strings.paypalReturnProcessing}</h2><p>{isCard ? strings.cardReturnProcessingBody : strings.paypalReturnProcessingBody}</p></div></div>}
-      {!isProcessing && <WizardAlert message={error} strings={strings} className="booking-return-panel__notice" />}
+      {!isProcessing && <WizardAlert message={error} strings={strings} language={language} className="booking-return-panel__notice" />}
       {!isProcessing && error && onRetry && beforeRetry}
       {!isProcessing && error && onRetry && <div className="booking-checkout-panel__actions"><Button className="booking-search-submit" type="button" disabled={isRetrying} onClick={onRetry}>{isRetrying ? <><Spinner animation="border" size="sm" /> {strings.creatingCardPayment}</> : strings.tryCardAgain}</Button></div>}
       {!isProcessing && result && <div className="booking-return-panel__confirmed"><h2>{strings.confirmationTitle}</h2><p>{strings.paypalReturnSuccessBody}</p><dl><div><dt>{strings.reservationId}</dt><dd>{result.booking.reservationPublicId}</dd></div>{propertyName && <div><dt>{strings.depositContextTitle}</dt><dd>{propertyName}</dd></div>}<div><dt>{strings.status}</dt><dd>{formatPaymentStatus(result.payment.status, strings)}</dd></div><div><dt>{strings.depositDates(formatDate(result.booking.arrivalDate, language), formatDate(result.booking.departureDate, language))}</dt><dd>{strings.depositGuests(result.booking.guests)}</dd></div></dl></div>}
@@ -2158,7 +2169,7 @@ const DepositCheckoutPanel = ({ result, property, strings, language, withPet, no
 
       <PriceEstimateNote strings={strings} language={language} chargedInDollars={false} />
 
-      <WizardAlert message={holdError} strings={strings} className="booking-search-alert" />
+      <WizardAlert message={holdError} strings={strings} language={language} className="booking-search-alert" />
 
       {holdResponse && holdResponse.booking.status !== 'hold_active' ? (
         <div className="booking-deposit-checkout__resolved" aria-live="polite">
@@ -2221,7 +2232,7 @@ const DepositCheckoutPanel = ({ result, property, strings, language, withPet, no
                   }}
                 />
                 {receiptState.status === 'uploading' && <p className="booking-deposit-checkout__uploading"><Spinner animation="border" size="sm" /> {strings.depositUploading}</p>}
-                {receiptState.status === 'error' && <WizardAlert message={receiptState.message} strings={strings} />}
+                {receiptState.status === 'error' && <WizardAlert message={receiptState.message} strings={strings} language={language} />}
               </>
             )}
             <p className="booking-deposit-checkout__staff-note">{strings.depositStaffWillConfirm}</p>
@@ -2503,7 +2514,7 @@ function getHoldFieldErrors(error: unknown, strings: BookingStrings): Record<str
   return Object.keys(mapped).length > 0 ? mapped : null;
 }
 
-function getHoldErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'property_not_pet_friendly') return strings.petNotAllowedError; if (error.code === 'captcha_required') return strings.captchaError; if (error.code === 'property_no_longer_available' || error.code === 'no_longer_available') return strings.propertyNoLongerAvailable; if (error.code === 'property_not_bookable') return strings.propertyNotBookable; if (error.status === 503 || error.retryable) return strings.holdProviderHiccup; } return strings.checkoutUnavailable; }
+function getHoldErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'property_not_pet_friendly') return strings.petNotAllowedError; if (error.code === 'captcha_required') return strings.captchaError; if (error.code === 'property_no_longer_available' || error.code === 'no_longer_available') return strings.propertyNoLongerAvailable; if (error.code === 'property_not_bookable') return strings.propertyNotBookable; if (error.code === 'card_bookings_paused') return strings.cardBookingsPaused; if (error.code === 'deposit_bookings_paused') return strings.depositBookingsPaused; if (error.code === 'too_many_pending_card_bookings') return strings.tooManyPendingCardBookings; if (error.code === 'too_many_pending_deposit_bookings') return strings.tooManyPendingDepositBookings; if (error.status === 503 || error.retryable) return strings.holdProviderHiccup; } return strings.checkoutUnavailable; }
 function getPayPalOrderErrorMessage(error: unknown, strings: BookingStrings): string { if (error instanceof BookingApiError) { if (error.code === 'hold_expired') return strings.bookingExpired; if (error.status === 503 || error.retryable) return strings.providerUnavailable; } return strings.paymentNotReady; }
 function getReceiptErrorMessage(error: unknown, strings: BookingStrings): string {
   if (error instanceof BookingApiError) {
@@ -2535,6 +2546,23 @@ function formatDuration(durationMs: number): string {
 }
 function formatPaymentStatus(status: string, strings: BookingStrings): string { return status === 'captured' ? strings.paymentConfirmed : status; }
 function redirectToUrl(url: string): void { window.location.assign(url); }
+const isLocalDevHost = (hostname: string): boolean => hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
+/**
+ * The guest is sent wherever the create-order response says, to pay. Only go
+ * if that is PayPal over HTTPS: a response that was tampered with, or that came
+ * from the wrong server, must not be able to send a guest who is about to pay
+ * to a look-alike page, or run a javascript: URL on this one. Same-origin and
+ * localhost-to-localhost targets are what the test mocks return.
+ */
+function isTrustedPaymentUrl(url: string): boolean {
+  try {
+    const target = new URL(url, window.location.href);
+    if (target.protocol !== 'https:' && target.protocol !== 'http:') return false;
+    if (target.origin === window.location.origin) return true;
+    if (isLocalDevHost(window.location.hostname) && isLocalDevHost(target.hostname)) return true;
+    return target.protocol === 'https:' && /(^|\.)paypal\.com$/i.test(target.hostname);
+  } catch { return false; }
+}
 function isBookingReturnPath(pathname: string): boolean { const n = pathname.replace(/\/+$/, '').toLowerCase(); return n === pathForKey('bookReturn', 'en') || n === pathForKey('bookReturn', 'es'); }
 function isBookingConfirmedPath(pathname: string): boolean { const n = pathname.replace(/\/+$/, '').toLowerCase(); return n === pathForKey('bookConfirmed', 'en') || n === pathForKey('bookConfirmed', 'es'); }
 function confirmedBookingPath(language: BookingLanguage): string { return pathForKey('bookConfirmed', language); }
@@ -2631,22 +2659,20 @@ function buildListingUrl(slug: string, language: BookingLanguage): string {
 
 // Portal auto-login helpers
 // The password is stashed in sessionStorage temporarily during the checkout→confirmation flow.
-// Once we have the reservationPublicId (after hold creation / capture), we persist the pair
-// into the durable localStorage credential cache via savePortalCredentials.
+// It lives only as long as the tab and is never copied anywhere durable: the
+// localStorage password cache was removed (see PortalSession.service.ts for why).
 function persistPortalAutoLogin(password: string): void { try { window.sessionStorage.setItem(portalAutoLoginKey, password); } catch { /* non-critical */ } }
 function readPortalAutoLogin(): string | null { try { return window.sessionStorage.getItem(portalAutoLoginKey); } catch { return null; } }
 function clearPortalAutoLogin(): void { try { window.sessionStorage.removeItem(portalAutoLoginKey); } catch { /* non-critical */ } }
 /** Stash this checkout's password, or clear one left by an earlier checkout when the guest set none. */
 function stashPortalAutoLogin(password: string): void { if (password) persistPortalAutoLogin(password); else clearPortalAutoLogin(); }
 /**
- * Once the reservation ID is known: cache the password for quick sign-in, or,
- * when the guest set none, record that this booking has no portal access so the
- * confirmation page does not offer a sign-in that the API will refuse.
+ * Once the reservation ID is known: when the guest set no password, record
+ * that this booking has no portal access so the confirmation page does not
+ * offer a sign-in that the API will refuse.
  */
 function rememberPortalAccess(reservationPublicId: string, password: string): void {
-  if (password) { savePortalCredentials(reservationPublicId, password); return; }
-  removePortalCredentials(reservationPublicId);
-  markNoPortalAccess(reservationPublicId);
+  if (!password) markNoPortalAccess(reservationPublicId);
 }
 
 /**

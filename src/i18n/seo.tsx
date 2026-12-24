@@ -40,14 +40,6 @@ export function seoUrl(key: RouteKey, locale: Locale): string {
 const CONTENT_LOCALES: Partial<Record<RouteKey, readonly Locale[]>> = {
   privacy: ['en', 'es'],
   chatbotPrivacy: ['en'],
-  blogCahuitaLimon: ['en', 'es'],
-  blogBeachSafety: ['en', 'es'],
-  blogPvToSanJoseBus: ['en', 'es'],
-  blogPrivateTransfers: ['en', 'es'],
-  blogPacuareRafting: ['en', 'es'],
-  blogRaftingCompare: ['en', 'es'],
-  blogCaribbeanTours: ['en', 'es'],
-  blogTourTransfers: ['en', 'es'],
 };
 
 function contentLocales(key: RouteKey): readonly Locale[] {

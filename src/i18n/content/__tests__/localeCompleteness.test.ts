@@ -51,6 +51,17 @@ import {
   gandocaRefugeContent,
   beachesContent,
   thingsToDoContent,
+  wildlifeSpottingContent,
+  foodContent,
+  bocasDelToroContent,
+  cahuitaLimonTransportContent,
+  beachSafetyMapContent,
+  pvToSanJoseBusContent,
+  privateTransfersContent,
+  pacuareRaftingContent,
+  raftingCompareContent,
+  caribbeanToursContent,
+  tourTransfersContent,
 } from '../blog';
 import { PROPERTY_MARKETING_CONFIG, RECOMMENDATION_REASONS } from '../../../utils/constants';
 
@@ -90,6 +101,17 @@ const BLOG_ACCESSORS: Record<string, (locale: Locale) => unknown> = {
   gandocaRefuge: gandocaRefugeContent,
   beaches: beachesContent,
   thingsToDo: thingsToDoContent,
+  wildlifeSpotting: wildlifeSpottingContent,
+  food: foodContent,
+  bocasDelToro: bocasDelToroContent,
+  cahuitaLimonTransport: cahuitaLimonTransportContent,
+  beachSafetyMap: beachSafetyMapContent,
+  pvToSanJoseBus: pvToSanJoseBusContent,
+  privateTransfers: privateTransfersContent,
+  pacuareRafting: pacuareRaftingContent,
+  raftingCompare: raftingCompareContent,
+  caribbeanTours: caribbeanToursContent,
+  tourTransfers: tourTransfersContent,
 };
 
 describe('Locale completeness — content modules never silently fall back to English', () => {

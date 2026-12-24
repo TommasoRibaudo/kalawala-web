@@ -83,9 +83,10 @@ test.describe('Booking full flow (real API, mock Smoobu, PayPal ' + paypalApprov
     await expect(firstCard).toBeVisible();
 
     // ── 2. Checkout form ──────────────────────────────────────────────────────
-    await firstCard.getByRole('button', { name: /Book with PayPal/i }).click();
+    await firstCard.getByRole('button', { name: 'Book', exact: true }).click();
 
     const checkout = page.locator('.booking-wizard-slide--active');
+    await checkout.locator('#checkoutMethod-paypal').check();
     await checkout.getByLabel('First name').fill(GUEST.firstName);
     await checkout.getByLabel('Last name').fill(GUEST.lastName);
     await checkout.getByLabel('Email').fill(GUEST.email);

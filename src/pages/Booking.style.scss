@@ -1576,6 +1576,29 @@ li.booking-result-card__amenities-toggle {
   justify-content: center;
 }
 
+/* The two-part tag for BAC Minicuotas: white name, red bank. */
+.booking-checkout-panel__minicuotas {
+  background: #ffffff;
+  border: 1px solid #c8102e;
+  border-radius: 3px;
+  color: #c8102e;
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 700;
+  height: 21px;
+  line-height: 19px;
+  overflow: hidden;
+
+  span {
+    padding: 0 0.35rem;
+  }
+
+  span + span {
+    background: #c8102e;
+    color: #ffffff;
+  }
+}
+
 .booking-checkout-panel__lock {
   color: $kalawala-darker-green;
   font-size: 0.75em;

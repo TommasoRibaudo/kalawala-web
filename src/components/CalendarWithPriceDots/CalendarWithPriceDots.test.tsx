@@ -194,6 +194,17 @@ describe('CalendarWithPriceDots', () => {
     expect(await screen.findByRole('img', { name: /1 de junio.*precio bajo.*M\u00ednimo 2 noches/ })).toBeInTheDocument();
   });
 
+  test('without consent, calendar events go to PostHog only', async () => {
+    CookieConsentService.saveConsent({ analytics: false, marketing: false, functional: true });
+    window.gtag = jest.fn();
+    mockFetchByMonth();
+
+    render(<CalendarWithPriceDots apartmentSlug="Geco" language="en" />);
+
+    await waitFor(() => expect(posthog.capture).toHaveBeenCalledWith('calendar_month_loaded', expect.objectContaining({ apartment_slug: 'Geco' })));
+    expect(window.gtag).not.toHaveBeenCalled();
+  });
+
   test('captures consent-gated calendar analytics events', async () => {
     CookieConsentService.saveConsent({
       analytics: true,

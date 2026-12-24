@@ -3,7 +3,7 @@
  *
  * Covers task 7.1 acceptance criteria:
  *   - All funnel events fire to PostHog, GA4, and Meta Pixel with correct properties
- *   - Consent gate: no events fire when analytics consent is absent
+ *   - Without analytics consent: PostHog only, and no booking identifiers
  *   - Consent gate: events fire when analytics consent is present
  *   - centsToDecimal conversion is applied correctly for GA4/Meta
  *   - manual_deposit_handoff_clicked does NOT fire a purchase/booking_confirmed event
@@ -78,15 +78,24 @@ function denyConsent() {
 // ---------------------------------------------------------------------------
 
 describe('consent gating', () => {
-  it('suppresses all events when analytics consent is denied', () => {
+  it('sends only PostHog, without booking identifiers, when analytics consent is denied', () => {
     denyConsent();
 
     trackBookingSearch({ arrival_date: '2026-06-01', departure_date: '2026-06-05', guests: 2, language: 'en' });
     trackAvailabilityResults({ available_count: 3, min_price_cents: 50000, currency: 'USD', arrival_date: '2026-06-01', departure_date: '2026-06-05', guests: 2, language: 'en' });
     trackManualDepositHandoffClicked({ contact_method: 'whatsapp', quote_id: 'q1', property_id: 'p1', property_slug: 'Geco', language: 'en' });
 
-    expect(mockPosthog.capture).not.toHaveBeenCalled();
+    expect(mockPosthog.capture.mock.calls.map(([event]) => event)).toEqual(['booking_search', 'availability_results', 'manual_deposit_handoff_clicked']);
+    expect(mockPosthog.capture).toHaveBeenLastCalledWith('manual_deposit_handoff_clicked', { contact_method: 'whatsapp', property_id: 'p1', property_slug: 'Geco', language: 'en' });
     expect(mockGtag).not.toHaveBeenCalled();
+    expect(mockFbq).not.toHaveBeenCalled();
+  });
+
+  it('keeps Meta off when only marketing is accepted', () => {
+    mockHasConsent.mockImplementation((category: string) => category === 'marketing');
+    trackBookingSearch({ arrival_date: '2026-06-01', departure_date: '2026-06-05', guests: 2, language: 'en' });
+
+    expect(mockPosthog.capture).toHaveBeenCalledTimes(1);
     expect(mockFbq).not.toHaveBeenCalled();
   });
 
@@ -416,13 +425,15 @@ describe('funnel-only events', () => {
     expect(mockFbq).not.toHaveBeenCalled();
   });
 
-  it('suppresses every funnel-only event without analytics consent', () => {
+  it('sends funnel-only events without consent, minus anything that names the booking', () => {
     denyConsent();
     trackBookingFormViewed(formProps);
     trackBookingFormStarted({ quote_id: 'q1', property_id: 'p1', property_slug: 'Geco', payment_type: 'paypal', first_field: 'firstName', language: 'en' });
     trackPaymentStarted({ payment_type: 'paypal', reservation_id: 'res_1', booking_session_id: 'bs_1', property_id: 'p1', value_cents: 52000, currency: 'USD', language: 'en' });
     trackPaymentCompleted({ payment_type: 'paypal', reservation_id: 'res_1', property_id: 'p1', value_cents: 52000, currency: 'USD', outcome: 'confirmed', language: 'en' });
 
-    expect(mockPosthog.capture).not.toHaveBeenCalled();
+    expect(mockPosthog.capture).toHaveBeenCalledTimes(4);
+    expect(mockPosthog.capture).toHaveBeenCalledWith('payment_started', { payment_type: 'paypal', property_id: 'p1', value_cents: 52000, currency: 'USD', language: 'en' });
+    expect(JSON.stringify(mockPosthog.capture.mock.calls)).not.toMatch(/q1|bs_1|res_1/);
   });
 });

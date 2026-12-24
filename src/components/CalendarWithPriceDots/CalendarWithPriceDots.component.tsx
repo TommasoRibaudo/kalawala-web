@@ -542,11 +542,12 @@ function findCheckOutLimit(checkIn: string, nights: Map<string, CalendarDay>): s
 }
 
 function captureCalendarEvent(eventName: CalendarAnalyticsEvent, properties: Record<string, unknown>): void {
+  // Every visitor: PostHog is cookieless until analytics is accepted. GA4 is not.
+  PostHog.capture(eventName, properties);
+
   if (!CookieConsentService.hasConsent('analytics')) {
     return;
   }
-
-  PostHog.capture(eventName, properties);
 
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     window.gtag('event', eventName, {

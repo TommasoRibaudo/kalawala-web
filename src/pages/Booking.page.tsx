@@ -146,6 +146,41 @@ function isHoldKeptError(error: unknown): boolean {
 }
 
 /**
+ * What Tilopay says about a card hold whose time ran out. Only "unpaid" lets
+ * the page tell the guest that nothing was charged; the two paid ones send them
+ * to staff instead of offering to pay again.
+ */
+type ExpiredHoldPayment = 'checking' | 'unpaid' | 'unknown' | 'paid_too_late' | 'not_verified';
+function expiredHoldPaymentFrom(error: unknown): ExpiredHoldPayment {
+  if (!(error instanceof BookingApiError)) return 'unknown';
+  switch (error.code) {
+    case 'payment_received_after_hold_expired': return 'paid_too_late';
+    case 'payment_not_verified': return 'not_verified';
+    // The server answers these only after Tilopay reported no payment, or when none was ever started.
+    case 'hold_expired': case 'payment_already_failed': case 'invalid_booking_state':
+    case 'payment_not_completed': case 'payment_cancelled': case 'payment_declined': return 'unpaid';
+    default: return 'unknown';
+  }
+}
+function isHoldExpiredError(error: unknown): boolean {
+  return error instanceof BookingApiError && (error.code === 'hold_expired' || error.code === 'payment_already_failed');
+}
+
+/** True once `expiresAt` has passed. The second's grace lets the server's clock get there too. */
+function useTimeUp(expiresAt: string | undefined): boolean {
+  const isUp = () => { const ms = Date.parse(expiresAt ?? ''); return Number.isFinite(ms) && Date.now() >= ms + 1000; };
+  const [, setTicks] = React.useState(0);
+  const up = isUp();
+  React.useEffect(() => {
+    if (!expiresAt || up) return;
+    const id = window.setInterval(() => { if (isUp()) setTicks((n) => n + 1); }, 1000);
+    return () => window.clearInterval(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [expiresAt, up]);
+  return up;
+}
+
+/**
  * How a guest can pay, in checkout. One "Book" button per home opens checkout
  * and the guest picks one of these after their details.
  */
@@ -398,7 +433,7 @@ const WizardAlert = ({ message, strings, className, variant = 'danger', language
       )}
       <p className="booking-wizard-alert__help">
         {/* "Try again" would contradict "do not pay again". */}
-        {message !== strings.cardNotVerified && <>{strings.errorRecoveryHelp}{' '}</>}
+        {message !== strings.cardNotVerified && message !== strings.cardPaidTooLate && <>{strings.errorRecoveryHelp}{' '}</>}
         <a href="https://wa.me/50684632276" target="_blank" rel="noopener noreferrer">{strings.contactByWhatsapp}</a>
         {' · '}
         <a href="mailto:reservas.kalawala@gmail.com">{strings.contactByEmail}</a>
@@ -551,6 +586,16 @@ const BookingPage = () => {
   // bank transfer / SINPE is the local norm).
   const [checkoutMethod, setCheckoutMethod] = React.useState<CheckoutMethod | null>(null);
   const [isReleasingHold, setIsReleasingHold] = React.useState(false);
+  // The hold ran out: by the clock, by its status when reopened, or because the
+  // server said so. The payment buttons can't work any more, so checkout offers
+  // to book the same dates again instead.
+  const [serverExpiredSessionId, setServerExpiredSessionId] = React.useState<string | null>(null);
+  const holdTimeUp = useTimeUp(holdResponse?.booking.hold.expiresAt);
+  const heldSessionId = holdResponse?.booking.bookingSessionId;
+  const heldStatus: string | undefined = holdResponse?.booking.status;
+  const isHoldExpired = Boolean(holdResponse) && heldStatus !== 'booking_confirmed'
+    && (holdTimeUp || serverExpiredSessionId === heldSessionId || (heldStatus !== 'hold_active' && heldStatus !== 'paypal_order_created'));
+  const [expiredHoldPayment, setExpiredHoldPayment] = React.useState<ExpiredHoldPayment>('checking');
   // Set on the return page when a Tilopay payment can be tried again.
   const [tilopayRetrySessionId, setTilopayRetrySessionId] = React.useState<string | null>(null);
   // Tilopay comes back to the same return page as PayPal, with its own
@@ -785,6 +830,7 @@ const BookingPage = () => {
           navigate(confirmedBookingPath(language), { replace: true });
         })
         .catch((confirmError) => {
+          if (isHoldExpiredError(confirmError)) { openExpiredHold(bookingSessionId, language); return; }
           setPayPalCaptureError(getTilopayConfirmErrorMessage(confirmError, strings));
           if (isRetryableTilopayError(confirmError)) {
             setTilopayRetrySessionId(bookingSessionId);
@@ -812,6 +858,25 @@ const BookingPage = () => {
       .catch((captureError) => { setPayPalCaptureError(getPayPalCaptureErrorMessage(captureError, strings)); })
       .finally(() => { setIsCapturingPayPal(false); });
   }, [isPayPalReturnRoute, isTilopayReturn, language, location.search, navigate, searchParams, strings]);
+
+  // A card hold ran out: ask whether the money arrived all the same, before
+  // telling the guest they weren't charged.
+  React.useEffect(() => {
+    if (!isHoldExpired || !holdResponse || !heldSessionId) return;
+    if (holdResponse.booking.payment.method !== 'tilopay') { setExpiredHoldPayment('unknown'); return; }
+    let cancelled = false;
+    setExpiredHoldPayment('checking');
+    confirmTilopayPayment({ bookingSessionId: heldSessionId, returnQuery: '', language })
+      .then((response) => {
+        if (cancelled) return;
+        const confirmation = confirmationFromTilopay(response, readTilopayCheckoutState()?.installments === true);
+        setBookingConfirmation(confirmation); persistBookingConfirmationState(confirmation); clearTilopayCheckoutState(heldSessionId);
+        navigate(confirmedBookingPath(language), { replace: true });
+      })
+      .catch((checkError) => { if (!cancelled) setExpiredHoldPayment(expiredHoldPaymentFrom(checkError)); });
+    return () => { cancelled = true; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isHoldExpired, heldSessionId]);
 
   // Confirmation analytics
   React.useEffect(() => {
@@ -1117,25 +1182,38 @@ const BookingPage = () => {
    * guest goes: back to the checkout form to pick another method, or back to
    * the results. If the server keeps the hold (money may have reached it) the
    * guest stays where they are with a message.
+   *
+   * 'rebook' is the same for a hold whose time ran out. Releasing still matters
+   * then: the server clears ended holds once a minute, and until it does the
+   * guest's own old hold would make the dates look taken.
    */
-  const handleReleaseHold = async (then: 'change_method' | 'results') => {
+  const handleReleaseHold = async (then: 'change_method' | 'results' | 'rebook') => {
     const deposit = depositHoldResponse;
     const hold = deposit ?? holdResponse;
     const home = depositProperty ?? checkoutProperty;
     if (!hold || !result || !home) { handleBackToResults(); return; }
     const showError = (message: string) => { if (deposit) setDepositError(message); else setPayPalOrderError(message); };
     setIsReleasingHold(true); setDepositError(null); setPayPalOrderError(null); setHoldError(null);
+    let released = false;
     try {
       await releaseHold({ bookingSessionId: hold.booking.bookingSessionId, depositAccessToken: deposit?.depositAccessToken, language });
+      released = true;
     } catch (releaseError) {
-      setIsReleasingHold(false);
-      showError(isHoldKeptError(releaseError) ? strings.changeMethodPaid : strings.changeMethodError);
-      return;
+      const kept = isHoldKeptError(releaseError);
+      // An ended hold has nothing left to release; the search below shows what is free.
+      const alreadyEnded = then === 'rebook' || isHoldExpired || isApiError(releaseError, 409, 'hold_not_releasable');
+      if (kept || !alreadyEnded) {
+        setIsReleasingHold(false);
+        showError(kept ? strings.changeMethodPaid : strings.changeMethodError);
+        return;
+      }
     }
-    trackHoldReleased({ reservation_id: hold.booking.reservationPublicId, booking_session_id: hold.booking.bookingSessionId, property_id: home.propertyId, payment_type: deposit ? 'manual_deposit' : hold.booking.payment.method === 'tilopay' ? 'tilopay' : 'paypal', language });
+    if (released) trackHoldReleased({ reservation_id: hold.booking.reservationPublicId, booking_session_id: hold.booking.bookingSessionId, property_id: home.propertyId, payment_type: deposit ? 'manual_deposit' : hold.booking.payment.method === 'tilopay' ? 'tilopay' : 'paypal', language });
     clearDepositCheckoutState(); clearTilopayCheckoutState(hold.booking.bookingSessionId); clearPayPalCheckoutState(hold.booking.bookingSessionId);
     setDepositHoldResponse(null); setDepositProperty(null); setReceiptState({ status: 'idle' }); setHoldResponse(null);
     paymentStartTrackedRef.current = null;
+    // A hold reopened from an email carries its own dates, not the search form's.
+    setArrivalDate(result.arrivalDate); setDepartureDate(result.departureDate); setGuests(result.guests);
     let fresh: BookingSearchResponse | null = null;
     try {
       const request = { arrivalDate: result.arrivalDate, departureDate: result.departureDate, guests: result.guests, language };
@@ -1153,10 +1231,10 @@ const BookingPage = () => {
     const freshHome = fresh.properties.find((p) => p.propertyId === home.propertyId);
     if (then === 'results' || !freshHome) {
       setCheckoutProperty(null); setHoldError(null);
-      if (then === 'change_method') setDepositError(strings.propertyNoLongerAvailable);
+      if (then !== 'results') setDepositError(strings.propertyNoLongerAvailable);
       return;
     }
-    setCheckoutProperty(freshHome); setCheckoutMethod(null); setHoldFieldErrors({});
+    setCheckoutProperty(freshHome); setCheckoutMethod(then === 'rebook' ? checkoutMethod ?? defaultCheckoutMethod(freshHome, language) : null); setHoldFieldErrors({});
     if (freshHome.price?.totalAmountCents !== home.price?.totalAmountCents) setHoldError(strings.quotePriceChanged);
   };
 
@@ -1265,6 +1343,10 @@ const BookingPage = () => {
       if (orderError instanceof BookingApiError && orderError.status === 403 && orderError.code === 'captcha_required' && !captchaTokenOverride && executeRecaptcha) {
         executeRecaptcha('tilopay_order').then((token) => { void startTilopayPayment(bookingSessionId, reservationPublicId, token); }).catch(() => setPayPalOrderError(strings.captchaError));
       } else {
+        if (isHoldExpiredError(orderError)) {
+          if (isPayPalReturnRoute) openExpiredHold(bookingSessionId, language); else setServerExpiredSessionId(bookingSessionId);
+          return;
+        }
         const message = getTilopayConfirmErrorMessage(orderError, strings);
         setPayPalOrderError(message); setPayPalCaptureError(message);
       }
@@ -1296,7 +1378,8 @@ const BookingPage = () => {
       // token and retry once before surfacing an error.
       if (orderError instanceof BookingApiError && orderError.status === 403 && orderError.code === 'captcha_required' && !captchaTokenOverride && executeRecaptcha) {
         executeRecaptcha('paypal_order').then((token) => { void handleCreatePayPalOrder(token); }).catch(() => setPayPalOrderError(strings.captchaError));
-      } else { setPayPalOrderError(getPayPalOrderErrorMessage(orderError, strings)); }
+      } else if (isHoldExpiredError(orderError)) { setServerExpiredSessionId(holdResponse.booking.bookingSessionId); }
+      else { setPayPalOrderError(getPayPalOrderErrorMessage(orderError, strings)); }
     }
     finally { setIsCreatingPayPalOrder(false); }
   };
@@ -1382,8 +1465,8 @@ const BookingPage = () => {
             {/* Step 3: Checkout / Deposit */}
             <div className={`booking-wizard-slide${wizardStep === 'checkout' || wizardStep === 'deposit' ? ' booking-wizard-slide--active' : stepIndex(wizardStep) > 2 ? ' booking-wizard-slide--left' : ' booking-wizard-slide--right'}`} aria-hidden={wizardStep !== 'checkout' && wizardStep !== 'deposit'}>
               <Row className="justify-content-center"><Col lg={8} xl={7}>
-                {result && depositProperty && <DepositCheckoutPanel result={result} property={depositProperty} strings={strings} language={language} withPet={withPet} nonRefundable={nonRefundable} holdError={depositError} holdResponse={depositHoldResponse} receiptState={receiptState} onUploadReceipt={handleUploadReceipt} onBack={handleBackFromCheckout} onChangeMethod={() => { void handleReleaseHold('change_method'); }} isReleasingHold={isReleasingHold} />}
-                {result && checkoutProperty && <PayPalCheckoutPanel result={result} property={checkoutProperty} strings={strings} language={language} withPet={withPet} nonRefundable={nonRefundable} form={holdForm} fieldErrors={holdFieldErrors} holdError={holdError} holdResponse={holdResponse} paypalOrderError={paypalOrderError} isCreatingHold={isCreatingHold} isCreatingPayPalOrder={isCreatingPayPalOrder} onChange={updateHoldForm} onSubmit={handleCheckoutSubmit} onCreatePayPalOrder={handleCreatePayPalOrder} holdCaptchaRequired={holdCaptchaRequired} onBack={handleBackFromCheckout} methods={checkoutMethodsFor(checkoutProperty, cardProviders, installmentsOffered)} method={checkoutMethod} onMethodChange={handleCheckoutMethodChange} onChangeMethod={() => { void handleReleaseHold('change_method'); }} isReleasingHold={isReleasingHold} />}
+                {result && depositProperty && <DepositCheckoutPanel result={result} property={depositProperty} strings={strings} language={language} withPet={withPet} nonRefundable={nonRefundable} holdError={depositError} holdResponse={depositHoldResponse} receiptState={receiptState} onUploadReceipt={handleUploadReceipt} onBack={handleBackFromCheckout} onChangeMethod={() => { void handleReleaseHold('change_method'); }} onRebook={() => { void handleReleaseHold('rebook'); }} isReleasingHold={isReleasingHold} />}
+                {result && checkoutProperty && <PayPalCheckoutPanel result={result} property={checkoutProperty} strings={strings} language={language} withPet={withPet} nonRefundable={nonRefundable} form={holdForm} fieldErrors={holdFieldErrors} holdError={holdError} holdResponse={holdResponse} paypalOrderError={paypalOrderError} isCreatingHold={isCreatingHold} isCreatingPayPalOrder={isCreatingPayPalOrder} onChange={updateHoldForm} onSubmit={handleCheckoutSubmit} onCreatePayPalOrder={handleCreatePayPalOrder} expiredPayment={isHoldExpired ? expiredHoldPayment : null} holdCaptchaRequired={holdCaptchaRequired} onBack={handleBackFromCheckout} methods={checkoutMethodsFor(checkoutProperty, cardProviders, installmentsOffered)} method={checkoutMethod} onMethodChange={handleCheckoutMethodChange} onChangeMethod={() => { void handleReleaseHold('change_method'); }} onRebook={() => { void handleReleaseHold('rebook'); }} isReleasingHold={isReleasingHold} />}
               </Col></Row>
             </div>
             {/* Step 4: Confirmation */}
@@ -1993,7 +2076,36 @@ const BillingAddressFields = ({ form, fieldErrors, strings, language, onChange }
   );
 };
 
-const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, nonRefundable, form, fieldErrors, holdError, holdResponse, paypalOrderError, isCreatingHold, isCreatingPayPalOrder, onChange, onSubmit, onCreatePayPalOrder, holdCaptchaRequired, onBack, methods, method, onMethodChange, onChangeMethod, isReleasingHold = false }: { result: BookingSearchResponse; property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; withPet: boolean; nonRefundable: boolean; form: PayPalHoldFormState; fieldErrors: Record<string, string>; holdError: string | null; holdResponse: PayPalHoldResponse | null; paypalOrderError: string | null; isCreatingHold: boolean; isCreatingPayPalOrder: boolean; onChange: (u: Partial<PayPalHoldFormState>) => void; onSubmit: (e: React.FormEvent) => void; onCreatePayPalOrder: () => void; holdCaptchaRequired: boolean; onBack: () => void; methods: CheckoutMethod[]; method: CheckoutMethod | null; onMethodChange: (m: CheckoutMethod) => void; onChangeMethod: () => void; isReleasingHold?: boolean }) => {
+/**
+ * A card or PayPal hold whose time ran out. The one next step is booking the
+ * same dates again, unless money may have reached us: then it is staff.
+ */
+const ExpiredHoldPanel = ({ payment, error, reservationPublicId, strings, language, isRebooking, onRebook }: { payment: ExpiredHoldPayment; error: string | null; reservationPublicId: string; strings: BookingStrings; language: BookingLanguage; isRebooking: boolean; onRebook: () => void }) => {
+  const paidMessage = payment === 'paid_too_late' ? strings.cardPaidTooLate : payment === 'not_verified' ? strings.cardNotVerified : null;
+  return (
+    <div className="booking-checkout-panel__hold" aria-live="polite">
+      <h3>{strings.holdExpiredTitle}</h3>
+      {payment === 'checking' ? (
+        <p role="status"><Spinner animation="border" size="sm" /> {strings.cardReturnProcessing}</p>
+      ) : paidMessage ? (
+        <WizardAlert message={paidMessage} strings={strings} language={language} className="booking-checkout-panel__notice" />
+      ) : (
+        <>
+          <p>{payment === 'unpaid' && <><strong>{strings.holdExpiredNotCharged}</strong>{' '}</>}{strings.holdExpiredBody}</p>
+          <WizardAlert message={error} strings={strings} language={language} className="booking-checkout-panel__notice" />
+          <div className="booking-checkout-panel__actions"><RebookButton strings={strings} isRebooking={isRebooking} onClick={onRebook} /></div>
+        </>
+      )}
+      <p className="booking-checkout-panel__reservation">{strings.reservationId}: <strong>{reservationPublicId}</strong></p>
+    </div>
+  );
+};
+
+const RebookButton = ({ strings, isRebooking, onClick }: { strings: BookingStrings; isRebooking: boolean; onClick: () => void }) => (
+  <Button className="booking-search-submit" type="button" disabled={isRebooking} onClick={onClick}>{isRebooking ? <><Spinner animation="border" size="sm" /> {strings.searching}</> : strings.rebookSameDates}</Button>
+);
+
+const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, nonRefundable, form, fieldErrors, holdError, holdResponse, paypalOrderError, isCreatingHold, isCreatingPayPalOrder, onChange, onSubmit, onCreatePayPalOrder, holdCaptchaRequired, onBack, methods, method, onMethodChange, onChangeMethod, onRebook, expiredPayment, isReleasingHold = false }: { result: BookingSearchResponse; property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; withPet: boolean; nonRefundable: boolean; form: PayPalHoldFormState; fieldErrors: Record<string, string>; holdError: string | null; holdResponse: PayPalHoldResponse | null; paypalOrderError: string | null; isCreatingHold: boolean; isCreatingPayPalOrder: boolean; onChange: (u: Partial<PayPalHoldFormState>) => void; onSubmit: (e: React.FormEvent) => void; onCreatePayPalOrder: () => void; holdCaptchaRequired: boolean; onBack: () => void; methods: CheckoutMethod[]; method: CheckoutMethod | null; onMethodChange: (m: CheckoutMethod) => void; onChangeMethod: () => void; onRebook: () => void; /** Set once the hold's time ran out. */ expiredPayment: ExpiredHoldPayment | null; isReleasingHold?: boolean }) => {
   const price = property.price ?? holdResponse?.booking.price;
   const selected = effectiveCheckoutMethod(method, methods);
   // Once the hold exists its method is fixed; before that, the guest's pick.
@@ -2005,7 +2117,7 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
   return (
     <section className="booking-checkout-panel" aria-labelledby="booking-checkout-title">
       <Button type="button" variant="link" className="booking-wizard-back" onClick={onBack} disabled={isReleasingHold}><FontAwesomeIcon icon={faArrowLeft} /> {strings.backToResults}</Button>
-      <div className="booking-checkout-panel__header">{activeMethod && <p className="booking-results-kicker">{methodTitle(activeMethod, strings)}</p>}<h2 id="booking-checkout-title">{strings.checkoutTitle}</h2>{holdResponse && <p>{isCard ? withTilopayLogo(strings.cardDescription) : strings.paypalDescription}</p>}</div>
+      <div className="booking-checkout-panel__header">{activeMethod && <p className="booking-results-kicker">{methodTitle(activeMethod, strings)}</p>}<h2 id="booking-checkout-title">{strings.checkoutTitle}</h2>{holdResponse && !expiredPayment && <p>{isCard ? withTilopayLogo(strings.cardDescription) : strings.paypalDescription}</p>}</div>
       <div className="booking-checkout-panel__summary" aria-label={strings.checkoutSummary}>
         <div><span>{strings.depositContextTitle}</span><strong>{property.name}</strong><small>{strings.depositDates(formatDate(result.arrivalDate, language), formatDate(result.departureDate, language))}</small></div>
         {price && <CheckoutPrice price={price} strings={strings} language={language} nonRefundablePreview={nonRefundable} finalOverrideCents={holdResponse?.booking.price?.totalAmountCents} />}
@@ -2013,7 +2125,9 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
       </div>
       <PriceEstimateNote strings={strings} language={language} chargedInDollars={activeMethod !== 'manual_deposit'} />
       <WizardAlert message={holdError} strings={strings} language={language} className="booking-search-alert" />
-      {holdResponse ? (
+      {holdResponse && expiredPayment ? (
+        <ExpiredHoldPanel payment={expiredPayment} error={paypalOrderError} reservationPublicId={holdResponse.booking.reservationPublicId} strings={strings} language={language} isRebooking={isReleasingHold} onRebook={onRebook} />
+      ) : holdResponse ? (
         <div className="booking-checkout-panel__hold" aria-live="polite">
           <h3>{strings.holdActiveTitle}</h3><p>{isCard ? strings.cardHoldActiveBody : strings.holdActiveBody}</p>
           <div className="booking-checkout-panel__timer"><span>{strings.holdExpiring}</span><HoldCountdown expiresAt={holdResponse.booking.hold.expiresAt} /><small>{strings.holdExpiresAt(formatDateTime(holdResponse.booking.hold.expiresAt, language))}</small></div>
@@ -2151,7 +2265,7 @@ const BookingConfirmationPanel = ({ result, kicker, strings, language, onManageB
  * This replaces the old contact-only handoff, which told guests to get in touch
  * and reserved nothing.
  */
-const DepositCheckoutPanel = ({ result, property, strings, language, withPet, nonRefundable, holdError, holdResponse, receiptState, onUploadReceipt, onBack, onChangeMethod, isReleasingHold = false }: { result: BookingSearchResponse; property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; withPet: boolean; nonRefundable: boolean; holdError: string | null; holdResponse: DepositHoldResponse | null; receiptState: DepositReceiptState; onUploadReceipt: (file: File) => void; onBack: () => void; onChangeMethod: () => void; isReleasingHold?: boolean }) => {
+const DepositCheckoutPanel = ({ result, property, strings, language, withPet, nonRefundable, holdError, holdResponse, receiptState, onUploadReceipt, onBack, onChangeMethod, onRebook, isReleasingHold = false }: { result: BookingSearchResponse; property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; withPet: boolean; nonRefundable: boolean; holdError: string | null; holdResponse: DepositHoldResponse | null; receiptState: DepositReceiptState; onUploadReceipt: (file: File) => void; onBack: () => void; onChangeMethod: () => void; onRebook: () => void; isReleasingHold?: boolean }) => {
   const price = property.price ?? holdResponse?.booking.price;
   const bankInfo = holdResponse?.bankInfo;
 
@@ -2180,6 +2294,7 @@ const DepositCheckoutPanel = ({ result, property, strings, language, withPet, no
             <strong>{holdResponse.booking.status === 'cancelled' ? strings.bookingCancelled : strings.bookingExpired}</strong>
             <span>{holdResponse.booking.status === 'cancelled' ? strings.depositRejectedBody : strings.depositExpiredBody}</span>
           </Alert>
+          {holdResponse.booking.status !== 'cancelled' && <div className="booking-checkout-panel__actions"><RebookButton strings={strings} isRebooking={isReleasingHold} onClick={onRebook} /></div>}
           <p className="booking-checkout-panel__reservation">{strings.reservationId}: <strong>{holdResponse.booking.reservationPublicId}</strong></p>
         </div>
       ) : holdResponse ? (
@@ -2549,6 +2664,8 @@ function formatDuration(durationMs: number): string {
 }
 function formatPaymentStatus(status: string, strings: BookingStrings): string { return status === 'captured' ? strings.paymentConfirmed : status; }
 function redirectToUrl(url: string): void { window.location.assign(url); }
+/** From the return page to checkout with the ended hold, which offers the same dates again. Replaces, so Back doesn't bounce. */
+function openExpiredHold(bookingSessionId: string, language: BookingLanguage): void { window.location.replace(`${pathForKey('book', language)}?bookingSessionId=${encodeURIComponent(bookingSessionId)}`); }
 const isLocalDevHost = (hostname: string): boolean => hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
 /**
  * The guest is sent wherever the create-order response says, to pay. Only go

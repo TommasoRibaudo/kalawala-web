@@ -3617,7 +3617,7 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
     test, uncommitted): consult returns our order number behind a prefix
     ("PFC033864-KWL-..."), so approved payments were dropped and the guest was
     told to pay again.
-  - Then fixed on both branches, uncommitted: (1) Kalawala's own address goes to
+  - Then fixed on both branches: (1) at first Kalawala's own address went to
     Tilopay as the billing address (`payments.tilopayBillingAddress`), so its page
     shows only the card fields; the country must be CR too, a foreign one brings
     the long form back. Watch declines on foreign cards. (2) the payment page
@@ -3625,5 +3625,18 @@ house. Pet-friendly homes are now Rana, Geco, Tucano, Pappagallo and Lirio.
     names PayPal on card payments. (4) a return that says approved while consult
     has no approval answers `payment_not_verified`: "do not pay again", no retry.
   - Checked with a US guest in Spanish: KWL-3M3W6BQD paid and confirmed.
+  - Payment choice: Visa, Mastercard, Amex and PayPal logos, Tilopay's logo in
+    place of its name, a lock and a "secure payment" line, 9 languages. SINPE
+    has generic icons: no official logo file with clear terms was found.
+  - Billing address, 9 languages: card guests give their real address in
+    checkout (country list, street, city, region as text, optional postal code).
+    It goes with `POST /tilopay/order` to Tilopay and our server does not store
+    it; the browser tab keeps it for a retry until the booking is paid. This
+    replaces sending Kalawala's address (setting removed). If Tilopay does not
+    know the region, or the address is not in Latin letters, its page asks for
+    the address itself. KWL-FEXPGBFN: US address, declined, retried, confirmed.
+  - After a declined card the return page also offers "Change billing address",
+    filled in with what the guest typed, so a typo there can be corrected
+    before paying again.
   - Not tested: webhook, 3D Secure challenge (the listed challenge cards went
     through without one), amounts of 1,000 or more, colones, Minicuotas.

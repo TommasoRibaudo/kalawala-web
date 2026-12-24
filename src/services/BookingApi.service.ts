@@ -918,6 +918,17 @@ export async function releaseHold(request: { bookingSessionId: string; depositAc
   }
 }
 
+/** The cardholder's address. Goes on to Tilopay; the booking server doesn't store it. */
+export interface TilopayBillingAddress {
+  address: string;
+  city: string;
+  /** State, province or region, as a name or a code. */
+  state: string;
+  postalCode?: string;
+  /** ISO 3166-1 alpha-2. */
+  country: string;
+}
+
 /**
  * Starts (or restarts) the Tilopay payment for a card hold. The guest is sent
  * to `paymentUrl` and comes back to /<lang>/book/return/ with Tilopay's own
@@ -925,6 +936,7 @@ export async function releaseHold(request: { bookingSessionId: string; depositAc
  */
 export async function createTilopayOrder(request: {
   bookingSessionId: string;
+  billingAddress?: TilopayBillingAddress;
   language: BookingLanguage;
   captchaToken?: string;
 }): Promise<TilopayOrderResponse> {
@@ -941,7 +953,7 @@ export async function createTilopayOrder(request: {
   const response = await fetch(`${apiBaseUrl}/api/tilopay/order`, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ bookingSessionId: request.bookingSessionId }),
+    body: JSON.stringify({ bookingSessionId: request.bookingSessionId, ...(request.billingAddress ? { billingAddress: request.billingAddress } : {}) }),
   });
 
   const body = await parseJson(response);

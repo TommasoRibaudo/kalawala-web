@@ -161,6 +161,15 @@ function fillGuestDetails() {
   fireEvent.click(screen.getByLabelText('I accept the booking terms.'));
 }
 
+/** Shown once card is picked; the country follows the guest's own until they change it. */
+function fillBillingAddress() {
+  fireEvent.change(screen.getByLabelText('Country', { selector: 'select' }), { target: { value: 'US' } });
+  fireEvent.change(screen.getByLabelText('Street address'), { target: { value: '100 Main St' } });
+  fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Miami' } });
+  fireEvent.change(screen.getByLabelText('State or region'), { target: { value: 'Florida' } });
+}
+const BILLING_ADDRESS = { address: '100 Main St', city: 'Miami', state: 'Florida', country: 'US' };
+
 const depositHold = {
   ...holdResponse('paypal'),
   booking: { ...holdResponse('paypal').booking, hold: { status: 'active', createdAt: '2099-06-01T12:00:00Z', expiresAt: '2099-06-03T00:00:00Z' }, payment: { method: 'manual_deposit', status: 'pending' } },
@@ -233,10 +242,13 @@ test('a guest who picks card holds with Tilopay and is sent to its payment page'
   expect(posthog()).toHaveBeenCalledWith('booking_form_viewed', expect.objectContaining({ payment_type: 'unselected' }));
   const choice = await methodChoice();
   fireEvent.click(await within(choice).findByLabelText('Credit or debit card'));
-  expect(screen.getByText('Paid on Tilopay’s secure page. No PayPal account needed.')).toBeInTheDocument();
+  expect(within(choice).getByAltText('Tilopay').parentElement).toHaveTextContent('Secure payment with . No PayPal account needed.');
+  ['Visa', 'Mastercard', 'American Express'].forEach((name) => expect(within(choice).getByAltText(name)).toBeInTheDocument());
+  expect(screen.getByText('Secure, encrypted payment. We never see or store your card details.')).toBeInTheDocument();
   // Picking a radio is not the choice yet; submitting is.
   expect(posthog()).not.toHaveBeenCalledWith('payment_method_selected', expect.anything());
   fillGuestDetails();
+  fillBillingAddress();
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
 
   await screen.findByText('Your stay is on hold');
@@ -249,10 +261,32 @@ test('a guest who picks card holds with Tilopay and is sent to its payment page'
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
   await waitFor(() => expect(assign).toHaveBeenCalledWith('https://secure.tilopay.test/pay/1'));
   const orderCall = fetchMock.mock.calls.find(([url]) => String(url) === '/api/tilopay/order');
-  expect(JSON.parse(String(orderCall?.[1]?.body))).toEqual({ bookingSessionId: SESSION_ID });
+  expect(JSON.parse(String(orderCall?.[1]?.body))).toEqual({ bookingSessionId: SESSION_ID, billingAddress: BILLING_ADDRESS });
   expect(orderCall?.[1]?.headers).toMatchObject({ 'Idempotency-Key': expect.stringMatching(/^tilopay-order-/) });
   expect(JSON.parse(window.sessionStorage.getItem('kalawala_tilopay_checkout') ?? '{}')).toMatchObject({ bookingSessionId: SESSION_ID, orderId: 'KWL-7H3K9QPA' });
   expect(posthog()).toHaveBeenCalledWith('payment_started', expect.objectContaining({ payment_type: 'tilopay' }));
+});
+
+test('only card guests are asked for a billing address, and it is required', async () => {
+  const fetchMock = mockApi({ '/api/search': json(searchResponse), '/api/payment-methods': paymentMethods(['paypal', 'tilopay']) });
+  await openCheckout();
+  await bookFirstHome();
+  const choice = await methodChoice();
+  fireEvent.click(await within(choice).findByLabelText('PayPal'));
+  expect(screen.queryByLabelText('Street address')).not.toBeInTheDocument();
+
+  fireEvent.click(within(choice).getByLabelText('Credit or debit card'));
+  fillGuestDetails();
+  // The country the guest typed above is suggested as the billing country.
+  fireEvent.change(screen.getByLabelText('Country', { selector: 'input' }), { target: { value: 'costa rica' } });
+  expect(screen.getByLabelText('Country', { selector: 'select' })).toHaveValue('CR');
+  fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
+
+  await waitFor(() => expect(screen.getByLabelText('Street address')).toHaveClass('is-invalid'));
+  expect(screen.getByLabelText('City')).toHaveClass('is-invalid');
+  expect(screen.getByLabelText('State or region')).toHaveClass('is-invalid');
+  expect(screen.getByLabelText('Postal code (if you have one)')).not.toHaveClass('is-invalid');
+  expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/api/holds'))).toBe(false);
 });
 
 test('a guest who picks PayPal gets a PayPal hold', async () => {
@@ -286,6 +320,7 @@ test('instalments are offered only when the server switches them on, and go thro
   fireEvent.click(await within(await methodChoice()).findByLabelText('Instalments with a BAC credit card'));
   expect(screen.getByText(/BAC Credomatic Minicuotas/)).toBeInTheDocument();
   fillGuestDetails();
+  fillBillingAddress();
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
   await screen.findByText('Your stay is on hold');
   expect(holdBody.paymentMethod).toBe('tilopay');
@@ -319,6 +354,7 @@ test('a guest can release a card hold and pick another method on a fresh quote',
   await bookFirstHome();
   fireEvent.click(await within(await methodChoice()).findByLabelText('Credit or debit card'));
   fillGuestDetails();
+  fillBillingAddress();
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
   await screen.findByText('Your stay is on hold');
 
@@ -347,6 +383,7 @@ test('a hold the server keeps (payment may be through) stays, with a message', a
   await bookFirstHome();
   fireEvent.click(await within(await methodChoice()).findByLabelText('Credit or debit card'));
   fillGuestDetails();
+  fillBillingAddress();
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
   await screen.findByText('Your stay is on hold');
   fireEvent.click(screen.getByRole('button', { name: 'Choose another payment method' }));
@@ -424,8 +461,8 @@ test('confirms the booking on return from Tilopay', async () => {
 });
 
 test('a declined card keeps the dates and lets the guest pay again', async () => {
-  window.sessionStorage.setItem('kalawala_tilopay_checkout', JSON.stringify({ bookingSessionId: SESSION_ID, orderId: 'KWL-7H3K9QPA', language: 'en' }));
-  mockApi({
+  window.sessionStorage.setItem('kalawala_tilopay_checkout', JSON.stringify({ bookingSessionId: SESSION_ID, orderId: 'KWL-7H3K9QPA', language: 'en', billingAddress: BILLING_ADDRESS }));
+  const fetchMock = mockApi({
     '/api/tilopay/confirm': json({ error: { code: 'payment_declined', message: 'The card was declined.', retryable: false } }, 402),
     '/api/tilopay/order': json({ paymentUrl: 'https://secure.tilopay.test/pay/2', orderId: 'KWL-7H3K9QPA', booking: holdResponse('tilopay').booking }),
   });
@@ -437,6 +474,36 @@ test('a declined card keeps the dates and lets the guest pay again', async () =>
 
   fireEvent.click(screen.getByRole('button', { name: 'Try the card payment again' }));
   await waitFor(() => expect(assign).toHaveBeenCalledWith('https://secure.tilopay.test/pay/2'));
+  const orderCall = fetchMock.mock.calls.find(([url]) => String(url) === '/api/tilopay/order');
+  expect(JSON.parse(String(orderCall?.[1]?.body))).toEqual({ bookingSessionId: SESSION_ID, billingAddress: BILLING_ADDRESS });
+});
+
+test('after a decline the guest can correct the billing address before paying again', async () => {
+  window.sessionStorage.setItem('kalawala_tilopay_checkout', JSON.stringify({ bookingSessionId: SESSION_ID, orderId: 'KWL-7H3K9QPA', language: 'en', billingAddress: { ...BILLING_ADDRESS, city: 'Miamy', postalCode: '3310' } }));
+  const fetchMock = mockApi({
+    '/api/tilopay/confirm': json({ error: { code: 'payment_declined', message: 'The card was declined.', retryable: false } }, 402),
+    '/api/tilopay/order': json({ paymentUrl: 'https://secure.tilopay.test/pay/2', orderId: 'KWL-7H3K9QPA', booking: holdResponse('tilopay').booking }),
+  });
+  const assign = mockLocationAssign();
+
+  renderAt('/en/book/return/?code=5&order=KWL-7H3K9QPA');
+  fireEvent.click(await screen.findByRole('button', { name: 'Change billing address' }));
+  expect(screen.getByLabelText('City')).toHaveValue('Miamy');
+  expect(screen.getByLabelText('Country')).toHaveValue('US');
+
+  fireEvent.change(screen.getByLabelText('City'), { target: { value: '' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Try the card payment again' }));
+  expect(screen.getByLabelText('City')).toHaveClass('is-invalid');
+  expect(assign).not.toHaveBeenCalled();
+
+  fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Miami' } });
+  fireEvent.change(screen.getByLabelText('Postal code (if you have one)'), { target: { value: '33101' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Try the card payment again' }));
+  await waitFor(() => expect(assign).toHaveBeenCalledWith('https://secure.tilopay.test/pay/2'));
+  const corrected = { ...BILLING_ADDRESS, postalCode: '33101' };
+  const orderCall = fetchMock.mock.calls.find(([url]) => String(url) === '/api/tilopay/order');
+  expect(JSON.parse(String(orderCall?.[1]?.body)).billingAddress).toEqual(corrected);
+  expect(JSON.parse(window.sessionStorage.getItem('kalawala_tilopay_checkout') ?? '{}').billingAddress).toEqual(corrected);
 });
 
 test('a payment Tilopay reports in the wrong mode asks the guest not to pay again', async () => {

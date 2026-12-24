@@ -1531,6 +1531,107 @@ li.booking-result-card__amenities-toggle {
   box-shadow: 0 0 0 1px $kalawala-darker-green;
 }
 
+.booking-checkout-panel__method-head {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+
+  .form-check-label {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.5rem;
+  }
+}
+
+.booking-checkout-panel__method-marks {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.2rem;
+  margin-top: 0.1rem;
+
+  img,
+  .booking-checkout-panel__method-mark-icon {
+    border-radius: 3px;
+    height: 21px;
+    width: 33px;
+  }
+
+  img {
+    box-shadow: 0 0 0 1px rgba(41, 79, 68, 0.18);
+  }
+}
+
+.booking-checkout-panel__method-mark-icon {
+  align-items: center;
+  background: rgba(41, 79, 68, 0.09);
+  color: $kalawala-darker-green;
+  display: inline-flex;
+  font-size: 0.85rem;
+  justify-content: center;
+}
+
+.booking-checkout-panel__lock {
+  color: $kalawala-darker-green;
+  font-size: 0.75em;
+  margin-inline-end: 0.35rem;
+}
+
+.booking-tilopay-logo {
+  display: inline;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  width: auto;
+}
+
+.booking-return-panel__edit-billing {
+  color: $kalawala-darker-green;
+  margin-top: 0.5rem;
+  padding-inline: 0;
+}
+
+.booking-billing-address {
+  .form-control,
+  .form-select {
+    border: 1px solid rgba(41, 79, 68, 0.28);
+    border-radius: 8px;
+    color: $kalawala-text-gray;
+    min-height: 48px;
+
+    &.is-invalid {
+      border-color: #dc3545;
+    }
+  }
+
+  border-top: 1px solid rgba(41, 79, 68, 0.16);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+
+  > strong,
+  > small {
+    display: block;
+  }
+
+  > small {
+    margin-bottom: 0.5rem;
+  }
+
+  .form-label {
+    color: $kalawala-darker-green;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+}
+
+.booking-checkout-panel__secure {
+  color: $kalawala-darker-green;
+  font-size: 0.85rem;
+  margin: 0.75rem 0 0;
+  text-align: center;
+}
+
 .booking-checkout-panel__method-badge {
   background: $kalawala-darker-green;
   border-radius: 999px;
@@ -1538,7 +1639,6 @@ li.booking-result-card__amenities-toggle {
   display: inline-block;
   font-size: 0.7rem;
   font-weight: 700;
-  margin-inline-start: 0.5rem;
   padding: 0.1rem 0.5rem;
   vertical-align: middle;
 }

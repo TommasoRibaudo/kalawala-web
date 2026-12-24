@@ -3,7 +3,13 @@ import { Alert, Button, Col, Container, Form, Row, Spinner } from 'react-bootstr
 import { Helmet } from 'react-helmet';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCalendarDays, faUser, faWifi, faSnowflake, faCar, faKitchenSet, faArrowLeft, faCheck, faPlus, faLocationDot, faBath, faPaw, faSwimmingPool, faChevronLeft, faChevronRight, faChevronUp, faChevronDown, faFilter } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faBath, faBuildingColumns, faCalendarDays, faCar, faCheck, faChevronDown, faChevronLeft, faChevronRight, faChevronUp, faFilter, faKitchenSet, faLocationDot, faLock, faMobileScreen, faPaw, faPlus, faSnowflake, faSwimmingPool, faUser, faWifi } from '@fortawesome/free-solid-svg-icons';
+import { countryCodeFromText, countryOptions } from './Booking.countries';
+import amexLogo from '../assets/images/payments/amex.svg';
+import mastercardLogo from '../assets/images/payments/mastercard.svg';
+import paypalLogo from '../assets/images/payments/paypal.svg';
+import tilopayLogo from '../assets/images/payments/tilopay.svg';
+import visaLogo from '../assets/images/payments/visa.svg';
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import FixedNavigation from '../components/FixedNavigation/FixedNavigation.component';
 import { bookingLanguage, useLocale } from '../i18n';
@@ -24,6 +30,7 @@ import {
   capturePayPalOrder,
   cardProvidersFrom,
   confirmTilopayPayment,
+  TilopayBillingAddress,
   createDepositHold,
   createPayPalHold,
   createPayPalOrder,
@@ -281,10 +288,18 @@ interface PayPalHoldFormState {
   message: string;
   portalPassword: string;
   termsAccepted: boolean;
+  /** The cardholder's address, asked only of guests paying by card with Tilopay. */
+  billingStreet: string;
+  billingCity: string;
+  billingRegion: string;
+  billingPostalCode: string;
+  /** ISO code; empty until picked, then the guest's own country is suggested. */
+  billingCountry: string;
 }
 
 const initialPayPalHoldForm: PayPalHoldFormState = {
   firstName: '', lastName: '', email: '', phone: '', country: '', message: '', portalPassword: '', termsAccepted: false,
+  billingStreet: '', billingCity: '', billingRegion: '', billingPostalCode: '', billingCountry: '',
 };
 
 /** A fresh checkout form, with the phone already holding the page language's country code. */
@@ -320,6 +335,8 @@ interface StoredTilopayCheckout {
   language: BookingLanguage;
   /** The guest chose to pay in instalments (BAC Minicuotas). */
   installments?: boolean;
+  /** Kept for a retry from the return page, and cleared with the rest once paid. */
+  billingAddress?: TilopayBillingAddress;
 }
 const tilopayCheckoutStorageKey = 'kalawala_tilopay_checkout';
 const depositCheckoutStorageKey = 'kalawala_deposit_checkout';
@@ -759,7 +776,12 @@ const BookingPage = () => {
         })
         .catch((confirmError) => {
           setPayPalCaptureError(getTilopayConfirmErrorMessage(confirmError, strings));
-          if (isRetryableTilopayError(confirmError)) setTilopayRetrySessionId(bookingSessionId);
+          if (isRetryableTilopayError(confirmError)) {
+            setTilopayRetrySessionId(bookingSessionId);
+            // So the guest can correct the address before paying again: a typo can be why the bank declined.
+            const address = storedTilopay?.billingAddress;
+            if (address) setHoldForm((current) => ({ ...current, billingStreet: address.address, billingCity: address.city, billingRegion: address.state, billingPostalCode: address.postalCode ?? '', billingCountry: address.country }));
+          }
         })
         .finally(() => { setIsCapturingPayPal(false); });
       return;
@@ -1165,6 +1187,7 @@ const BookingPage = () => {
     const method = effectiveCheckoutMethod(checkoutMethod, checkoutMethodsFor(checkoutProperty, cardProviders, installmentsOffered));
     const validation = validatePayPalHoldForm(holdForm, strings);
     if (!method) validation.paymentMethod = strings.methodRequired;
+    if (isTilopayMethod(method)) Object.assign(validation, validateBillingAddress(holdForm, language, strings));
     setHoldFieldErrors(validation); setHoldError(null); setHoldCaptchaRequired(false); setDepositError(null);
     if (Object.keys(validation).length > 0 || !method) { setFieldErrorFocusRequest((n) => n + 1); return; }
     // One per submit, with the method the hold is made with (#analytics).
@@ -1198,6 +1221,15 @@ const BookingPage = () => {
     } finally { setIsCreatingHold(false); }
   };
 
+  const [isEditingBilling, setIsEditingBilling] = React.useState(false);
+  /** "Try the card payment again" on the return page, with the address checked if the guest opened it. */
+  const handleRetryTilopay = (bookingSessionId: string) => {
+    const errors = isEditingBilling ? validateBillingAddress(holdForm, language, strings) : {};
+    setHoldFieldErrors(errors);
+    if (Object.keys(errors).length > 0) { setFieldErrorFocusRequest((n) => n + 1); return; }
+    void startTilopayPayment(bookingSessionId, undefined);
+  };
+
   /**
    * Sends the guest to Tilopay's card page for a Tilopay hold. Also the retry
    * from the return page after a declined or cancelled card, where there is
@@ -1206,12 +1238,14 @@ const BookingPage = () => {
   const startTilopayPayment = async (bookingSessionId: string, reservationPublicId: string | undefined, captchaTokenOverride?: string): Promise<void> => {
     setIsCreatingPayPalOrder(true); setPayPalOrderError(null); setPayPalCaptureError(null);
     try {
-      const response = await createTilopayOrder({ bookingSessionId, language, ...(captchaTokenOverride ? { captchaToken: captchaTokenOverride } : {}) });
-      if (!response.paymentUrl) { setPayPalOrderError(strings.paymentNotReady); return; }
-      // On the return page (a retry) the choice comes from the stored checkout.
+      // On the return page (a retry) the choice and the address come from the stored checkout.
       const stored = readTilopayCheckoutState();
-      const installments = checkoutMethod === 'tilopay_installments' || (stored?.bookingSessionId === bookingSessionId && stored.installments === true);
-      persistTilopayCheckoutState({ bookingSessionId, orderId: response.orderId, propertyId: checkoutProperty?.propertyId, language, ...(installments ? { installments: true } : {}) });
+      const storedHere = stored?.bookingSessionId === bookingSessionId ? stored : null;
+      const billingAddress = billingAddressFrom(holdForm, language) ?? storedHere?.billingAddress;
+      const response = await createTilopayOrder({ bookingSessionId, language, ...(billingAddress ? { billingAddress } : {}), ...(captchaTokenOverride ? { captchaToken: captchaTokenOverride } : {}) });
+      if (!response.paymentUrl) { setPayPalOrderError(strings.paymentNotReady); return; }
+      const installments = checkoutMethod === 'tilopay_installments' || storedHere?.installments === true;
+      persistTilopayCheckoutState({ bookingSessionId, orderId: response.orderId, propertyId: checkoutProperty?.propertyId, language, ...(installments ? { installments: true } : {}), ...(billingAddress ? { billingAddress } : {}) });
       if (paymentStartTrackedRef.current !== `tilopay:${bookingSessionId}`) {
         paymentStartTrackedRef.current = `tilopay:${bookingSessionId}`;
         trackPaymentStarted({ payment_type: installments ? 'tilopay_installments' : 'tilopay', reservation_id: reservationPublicId ?? response.orderId, booking_session_id: bookingSessionId, property_id: checkoutProperty?.propertyId ?? '', value_cents: checkoutProperty?.price?.totalAmountCents ?? null, currency: checkoutProperty?.price?.currency ?? null, language });
@@ -1279,7 +1313,9 @@ const BookingPage = () => {
         <Helmet><title>{isTilopayReturn ? strings.cardReturnTitle : strings.paypalReturnTitle} | {strings.siteTitle}</title><meta name="description" content={strings.metaDescription} /><link rel="canonical" href={canonicalUrl('bookReturn', language)} /></Helmet>
         <FixedNavigation isBlog={false} locale={language} />
         <main className="booking-wizard"><Container><Row className="justify-content-center"><Col lg={8} xl={7}>
-          <PayPalReturnPanel strings={strings} language={language} isProcessing={isCapturingPayPal} error={paypalCaptureError} result={paypalCaptureResult} isCard={isTilopayReturn} onRetry={tilopayRetrySessionId ? () => { void startTilopayPayment(tilopayRetrySessionId, undefined); } : undefined} isRetrying={isCreatingPayPalOrder} />
+          <PayPalReturnPanel strings={strings} language={language} isProcessing={isCapturingPayPal} error={paypalCaptureError} result={paypalCaptureResult} isCard={isTilopayReturn} onRetry={tilopayRetrySessionId ? () => handleRetryTilopay(tilopayRetrySessionId) : undefined} beforeRetry={isEditingBilling
+            ? <BillingAddressFields form={holdForm} fieldErrors={holdFieldErrors} strings={strings} language={language} onChange={updateHoldForm} />
+            : <Button type="button" variant="link" className="booking-return-panel__edit-billing" onClick={() => setIsEditingBilling(true)}>{strings.changeBillingAddress}</Button>} isRetrying={isCreatingPayPalOrder} />
         </Col></Row></Container></main>
       </div>
     );
@@ -1911,6 +1947,38 @@ const methodTitle = (method: CheckoutMethod, strings: BookingStrings): string =>
 const methodLabel = (method: CheckoutMethod, strings: BookingStrings): string => method === 'manual_deposit' ? strings.methodSinpe : method === 'tilopay' ? strings.paymentMethodCard : method === 'tilopay_installments' ? strings.methodInstallments : strings.paymentMethodPayPal;
 const methodHelp = (method: CheckoutMethod, strings: BookingStrings): string => method === 'manual_deposit' ? strings.methodSinpeHelp : method === 'tilopay' ? strings.paymentMethodCardHelp : method === 'tilopay_installments' ? strings.methodInstallmentsHelp : strings.paypalDescription;
 
+/** The copy with every "Tilopay" shown as its logo; the alt text keeps the sentence whole for screen readers. */
+const withTilopayLogo = (text: string): React.ReactNode =>
+  text.split('Tilopay').map((part, i) => <React.Fragment key={i}>{i > 0 && <img className="booking-tilopay-logo" src={tilopayLogo} alt="Tilopay" />}{part}</React.Fragment>);
+
+const cardLogos = [{ src: visaLogo, alt: 'Visa' }, { src: mastercardLogo, alt: 'Mastercard' }, { src: amexLogo, alt: 'American Express' }];
+/** Logos beside each way to pay. SINPE has no official logo file, so bank transfer gets plain icons. */
+const MethodMarks = ({ method }: { method: CheckoutMethod }) => (
+  <span className="booking-checkout-panel__method-marks">
+    {method === 'manual_deposit'
+      ? [faBuildingColumns, faMobileScreen].map((icon) => <span key={icon.iconName} className="booking-checkout-panel__method-mark-icon"><FontAwesomeIcon icon={icon} /></span>)
+      : (method === 'paypal' ? [{ src: paypalLogo, alt: '' }] : cardLogos).map(({ src, alt }) => <img key={src} src={src} alt={alt} width={33} height={21} />)}
+  </span>
+);
+
+const BillingAddressFields = ({ form, fieldErrors, strings, language, onChange }: { form: PayPalHoldFormState; fieldErrors: Record<string, string>; strings: BookingStrings; language: BookingLanguage; onChange: (u: Partial<PayPalHoldFormState>) => void }) => {
+  const text = (field: 'billingStreet' | 'billingCity' | 'billingRegion' | 'billingPostalCode', autoComplete: string, maxLength: number) => (
+    <Form.Group controlId={field}><Form.Label>{strings[field]}</Form.Label><Form.Control autoComplete={`billing ${autoComplete}`} maxLength={maxLength} value={form[field]} isInvalid={Boolean(fieldErrors[field])} onChange={(e) => onChange({ [field]: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors[field]}</Form.Control.Feedback></Form.Group>
+  );
+  return (
+    <div className="booking-billing-address" role="group" aria-labelledby="billingAddressTitle">
+      <strong id="billingAddressTitle">{strings.billingAddressTitle}</strong><small>{strings.billingAddressHelp}</small>
+      <Row className="g-2">
+        <Col xs={12}><Form.Group controlId="billingCountry"><Form.Label>{strings.country}</Form.Label><Form.Select autoComplete="billing country" value={billingCountryOf(form, language)} isInvalid={Boolean(fieldErrors.billingCountry)} onChange={(e) => onChange({ billingCountry: e.target.value })}><option value="" />{countryOptions(language).map(({ code, name }) => <option key={code} value={code}>{name}</option>)}</Form.Select><Form.Control.Feedback type="invalid">{fieldErrors.billingCountry}</Form.Control.Feedback></Form.Group></Col>
+        <Col xs={12}>{text('billingStreet', 'street-address', 200)}</Col>
+        <Col xs={12} sm={6}>{text('billingCity', 'address-level2', 100)}</Col>
+        <Col xs={12} sm={6}>{text('billingRegion', 'address-level1', 100)}</Col>
+        <Col xs={12}>{text('billingPostalCode', 'postal-code', 20)}</Col>
+      </Row>
+    </div>
+  );
+};
+
 const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, nonRefundable, form, fieldErrors, holdError, holdResponse, paypalOrderError, isCreatingHold, isCreatingPayPalOrder, onChange, onSubmit, onCreatePayPalOrder, holdCaptchaRequired, onBack, methods, method, onMethodChange, onChangeMethod, isReleasingHold = false }: { result: BookingSearchResponse; property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; withPet: boolean; nonRefundable: boolean; form: PayPalHoldFormState; fieldErrors: Record<string, string>; holdError: string | null; holdResponse: PayPalHoldResponse | null; paypalOrderError: string | null; isCreatingHold: boolean; isCreatingPayPalOrder: boolean; onChange: (u: Partial<PayPalHoldFormState>) => void; onSubmit: (e: React.FormEvent) => void; onCreatePayPalOrder: () => void; holdCaptchaRequired: boolean; onBack: () => void; methods: CheckoutMethod[]; method: CheckoutMethod | null; onMethodChange: (m: CheckoutMethod) => void; onChangeMethod: () => void; isReleasingHold?: boolean }) => {
   const price = property.price ?? holdResponse?.booking.price;
   const selected = effectiveCheckoutMethod(method, methods);
@@ -1923,7 +1991,7 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
   return (
     <section className="booking-checkout-panel" aria-labelledby="booking-checkout-title">
       <Button type="button" variant="link" className="booking-wizard-back" onClick={onBack} disabled={isReleasingHold}><FontAwesomeIcon icon={faArrowLeft} /> {strings.backToResults}</Button>
-      <div className="booking-checkout-panel__header">{activeMethod && <p className="booking-results-kicker">{methodTitle(activeMethod, strings)}</p>}<h2 id="booking-checkout-title">{strings.checkoutTitle}</h2>{holdResponse && <p>{isCard ? strings.cardDescription : strings.paypalDescription}</p>}</div>
+      <div className="booking-checkout-panel__header">{activeMethod && <p className="booking-results-kicker">{methodTitle(activeMethod, strings)}</p>}<h2 id="booking-checkout-title">{strings.checkoutTitle}</h2>{holdResponse && <p>{isCard ? withTilopayLogo(strings.cardDescription) : strings.paypalDescription}</p>}</div>
       <div className="booking-checkout-panel__summary" aria-label={strings.checkoutSummary}>
         <div><span>{strings.depositContextTitle}</span><strong>{property.name}</strong><small>{strings.depositDates(formatDate(result.arrivalDate, language), formatDate(result.departureDate, language))}</small></div>
         {price && <CheckoutPrice price={price} strings={strings} language={language} nonRefundablePreview={nonRefundable} finalOverrideCents={holdResponse?.booking.price?.totalAmountCents} />}
@@ -1949,9 +2017,13 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
               <legend>{strings.paymentMethodLabel}</legend>
               {methods.map((option) => (
                 <div key={option} className={`booking-checkout-panel__method-option${selected === option ? ' booking-checkout-panel__method-option--selected' : ''}`}>
+                  <div className="booking-checkout-panel__method-head">
                   <Form.Check type="radio" id={`checkoutMethod-${option}`} name="checkoutMethod" checked={selected === option} isInvalid={Boolean(fieldErrors.paymentMethod)} onChange={() => onMethodChange(option)}
                     label={<>{methodLabel(option, strings)}{option === 'manual_deposit' && methods.length > 1 && <span className="booking-checkout-panel__method-badge">{strings.recommendedBadge}</span>}</>} />
-                  <Form.Text>{methodHelp(option, strings)}</Form.Text>
+                  <MethodMarks method={option} />
+                  </div>
+                  <Form.Text>{option !== 'manual_deposit' && <FontAwesomeIcon icon={faLock} className="booking-checkout-panel__lock" />}{withTilopayLogo(methodHelp(option, strings))}</Form.Text>
+                  {selected === option && isTilopayMethod(option) && <BillingAddressFields form={form} fieldErrors={fieldErrors} strings={strings} language={language} onChange={onChange} />}
                 </div>
               ))}
               {fieldErrors.paymentMethod && <div className="invalid-feedback d-block" role="alert">{fieldErrors.paymentMethod}</div>}
@@ -1959,6 +2031,7 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
           )}
           {holdCaptchaRequired && <div className="booking-captcha-widget" aria-live="polite"><Spinner animation="border" size="sm" /> {strings.searching}</div>}
           <div className="booking-checkout-panel__actions"><Button type="submit" className="booking-search-submit" disabled={isCreatingHold || holdCaptchaRequired}>{isCreatingHold ? <><Spinner animation="border" size="sm" /> {strings.creatingHold}</> : selected === 'manual_deposit' ? strings.depositReserveDates : strings.continueToPayment}</Button></div>
+          <p className="booking-checkout-panel__secure"><FontAwesomeIcon icon={faLock} /> {strings.securePaymentNote}</p>
         </Form>
       )}
       <div className="booking-checkout-panel__contacts">
@@ -2011,13 +2084,14 @@ const HoldCountdown = ({ expiresAt }: { expiresAt: string }) => {
   return <strong>{formatDuration(Number.isFinite(expiresAtMs) ? expiresAtMs - nowMs : 0)}</strong>;
 };
 
-const PayPalReturnPanel = ({ strings, language, isProcessing, error, result, isCard = false, onRetry, isRetrying = false }: { strings: BookingStrings; language: BookingLanguage; isProcessing: boolean; error: string | null; result: PayPalCaptureResponse | null; isCard?: boolean; onRetry?: () => void; isRetrying?: boolean }) => {
+const PayPalReturnPanel = ({ strings, language, isProcessing, error, result, isCard = false, onRetry, beforeRetry, isRetrying = false }: { strings: BookingStrings; language: BookingLanguage; isProcessing: boolean; error: string | null; result: PayPalCaptureResponse | null; isCard?: boolean; onRetry?: () => void; beforeRetry?: React.ReactNode; isRetrying?: boolean }) => {
   const propertyName = result?.booking.property?.name;
   return (
     <section className="booking-return-panel" aria-labelledby="booking-return-title" aria-live="polite">
       <p className="booking-results-kicker">{isCard ? strings.cardTitle : strings.paypalTitle}</p><h1 id="booking-return-title">{isCard ? strings.cardReturnTitle : strings.paypalReturnTitle}</h1>
       {isProcessing && <div className="booking-return-panel__status"><Spinner animation="border" role="status" /><div><h2>{isCard ? strings.cardReturnProcessing : strings.paypalReturnProcessing}</h2><p>{isCard ? strings.cardReturnProcessingBody : strings.paypalReturnProcessingBody}</p></div></div>}
       {!isProcessing && <WizardAlert message={error} strings={strings} className="booking-return-panel__notice" />}
+      {!isProcessing && error && onRetry && beforeRetry}
       {!isProcessing && error && onRetry && <div className="booking-checkout-panel__actions"><Button className="booking-search-submit" type="button" disabled={isRetrying} onClick={onRetry}>{isRetrying ? <><Spinner animation="border" size="sm" /> {strings.creatingCardPayment}</> : strings.tryCardAgain}</Button></div>}
       {!isProcessing && result && <div className="booking-return-panel__confirmed"><h2>{strings.confirmationTitle}</h2><p>{strings.paypalReturnSuccessBody}</p><dl><div><dt>{strings.reservationId}</dt><dd>{result.booking.reservationPublicId}</dd></div>{propertyName && <div><dt>{strings.depositContextTitle}</dt><dd>{propertyName}</dd></div>}<div><dt>{strings.status}</dt><dd>{formatPaymentStatus(result.payment.status, strings)}</dd></div><div><dt>{strings.depositDates(formatDate(result.booking.arrivalDate, language), formatDate(result.booking.departureDate, language))}</dt><dd>{strings.depositGuests(result.booking.guests)}</dd></div></dl></div>}
     </section>
@@ -2370,6 +2444,22 @@ function isInternationalPhone(value: string): boolean {
   return digits >= 8 && digits <= 15;
 }
 
+function isTilopayMethod(method: CheckoutMethod | null): boolean { return method === 'tilopay' || method === 'tilopay_installments'; }
+/** The billing country picked, or the guest's own country when they typed one we recognise. */
+function billingCountryOf(form: PayPalHoldFormState, language: BookingLanguage): string { return form.billingCountry || countryCodeFromText(form.country, language); }
+function validateBillingAddress(form: PayPalHoldFormState, language: BookingLanguage, strings: BookingStrings): Record<string, string> {
+  const errors: Record<string, string> = {};
+  (['billingStreet', 'billingCity', 'billingRegion'] as const).forEach((field) => { if (!form[field].trim()) errors[field] = strings.validationRequired; });
+  if (!billingCountryOf(form, language)) errors.billingCountry = strings.validationRequired;
+  return errors;
+}
+/** The address for Tilopay, or null while it is incomplete (after a reload the form is empty; Tilopay then asks itself). */
+function billingAddressFrom(form: PayPalHoldFormState, language: BookingLanguage): TilopayBillingAddress | null {
+  const country = billingCountryOf(form, language);
+  const [address, city, state, postalCode] = [form.billingStreet, form.billingCity, form.billingRegion, form.billingPostalCode].map((value) => value.trim());
+  return address && city && state && country ? { address, city, state, country, ...(postalCode ? { postalCode } : {}) } : null;
+}
+
 function validatePayPalHoldForm(form: PayPalHoldFormState, strings: BookingStrings): Record<string, string> {
   const errors: Record<string, string> = {};
   if (!form.firstName.trim()) errors.firstName = strings.validationRequired;
@@ -2452,7 +2542,7 @@ function persistPayPalCheckoutState(state: StoredPayPalCheckout): void { try { w
 function readPayPalCheckoutState(): StoredPayPalCheckout | null { try { const raw = window.sessionStorage.getItem(paypalCheckoutStorageKey); if (!raw) return null; const p = JSON.parse(raw) as Partial<StoredPayPalCheckout>; if (typeof p.bookingSessionId !== 'string' || typeof p.paypalOrderId !== 'string' || (p.language !== 'en' && p.language !== 'es')) return null; return { bookingSessionId: p.bookingSessionId, paypalOrderId: p.paypalOrderId, reservationPublicId: typeof p.reservationPublicId === 'string' ? p.reservationPublicId : undefined, language: p.language }; } catch { return null; } }
 function clearPayPalCheckoutState(bookingSessionId: string): void { try { const s = readPayPalCheckoutState(); if (!s || s.bookingSessionId === bookingSessionId) window.sessionStorage.removeItem(paypalCheckoutStorageKey); } catch { /* non-critical */ } }
 function persistTilopayCheckoutState(state: StoredTilopayCheckout): void { try { window.sessionStorage.setItem(tilopayCheckoutStorageKey, JSON.stringify(state)); } catch { /* non-critical */ } }
-function readTilopayCheckoutState(): StoredTilopayCheckout | null { try { const raw = window.sessionStorage.getItem(tilopayCheckoutStorageKey); if (!raw) return null; const p = JSON.parse(raw) as Partial<StoredTilopayCheckout>; if (typeof p.bookingSessionId !== 'string' || typeof p.orderId !== 'string' || typeof p.language !== 'string') return null; return { bookingSessionId: p.bookingSessionId, orderId: p.orderId, propertyId: typeof p.propertyId === 'string' ? p.propertyId : undefined, language: p.language as BookingLanguage, ...(p.installments === true ? { installments: true } : {}) }; } catch { return null; } }
+function readTilopayCheckoutState(): StoredTilopayCheckout | null { try { const raw = window.sessionStorage.getItem(tilopayCheckoutStorageKey); if (!raw) return null; const p = JSON.parse(raw) as Partial<StoredTilopayCheckout>; if (typeof p.bookingSessionId !== 'string' || typeof p.orderId !== 'string' || typeof p.language !== 'string') return null; return { bookingSessionId: p.bookingSessionId, orderId: p.orderId, propertyId: typeof p.propertyId === 'string' ? p.propertyId : undefined, language: p.language as BookingLanguage, ...(p.installments === true ? { installments: true } : {}), ...(p.billingAddress && typeof p.billingAddress === 'object' ? { billingAddress: p.billingAddress } : {}) }; } catch { return null; } }
 function clearTilopayCheckoutState(bookingSessionId: string): void { try { const s = readTilopayCheckoutState(); if (!s || s.bookingSessionId === bookingSessionId) window.sessionStorage.removeItem(tilopayCheckoutStorageKey); } catch { /* non-critical */ } }
 /**
  * A confirmed Tilopay booking in the shape the confirmation page and its

@@ -1577,7 +1577,8 @@ test('a wizard error scrolls itself into view, takes focus, and shows recovery g
   fireEvent.click(screen.getByRole('button', { name: /^search$/i }));
 
   const alert = await activeSlide().findByText('We could not search availability right now. Please try again.');
-  expect(scrollIntoViewSpy).toHaveBeenCalled();
+  // The scroll runs in an effect, which can land just after the alert appears.
+  await waitFor(() => expect(scrollIntoViewSpy).toHaveBeenCalled());
   expect(alert.closest('[role="alert"]')).toHaveFocus();
 
   // The same recovery instructions and contact links accompany every error.

@@ -317,8 +317,8 @@ test('instalments are offered only when the server switches them on, and go thro
   const assign = mockLocationAssign();
   await openCheckout();
   await bookFirstHome();
-  fireEvent.click(await within(await methodChoice()).findByLabelText('Instalments with a BAC credit card'));
-  expect(screen.getByText(/BAC Credomatic Minicuotas/)).toBeInTheDocument();
+  fireEvent.click(await within(await methodChoice()).findByLabelText('Minicuotas BAC: pay in instalments'));
+  expect(screen.getByText(/12 to 36 monthly payments, only with a BAC credit card/)).toBeInTheDocument();
   fillGuestDetails();
   fillBillingAddress();
   fireEvent.click(screen.getByRole('button', { name: /continue to payment/i }));
@@ -337,7 +337,7 @@ test('no instalments option while the server has them off', async () => {
   mockApi({ '/api/search': json(searchResponse), '/api/payment-methods': paymentMethods(['paypal', 'tilopay'], false) });
   await openCheckout();
   await bookFirstHome();
-  expect(within(await methodChoice()).queryByLabelText('Instalments with a BAC credit card')).not.toBeInTheDocument();
+  expect(within(await methodChoice()).queryByLabelText('Minicuotas BAC: pay in instalments')).not.toBeInTheDocument();
 });
 
 test('a guest can release a card hold and pick another method on a fresh quote', async () => {

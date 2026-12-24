@@ -82,13 +82,13 @@ test.describe('Manual deposit full flow (real API, mock Smoobu + S3Mock)', () =>
 
     const panel = page.locator('.booking-wizard-slide--active');
     await panel.locator('#checkoutMethod-manual_deposit').check();
-    await panel.locator('#depositHoldFirstName').fill(GUEST.firstName);
-    await panel.locator('#depositHoldLastName').fill(GUEST.lastName);
-    await panel.locator('#depositHoldEmail').fill(GUEST.email);
-    await panel.locator('#depositHoldPhone').fill(GUEST.phone);
-    await panel.locator('#depositHoldCountry').fill(GUEST.country);
-    await panel.locator('#depositHoldPortalPassword').fill(GUEST.password);
-    await panel.locator('#depositHoldTermsAccepted').check();
+    await panel.locator('#paypalHoldFirstName').fill(GUEST.firstName);
+    await panel.locator('#paypalHoldLastName').fill(GUEST.lastName);
+    await panel.locator('#paypalHoldEmail').fill(GUEST.email);
+    await panel.locator('#paypalHoldPhone').fill(GUEST.phone);
+    await panel.locator('#paypalHoldCountry').fill(GUEST.country);
+    await panel.locator('#paypalHoldPortalPassword').fill(GUEST.password);
+    await panel.locator('#paypalHoldTermsAccepted').check();
 
     // ── 3. Deposit hold ───────────────────────────────────────────────────────
     const holdResponsePromise = page.waitForResponse(

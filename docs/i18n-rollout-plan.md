@@ -3798,7 +3798,8 @@ setup forces it); the booking server was not part of this review.
 - Aligned: the homepage's "Full refund", and "Free cancellation" in the results
   filter and the guest portal. A guest who paid by transfer and cancels online is
   no longer told "We never charged you".
-- Checks: `tsc` clean, all 1,231 site tests pass. Not yet seen in a browser.
+- Checks: `tsc` clean, all 1,231 site tests pass. Checkout seen in a browser with mocked
+  data at phone and desktop width in English, Spanish, German and Hebrew.
 - Open, server side: a transfer guest who cancels in time is emailed "cancelled
   within 24 hours of check-in, so no refund applies", and staff are told no refund
   is due. Transfers have no `payments` row, so `refundExpected` is false. **Fix

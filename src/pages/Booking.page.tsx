@@ -2011,13 +2011,25 @@ const BookingPropertyCard = ({ property, strings, language, nonRefundable, onBoo
 };
 
 /**
+ * Whether cancelling in time still gives this stay its money back. Mirrors the
+ * server's cancellationPolicy.ts (flexible rate, 24 hours before the 15:00 Costa
+ * Rica check-in) and the booking terms, where the first 28 nights of a longer
+ * stay are non-refundable. Gates every "no cost" / "full refund" line.
+ */
+export function isRefundableStay(stay: { arrivalDate: string; departureDate: string }, nonRefundable: boolean, nowMs: number = Date.now()): boolean {
+  const nights = (Date.parse(stay.departureDate) - Date.parse(stay.arrivalDate)) / 86400000;
+  const deadline = Date.parse(`${stay.arrivalDate}T21:00:00Z`) - 86400000;
+  return !nonRefundable && nights <= 28 && nowMs < deadline;
+}
+
+/**
  * Guest details form shared by the PayPal and deposit checkouts. Both collect
  * exactly the same information — the difference is only what happens after
  * submit — so the fields live in one place.
  *
  * `idPrefix` keeps control ids unique when more than one instance is mounted.
  */
-const GuestDetailsFields = ({ idPrefix, form, fieldErrors, strings, language, onChange }: { idPrefix: string; form: PayPalHoldFormState; fieldErrors: Record<string, string>; strings: BookingStrings; language: BookingLanguage; onChange: (u: Partial<PayPalHoldFormState>) => void }) => (
+const GuestDetailsFields = ({ idPrefix, form, fieldErrors, strings, language, refundable, onChange }: { idPrefix: string; /** See isRefundableStay. */ refundable: boolean; form: PayPalHoldFormState; fieldErrors: Record<string, string>; strings: BookingStrings; language: BookingLanguage; onChange: (u: Partial<PayPalHoldFormState>) => void }) => (
   <Row className="g-3">
     <Col md={6}><Form.Group controlId={`${idPrefix}FirstName`}><Form.Label>{strings.firstName}</Form.Label><Form.Control value={form.firstName} isInvalid={Boolean(fieldErrors.firstName)} onChange={(e) => onChange({ firstName: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.firstName}</Form.Control.Feedback></Form.Group></Col>
     <Col md={6}><Form.Group controlId={`${idPrefix}LastName`}><Form.Label>{strings.lastName}</Form.Label><Form.Control value={form.lastName} isInvalid={Boolean(fieldErrors.lastName)} onChange={(e) => onChange({ lastName: e.target.value })} /><Form.Control.Feedback type="invalid">{fieldErrors.lastName}</Form.Control.Feedback></Form.Group></Col>
@@ -2029,6 +2041,7 @@ const GuestDetailsFields = ({ idPrefix, form, fieldErrors, strings, language, on
     <Col xs={12}>
       <Form.Check id={`${idPrefix}TermsAccepted`} label={strings.termsAccepted} checked={form.termsAccepted} isInvalid={Boolean(fieldErrors.termsAccepted)} feedback={fieldErrors.termsAccepted} feedbackType="invalid" onChange={(e) => onChange({ termsAccepted: e.target.checked })} />
       <a href={BOOKING_TERMS_URL} target="_blank" rel="noopener noreferrer" className="booking-terms-link">{strings.termsLinkLabel}</a>
+      <p className="booking-terms-note">{strings.termsServiceFees}{refundable && <> {strings.termsCancelCost}</>}</p>
     </Col>
   </Row>
 );
@@ -2108,6 +2121,7 @@ const RebookButton = ({ strings, isRebooking, onClick }: { strings: BookingStrin
 const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, nonRefundable, form, fieldErrors, holdError, holdResponse, paypalOrderError, isCreatingHold, isCreatingPayPalOrder, onChange, onSubmit, onCreatePayPalOrder, holdCaptchaRequired, onBack, methods, method, onMethodChange, onChangeMethod, onRebook, expiredPayment, isReleasingHold = false }: { result: BookingSearchResponse; property: BookingAvailableProperty; strings: BookingStrings; language: BookingLanguage; withPet: boolean; nonRefundable: boolean; form: PayPalHoldFormState; fieldErrors: Record<string, string>; holdError: string | null; holdResponse: PayPalHoldResponse | null; paypalOrderError: string | null; isCreatingHold: boolean; isCreatingPayPalOrder: boolean; onChange: (u: Partial<PayPalHoldFormState>) => void; onSubmit: (e: React.FormEvent) => void; onCreatePayPalOrder: () => void; holdCaptchaRequired: boolean; onBack: () => void; methods: CheckoutMethod[]; method: CheckoutMethod | null; onMethodChange: (m: CheckoutMethod) => void; onChangeMethod: () => void; onRebook: () => void; /** Set once the hold's time ran out. */ expiredPayment: ExpiredHoldPayment | null; isReleasingHold?: boolean }) => {
   const price = property.price ?? holdResponse?.booking.price;
   const selected = effectiveCheckoutMethod(method, methods);
+  const refundable = isRefundableStay(result, nonRefundable);
   // Once the hold exists its method is fixed; before that, the guest's pick.
   const activeMethod: CheckoutMethod | null = holdResponse
     ? (holdResponse.booking.payment.method === 'tilopay' ? (method === 'tilopay_installments' ? 'tilopay_installments' : 'tilopay') : 'paypal')
@@ -2139,7 +2153,7 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
       ) : (
         <Form className="booking-checkout-panel__form" onSubmit={onSubmit} noValidate>
           <h3>{strings.guestDetails}</h3>
-          <GuestDetailsFields idPrefix="paypalHold" form={form} fieldErrors={fieldErrors} strings={strings} language={language} onChange={onChange} />
+          <GuestDetailsFields idPrefix="paypalHold" form={form} fieldErrors={fieldErrors} strings={strings} language={language} refundable={refundable} onChange={onChange} />
           {methods.length > 0 && (
             <fieldset className="booking-checkout-panel__method">
               <legend>{strings.paymentMethodLabel}</legend>
@@ -2151,6 +2165,7 @@ const PayPalCheckoutPanel = ({ result, property, strings, language, withPet, non
                   <MethodMarks method={option} />
                   </div>
                   <Form.Text>{option !== 'manual_deposit' && <FontAwesomeIcon icon={faLock} className="booking-checkout-panel__lock" />}{withTilopayLogo(methodHelp(option, strings))}</Form.Text>
+                  {option === 'manual_deposit' && refundable && <p className="booking-checkout-panel__method-guarantee">{strings.methodSinpeGuarantee}</p>}
                   {selected === option && isTilopayMethod(option) && <BillingAddressFields form={form} fieldErrors={fieldErrors} strings={strings} language={language} onChange={onChange} />}
                 </div>
               ))}

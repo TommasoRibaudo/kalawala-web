@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { CookieConsentService } from '../services/CookieConsent.service';
 import { resetExchangeRateStore } from '../services/exchangeRateStore';
-import BookingPage from './Booking.page';
+import BookingPage, { isRefundableStay } from './Booking.page';
 
 /**
  * Card payment through Tilopay, offered beside PayPal once the booking API
@@ -665,4 +665,44 @@ describe('a card hold whose time ran out', () => {
     expect(await screen.findByText(NOT_CHARGED, undefined, { timeout: 6000 })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /continue to payment/i })).not.toBeInTheDocument();
   }, 10000);
+});
+
+// ── what cancelling costs ──
+
+const SERVICE_FEES = /Service fees \(payment processing\) may not be refunded, even on a flexible booking\./;
+const CANCEL_COST = /has no cost if you paid by SINPE or bank transfer, but it may have one if you paid by card or PayPal\./;
+const GUARANTEE = 'Full refund guaranteed if you cancel up to 24 hours before check-in.';
+
+test('flexible checkout shows the fee terms and the SINPE refund guarantee', async () => {
+  mockApi({ '/api/search': json(searchResponse), '/api/payment-methods': paymentMethods(['paypal', 'tilopay']) });
+  await openCheckout();
+  await bookFirstHome();
+  const choice = await methodChoice();
+  await within(choice).findByLabelText('Credit or debit card');
+  expect(screen.getByText(SERVICE_FEES)).toHaveTextContent(CANCEL_COST);
+  // One promise, inside the bank transfer / SINPE option only.
+  const guarantee = within(choice).getByText(GUARANTEE);
+  expect(guarantee.parentElement).toContainElement(document.getElementById('checkoutMethod-manual_deposit'));
+});
+
+test('the non-refundable rate never promises a refund', async () => {
+  mockApi({ '/api/search': json(searchResponse), '/api/payment-methods': paymentMethods(['paypal', 'tilopay']) });
+  await openCheckout();
+  fireEvent.click(screen.getByRole('button', { name: /^Non-refundable/ }));
+  await bookFirstHome();
+  await methodChoice();
+  expect(screen.getByText(SERVICE_FEES)).toBeInTheDocument();
+  expect(screen.queryByText(CANCEL_COST)).not.toBeInTheDocument();
+  expect(screen.queryByText(GUARANTEE)).not.toBeInTheDocument();
+});
+
+test('a stay is refundable only on the flexible rate, before the deadline, up to 28 nights', () => {
+  const stay = { arrivalDate: '2099-06-10', departureDate: '2099-06-14' };
+  // Check-in is 15:00 in Costa Rica (21:00 UTC), so the last moment is a day before that.
+  const deadline = Date.parse('2099-06-09T21:00:00Z');
+  expect(isRefundableStay(stay, false, deadline - 1)).toBe(true);
+  expect(isRefundableStay(stay, false, deadline)).toBe(false);
+  expect(isRefundableStay(stay, true, deadline - 1)).toBe(false);
+  expect(isRefundableStay({ ...stay, departureDate: '2099-07-08' }, false, deadline - 1)).toBe(true);
+  expect(isRefundableStay({ ...stay, departureDate: '2099-07-09' }, false, deadline - 1)).toBe(false);
 });

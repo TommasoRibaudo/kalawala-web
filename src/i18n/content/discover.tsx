@@ -68,7 +68,7 @@ const en: DiscoverContent = {
     },
     flexibleCancellation: {
       heading: 'Flexible Cancellation Policy',
-      text: 'Full refund up to one day before check-in on any reservation booked at the standard rate.',
+      text: 'Cancel up to 24 hours before check-in and get a refund on bookings at the standard rate. Service fees (payment processing) may not be refunded.',
     },
   },
 };
@@ -99,7 +99,7 @@ const es: DiscoverContent = {
     },
     flexibleCancellation: {
       heading: 'Política de Cancelación Flexible',
-      text: 'Reembolso completo hasta un día antes del check-in en cualquier reserva con tarifa estándar.',
+      text: 'Cancele hasta 24 horas antes del check-in y reciba un reembolso en reservas con tarifa estándar. Las comisiones de servicio (procesamiento del pago) pueden no reembolsarse.',
     },
   },
 };
@@ -128,7 +128,7 @@ const de: DiscoverContent = {
     },
     flexibleCancellation: {
       heading: 'Flexible Stornierungsbedingungen',
-      text: 'Volle Rückerstattung bis einen Tag vor dem Check-in bei jeder zum Standardtarif gebuchten Reservierung.',
+      text: 'Bei Buchungen zum Standardtarif erhalten Sie bei Stornierung bis 24 Stunden vor dem Check-in eine Rückerstattung. Servicegebühren (Zahlungsabwicklung) werden möglicherweise nicht erstattet.',
     },
   },
 };
@@ -157,7 +157,7 @@ const fr: DiscoverContent = {
     },
     flexibleCancellation: {
       heading: 'Politique d’annulation flexible',
-      text: 'Remboursement intégral jusqu’à un jour avant l’arrivée pour toute réservation au tarif standard.',
+      text: 'Annulez jusqu’à 24 heures avant l’arrivée et soyez remboursé pour les réservations au tarif standard. Les frais de service (traitement du paiement) peuvent ne pas être remboursés.',
     },
   },
 };
@@ -186,7 +186,7 @@ const it: DiscoverContent = {
     },
     flexibleCancellation: {
       heading: 'Politica di cancellazione flessibile',
-      text: 'Rimborso completo fino a un giorno prima del check-in per qualsiasi prenotazione con tariffa standard.',
+      text: 'Cancella fino a 24 ore prima del check-in e ricevi un rimborso per le prenotazioni a tariffa standard. Le commissioni di servizio (elaborazione del pagamento) potrebbero non essere rimborsate.',
     },
   },
 };
@@ -215,7 +215,7 @@ const pt: DiscoverContent = {
     },
     flexibleCancellation: {
       heading: 'Política de cancelamento flexível',
-      text: 'Reembolso total até um dia antes do check-in em qualquer reserva feita à tarifa padrão.',
+      text: 'Cancele até 24 horas antes do check-in e receba reembolso em reservas à tarifa padrão. As taxas de serviço (processamento do pagamento) podem não ser reembolsadas.',
     },
   },
 };
@@ -244,7 +244,7 @@ const he: DiscoverContent = {
     },
     flexibleCancellation: {
       heading: 'מדיניות ביטול גמישה',
-      text: 'החזר מלא עד יום אחד לפני הצ׳ק-אין בכל הזמנה שבוצעה בתעריף הרגיל.',
+      text: 'בהזמנות בתעריף הרגיל ניתן לבטל עד 24 שעות לפני הצ׳ק-אין ולקבל החזר. ייתכן שעמלות שירות (עיבוד התשלום) לא יוחזרו.',
     },
   },
 };
@@ -273,7 +273,7 @@ const hi: DiscoverContent = {
     },
     flexibleCancellation: {
       heading: 'लचीली रद्दीकरण नीति',
-      text: 'स्टैंडर्ड दर पर बुक की गई किसी भी बुकिंग पर चेक-इन से एक दिन पहले तक पूरा रिफंड।',
+      text: 'स्टैंडर्ड दर की बुकिंग चेक-इन से 24 घंटे पहले तक रद्द करें और रिफ़ंड पाएं। सेवा शुल्क (भुगतान प्रोसेसिंग) शायद वापस न किया जाए।',
     },
   },
 };
@@ -302,7 +302,7 @@ const nl: DiscoverContent = {
     },
     flexibleCancellation: {
       heading: 'Flexibel annuleringsbeleid',
-      text: 'Volledige terugbetaling tot één dag voor inchecken bij elke reservering geboekt tegen het standaardtarief.',
+      text: 'Annuleer tot 24 uur voor het inchecken en krijg je geld terug bij boekingen tegen het standaardtarief. Servicekosten (betalingsverwerking) worden mogelijk niet terugbetaald.',
     },
   },
 };

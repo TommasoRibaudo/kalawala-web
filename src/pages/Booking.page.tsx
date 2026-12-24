@@ -1963,11 +1963,14 @@ const withTilopayLogo = (text: string): React.ReactNode =>
   text.split('Tilopay').map((part, i) => <React.Fragment key={i}>{i > 0 && <img className="booking-tilopay-logo" src={tilopayLogo} alt="Tilopay" />}{part}</React.Fragment>);
 
 const cardLogos = [{ src: visaLogo, alt: 'Visa' }, { src: mastercardLogo, alt: 'Mastercard' }, { src: amexLogo, alt: 'American Express' }];
-/** Logos beside each way to pay. SINPE has no official logo file, so bank transfer gets plain icons. */
+/** Logos beside each way to pay. SINPE has no official logo file, so bank transfer gets plain icons.
+ * Minicuotas gets its own tag, not the card logos, so it can't be taken for the normal card option. */
 const MethodMarks = ({ method }: { method: CheckoutMethod }) => (
   <span className="booking-checkout-panel__method-marks">
     {method === 'manual_deposit'
       ? [faBuildingColumns, faMobileScreen].map((icon) => <span key={icon.iconName} className="booking-checkout-panel__method-mark-icon"><FontAwesomeIcon icon={icon} /></span>)
+      : method === 'tilopay_installments'
+      ? <span className="booking-checkout-panel__minicuotas" dir="ltr" aria-hidden="true"><span>Minicuotas</span><span>BAC</span></span>
       : (method === 'paypal' ? [{ src: paypalLogo, alt: '' }] : cardLogos).map(({ src, alt }) => <img key={src} src={src} alt={alt} width={33} height={21} />)}
   </span>
 );

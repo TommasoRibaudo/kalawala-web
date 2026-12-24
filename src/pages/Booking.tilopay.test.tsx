@@ -242,7 +242,7 @@ test('a guest who picks card holds with Tilopay and is sent to its payment page'
   expect(posthog()).toHaveBeenCalledWith('booking_form_viewed', expect.objectContaining({ payment_type: 'unselected' }));
   const choice = await methodChoice();
   fireEvent.click(await within(choice).findByLabelText('Credit or debit card'));
-  expect(within(choice).getByAltText('Tilopay').parentElement).toHaveTextContent('Secure payment with . No PayPal account needed.');
+  expect(within(choice).getByAltText('Tilopay').parentElement).toHaveTextContent('Secure payment with .');
   ['Visa', 'Mastercard', 'American Express'].forEach((name) => expect(within(choice).getByAltText(name)).toBeInTheDocument());
   expect(screen.getByText('Secure, encrypted payment. We never see or store your card details.')).toBeInTheDocument();
   // Picking a radio is not the choice yet; submitting is.

@@ -2,7 +2,12 @@
  * Booking Analytics Service
  *
  * Unified analytics schema for the custom booking engine.
- * Fires events to PostHog, GA4, and Meta Pixel with consent gating.
+ * Fires events to PostHog, GA4, and Meta Pixel.
+ *
+ * CONSENT — GA4 needs analytics consent, Meta needs analytics and marketing.
+ * PostHog gets every event from every visitor: cookieless and without booking
+ * identifiers until analytics is accepted (see capture() below). The privacy
+ * policy describes this, so keep the two in step.
  *
  * Event map (from plan.md / tasks.md):
  *   booking_search            → GA4: search / Meta: Search
@@ -13,6 +18,10 @@
  *   checkout_started          → GA4: begin_checkout / Meta: InitiateCheckout
  *   payment_method_selected   → GA4: add_payment_info / Meta: AddPaymentInfo
  *   payment_started           → PostHog only
+ *   payment_option_clicked    → PostHog only
+ *   booking_form_rejected     → PostHog only
+ *   hold_failed               → PostHog only
+ *   payment_failed            → PostHog only
  *   paypal_approved           → GA4: custom
  *   payment_completed         → PostHog only
  *   booking_confirmed         → GA4: purchase / Meta: Purchase  (server-side preferred)
@@ -120,6 +129,48 @@ export interface PaymentMethodSelectedProps {
   /** Total price in cents */
   value_cents: number;
   currency: string;
+  /** Every method the form offered, to compare each one with its chances. */
+  methods_offered?: PaymentType[];
+  language: BookingAnalyticsLanguage;
+}
+
+export interface PaymentOptionClickedProps {
+  quote_id: string;
+  property_id: string;
+  payment_type: PaymentType;
+  methods_offered: PaymentType[];
+  language: BookingAnalyticsLanguage;
+}
+
+export interface BookingFormRejectedProps {
+  quote_id: string;
+  property_id: string;
+  payment_type: FormPaymentType;
+  /** Names of the fields to fix, never what was typed in them. */
+  fields: string[];
+  language: BookingAnalyticsLanguage;
+}
+
+export interface HoldFailedProps {
+  quote_id: string;
+  property_id: string;
+  payment_type: PaymentType;
+  /** The API's error code. */
+  reason: string;
+  language: BookingAnalyticsLanguage;
+}
+
+export interface PaymentFailedProps {
+  payment_type: PaymentType;
+  property_id: string;
+  /**
+   * 'start' — the payment page could not be opened.
+   * 'return' — the guest came back and the payment had not gone through.
+   * 'hold_expired' — the time to pay ran out.
+   */
+  stage: 'start' | 'return' | 'hold_expired';
+  /** The API's error code: payment_declined, payment_cancelled, … */
+  reason: string;
   language: BookingAnalyticsLanguage;
 }
 
@@ -178,6 +229,8 @@ export interface PaypalApprovedProps {
 }
 
 export interface PaymentStartedProps {
+  /** True when the guest is paying again after a payment that failed. */
+  retry?: boolean;
   payment_type: PaymentType;
   reservation_id: string;
   booking_session_id: string;
@@ -326,8 +379,31 @@ function canTrackMarketing(): boolean {
   }
 }
 
-/** Safe gtag call — no-ops if gtag is unavailable. */
+/**
+ * Properties that lead back to a named booking on our server. They only go out
+ * with analytics consent; without them an anonymous event stays anonymous.
+ */
+const BOOKING_IDENTIFIERS = ['quote_id', 'booking_session_id', 'reservation_id', 'paypal_order_id'];
+
+/**
+ * Send an event to PostHog for every visitor. PostHog.service sends it
+ * cookielessly until the visitor accepts analytics; the booking identifiers
+ * are left out for as long as that is the case.
+ */
+function capture(event: string, props: object): void {
+  if (canTrack()) {
+    PostHog.capture(event, props);
+    return;
+  }
+  PostHog.capture(
+    event,
+    Object.fromEntries(Object.entries(props).filter(([key]) => !BOOKING_IDENTIFIERS.includes(key))),
+  );
+}
+
+/** Safe gtag call — no-ops without analytics consent or if gtag is unavailable. */
 function gtag(event: string, params: Record<string, unknown>): void {
+  if (!canTrack()) return;
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     window.gtag('event', event, params);
   }
@@ -351,7 +427,7 @@ function metaEventId(stableKey?: string): string {
 
 /** Safe fbq call — no-ops if fbq is unavailable or marketing consent is absent. */
 function fbq(event: string, params?: Record<string, unknown>, eventId?: string): void {
-  if (!canTrackMarketing()) return;
+  if (!canTrack() || !canTrackMarketing()) return;
   if (typeof window === 'undefined' || typeof (window as any).fbq !== 'function') return;
 
   const options = eventId ? { eventID: eventId } : undefined;
@@ -373,7 +449,7 @@ function fbq(event: string, params?: Record<string, unknown>, eventId?: string):
  * as its own custom conversion in Events Manager.
  */
 function fbqCustom(event: string, params?: Record<string, unknown>, eventId?: string): void {
-  if (!canTrackMarketing()) return;
+  if (!canTrack() || !canTrackMarketing()) return;
   if (typeof window === 'undefined' || typeof (window as any).fbq !== 'function') return;
 
   const options = eventId ? { eventID: eventId } : undefined;
@@ -395,9 +471,7 @@ function centsToDecimal(cents: number): number {
  * PostHog: booking_search | GA4: search | Meta: Search
  */
 export function trackBookingSearch(props: BookingSearchProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('booking_search', props);
+  capture('booking_search', props);
 
   // Ads optimise for Meta's Search event, so it must mean a guest chose to
   // look for dates. A search the page ran on landing fires for every click on
@@ -419,9 +493,7 @@ export function trackBookingSearch(props: BookingSearchProps): void {
  * PostHog: availability_results | GA4: custom
  */
 export function trackAvailabilityResults(props: AvailabilityResultsProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('availability_results', props);
+  capture('availability_results', props);
 
   gtag('availability_results', {
     event_category: 'booking',
@@ -440,9 +512,7 @@ export function trackAvailabilityResults(props: AvailabilityResultsProps): void 
  * PostHog: property_viewed | GA4: view_item | Meta: ViewContent
  */
 export function trackPropertyViewed(props: PropertyViewedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('property_viewed', props);
+  capture('property_viewed', props);
 
   gtag('view_item', {
     event_category: 'booking',
@@ -474,9 +544,7 @@ export function trackPropertyViewed(props: PropertyViewedProps): void {
  * PostHog only.
  */
 export function trackBookClicked(props: BookClickedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('book_clicked', props);
+  capture('book_clicked', props);
 }
 
 /**
@@ -484,9 +552,7 @@ export function trackBookClicked(props: BookClickedProps): void {
  * PostHog only.
  */
 export function trackHoldReleased(props: HoldReleasedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('hold_released', props);
+  capture('hold_released', props);
 }
 
 /**
@@ -495,9 +561,7 @@ export function trackHoldReleased(props: HoldReleasedProps): void {
  * PostHog only.
  */
 export function trackBookingFormViewed(props: BookingFormViewedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('booking_form_viewed', props);
+  capture('booking_form_viewed', props);
 }
 
 /**
@@ -507,9 +571,7 @@ export function trackBookingFormViewed(props: BookingFormViewedProps): void {
  * PostHog only.
  */
 export function trackBookingFormStarted(props: BookingFormStartedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('booking_form_started', props);
+  capture('booking_form_started', props);
 }
 
 /**
@@ -517,9 +579,7 @@ export function trackBookingFormStarted(props: BookingFormStartedProps): void {
  * PostHog: checkout_started | GA4: begin_checkout | Meta: InitiateCheckout
  */
 export function trackCheckoutStarted(props: CheckoutStartedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('checkout_started', props);
+  capture('checkout_started', props);
 
   fbq('InitiateCheckout', {
     value: centsToDecimal(props.value_cents),
@@ -541,9 +601,7 @@ export function trackCheckoutStarted(props: CheckoutStartedProps): void {
  * PostHog: payment_method_selected | GA4: add_payment_info | Meta: AddPaymentInfo
  */
 export function trackPaymentMethodSelected(props: PaymentMethodSelectedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('payment_method_selected', props);
+  capture('payment_method_selected', props);
 
   fbq('AddPaymentInfo', {
     value: centsToDecimal(props.value_cents),
@@ -551,6 +609,35 @@ export function trackPaymentMethodSelected(props: PaymentMethodSelectedProps): v
     content_ids: [props.property_id],
     content_type: 'property',
   }, metaEventId(`${props.quote_id}-${props.payment_type}`));
+}
+
+/**
+ * Guest clicks a payment option in the checkout form. Shows interest in a
+ * method (Minicuotas, say) from guests who never submit the form with it.
+ * PostHog only.
+ */
+export function trackPaymentOptionClicked(props: PaymentOptionClickedProps): void {
+  capture('payment_option_clicked', props);
+}
+
+/** The checkout form was submitted with fields missing or wrong. PostHog only. */
+export function trackBookingFormRejected(props: BookingFormRejectedProps): void {
+  capture('booking_form_rejected', props);
+}
+
+/** The form was fine but the dates could not be held. PostHog only. */
+export function trackHoldFailed(props: HoldFailedProps): void {
+  capture('hold_failed', props);
+}
+
+/**
+ * A payment did not go through. A payment_started with neither this nor
+ * payment_completed after it is a guest who never came back from the payment
+ * page and closed ours.
+ * PostHog only.
+ */
+export function trackPaymentFailed(props: PaymentFailedProps): void {
+  capture('payment_failed', props);
 }
 
 /**
@@ -563,9 +650,7 @@ export function trackPaymentMethodSelected(props: PaymentMethodSelectedProps): v
  * PostHog only.
  */
 export function trackPaymentStarted(props: PaymentStartedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('payment_started', props);
+  capture('payment_started', props);
 }
 
 /**
@@ -573,9 +658,7 @@ export function trackPaymentStarted(props: PaymentStartedProps): void {
  * PostHog: paypal_approved | GA4: custom
  */
 export function trackPaypalApproved(props: PaypalApprovedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('paypal_approved', props);
+  capture('paypal_approved', props);
 
   gtag('paypal_approved', {
     event_category: 'booking',
@@ -595,9 +678,7 @@ export function trackPaypalApproved(props: PaypalApprovedProps): void {
  * PostHog only.
  */
 export function trackPaymentCompleted(props: PaymentCompletedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('payment_completed', props);
+  capture('payment_completed', props);
 }
 
 /**
@@ -608,9 +689,7 @@ export function trackPaymentCompleted(props: PaymentCompletedProps): void {
  * PostHog: booking_confirmed | GA4: purchase | Meta: Purchase
  */
 export function trackBookingConfirmed(props: BookingConfirmedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('booking_confirmed', {
+  capture('booking_confirmed', {
     reservation_id: props.reservation_id,
     property_id: props.property_id,
     property_slug: props.property_slug,
@@ -646,8 +725,6 @@ export function trackBookingConfirmed(props: BookingConfirmedProps): void {
  * NOTE: This replaces the inline captureManualDepositHandoffClick in Booking.page.tsx.
  */
 export function trackManualDepositHandoffClicked(props: ManualDepositHandoffClickedProps): void {
-  if (!canTrack()) return;
-
   const eventProps =
     typeof props.analytics_consent === 'boolean'
       ? {
@@ -656,7 +733,7 @@ export function trackManualDepositHandoffClicked(props: ManualDepositHandoffClic
         }
       : props;
 
-  PostHog.capture('manual_deposit_handoff_clicked', eventProps);
+  capture('manual_deposit_handoff_clicked', eventProps);
 
   const gtagProps: Record<string, unknown> = {
     event_category: 'booking',
@@ -684,9 +761,7 @@ export function trackManualDepositHandoffClicked(props: ManualDepositHandoffClic
  * PostHog: booking_cancelled | GA4: custom
  */
 export function trackBookingCancelled(props: BookingCancelledProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('booking_cancelled', props);
+  capture('booking_cancelled', props);
 
   gtag('booking_cancelled', {
     event_category: 'booking',
@@ -708,9 +783,7 @@ export function trackBookingCancelled(props: BookingCancelledProps): void {
  * PostHog: contact_whatsapp_clicked | GA4: custom | Meta: ContactWhatsApp (custom, optional)
  */
 export function trackContactWhatsappClicked(props: ContactWhatsappClickedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('contact_whatsapp_clicked', props);
+  capture('contact_whatsapp_clicked', props);
 
   gtag('contact_whatsapp_clicked', {
     event_category: 'contact',
@@ -749,8 +822,7 @@ export interface NearbyDatesOfferedProps {
 
 /** An empty search showed (or failed to find) stays on nearby dates. PostHog only. */
 export function trackNearbyDatesOffered(props: NearbyDatesOfferedProps): void {
-  if (!canTrack()) return;
-  PostHog.capture('nearby_dates_offered', props);
+  capture('nearby_dates_offered', props);
 }
 
 export interface NearbyDateSelectedProps {
@@ -764,8 +836,7 @@ export interface NearbyDateSelectedProps {
 
 /** The guest took one of the nearby stays, which re-runs the search. PostHog only. */
 export function trackNearbyDateSelected(props: NearbyDateSelectedProps): void {
-  if (!canTrack()) return;
-  PostHog.capture('nearby_date_selected', props);
+  capture('nearby_date_selected', props);
 }
 
 // ---------------------------------------------------------------------------
@@ -792,9 +863,7 @@ export interface ArticleCtaClickedProps {
  * PostHog: article_cta_clicked | GA4: custom
  */
 export function trackArticleCtaClicked(props: ArticleCtaClickedProps): void {
-  if (!canTrack()) return;
-
-  PostHog.capture('article_cta_clicked', props);
+  capture('article_cta_clicked', props);
 
   gtag('article_cta_clicked', {
     event_category: 'content',

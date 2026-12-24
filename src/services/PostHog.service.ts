@@ -67,6 +67,21 @@ function hasAnalyticsConsent(): boolean {
   }
 }
 
+/** A query string with a parameter that belongs to one booking or payment. */
+const BOOKING_QUERY = /\?(?:[^"'\s#]*&)?(?:bookingSessionId|reservationId|order|token|payerId)=[^"'\s#]*/gi;
+
+/**
+ * Addresses can name a booking: the payment return page and the links in our
+ * emails carry its ids in the query, the guest portal its number in the path.
+ * Cookieless visitors are promised anonymity, so those parts never go out.
+ */
+export function withoutBookingReferences(props: EventProperties): EventProperties {
+  return Object.fromEntries(Object.entries(props).map(([key, value]) => {
+    if (typeof value !== 'string') return [key, value];
+    return [key, value.replace(BOOKING_QUERY, '').replace(/KWL-[A-Z0-9-]+/gi, 'KWL-hidden')];
+  }));
+}
+
 /** Run after the browser is idle, so loading never competes with hydration. */
 function whenIdle(fn: () => void): void {
   if (typeof window === 'undefined') return;
@@ -127,6 +142,12 @@ export function loadPostHog(): Promise<PostHogClient | null> {
         // including the first; the automatic one would double the first view.
         capture_pageview: false,
         capture_pageleave: true,
+        before_send: (event) => {
+          if (event && !hasAnalyticsConsent()) {
+            event.properties = withoutBookingReferences(event.properties);
+          }
+          return event;
+        },
       });
       syncConsent(posthog);
       client = posthog;
@@ -153,9 +174,9 @@ export function initPostHog(): void {
 
 /**
  * Record an event. PostHog itself decides whether it goes out with a cookie
- * identity (consented) or cookieless (everyone else). Booking-funnel call
- * sites still gate their own events on consent; only pageviews are meant to
- * be counted for every visitor.
+ * identity (consented) or cookieless (everyone else), so callers don't gate on
+ * consent. They must leave out anything that identifies a guest or a booking
+ * when there is none, as BookingAnalytics.service does.
  */
 export function capture(event: string, props?: EventProperties): void {
   if (client) {

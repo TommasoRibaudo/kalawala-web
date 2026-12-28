@@ -14,7 +14,9 @@ import { Locale } from '../locales';
  * This is a good-faith draft grounded in the data flows actually implemented
  * in this codebase (booking-api's data model, CookieConsentService's cookie
  * categories, and the anonymous pageview counters in
- * booking-api/migrations/0019_site_pageview_counts.sql) — it is not a
+ * booking-api/migrations/0019_site_pageview_counts.sql) and in the separate
+ * guest-inbox repo ("AI-assisted replies", the inbox on AWS and its deletion
+ * times: 7 days after departure for drafts, 90 days for the send log) — it is not a
  * substitute for review by a lawyer familiar with Costa Rican law and GDPR
  * (this site draws EU visitors, so GDPR applies extraterritorially).
  */
@@ -52,7 +54,8 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
         properties in Puerto Viejo de Talamanca, Costa Rica. This policy explains what information we collect when
         you browse this site, request a quote, or book a stay with us, how we use it, who we share it with, and the
         choices and rights you have. It applies to every visitor, including visitors located in the European Union,
-        the United Kingdom, and elsewhere.
+        the United Kingdom, and elsewhere. It also applies to guests who book our properties through Airbnb,
+        Booking.com, Vrbo or other platforms, for the information we receive from them.
       </>
     ),
     sections: [
@@ -105,6 +108,27 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               consent to do so through the cookie banner (see below).
             </li>
           </ul>
+        ),
+      },
+      {
+        heading: 'AI-assisted replies',
+        body: (
+          <>
+            <p>
+              We use an AI service from OpenAI to help us write replies to guests. When we prepare a reply, OpenAI
+              receives the recent messages in your conversation with us, your first name, the property, your stay
+              dates, the booking channel and status, and the number of adults and children. We use an automatic
+              filter to remove access codes and Wi-Fi passwords first.
+            </p>
+            <p>
+              A person on our team reviews every AI-written draft before it is sent. We do not use AI to make
+              decisions about your booking, and we do not allow OpenAI to use this information to train its models.
+            </p>
+            <p>
+              Please don't include payment details, ID numbers or health information in your messages. If you prefer
+              that we don't use AI for your messages, tell us and we will reply without it.
+            </p>
+          </>
         ),
       },
       {
@@ -187,7 +211,11 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               </li>
               <li><strong>PayPal</strong>, to process card and PayPal payments.</li>
               <li><strong>Tilopay</strong>, to process card payments, including instalments.</li>
-              <li><strong>Amazon Web Services (AWS)</strong>, which hosts our booking system and website infrastructure.</li>
+              <li><strong>Amazon Web Services (AWS)</strong>, which hosts our booking system, website and guest message inbox.</li>
+              <li>
+                <strong>OpenAI</strong>, to help us draft replies to guest messages, as described under "AI-assisted
+                replies".
+              </li>
               <li><strong>Google and Meta</strong>, for analytics and advertising — only if you've given consent.</li>
               <li>
                 <strong>PostHog</strong>, for site analytics — with cookies only if you've given consent, otherwise
@@ -203,7 +231,7 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
         heading: 'International data transfers',
         body: (
           <>
-            Our website and booking system are hosted in the United States. If you're visiting from the European
+            Our website, booking system and message inbox are hosted in the United States. If you're visiting from the European
             Economic Area, the United Kingdom, or another region with data transfer rules, your information may be
             processed outside your country. We work with providers that maintain appropriate safeguards for
             handling information transferred internationally.
@@ -216,8 +244,10 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
           <>
             We keep booking and payment records for as long as needed to fulfil your reservation and for as long
             afterward as Costa Rican tax and accounting law requires. We keep messages and support conversations
-            for as long as reasonably useful to assist you with your stay. Cookie preferences are remembered for up
-            to 12 months, after which we'll ask again.
+            for as long as reasonably useful to assist you with your stay. Our message inbox reads your messages from
+            Smoobu and does not keep its own long-term copy: draft replies are deleted about a week after your stay,
+            and a record that a message was sent, without its text, after about 90 days. Cookie preferences are
+            remembered for up to 12 months, after which we'll ask again.
           </>
         ),
       },
@@ -296,7 +326,9 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
         de alquiler vacacional en Puerto Viejo de Talamanca, Costa Rica. Esta política explica qué información
         recopilamos cuando navegas este sitio, solicitas una cotización o reservas una estadía con nosotros, cómo la
         utilizamos, con quién la compartimos y qué opciones y derechos tienes. Aplica a todos los visitantes,
-        incluyendo quienes se encuentran en la Unión Europea, el Reino Unido y otros lugares.
+        incluyendo quienes se encuentran en la Unión Europea, el Reino Unido y otros lugares. También aplica a los
+        huéspedes que reservan nuestras propiedades por Airbnb, Booking.com, Vrbo u otras plataformas, respecto a la
+        información que recibimos de ellas.
       </>
     ),
     sections: [
@@ -352,6 +384,29 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               dado tu consentimiento a través del banner de cookies (ver abajo).
             </li>
           </ul>
+        ),
+      },
+      {
+        heading: 'Respuestas con ayuda de IA',
+        body: (
+          <>
+            <p>
+              Usamos un servicio de inteligencia artificial (IA) de OpenAI que nos ayuda a escribir respuestas a los
+              huéspedes. Cuando preparamos una respuesta, OpenAI recibe los mensajes recientes de tu conversación con
+              nosotros, tu nombre de pila, la propiedad, las fechas de tu estadía, el canal y el estado de la reserva, y
+              el número de adultos y niños. Antes, un filtro automático elimina los códigos de acceso y las contraseñas
+              de Wi-Fi.
+            </p>
+            <p>
+              Una persona de nuestro equipo revisa cada borrador escrito con IA antes de enviarlo. No usamos IA para
+              tomar decisiones sobre tu reserva, y no permitimos que OpenAI use esta información para entrenar sus
+              modelos.
+            </p>
+            <p>
+              Por favor, no incluyas datos de pago, números de identificación ni información de salud en tus mensajes.
+              Si prefieres que no usemos IA con tus mensajes, dínoslo y te responderemos sin ella.
+            </p>
+          </>
         ),
       },
       {
@@ -435,7 +490,11 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               </li>
               <li><strong>PayPal</strong>, para procesar pagos con tarjeta o PayPal.</li>
               <li><strong>Tilopay</strong>, para procesar pagos con tarjeta, incluidas las cuotas.</li>
-              <li><strong>Amazon Web Services (AWS)</strong>, que aloja nuestro sistema de reservas e infraestructura web.</li>
+              <li><strong>Amazon Web Services (AWS)</strong>, que aloja nuestro sistema de reservas, el sitio web y la bandeja de mensajes de huéspedes.</li>
+              <li>
+                <strong>OpenAI</strong>, para ayudarnos a redactar respuestas a los mensajes de huéspedes, como se
+                describe en "Respuestas con ayuda de IA".
+              </li>
               <li><strong>Google y Meta</strong>, para analítica y publicidad — solo si has dado tu consentimiento.</li>
               <li>
                 <strong>PostHog</strong>, para analítica del sitio — con cookies solo si has dado tu
@@ -451,7 +510,7 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
         heading: 'Transferencias internacionales de datos',
         body: (
           <>
-            Nuestro sitio web y sistema de reservas están alojados en Estados Unidos. Si visitas desde el Espacio
+            Nuestro sitio web, sistema de reservas y bandeja de mensajes están alojados en Estados Unidos. Si visitas desde el Espacio
             Económico Europeo, el Reino Unido u otra región con normas de transferencia de datos, tu información
             puede procesarse fuera de tu país. Trabajamos con proveedores que mantienen salvaguardas apropiadas para
             el manejo de información transferida internacionalmente.
@@ -465,8 +524,10 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
             Conservamos los registros de reserva y pago durante el tiempo necesario para cumplir tu reservación y,
             después de eso, durante el tiempo que exija la legislación fiscal y contable de Costa Rica. Conservamos
             mensajes y conversaciones de soporte durante el tiempo razonablemente útil para ayudarte con tu estadía.
-            Las preferencias de cookies se recuerdan hasta por 12 meses, después de lo cual volveremos a
-            preguntarte.
+            Nuestra bandeja de mensajes lee tus mensajes desde Smoobu y no guarda una copia propia a largo plazo: los
+            borradores de respuesta se eliminan alrededor de una semana después de tu estadía, y el registro de que se
+            envió un mensaje, sin su texto, después de unos 90 días. Las preferencias de cookies se recuerdan hasta
+            por 12 meses, después de lo cual volveremos a preguntarte.
           </>
         ),
       },

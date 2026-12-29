@@ -206,7 +206,14 @@ ErrorDocument 404 /404.html
     # Every released locale (src/i18n/locales.ts), not just en|es: the nav on
     # /de/, /fr/... links to /de/book etc., and a direct hit or reload there
     # used to get the 404 below (Search Console listed /de/portal, /it/book).
-    RewriteRule ^(en|es|de|fr|it|pt|he|hi|nl)/(book(/return|/confirmed)?|portal(/[^/]+)?|success)/?$ /index.html [L]
+    #
+    # The shell is /200.html, NOT /index.html. react-snap overwrites index.html
+    # with the pre-rendered English home page and keeps the original empty shell
+    # as 200.html. Serving index.html here made React hydrate the home page's
+    # markup against the booking page: errors #418/#423 on every load, and the
+    # home page flashing up before the booking form. With an empty #root,
+    # src/index.tsx does a plain client render instead.
+    RewriteRule ^(en|es|de|fr|it|pt|he|hi|nl)/(book(/return|/confirmed)?|portal(/[^/]+)?|success)/?$ /200.html [L]
 
     # A folder with no index.html of its own (/static/, /static/js/) answered
     # with Apache's "Index of" file list, because the host has Indexes on.

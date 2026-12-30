@@ -16,7 +16,8 @@ import { Locale } from '../locales';
  * categories, and the anonymous pageview counters in
  * booking-api/migrations/0019_site_pageview_counts.sql) and in the separate
  * guest-inbox repo ("AI-assisted replies", the inbox on AWS and its deletion
- * times: 7 days after departure for drafts, 90 days for the send log) — it is not a
+ * times: 7 days after departure for drafts, 90 days for the send log, 30 days
+ * for WhatsApp messages, 2 days after departure for a number's booking link) — it is not a
  * substitute for review by a lawyer familiar with Costa Rican law and GDPR
  * (this site draws EU visitors, so GDPR applies extraterritorially).
  */
@@ -38,7 +39,7 @@ export interface PrivacyContent {
   contactIntro: React.ReactNode;
 }
 
-const EFFECTIVE_DATE = '2026-12-08';
+const EFFECTIVE_DATE = '2026-12-30';
 
 const privacy: Partial<Record<Locale, PrivacyContent>> = {
   en: {
@@ -116,13 +117,18 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
           <>
             <p>
               We use an AI service from OpenAI to help us write replies to guests. When we prepare a reply, OpenAI
-              receives the recent messages in your conversation with us, your first name, the property, your stay
+              receives the recent messages in your conversations with us, your first name, the property, your stay
               dates, the booking channel and status, and the number of adults and children. We use an automatic
               filter to remove access codes and Wi-Fi passwords first.
             </p>
             <p>
               A person on our team reviews every AI-written draft before it is sent. We do not use AI to make
               decisions about your booking, and we do not allow OpenAI to use this information to train its models.
+            </p>
+            <p>
+              <strong>WhatsApp.</strong> If you write to us on WhatsApp, our automated assistant may answer first and pass
+              your messages and phone number to our message inbox, so that a person can reply to you. We use the phone
+              number to find your booking. You can ask for a person at any time.
             </p>
             <p>
               Please don't include payment details, ID numbers or health information in your messages. If you prefer
@@ -221,7 +227,7 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
                 <strong>PostHog</strong>, for site analytics — with cookies only if you've given consent, otherwise
                 in the cookieless mode described above.
               </li>
-              <li><strong>coastal-bot</strong>, which runs our chat assistant — only if you've given consent.</li>
+              <li><strong>coastal-bot</strong>, which runs our chat assistant on this site — only if you've given consent — and our WhatsApp assistant.</li>
             </ul>
             <p>We do not sell your personal information to anyone.</p>
           </>
@@ -246,7 +252,9 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
             afterward as Costa Rican tax and accounting law requires. We keep messages and support conversations
             for as long as reasonably useful to assist you with your stay. Our message inbox reads your messages from
             Smoobu and does not keep its own long-term copy: draft replies are deleted about a week after your stay,
-            and a record that a message was sent, without its text, after about 90 days. Cookie preferences are
+            and a record that a message was sent, without its text, after about 90 days. WhatsApp messages passed to
+            the inbox are deleted there after about 30 days, and the link between your phone number and your booking
+            about two days after you leave. Cookie preferences are
             remembered for up to 12 months, after which we'll ask again.
           </>
         ),
@@ -392,7 +400,7 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
           <>
             <p>
               Usamos un servicio de inteligencia artificial (IA) de OpenAI que nos ayuda a escribir respuestas a los
-              huéspedes. Cuando preparamos una respuesta, OpenAI recibe los mensajes recientes de tu conversación con
+              huéspedes. Cuando preparamos una respuesta, OpenAI recibe los mensajes recientes de tus conversaciones con
               nosotros, tu nombre de pila, la propiedad, las fechas de tu estadía, el canal y el estado de la reserva, y
               el número de adultos y niños. Antes, un filtro automático elimina los códigos de acceso y las contraseñas
               de Wi-Fi.
@@ -401,6 +409,12 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
               Una persona de nuestro equipo revisa cada borrador escrito con IA antes de enviarlo. No usamos IA para
               tomar decisiones sobre tu reserva, y no permitimos que OpenAI use esta información para entrenar sus
               modelos.
+            </p>
+            <p>
+              <strong>WhatsApp.</strong> Si nos escribes por WhatsApp, nuestro asistente automático puede responder primero y
+              pasar tus mensajes y tu número de teléfono a nuestra bandeja de mensajes, para que una persona te responda.
+              Usamos el número de teléfono para encontrar tu reserva. Puedes pedir hablar con una persona en cualquier
+              momento.
             </p>
             <p>
               Por favor, no incluyas datos de pago, números de identificación ni información de salud en tus mensajes.
@@ -500,7 +514,7 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
                 <strong>PostHog</strong>, para analítica del sitio — con cookies solo si has dado tu
                 consentimiento; si no, en el modo sin cookies descrito arriba.
               </li>
-              <li><strong>coastal-bot</strong>, que opera nuestro asistente de chat — solo si has dado tu consentimiento.</li>
+              <li><strong>coastal-bot</strong>, que opera nuestro asistente de chat en este sitio — solo si has dado tu consentimiento — y nuestro asistente de WhatsApp.</li>
             </ul>
             <p>No vendemos tu información personal a nadie.</p>
           </>
@@ -526,7 +540,9 @@ const privacy: Partial<Record<Locale, PrivacyContent>> = {
             mensajes y conversaciones de soporte durante el tiempo razonablemente útil para ayudarte con tu estadía.
             Nuestra bandeja de mensajes lee tus mensajes desde Smoobu y no guarda una copia propia a largo plazo: los
             borradores de respuesta se eliminan alrededor de una semana después de tu estadía, y el registro de que se
-            envió un mensaje, sin su texto, después de unos 90 días. Las preferencias de cookies se recuerdan hasta
+            envió un mensaje, sin su texto, después de unos 90 días. Los mensajes de WhatsApp que pasan a la bandeja se
+            eliminan de ella después de unos 30 días, y el vínculo entre tu número de teléfono y tu reserva, unos dos
+            días después de tu salida. Las preferencias de cookies se recuerdan hasta
             por 12 meses, después de lo cual volveremos a preguntarte.
           </>
         ),

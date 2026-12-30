@@ -153,6 +153,11 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
+  <!-- Changes 200.html so it is re-uploaded with a new date. Browsers that saved
+       the home page under /xx/book before #243 were told 304 "not modified",
+       because 200.html was older than their copy. A comment alone would not do:
+       the build strips comments. -->
+  <meta name="shell-version" content="2" />
   <title>Reservas Kalawala | Puerto Viejo House Rental</title>
 
   <!-- LLM-friendly content link -->
